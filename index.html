@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Ferosa the Beads Lady — Bead Catalog</title>
+<style>
+:root{
+  --bg:#faf7f4; --panel:#ffffff; --ink:#2b2230; --muted:#7a6f7f; --line:#ebe4e0;
+  --accent:#8a3b6b; --accent-2:#c25e8f; --accent-soft:#f6e9f0; --ok:#2f8a5b; --warn:#c98a12; --bad:#c0392b;
+  --radius:10px; --shadow:0 1px 3px rgba(40,20,40,.08),0 4px 14px rgba(40,20,40,.05);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+
+/* Header */
+header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar{display:flex;align-items:center;gap:16px;padding:12px 24px;max-width:1500px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;white-space:nowrap;cursor:pointer}
+.brand-dot{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--accent-2) 13% 60%,var(--accent) 61%);box-shadow:inset 0 -2px 4px rgba(0,0,0,.2)}
+.search{flex:1;display:flex;max-width:640px}
+.search input{flex:1;padding:10px 14px;border:2px solid var(--accent);border-right:none;border-radius:var(--radius) 0 0 var(--radius);outline:none;background:#fff}
+.search button{padding:0 18px;border:none;background:var(--accent);color:#fff;border-radius:0 var(--radius) var(--radius) 0;font-weight:600}
+.top-actions{display:flex;gap:8px;margin-left:auto}
+.btn{padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:var(--accent-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#74305a}
+.btn.danger{color:var(--bad);border-color:#efc9c4}
+.btn.small{padding:5px 10px;font-size:13px}
+.menu-wrap{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:220px;padding:6px;display:none;z-index:30}
+.menu.open{display:block}
+.menu button{display:block;width:100%;text-align:left;padding:9px 12px;border:none;background:none;border-radius:6px}
+.menu button:hover{background:var(--accent-soft)}
+.menu hr{border:none;border-top:1px solid var(--line);margin:6px 0}
+
+/* Category nav strip (PandaHall-style top category bar) */
+.catbar{border-top:1px solid var(--line);background:#fff}
+.catbar-inner{max-width:1500px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.catbar button{border:none;background:none;padding:10px 12px;white-space:nowrap;color:var(--muted);border-bottom:2px solid transparent;font-weight:500}
+.catbar button:hover{color:var(--accent)}
+.catbar button.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* Layout */
+.wrap{max-width:1500px;margin:0 auto;padding:18px 24px;display:grid;grid-template-columns:260px 1fr;gap:22px}
+aside{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.side-sec{padding:14px}
+.side-sec h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.side-sec h3 .link{font-size:12px;text-transform:none;letter-spacing:0;color:var(--accent);background:none;border:none;padding:0}
+.tree{list-style:none;margin:0;padding:0}
+.tree li{margin:0}
+.tree .row{display:flex;align-items:center;gap:4px;padding:6px 8px;border-radius:6px;cursor:pointer}
+.tree .row:hover{background:var(--accent-soft)}
+.tree .row.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.tree .tog{width:18px;height:18px;border:none;background:none;padding:0;color:var(--muted);font-size:11px;flex:none}
+.tree .name{flex:1}
+.tree .count{font-size:12px;color:var(--muted)}
+.tree ul{list-style:none;margin:0;padding-left:18px;display:none}
+.tree li.open>ul{display:block}
+.swatches{display:flex;flex-wrap:wrap;gap:7px}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;position:relative}
+.sw.on{box-shadow:0 0 0 2px var(--accent)}
+.sw.on::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;text-shadow:0 0 3px #000}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.price-row{display:flex;gap:6px;align-items:center}
+.price-row input{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:6px}
+
+/* Main */
+main{min-width:0}
+.crumbs{color:var(--muted);font-size:13px;margin-bottom:8px}
+.crumbs span{cursor:pointer}
+.crumbs span:hover{color:var(--accent)}
+.title-row{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.title-row h1{margin:0;font-size:22px}
+.title-row .sub{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.stat{padding:12px 14px}
+.stat .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.stat .v{font-size:20px;font-weight:700;margin-top:4px}
+.subcats{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.subcat{flex:none;width:110px;text-align:center;cursor:pointer;padding:10px 6px}
+.subcat:hover{border-color:var(--accent-2)}
+.subcat .ic{width:56px;height:56px;margin:0 auto 6px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;overflow:hidden;font-size:22px}
+.subcat .ic img{width:100%;height:100%;object-fit:cover}
+.subcat .n{font-size:12.5px;font-weight:500;line-height:1.25}
+.toolbar{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:14px;flex-wrap:wrap}
+.toolbar select{padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.toolbar .active-filters{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.toolbar .af{background:var(--accent-soft);color:var(--accent);border:none;border-radius:999px;padding:4px 10px;font-size:12.5px}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:none;background:#fff;padding:7px 12px}
+.seg button.on{background:var(--accent);color:#fff}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.item{overflow:hidden;cursor:pointer;transition:transform .12s, box-shadow .12s;display:flex;flex-direction:column}
+.item:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.thumb{aspect-ratio:1/1;background:#f3eeea;display:grid;place-items:center;position:relative;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .ph{width:70%;height:70%}
+.badge{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:600;color:#fff}
+.badge.low{background:var(--warn)} .badge.out{background:var(--bad)}
+.item .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.item .nm{font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .meta{font-size:12px;color:var(--muted)}
+.item .bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+.item .price{font-weight:700;color:var(--accent);font-size:15px}
+.item .qty{font-size:12px;color:var(--muted)}
+
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:#f8f3f0;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);cursor:pointer;user-select:none}
+th.sorted{color:var(--accent)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--accent-soft)}
+td img,td .tph{width:38px;height:38px;border-radius:6px;object-fit:cover;background:#f3eeea;display:block}
+.num{text-align:right}
+.pill{padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600}
+.pill.ok{background:#e3f3ea;color:var(--ok)} .pill.low{background:#fbf0d9;color:var(--warn)} .pill.out{background:#f8e0dd;color:var(--bad)}
+
+.empty{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty .big{font-size:42px;margin-bottom:6px}
+
+/* Modal */
+.overlay{position:fixed;inset:0;background:rgba(30,15,30,.45);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;z-index:50;overflow:auto}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:820px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal.narrow{max-width:520px}
+.modal header{position:static;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);background:none;border-radius:14px 14px 0 0}
+.modal header h2{margin:0;font-size:18px}
+.modal .x{border:none;background:none;font-size:22px;color:var(--muted)}
+.modal .content{padding:18px 20px}
+.modal footer{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+.modal footer .left{margin-right:auto}
+.form{display:grid;grid-template-columns:220px 1fr;gap:20px}
+.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.fields .full{grid-column:1/-1}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);font-weight:500}
+label.f input,label.f select,label.f textarea{padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font-size:14px}
+label.f input:focus,label.f select:focus,label.f textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent-2)}
+label.f .req{color:var(--bad)}
+.photo-drop{aspect-ratio:1/1;border:2px dashed var(--line);border-radius:10px;display:grid;place-items:center;text-align:center;color:var(--muted);cursor:pointer;overflow:hidden;position:relative;background:#fbf8f6}
+.photo-drop:hover{border-color:var(--accent-2)}
+.photo-drop img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo-actions{display:flex;gap:6px;margin-top:8px}
+.detail{display:grid;grid-template-columns:320px 1fr;gap:22px}
+.detail .thumb{border-radius:10px}
+.detail h2{margin:0 0 4px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin-top:12px}
+.kv div:nth-child(odd){color:var(--muted)}
+.qty-adjust{display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px;background:#faf6f3;border-radius:8px}
+.qty-adjust input{width:70px;padding:6px;border:1px solid var(--line);border-radius:6px;text-align:center}
+.cat-list{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.cat-list li{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line)}
+.cat-list li:last-child{border-bottom:none}
+.cat-list li.child{padding-left:30px}
+.cat-list li span{flex:1}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;transition:transform .25s;z-index:60}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.mobile-filter-btn{display:none}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  aside{display:none}
+  aside.show{display:flex}
+  .mobile-filter-btn{display:inline-flex}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .form,.detail{grid-template-columns:1fr}
+  .topbar{flex-wrap:wrap}
+  .search{order:3;max-width:none;flex-basis:100%}
+}
+@media print{
+  header,aside,.toolbar,.stats,.subcats{display:none!important}
+  .wrap{display:block}
+}
+
+.brand{flex-direction:row}
+.brand .bn{display:flex;flex-direction:column;line-height:1.05}
+.brand .bn b{font-size:20px;letter-spacing:.01em}
+.brand .bn i{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:13px;color:var(--accent-2)}
+.admin-flag{background:var(--ink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:4px;text-transform:uppercase}
+.help-table{width:100%;border-collapse:collapse;font-size:13px}
+.help-table td,.help-table th{border:1px solid var(--line);padding:6px 8px;white-space:normal;vertical-align:top;position:static}
+.help-table th{background:#f8f3f0;cursor:default}
+.help-table code{background:#f3eeea;padding:1px 5px;border-radius:4px}
+.vals{font-size:12.5px;color:var(--muted);line-height:1.6}
+.modal.wide{max-width:900px}
+.import-report{font-size:13px;max-height:200px;overflow:auto;background:#faf6f3;border-radius:8px;padding:10px;margin-top:10px;white-space:pre-wrap}
+.footer-note{max-width:1500px;margin:10px auto 30px;padding:0 24px;color:var(--muted);font-size:12px;text-align:center}
+a.btn{text-decoration:none;color:inherit}.admin-flag{align-self:center}.top-actions{align-items:center}
+/* product IDs, cart, orders */
+code.pidc{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#f3eeea;padding:1px 6px;border-radius:4px;color:var(--ink);white-space:nowrap}
+.meta.pid{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px}
+.pidbox{font-size:13px;color:var(--muted);background:#faf6f3;padding:8px 10px;border-radius:7px}
+.cbadge{background:#fff;color:var(--accent);border-radius:999px;font-size:11px;font-weight:700;min-width:18px;height:18px;display:inline-grid;place-items:center;padding:0 5px;margin-left:2px}
+.btn:not(.primary) .cbadge{background:var(--accent);color:#fff}
+#cartBtn.bump{animation:bump .35s}
+@keyframes bump{40%{transform:scale(1.12)}}
+.item .bottom .btn.small{padding:5px 9px;font-size:12.5px}
+.cscrim{position:fixed;inset:0;background:rgba(30,15,30,.4);z-index:55;display:none}.cscrim.open{display:block}
+.cdrawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:56;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.15)}
+.cdrawer.open{transform:none}
+.cdrawer header{position:static;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.cdrawer header h2{margin:0;font-size:18px}.cdrawer .x{border:none;background:none;font-size:24px;color:var(--muted)}
+.clist{flex:1;overflow:auto;padding:6px 18px}
+.cline{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cthumb{width:64px;height:64px;border-radius:8px;overflow:hidden;background:#f3eeea;display:grid;place-items:center}
+.cthumb img{width:100%;height:100%;object-fit:cover}.cthumb svg{width:80%;height:80%}
+.cinfo .meta{font-size:12px;color:var(--muted);margin:3px 0}
+.crow{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.qbox{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.qbox button{border:none;background:#fff;width:32px;height:30px}.qbox span{min-width:30px;text-align:center}
+.linkbtn{border:none;background:none;padding:2px 0;color:var(--muted);text-decoration:underline;font-size:12px}
+.cdrawer footer{padding:14px 18px;border-top:1px solid var(--line)}
+.ctot{display:flex;justify-content:space-between;font-size:17px}
+.btn.big{width:100%;justify-content:center;padding:12px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.osum{background:#faf6f3;border-radius:8px;padding:10px 12px;font-size:13.5px}
+.srow{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.srow.tot{border-top:1px solid var(--line);margin-top:6px;padding-top:7px;font-size:15px}
+.modal.xl{max-width:1150px}
+.orders-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.orders-tools input{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:8px}
+.ocard{margin-bottom:16px;overflow:hidden;border-left:5px solid var(--accent-2)}
+.ocard.st-confirmed{border-left-color:#3b7dd8}.ocard.st-ready{border-left-color:var(--warn)}.ocard.st-collected{border-left-color:var(--ok)}.ocard.st-cancelled{border-left-color:#aaa;opacity:.7}
+.ohead{display:grid;grid-template-columns:auto 1fr auto;gap:18px;padding:14px 16px;align-items:start;background:#fcfaf8;border-bottom:1px solid var(--line)}
+.ono{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:16px}
+.ocust{line-height:1.6}.ocust a{color:var(--accent)}
+.ostat{text-align:right}.ostat select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.ototal{font-size:20px;font-weight:700;color:var(--accent);margin-top:6px}
+.onote{padding:8px 16px;background:#fff8e8;font-size:13.5px}
+.ocard table{font-size:13.5px}.ocard td .tph,.ocard td img{width:42px;height:42px}.ocard td .tph svg{width:100%;height:100%}
+.ocard tfoot td{border-bottom:none;background:#fcfaf8}
+.ofoot{display:flex;gap:12px;align-items:flex-end;padding:12px 16px;flex-wrap:wrap}
+.ofoot textarea{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px}
+.obtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+@media (max-width:700px){.ohead{grid-template-columns:1fr}.ostat{text-align:left}}
+@media print{
+  body.print-order>*:not(#ordersOv){display:none!important}
+  body.print-order #ordersOv{position:static;display:block!important;background:none;padding:0;overflow:visible}
+  body.print-order #ordersOv .modal{box-shadow:none;max-width:none}
+  body.print-order #ordersOv .modal>header,body.print-order .orders-tools,body.print-order #oPaste,body.print-order #oStatus,body.print-order .hint,body.print-order .ocard:not(.print-me),body.print-order .obtns{display:none!important}
+}
+label.f{display:block}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:4px}
+/* ---- Themed form controls (fixed colours so the browser/dark mode can't turn them grey) ---- */
+:root{color-scheme:light !important}
+html input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]),
+html select, html textarea{
+  background-color:#fffcfa !important; color:var(--ink) !important; -webkit-text-fill-color:var(--ink);
+  border:1px solid #e2d4dc; border-radius:8px; color-scheme:light; font:inherit; caret-color:var(--accent)}
+html input::placeholder, html textarea::placeholder{color:#a8949f !important;-webkit-text-fill-color:#a8949f;opacity:1}
+html input:focus, html select:focus, html textarea:focus{outline:none !important;border-color:var(--accent-2) !important;box-shadow:0 0 0 3px var(--accent-soft) !important}
+html select{-webkit-appearance:none;appearance:none;padding-right:32px !important;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a3b6b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat:no-repeat !important;background-position:right 11px center !important;background-size:12px 8px !important}
+html select option{background:#fff;color:var(--ink)}
+html input[type=checkbox], html input[type=radio]{accent-color:var(--accent)}
+html input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #fffcfa inset !important}
+.search input{border:2px solid var(--accent) !important;border-right:none !important;border-radius:var(--radius) 0 0 var(--radius) !important}
+.toolbar select,.price-row input,.qty-adjust input{border-radius:7px}
+/* cart with the order form inside it */
+.cbody{flex:1;overflow:auto;display:flex;flex-direction:column}
+.cbody .clist{flex:none;overflow:visible}
+.coform{padding:12px 18px 18px;border-top:1px solid var(--line);background:#fcf8fa;margin-top:auto}
+.coform h3{font-size:14px;margin:14px 0 8px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.coform label.f{margin-bottom:10px}
+.coform input,.coform textarea{padding:9px 11px;font-size:15px}
+.cdone{padding:28px 22px;text-align:center}
+.cdone h3{margin:6px 0 8px;font-size:20px}
+/* full-screen pop-up */
+.netpop{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.netpop.open{display:flex;animation:popfade .18s ease-out}
+.netcard{background:#fff;border-radius:22px;max-width:400px;width:100%;padding:28px 26px 22px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.45);animation:popin .22s ease-out}
+.neticon{width:64px;height:64px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-size:30px;margin:0 auto 10px}
+.netcard h3{margin:0 0 8px;font-size:20px}
+.netcard p{margin:0 0 20px;color:var(--muted);line-height:1.5}
+.netbtns{display:flex;gap:10px}.netbtns .btn{flex:1;justify-content:center;padding:11px;font-size:15px;border-radius:12px}
+@keyframes popfade{from{opacity:0}}@keyframes popin{from{transform:scale(.92);opacity:0}}
+@media (prefers-reduced-motion:reduce){.netpop.open,.netcard{animation:none}}
+label.chk{display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer;font-size:14px}
+label.chk input{margin-top:3px}
+ol.steps{margin:8px 0 12px;padding-left:20px;line-height:1.6;font-size:13.5px}
+/* menus wrap onto the next line instead of scrolling sideways */
+.catbar-inner{flex-wrap:wrap;overflow:visible !important;row-gap:0}
+.catbar button{padding:9px 11px}
+.subcats{flex-wrap:wrap;overflow:visible !important;padding-bottom:0}
+.subcat{width:104px}
+.topbar{flex-wrap:wrap}
+.top-actions{flex-wrap:wrap;justify-content:flex-end;row-gap:8px}
+.chips,.orders-tools,.obtns,.toolbar,.active-filters{flex-wrap:wrap}
+html,body{overflow-x:hidden}
+@media (max-width:900px){
+  header{position:static}
+  #cartBtn{position:fixed;right:16px;bottom:16px;z-index:50;padding:13px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(60,20,50,.35);font-size:15px}
+}
+@media (max-width:600px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .item .body{padding:8px 9px 10px}
+  .item .nm{font-size:13px}
+  .item .bottom{flex-wrap:wrap;gap:6px}
+  .item .bottom .btn.small{width:100%;justify-content:center}
+  .wrap{padding:14px 12px 90px}
+}
+.sendbtns{display:flex;gap:8px;flex-wrap:wrap}.sendbtns .btn{flex:1 1 140px;justify-content:center}
+.btn.wa{background:#1fa855;border-color:#1fa855;color:#fff}.btn.wa:hover{background:#178a45}
+.csteps{padding:20px 18px}
+.csteps h3{margin:0 0 4px;font-size:18px}
+.step{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.stepn{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.step.done .stepn{background:var(--ok)}
+.step.done .stepn::after{content:""}
+.stepb .hint{margin:4px 0 10px}
+.mailaddr{color:var(--accent);overflow-wrap:anywhere}
+.orsend{text-align:center;margin:12px 0 6px}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.wa.ghost{color:#178a45;border-color:#bfe5cc}
+#sendInbox{margin-top:4px}
+ol.steps.big li{margin-bottom:10px}
+.srcbox{border-color:#e2c9d7;background:#fdf8fb}
+.srcbox input{font-size:13px;padding:7px 9px}
+.srcbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.srcbtns .btn{flex:1 1 auto;justify-content:center}
+/* sales events */
+.price.sale{color:var(--bad)}
+s.was{color:var(--muted);font-size:12.5px;font-weight:400}
+.pricewrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px}
+.badge.salebadge{left:auto;right:8px;background:var(--bad)}
+.salenote{margin-top:8px;padding:8px 10px;background:#fdecea;border-radius:8px;color:#7a1d16;font-size:13.5px}
+.salenote div{color:var(--ink);margin-top:3px}
+.saletxt{color:var(--bad);font-size:12px}
+.evbanners{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.evbanner{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:var(--radius);background:linear-gradient(110deg,#fdecea,#fbe3ef);border:1px solid #f3c6cf;flex-wrap:wrap}
+.evbanner.on{outline:2px solid var(--bad)}
+.evtag{background:var(--bad);color:#fff;font-weight:800;padding:8px 12px;border-radius:10px;white-space:nowrap;font-size:15px}
+.evtext{flex:1;min-width:200px}.evtext b{font-size:16px}.evtext p{margin:3px 0;color:var(--ink)}.evtext small{color:var(--muted)}
+.evrow{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin-bottom:10px;flex-wrap:wrap}
+.evrow-main{flex:1;min-width:220px}.evrow-main .meta{font-size:13px;color:var(--muted);margin-top:3px}.evrow-main .hint{margin:4px 0 0}
+.evgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.evrules{border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-height:430px;overflow:auto;background:#fffcfa}
+.evrules-head{display:flex;justify-content:space-between;align-items:center}
+.evrules details{border-top:1px solid var(--line);padding:7px 0}
+.evrules summary{cursor:pointer;font-weight:600;font-size:13.5px}
+.evcats{margin-top:6px;max-height:200px;overflow:auto}
+.evcats label.chk{font-size:13px;padding:2px 0}
+.evprev{margin-top:16px;padding:10px 12px}
+.evprev-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.evprev td img,.evprev td .tph{width:34px;height:34px}.evprev td .tph svg{width:100%;height:100%}
+@media (max-width:800px){.evgrid{grid-template-columns:1fr}}
+/* category dropdown */
+.catbar{position:relative}
+.catnav{display:flex;align-items:center;gap:14px;padding:8px 0;flex-wrap:wrap}
+.catbtn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:8px 14px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.catbtn[aria-expanded=true]{background:#74305a}.catbtn .caret{font-size:11px}
+.catcrumb{color:var(--muted);font-size:13.5px}.catcrumb span{cursor:pointer}.catcrumb span:hover{color:var(--accent);text-decoration:underline}
+.catmenu{position:absolute;left:24px;right:24px;top:100%;z-index:40;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(40,20,40,.18);display:grid;grid-template-columns:250px 1fr;max-height:min(72vh,640px);overflow:hidden}
+.catmenu[hidden]{display:none}
+.cm-left{border-right:1px solid var(--line);overflow:auto;padding:8px;background:#fcf8fa}
+.cm-root{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:none;background:none;padding:9px 10px;border-radius:7px;font-weight:500}
+.cm-root span{color:var(--muted);font-size:12px;font-weight:400}
+.cm-root.hover,.cm-root:hover{background:var(--accent-soft);color:var(--accent)}.cm-root.on{font-weight:700}
+.cm-right{overflow:auto;padding:14px 18px}
+.cm-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}.cm-head b{font-size:17px}
+.cm-cols{columns:220px;column-gap:22px}
+.cm-col{break-inside:avoid;margin-bottom:14px;display:flex;flex-direction:column;gap:2px}
+.cm-col a{cursor:pointer;color:var(--ink);font-size:13.5px;padding:2px 0;text-decoration:none}.cm-col a:hover{color:var(--accent);text-decoration:underline}
+.cm-col a span{color:var(--muted);font-size:11.5px}
+.cm-col a.cm-sub{font-weight:700;font-size:14px}.cm-col a.cm-more{color:var(--accent);font-size:12.5px}
+@media (max-width:760px){.catmenu{left:8px;right:8px;grid-template-columns:1fr;max-height:75vh}.cm-left{max-height:30vh;border-right:none;border-bottom:1px solid var(--line)}}
+.loadmore{text-align:center;margin:18px 0 6px}.loadmore .btn{padding:10px 22px}.loadmore small{color:var(--muted)}
+.scrollchips{max-height:180px;overflow:auto}.chip small{color:var(--muted);font-size:11px}.chip.on small{color:#f3dbe8}
+.meta.brandline{color:var(--accent);font-weight:500}
+.catbar .catbtn{color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:8px 14px;font-weight:600}
+.catbar .catbtn:hover,.catbar .catbtn[aria-expanded=true]{background:#74305a;color:#fff}
+.catbar .cm-root{color:var(--ink);border-bottom:none;padding:9px 10px;white-space:normal}
+.catbar .cm-root.hover,.catbar .cm-root:hover{color:var(--accent)}
+.catbar .cm-head .btn{color:#fff;border-bottom:1px solid var(--accent);padding:5px 10px}
+
+.pbar{height:8px;border-radius:99px;background:var(--line,#eee);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.srctag{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);color:#5b2a4a;border:1px solid #e6d3df;border-radius:99px;font-size:11px;font-weight:600;padding:2px 8px}
+.item .pricewrap{min-width:0}.item .perunit{display:block;font-size:12px;line-height:1.25;white-space:normal;margin-top:1px}
+
+.menu-page{max-width:1040px;width:min(1040px,96vw)}
+.msec{margin:18px 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.msec:first-child{margin-top:0}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.mtile{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:16px 10px 14px;cursor:pointer;font:inherit;color:inherit;text-decoration:none;background:var(--card,#fff);transition:border-color .15s,transform .15s}
+.mtile:hover,.mtile:focus-visible{border-color:var(--accent-2,var(--accent));transform:translateY(-2px)}
+.mtile .mic{width:58px;height:58px;border-radius:50%;background:#f4e8ef;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:6px}
+.mtile b{font-size:14px}
+.mtile small{color:var(--muted);font-size:12px;line-height:1.3}
+.mtile.danger b{color:var(--bad)}
+.mtile .mbadge{position:absolute;top:10px;right:12px}
+.spinner{width:34px;height:34px;border-radius:50%;border:3px solid #eadbe4;border-top-color:var(--accent);margin:10px auto;animation:spin 0.9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.ptags{position:absolute;top:8px;left:8px;display:flex;gap:4px;flex-wrap:wrap;z-index:2}
+.ptag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;color:#fff;letter-spacing:.02em}
+.ptag.t-new{background:#1f7a4d}.ptag.t-close{background:#b4541b}
+.tagnote{margin:10px 0 0;padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600}
+.tagnote.t-new{background:#e5f4ec;color:#1f5c3c}.tagnote.t-close{background:#fbeadf;color:#8a3d12}
+.vqr{margin-top:16px;border-top:1px solid var(--line,#eee);padding-top:14px;text-align:center}
+.vqr .qrhead{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}.vqr .qrhead small{color:var(--muted)}
+.qrimg{width:220px;max-width:100%;height:auto;image-rendering:pixelated;border-radius:8px;border:1px solid var(--line,#eee)}
+.qrlink{font-size:12px;color:var(--muted);word-break:break-all;margin:6px 0}
+.qrbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.qrnote{background:#f6eef3;border-radius:10px;padding:12px 14px;font-size:14px;text-align:left}
+.qrwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.qrwrap{grid-template-columns:1fr}}
+.qrrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.qrprev{position:sticky;top:0;text-align:center}.qrprev .qrimg{width:100%;max-width:340px}
+.qrbox{min-height:200px;display:flex;align-items:center;justify-content:center}
+.qrform [hidden]{display:none!important}
+.qrform input[type=color]{height:40px;padding:3px;cursor:pointer}
+.qrform{display:flex;flex-direction:column;gap:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="brand" id="brand"><div class="brand-dot"></div><span class="bn" id="shopName"><b>Ferosa</b><i>the Beads Lady</i></span></div>
+    <form class="search" id="searchForm">
+      <input id="q" type="search" placeholder="Search beads by name, code, colour, shape…" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    <div class="top-actions"><button class="btn primary" id="cartBtn" aria-label="Open cart">🛒 Cart <span class="cbadge" id="cartCount" style="display:none">0</span></button></div>
+  </div>
+  <nav class="catbar"><div class="catbar-inner" id="catbar"></div></nav>
+</header>
+<div class="wrap">
+  <aside id="aside">
+    <div class="card side-sec"><h3>Categories </h3><ul class="tree" id="tree"></ul></div>
+    <div class="card side-sec"><h3>Specials <button class="link" data-clear="tags">Clear</button></h3><div class="chips" id="fTags"></div></div>
+    <div class="card side-sec" id="typeSec"><h3>Type <button class="link" data-clear="types">Clear</button></h3><div class="chips scrollchips" id="fTypes"></div></div>
+    <div class="card side-sec"><h3>Brand <button class="link" data-clear="brands">Clear</button></h3><div class="chips scrollchips" id="fBrands"></div></div>
+    
+    <div class="card side-sec"><h3>Material <button class="link" data-clear="materials">Clear</button></h3><div class="chips scrollchips" id="fMaterials"></div></div>
+    <div class="card side-sec"><h3>Colour <button class="link" data-clear="colors">Clear</button></h3><div class="swatches" id="fColors"></div></div>
+    <div class="card side-sec"><h3>Shape <button class="link" data-clear="shapes">Clear</button></h3><div class="chips" id="fShapes"></div></div>
+    <div class="card side-sec"><h3>Size <button class="link" data-clear="sizes">Clear</button></h3><div class="chips" id="fSizes"></div></div>
+    <div class="card side-sec"><h3><span>Price (<span class="cur"></span>)</span></h3>
+      <div class="price-row"><input type="number" id="pMin" placeholder="Min" min="0" step="0.01"><span>–</span><input type="number" id="pMax" placeholder="Max" min="0" step="0.01"></div></div>
+    <div class="card side-sec"><h3>Availability</h3><div class="chips" id="fStock"></div></div>
+  </aside>
+  <main>
+    <div class="crumbs" id="crumbs"></div>
+    <div class="title-row"><h1 id="pageTitle">All Beads</h1><span class="sub" id="pageSub"></span></div>
+    
+    <div class="evbanners" id="eventBanners" style="display:none"></div>
+    <div class="subcats" id="subcats"></div>
+    <div class="card toolbar">
+      <button class="btn small mobile-filter-btn" id="filterToggle">⚲ Filters</button>
+      <div class="active-filters" id="activeFilters"></div>
+      <label style="color:var(--muted);font-size:13px">Sort
+        <select id="sort"><option value="new">Newest added</option><option value="name">Name A–Z</option>
+          <option value="priceAsc">Price: low to high</option><option value="priceDesc">Price: high to low</option><option value="size">Size (mm)</option></select>
+      </label>
+      <div class="seg" id="viewSeg"><button data-view="grid" class="on">▦ Catalog</button><button data-view="table">☰ List</button></div>
+    </div>
+    <div id="results"></div>
+  </main>
+</div>
+<div class="footer-note">© Ferosa the Beads Lady</div>
+<div class="overlay" id="viewOv"><div class="modal">
+  <header><h2>Item details</h2><button class="x" data-close>×</button></header>
+  <div class="content" id="viewBody"></div>
+  <footer><button class="btn" data-close>Close</button></footer>
+</div></div>
+
+<div class="cscrim" id="cartScrim"></div>
+<aside class="cdrawer" id="cartDrawer" aria-label="Shopping cart">
+  <header><h2>🛒 Your cart</h2><button class="x" id="cartClose" aria-label="Close">×</button></header>
+  <div class="cbody" id="cartBody">
+    <div class="clist" id="cartList"></div>
+    <form id="orderForm" class="coform" novalidate>
+      <div class="ctot"><span>Total</span><b id="cartTotal"></b></div>
+      <p class="hint" id="cartNote"></p>
+      <h3>Pre-order details</h3>
+      <label class="f">Your name <span class="req">*</span><input name="name" required autocomplete="name"></label>
+      <label class="f">Phone number <span class="req">*</span><input name="phone" type="tel" required autocomplete="tel" placeholder="e.g. 868 555 1234"></label>
+      <label class="f">Email (optional)<input name="email" type="email" autocomplete="email"></label>
+      <label class="f">Note (optional)<textarea name="note" rows="2" placeholder="Colours, pickup day, anything else"></textarea></label>
+      <p class="hint" id="sendHint">Send your pre-order straight to the shop. Nothing is charged now.</p>
+      <button class="btn primary big" type="button" id="sendInbox">Send pre-order</button>
+      <p class="hint orsend" id="orSend">Or send it yourself:</p>
+      <div class="sendbtns" id="sendSelf">
+        <button class="btn big wa" type="button" id="sendWa">📱 Send on WhatsApp</button>
+        <button class="btn primary big" type="button" id="sendMail">✉️ Send by email</button>
+      </div>
+      <p class="hint" id="noMethods" style="display:none;color:var(--bad)">The shop hasn't set up ordering yet. Please contact the shop directly.</p>
+    </form>
+  </div>
+
+  <div class="cbody csteps" id="cartSteps" style="display:none">
+    <h3 id="stTitle"></h3>
+    <p class="hint" id="stIntro"></p>
+    <div id="stList"></div>
+    <div class="sendbtns" style="margin-top:16px"><button class="btn" id="stBack">← Back</button><button class="btn primary" id="stDone">I've sent it ✓</button></div>
+  </div>
+
+  <div class="cbody cdone" id="cartDone" style="display:none">
+    <div style="font-size:48px">✅</div>
+    <h3>Thank you, <span id="doneName"></span>!</h3>
+    <p>Your pre-order <b id="doneNo"></b> is on its way to <span id="doneShop"></span>.</p>
+    <p class="hint">We'll contact you on <b id="donePhone"></b> to confirm your order.</p>
+    <div class="osum" id="doneSummary" style="text-align:left"></div>
+    <p style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px">
+      <button class="btn" id="doneCopy">Download a copy (CSV)</button><button class="btn primary" id="doneClose">Continue shopping</button></p>
+  </div>
+</aside>
+
+<div class="netpop" id="netPop" role="alertdialog" aria-modal="true" aria-labelledby="netTitle" aria-describedby="netMsg">
+  <div class="netcard">
+    <div class="neticon" id="netIcon">📡</div>
+    <h3 id="netTitle">No internet connection</h3>
+    <p id="netMsg">Your pre-order can only be sent while you're online. Check your Wi-Fi or mobile data, then tap Retry.</p>
+    <div class="netbtns"><button class="btn" id="netCancel">Cancel</button><button class="btn primary" id="netRetry">Retry</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="catalog-data.js"></script>
+<script>window.MODE='public';</script>
+<script>
+const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
+const APP_VER=1796858673;
+/* ============================================================
+   Ferosa the Beads Lady — shared catalog code
+   ============================================================ */
+const IS_ADMIN = window.MODE === 'admin';
+
+// ---------- Reference data ----------
+const COLORS = [
+  ['Red','#d3262e'],['Orange','#f07f1f'],['Yellow','#f4cf2b'],['Green','#3d9a4a'],['Teal','#1f9a96'],
+  ['Blue','#2c62c9'],['Purple','#7a3ea8'],['Pink','#ec7fb0'],['Brown','#8a5a35'],['Beige','#e3d1b0'],
+  ['Black','#1d1d1d'],['White','#ffffff'],['Clear','linear-gradient(135deg,#eef6fb,#ffffff 50%,#dbe9f2)'],
+  ['Gray','#9a9a9a'],['Gold','linear-gradient(135deg,#f6dd8a,#c89b2c)'],['Silver','linear-gradient(135deg,#f2f2f2,#a9a9a9)'],
+  ['Rose Gold','linear-gradient(135deg,#f5c9b8,#c98a73)'],['Copper','linear-gradient(135deg,#e4a070,#a3542a)'],
+  ['Bronze','linear-gradient(135deg,#d2a46a,#7a4e24)'],['Gunmetal','linear-gradient(135deg,#9a9da3,#3c3f44)'],
+  ['Multicolour','conic-gradient(#d3262e,#f4cf2b,#3d9a4a,#2c62c9,#7a3ea8,#d3262e)'],
+  ['AB / Iridescent','linear-gradient(135deg,#a8e6ff,#f9b6e6,#fff2a8,#b8ffcf)']
+];
+const COLOR_ALIASES = {grey:'Gray',multicolor:'Multicolour',multi:'Multicolour',mixed:'Multicolour',ab:'AB / Iridescent',iridescent:'AB / Iridescent',
+  transparent:'Clear',rosegold:'Rose Gold',violet:'Purple',cream:'Beige',ivory:'Beige',turquoise:'Teal'};
+const SHAPES = ['Round','Faceted Round','Rondelle','Bicone','Cube','Oval','Rice','Teardrop','Heart','Star','Flower',
+  'Tube','Disc / Coin','Heishi','Chips / Nugget','Seed','Bugle','Saucer','Drop / Briolette','Letter','Animal','Charm-style','Other'];
+const UNITS = ['strand','pack','piece','gram','tube','bag'];
+const SIZE_BUCKETS = [
+  ['Under 3mm',0,3],['3–4mm',3,4.01],['5–6mm',4.01,6.01],['7–8mm',6.01,8.01],['9–10mm',8.01,10.01],
+  ['11–14mm',10.01,14.01],['15mm +',14.01,9999]
+];
+const FINISHES = ['Matte','Glossy','AB (Aurora Borealis)','Faceted','Frosted','Opaque','Transparent','Metallic','Pearlized','Silver-lined','Electroplated','Crackle','Luster','Dyed','Natural'];
+
+const DEFAULT_CATS = [
+  ['glass','Glass Beads',null],
+    ['glass-seed','Seed Beads','glass'],['glass-czech','Czech Glass Beads','glass'],['glass-lampwork','Lampwork Beads','glass'],
+    ['glass-crystal','Crystal / Faceted Glass','glass'],['glass-millefiori','Millefiori Beads','glass'],['glass-pearl','Glass Pearl Beads','glass'],
+  ['gem','Gemstone Beads',null],
+    ['gem-natural','Natural Gemstone','gem'],['gem-synthetic','Synthetic Gemstone','gem'],['gem-chips','Gemstone Chips','gem'],['gem-lava','Lava Rock','gem'],
+  ['pearl','Pearl Beads',null],
+    ['pearl-fresh','Freshwater Pearls','pearl'],['pearl-shell','Shell Pearls','pearl'],['pearl-acrylic','Imitation / Acrylic Pearls','pearl'],
+  ['metal','Metal Beads',null],
+    ['metal-alloy','Alloy Beads','metal'],['metal-brass','Brass Beads','metal'],['metal-steel','Stainless Steel Beads','metal'],
+    ['metal-silver','Sterling Silver Beads','metal'],['metal-spacer','Spacer Beads','metal'],['metal-hematite','Hematite Beads','metal'],
+  ['acrylic','Acrylic Beads',null],
+    ['acrylic-letter','Letter / Alphabet Beads','acrylic'],['acrylic-bubblegum','Bubblegum / Chunky Beads','acrylic'],['acrylic-pony','Pony Beads','acrylic'],
+  ['clay','Polymer Clay Beads',null],
+    ['clay-heishi','Heishi / Disc Beads','clay'],['clay-shaped','Shaped Clay Beads','clay'],
+  ['ceramic','Porcelain & Ceramic Beads',null],
+  ['wood','Wood Beads',null],
+  ['resin','Resin Beads',null],
+  ['shell','Shell & Coral Beads',null],
+  ['rhinestone','Rhinestone & Disco Ball Beads',null],
+  ['european','European / Large Hole Beads',null],
+  ['other','Other Beads',null]
+].map(([id,name,parent],i)=>({id,name,parent,order:i}));
+const CAT_ICONS = {glass:'🔮',gem:'💎',pearl:'⚪',metal:'⚙️',acrylic:'🍬',clay:'🎨',ceramic:'🏺',wood:'🪵',resin:'🫧',shell:'🐚',rhinestone:'✨',european:'🧿',other:'📿'};
+const DEFAULT_SETTINGS = {multiplier:17,showSource:true,name:'Ferosa the Beads Lady',currency:'TT$',orderScript:'https://script.google.com/macros/s/AKfycbyDF7xMm04FXFf2plYisnUM0gCXYdYCPl_9q1sBfIQuljAYj95S3bhIWwIpmu0tibU2hQ/exec'};
+
+// ---------- Storage (IndexedDB, shared by both pages in the same browser) ----------
+const Store = {
+  db:null, mem:{items:new Map(),meta:new Map()},
+  async open(){
+    try{
+      this.db = await new Promise((res,rej)=>{
+        const r = indexedDB.open('beadshop-catalog',1);
+        r.onupgradeneeded = ()=>{ const d=r.result;
+          if(!d.objectStoreNames.contains('items')) d.createObjectStore('items',{keyPath:'id'});
+          if(!d.objectStoreNames.contains('meta')) d.createObjectStore('meta',{keyPath:'key'}); };
+        r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);
+      });
+    }catch(e){ console.warn('IndexedDB unavailable',e); this.db=null;
+      if(IS_ADMIN) toast('⚠ This browser blocked storage — changes will not be saved. Use Chrome or Edge.'); }
+  },
+  _req(store,mode,fn){ return new Promise((res,rej)=>{ const tx=this.db.transaction(store,mode); const r=fn(tx.objectStore(store));
+      tx.oncomplete=()=>res(r && r.result); tx.onerror=()=>rej(tx.error); }); },
+  async all(store){ if(!this.db) return [...this.mem[store].values()]; return this._req(store,'readonly',s=>s.getAll()); },
+  async put(store,v){ if(!this.db){this.mem[store].set(v.id??v.key,v);return;} return this._req(store,'readwrite',s=>s.put(v)); },
+  async putMany(store,list){ if(!list.length) return; if(!this.db){ list.forEach(v=>this.mem[store].set(v.id??v.key,v)); return; } for(let i=0;i<list.length;i+=2000){ const part=list.slice(i,i+2000); await this._req(store,'readwrite',s=>{ part.forEach(v=>s.put(v)); }); } },
+  async delMany(store,keys){ if(!keys.length) return; if(!this.db){ keys.forEach(k=>this.mem[store].delete(k)); return; } await this._req(store,'readwrite',s=>{ keys.forEach(k=>s.delete(k)); }); },
+  async del(store,k){ if(!this.db){this.mem[store].delete(k);return;} return this._req(store,'readwrite',s=>s.delete(k)); },
+  async clear(store){ if(!this.db){this.mem[store].clear();return;} return this._req(store,'readwrite',s=>s.clear()); },
+  async getMeta(k,def){ const all=await this.all('meta'); const m=all.find(x=>x.key===k); return m?m.value:def; },
+  async setMeta(k,v){ return this.put('meta',{key:k,value:v}); }
+};
+
+// ---------- State ----------
+let items=[], cats=[], settings={...DEFAULT_SETTINGS};
+const PAGE=60;
+const state = {tags:new Set(),limit:PAGE,sources:new Set(),types:new Set(),brands:new Set(),materials:new Set(),event:null,cat:null,q:'',colors:new Set(),shapes:new Set(),sizes:new Set(),stock:'all',pMin:'',pMax:'',sort:'new',view:'grid',tSort:null,tDir:1};
+const openTree = new Set();
+
+// ---------- Helpers ----------
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n=> settings.currency + (Number(n)||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const uid = ()=> Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+// Lookups are cached for the current task and rebuilt when categories/products change.
+let _memo=null;
+function invalidate(){ _memo=null; }
+function memo(){
+  if(!_memo||_memo.cats!==cats||_memo.clen!==cats.length||_memo.items!==items||_memo.ilen!==items.length){
+    _memo={cats,clen:cats.length,items,ilen:items.length}; setTimeout(invalidate,0);
+  }
+  return _memo;
+}
+const catById = id=>{ const m=memo(); if(!m.byId) m.byId=new Map(cats.map(c=>[c.id,c])); return m.byId.get(id); };
+const childrenOf = id=>{ const m=memo(); if(!m.kids){ m.kids=new Map(); for(const c of cats){ const p=c.parent||null; if(!m.kids.has(p)) m.kids.set(p,[]); m.kids.get(p).push(c); } for(const a of m.kids.values()) a.sort((x,y)=>x.order-y.order); } return m.kids.get(id||null)||[]; };
+const roots = ()=> childrenOf(null);
+function descendantIds(id){ const m=memo(); m.desc=m.desc||new Map(); if(m.desc.has(id)) return m.desc.get(id); const out=[id]; childrenOf(id).forEach(c=>out.push(...descendantIds(c.id))); m.desc.set(id,out); return out; }
+function catPath(id){ const p=[]; let c=catById(id); let guard=0; while(c && guard++<20){p.unshift(c);c=catById(c.parent);} return p; }
+function colorCss(name){ const c=COLORS.find(x=>x[0]===name); return c?c[1]:'#cfc6c9'; }
+function normColor(v){ v=String(v||'').trim(); if(!v) return ''; const k=v.toLowerCase().replace(/[^a-z]/g,'');
+  const hit=COLORS.find(c=>c[0].toLowerCase().replace(/[^a-z]/g,'')===k); if(hit) return hit[0]; if(COLOR_ALIASES[k]) return COLOR_ALIASES[k];
+  const low=v.toLowerCase(); const fam=COLOR_WORDS.find(([,rx])=>rx.test(low)); return fam?fam[0]:v; }
+// Shade names (supplier colours, gemstone names) -> one of the colour swatches
+const COLOR_WORDS=[['Rose Gold',/rose gold/],['Gunmetal',/gun ?metal|hematite|titanium|steel|stainelss|nickel/],['Copper',/copper|tamba/],
+  ['Bronze',/bronze|antique brass|vintage brass|antique gold|antique satin brass/],['Gold',/gold|brass|champagne|kansa/],['Silver',/silver|chandni|platinum|rhodium/],
+  ['Clear',/clear|crystal|transparent/],['Multicolour',/multi|mix|assort|rainbow|gypsy|beach/],['AB / Iridescent',/\bab\b|iridescent|aurora/],
+  ['Black',/black|\bjet\b|onyx/],['White',/white|ivory|cream|bone|oyster|vanilla|pearl/],['Gray',/gr[ae]y|\bash\b|smok|\blark\b/],
+  ['Purple',/purple|violet|amethyst|lilac|lavender|orchid|plum|eggplant|tanzanite|hyacinth|mauve|periwinkle/],
+  ['Pink',/pink|fuchsia|magenta|\brose|blush|rhodochrosite|tourmaline|wineberry/],['Red',/\bred\b|garnet|burgundy|\bwine|scarlet|spinel|mahogany|winette/],
+  ['Orange',/orange|amber|carnelian|coral|peach|salmon|pumpkin|\brust|sienna|\bsun\b/],['Yellow',/yellow|lemon|maize|citrine/],
+  ['Teal',/teal|turquois|aqua|capri|bermuda|nile|pacific/],['Green',/green|jade|peridot|olive|emerald|\bfern|chartreuse|avacado|avocado|celery|mint|chrysoprase|esmerelda/],
+  ['Blue',/blue|navy|sapphire|montana|indigo|\bsky|denim|cobalt/],['Brown',/brown|chestnut|cocoa|chocolate|\btan\b|khaki|sepia|coffee/],
+  ['Beige',/beige|sand|natural|wheat|nude|ecru|fluorite/],['Bronze',/^antique$/]];
+function normShape(v){ v=String(v||'').trim(); if(!v) return ''; const k=v.toLowerCase().replace(/[^a-z]/g,'');
+  const hit=SHAPES.find(s=>s.toLowerCase().replace(/[^a-z]/g,'')===k); return hit||v; }
+const untracked=it=>it.qty===''||it.qty==null;
+function stockStatus(it){ if(untracked(it)) return 'ok'; const q=+it.qty||0; if(q<=0) return 'out'; if(q<=(+it.lowAt||0)) return 'low'; return 'ok'; }
+const STOCK_LABEL = IS_ADMIN ? {ok:'In stock',low:'Low stock',out:'Out of stock'} : {ok:'In stock',low:'Only a few left',out:'Sold out'};
+// ---------- Product IDs ----------
+const PID_ABC='23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+function pidFrom(seed){ let h=2166136261; for(const ch of String(seed)){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619)>>>0; }
+  let out=''; for(let i=0;i<6;i++){ out+=PID_ABC[h%PID_ABC.length]; h=Math.floor(h/PID_ABC.length)||Math.imul(h^0x9e3779b9,2654435761)>>>0; } return 'FB-'+out; }
+function genPid(taken){ const used=taken||new Set(items.map(i=>i.pid)); let p;
+  do{ p='FB-'; const r=crypto.getRandomValues(new Uint32Array(6)); for(const n of r) p+=PID_ABC[n%PID_ABC.length]; }while(used.has(p)); used.add(p); return p; }
+function ensurePids(list){ const used=new Set(list.map(i=>i.pid).filter(Boolean)); const fixed=[];
+  for(const it of list){ if(it.pid) continue; let p=pidFrom(it.id||it.sku||it.name), n=0; while(used.has(p)) p=pidFrom((it.id||'')+'#'+(++n)); it.pid=p; used.add(p); fixed.push(it); }
+  return fixed; }
+// ---------- Order CSV (same format for the emailed file and the admin import/export) ----------
+const ORDER_CSV_COLS=['order_no','date','status','customer_name','phone','email','customer_note','product_id','sku','item','qty','unit','price','line_total','order_total','your_notes'];
+const csvQ=v=>{ v=String(v??''); return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
+const csvSafe=v=>{ v=String(v??''); return /^[=+\-@\t\r]/.test(v)?"'"+v:v; };   // stops spreadsheet apps running formulas
+function orderCsvRows(o,statusLabel){ return o.items.map(l=>[o.no,o.created,statusLabel||o.status||'New',csvSafe(o.customer.name),csvSafe(o.customer.phone),csvSafe(o.customer.email),csvSafe(o.customer.note),
+  l.pid,l.sku,csvSafe(l.name),l.qty,l.unit,(+l.price).toFixed(2),(l.price*l.qty).toFixed(2),(+o.total).toFixed(2),o.adminNote||''].map(csvQ).join(',')); }
+function ordersToCsv(list,labelFn){ return '\ufeff'+ORDER_CSV_COLS.join(',')+'\r\n'+list.flatMap(o=>orderCsvRows(o,labelFn?labelFn(o):'')).join('\r\n')+'\r\n'; }
+let toastT; function toast(msg){ const t=$('#toast'); if(!t) return; t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2800); }
+function beadSVG(color){
+  const fill=colorCss(color||''); const solid=fill.includes('gradient')?((fill.match(/#[0-9a-f]{6}/gi)||['#c9a2bd']).slice(-1)[0]):fill;
+  return `<svg class="ph" viewBox="0 0 100 100"><circle cx="28" cy="58" r="20" fill="${solid}" opacity=".85"/><circle cx="72" cy="58" r="20" fill="${solid}" opacity=".85"/>
+    <circle cx="50" cy="42" r="24" fill="${solid}"/><circle cx="42" cy="34" r="6" fill="#fff" opacity=".55"/><circle cx="50" cy="42" r="4" fill="#000" opacity=".25"/></svg>`;
+}
+function allColors(){ const used=new Set(); for(const i of items) if(i.color) used.add(i.color); return COLORS.filter(c=>used.has(c[0])); }
+function allShapes(){ return SHAPES.concat([...new Set(items.map(i=>i.shape).filter(s=>s && !SHAPES.includes(s)))]); }
+
+// ---------- Filtering ----------
+function filtered(){
+  let list=items.slice();
+  if(state.cat){ const ids=new Set(descendantIds(state.cat)); list=list.filter(i=>ids.has(i.catId)); }
+  if(state.q){ const terms=state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    list=list.filter(i=>{ const hay=[i.name,i.pid,i.sku,i.type,i.brand,i.material,i.dims,i.origin,i.color,i.shape,i.finish,i.description,(catById(i.catId)||{}).name,i.size?i.size+'mm':'',
+        ...(IS_ADMIN?[i.supplier,i.location,i.notes]:[])].join(' ').toLowerCase(); return terms.every(t=>hay.includes(t)); }); }
+  if(state.colors.size) list=list.filter(i=>state.colors.has(i.color));
+  if(state.tags.size) list=list.filter(i=>tagList(i).some(t=>state.tags.has(t)));
+  if(state.sources.size) list=list.filter(i=>state.sources.has(i.supplier||'(not set)'));
+  if(state.types.size) list=list.filter(i=>state.types.has(i.type));
+  if(state.brands.size) list=list.filter(i=>state.brands.has(i.brand));
+  if(state.materials.size) list=list.filter(i=>state.materials.has(i.material));
+  if(state.shapes.size) list=list.filter(i=>state.shapes.has(i.shape));
+  if(state.sizes.size) list=list.filter(i=>{ const s=parseFloat(i.size); if(isNaN(s)) return false;
+    return [...state.sizes].some(l=>{ const b=SIZE_BUCKETS.find(x=>x[0]===l); return s>=b[1]&&s<b[2]; }); });
+  if(state.event){ const ev=events.find(e=>e.id===state.event); list=ev?list.filter(i=>eventState(ev)==='live'&&saleInfo(i,[ev])):[]; }
+  if(state.pMin!=='') list=list.filter(i=>effPrice(i)>=+state.pMin);
+  if(state.pMax!=='') list=list.filter(i=>effPrice(i)<=+state.pMax);
+  if(state.stock!=='all') list=list.filter(i=>{ const s=stockStatus(i); return state.stock==='in'? s!=='out' : s===state.stock; });
+  const by={ new:(a,b)=>(b.created||0)-(a.created||0), name:(a,b)=>a.name.localeCompare(b.name),
+    priceAsc:(a,b)=>effPrice(a)-effPrice(b), priceDesc:(a,b)=>effPrice(b)-effPrice(a),
+    qtyAsc:(a,b)=>(+a.qty||0)-(+b.qty||0), qtyDesc:(a,b)=>(+b.qty||0)-(+a.qty||0),
+    size:(a,b)=>(parseFloat(a.size)||999)-(parseFloat(b.size)||999) };
+  list.sort(by[state.sort]||by.new);
+  if(state.view==='table' && state.tSort){ const k=state.tSort, d=state.tDir;
+    list.sort((a,b)=>{ let x=a[k],y=b[k];
+      if(k==='cat'){x=(catById(a.catId)||{}).name||'';y=(catById(b.catId)||{}).name||'';}
+      if(k==='status'){x=stockStatus(a);y=stockStatus(b);}
+      if(['price','cost','qty','size','hole'].includes(k)){ const nx=parseFloat(x),ny=parseFloat(y); return ((isNaN(nx)?-1:nx)-(isNaN(ny)?-1:ny))*d; }
+      return String(x||'').localeCompare(String(y||''))*d; }); }
+  return list;
+}
+function countIn(catId){
+  if(PARTS&&PARTS.counts&&!partLoadedFor(catId)) return PARTS.counts[catId]||0;
+  const m=memo();
+  if(!m.cnt){ m.cnt=new Map(); for(const i of items){ let c=catById(i.catId), g=0; while(c&&g++<20){ m.cnt.set(c.id,(m.cnt.get(c.id)||0)+1); c=catById(c.parent); } } }
+  return m.cnt.get(catId)||0;
+}
+
+// ---------- Rendering ----------
+function renderAll(){ invalidate(); renderCatbar(); renderTree(); renderFilters(); renderMain(); }
+let cmRoot=null;
+function renderCatbar(){
+  const path=state.cat?catPath(state.cat):[];
+  $('#catbar').innerHTML=`<div class="catnav">
+    <button class="catbtn" id="catBtn" aria-haspopup="true" aria-expanded="false">☰ Shop by category <span class="caret">▾</span></button>
+    <span class="catcrumb">${path.length?`<span data-cat="">All products</span>`+path.map(c=>` › <span data-cat="${c.id}">${esc(c.name)}</span>`).join(''):'All products'}</span>
+  </div>
+  <div class="catmenu" id="catMenu" hidden><div class="cm-left" id="cmLeft"></div><div class="cm-right" id="cmRight"></div></div>`;
+}
+function renderCatMenu(){
+  const rs=roots().filter(c=>IS_ADMIN||countIn(c.id)); if(!cmRoot||!catById(cmRoot)||!rs.some(c=>c.id===cmRoot)) cmRoot=(state.cat&&catPath(state.cat)[0]?.id)||rs[0]?.id;
+  $('#cmLeft').innerHTML=`<button class="cm-root ${!state.cat?'on':''}" data-cat="">All products <span>${items.length}</span></button>`+
+    rs.map(c=>`<button class="cm-root ${cmRoot===c.id?'hover':''}" data-cmroot="${c.id}">${esc(c.name)} <span>${countIn(c.id)}</span></button>`).join('');
+  const r=catById(cmRoot); if(!r){ $('#cmRight').innerHTML=''; return; }
+  const kids=childrenOf(r.id).filter(c=>countIn(c.id)||IS_ADMIN);
+  $('#cmRight').innerHTML=`<div class="cm-head"><b>${esc(r.name)}</b><button class="btn small primary" data-cat="${r.id}">Shop all ${esc(r.name)} (${countIn(r.id)}) →</button></div>
+    <div class="cm-cols">${kids.map(c=>{ const g=childrenOf(c.id).filter(x=>countIn(x.id)||IS_ADMIN);
+      return `<div class="cm-col"><a data-cat="${c.id}" class="cm-sub">${esc(c.name)} <span>${countIn(c.id)}</span></a>${g.slice(0,10).map(x=>`<a data-cat="${x.id}">${esc(x.name)} <span>${countIn(x.id)}</span></a>`).join('')}${g.length>10?`<a data-cat="${c.id}" class="cm-more">+${g.length-10} more…</a>`:''}</div>`; }).join('')||'<p class="hint">No sub-categories.</p>'}</div>`;
+}
+function openCatMenu(open){
+  const m=$('#catMenu'); if(!m) return; const show=open??m.hidden;
+  m.hidden=!show; $('#catBtn').setAttribute('aria-expanded',show); if(show) renderCatMenu();
+}
+function renderTree(){
+  const shownCats=list=>IS_ADMIN?list:list.filter(c=>countIn(c.id));
+  const build=list=>shownCats(list).map(c=>{ const kids=shownCats(childrenOf(c.id)), open=openTree.has(c.id);
+    return `<li class="${open?'open':''}"><div class="row ${state.cat===c.id?'active':''}" data-cat="${c.id}">
+      <button class="tog" data-tog="${c.id}">${kids.length?(open?'▾':'▸'):''}</button>
+      <span class="name">${esc(c.name)}</span><span class="count">${countIn(c.id)}</span></div>${kids.length?`<ul>${build(kids)}</ul>`:''}</li>`; }).join('');
+  $('#tree').innerHTML = `<li><div class="row ${!state.cat?'active':''}" data-cat=""><span class="tog"></span><span class="name">All products</span><span class="count">${items.length}</span></div></li>`+build(roots());
+}
+function renderFilters(){
+  $('#fColors').innerHTML = allColors().map(([n,c])=>`<div class="sw ${state.colors.has(n)?'on':''}" data-color="${esc(n)}" title="${esc(n)}" style="background:${c}"></div>`).join('');
+  $('#fShapes').innerHTML = allShapes().map(s=>`<button class="chip ${state.shapes.has(s)?'on':''}" data-shape="${esc(s)}">${esc(s)}</button>`).join('');
+  $('#fSizes').innerHTML = SIZE_BUCKETS.map(([s])=>`<button class="chip ${state.sizes.has(s)?'on':''}" data-size="${esc(s)}">${esc(s)}</button>`).join('');
+  const facet=(key,sel,attr,id)=>{ const el=$(id); if(!el) return; const m=new Map(); for(const i of items){ const v=i[key]; if(v) m.set(v,(m.get(v)||0)+1); }
+    const vals=[...m.entries()].sort((a,b)=>b[1]-a[1]); el.closest('.side-sec').style.display=vals.length?'':'none';
+    el.innerHTML=vals.map(([v,n])=>`<button class="chip ${sel.has(v)?'on':''}" data-${attr}="${esc(v)}">${esc(v)} <small>${n}</small></button>`).join(''); };
+  { const el=$('#fTypes'); if(el){ const m=new Map(); if(state.cat){ const ids=new Set(descendantIds(state.cat)); for(const i of items) if(i.type&&ids.has(i.catId)) m.set(i.type,(m.get(i.type)||0)+1); }
+      const vals=[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true})); el.closest('.side-sec').style.display=vals.length>1?'':'none';
+      el.innerHTML=vals.map(([v,n])=>`<button class="chip ${state.types.has(v)?'on':''}" data-type="${esc(v)}">${esc(v)} <small>${n}</small></button>`).join(''); } }
+  if($('#fTags')){ const n={}; const cnt=t=>PARTS&&PARTS.tagCounts&&!partLoadedFor(null)?(PARTS.tagCounts[t]||0):items.filter(i=>tagList(i).includes(t)).length;
+    const vals=Object.keys(TAGS).map(t=>[t,cnt(t)]).filter(x=>x[1]); $('#fTags').closest('.side-sec').style.display=vals.length?'':'none';
+    $('#fTags').innerHTML=vals.map(([t,k])=>`<button class="chip ${state.tags.has(t)?'on':''}" data-tagf="${t}">${TAGS[t].label} <small>${k.toLocaleString()}</small></button>`).join(''); }
+  if(IS_ADMIN&&$('#fSources')){ const m=new Map(); for(const i of items){ const v=i.supplier||'(not set)'; m.set(v,(m.get(v)||0)+1); }
+    $('#fSources').innerHTML=[...m.entries()].sort((a,b)=>b[1]-a[1]).map(([v,n])=>`<button class="chip ${state.sources.has(v)?'on':''}" data-source="${esc(v)}">${esc(v)} <small>${n}</small></button>`).join(''); }
+  facet('brand',state.brands,'brand','#fBrands'); facet('material',state.materials,'material','#fMaterials');
+  const st = IS_ADMIN ? [['all','All'],['in','In stock'],['low','Low stock'],['out','Out of stock']] : [['all','All'],['in','In stock only']];
+  $('#fStock').innerHTML = st.map(([k,l])=>`<button class="chip ${state.stock===k?'on':''}" data-stock="${k}">${l}</button>`).join('');
+}
+let _lastKey='';
+function renderMain(){
+  if(PARTS&&!partsReady()){ renderLoadingParts(); return; }
+  const list=filtered(); const path=state.cat?catPath(state.cat):[];
+  const key=JSON.stringify([state.cat,state.q,[...state.colors],[...state.shapes],[...state.sizes],[...state.tags],[...state.sources],[...state.types],[...state.brands],[...state.materials],state.stock,state.pMin,state.pMax,state.sort,state.event,state.view,state.tSort,state.tDir]);
+  if(key!==_lastKey){ state.limit=PAGE; _lastKey=key; }
+  const shown=list.slice(0,state.limit), more=list.length-shown.length;
+  const homeTeaser=PARTS&&!state.cat&&!anyFilter()&&!partLoadedFor(null);
+  const moreBtn=more>0?`<div class="loadmore"><button class="btn" data-more>Show ${Math.min(more,PAGE)} more <small>(${more.toLocaleString()} left)</small></button></div>`:
+    (homeTeaser?`<div class="loadmore"><button class="btn" data-more="all">Show all ${(PARTS.total||0).toLocaleString()} products</button><p class="hint" style="margin:8px 0 0">Or pick a department above to see just that one.</p></div>`:'');
+  $('#crumbs').innerHTML = `<span data-cat="">Home</span>`+path.map(c=>` › <span data-cat="${c.id}">${esc(c.name)}</span>`).join('');
+  $('#pageTitle').textContent = state.q?`Search: “${state.q}”`:(path.length?path[path.length-1].name:'All products');
+  $('#pageSub').textContent = homeTeaser?`${(PARTS.total||0).toLocaleString()} items · showing a selection`:`${list.length.toLocaleString()} item${list.length===1?'':'s'}`;
+  if(IS_ADMIN){
+    $('#sItems').textContent=list.length;
+    $('#sUnits').textContent=list.reduce((a,i)=>a+(untracked(i)?0:(+i.qty||0)),0).toLocaleString();
+    $('#sValue').textContent=money(list.reduce((a,i)=>a+(untracked(i)?0:(+i.qty||0))*(+i.price||0),0));
+    $('#sLow').textContent=list.filter(i=>stockStatus(i)!=='ok').length;
+  }
+  renderEventBanners();
+  const subs=(state.cat?childrenOf(state.cat):roots()).filter(c=>IS_ADMIN||countIn(c.id));
+  $('#subcats').style.display = subs.length && !state.q ? 'flex':'none';
+  $('#subcats').innerHTML = subs.map(c=>{ const ids=descendantIds(c.id); const sample=items.find(i=>ids.includes(i.catId)&&i.img); const root=catPath(c.id)[0];
+    return `<div class="card subcat" data-cat="${c.id}"><div class="ic">${sample?`<img src="${esc(thumbOf(sample.img))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:catIcon(c)}</div>
+      <div class="n">${esc(c.name)}</div><div style="font-size:11px;color:var(--muted)">${countIn(c.id)} items</div></div>`; }).join('');
+  const af=[];
+  if(state.q) af.push(['q','',`Search: ${state.q}`]);
+  state.tags.forEach(v=>af.push(['tags',v,TAGS[v]?TAGS[v].label:v])); state.sources.forEach(v=>af.push(['sources',v,'Source: '+v])); state.types.forEach(v=>af.push(['types',v,v])); state.brands.forEach(v=>af.push(['brands',v,v])); state.materials.forEach(v=>af.push(['materials',v,v]));
+  state.colors.forEach(v=>af.push(['colors',v,v])); state.shapes.forEach(v=>af.push(['shapes',v,v])); state.sizes.forEach(v=>af.push(['sizes',v,v]));
+  if(state.pMin!==''||state.pMax!=='') af.push(['price','',`Price ${state.pMin||0}–${state.pMax||'∞'}`]);
+  if(state.stock!=='all') af.push(['stock','',{in:'In stock',low:'Low stock',out:'Out of stock'}[state.stock]]);
+  if(state.event){ const ev=events.find(e=>e.id===state.event); if(ev) af.unshift(['event','',`🏷️ ${ev.name}`]); }
+  $('#activeFilters').innerHTML = af.length ? af.map(([k,v,l])=>`<button class="af" data-rm="${k}" data-v="${esc(v)}">${esc(l)} ✕</button>`).join('')+`<button class="af" data-rm="all" style="background:none">Clear all</button>`
+    : `<span style="color:var(--muted);font-size:13px">${state.view==='grid'?'Catalog':'List'} view</span>`;
+  document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.view===state.view));
+  $('#sort').value=state.sort;
+
+  const R=$('#results');
+  if(!list.length){
+    R.innerHTML = items.length
+      ? `<div class="card empty"><div class="big">🔍</div><b>No products match these filters.</b><p>Try removing a filter or searching for something else.</p></div>`
+      : (IS_ADMIN
+        ? `<div class="card empty"><div class="big">📿</div><b>Your catalog is empty.</b><p>Add your first bead, import a CSV, or load sample items to see how it works.</p>
+           <button class="btn primary" onclick="openEdit()">＋ Add item</button> <button class="btn" onclick="$('#csvInput').click()">Import CSV</button> <button class="btn" onclick="loadSample()">Load samples</button></div>`
+        : `<div class="card empty"><div class="big">📿</div><b>Our catalog is being updated.</b><p>Please check back soon!</p></div>`);
+    return;
+  }
+  if(state.view==='grid'){
+    R.innerHTML=`<div class="grid">${shown.map(i=>{ const st=stockStatus(i);
+      return `<div class="card item" data-id="${i.id}"><div class="thumb">${i.img?`<img src="${esc(thumbOf(i.img))}" alt="" loading="lazy" decoding="async" data-alt="${esc(thumbOf(i.imgAlt||''))}" onerror="imgFail(this,'${esc(i.color||'')}')">`:beadSVG(i.color)}
+        ${tagList(i).length?`<span class="ptags">${tagBadges(i)}</span>`:''}${(IS_ADMIN||settings.showSource)&&i.supplier?`<span class="srctag">${esc(i.supplier)}</span>`:''}${st!=='ok'?`<span class="badge ${st}">${STOCK_LABEL[st]}</span>`:''}${(()=>{ const sl=saleInfo(i); return sl?`<span class="badge salebadge" title="${esc(sl.ev.name)}">−${sl.off}%</span>`:''; })()}</div>
+        <div class="body"><div class="nm">${esc(i.name)}</div>
+        <div class="meta">${[i.dims||(i.size?i.size+'mm':''),i.shape,i.color].filter(Boolean).map(esc).join(' · ')}</div>${i.brand?`<div class="meta brandline">${esc(i.brand)}</div>`:''}
+        <div class="meta pid">${esc(i.pid||'')}${IS_ADMIN&&i.sku?' · '+esc(i.sku):''}</div>
+        <div class="bottom"><span class="pricewrap">${priceHtml(i,true)}</span>
+        ${IS_ADMIN?`<span class="qty">${untracked(i)?'':(+i.qty||0)+' in stock'}</span>`:`<button class="btn small primary" data-addcart="${i.id}" title="Add to cart">${st==='out'?'Pre-order':'＋ Cart'}</button>`}</div></div></div>`; }).join('')}</div>${moreBtn}`;
+  } else {
+    const cols = IS_ADMIN
+      ? [['img',''],['name','Name'],['pid','Product ID'],['sku','SKU'],['cat','Category'],['brand','Brand'],['color','Colour'],['shape','Shape'],['size','Size'],['hole','Hole'],['finish','Finish'],['qty','Qty'],['unit','Unit'],['price','Price'],['cost','Cost'],['location','Location'],['supplier','Supplier'],['status','Status']]
+      : [['img',''],['name','Name'],['pid','Product ID'],['cat','Category'],['brand','Brand'],['color','Colour'],['shape','Shape'],['size','Size'],['hole','Hole'],['finish','Finish'],['unit','Sold by'],['price','Price'],['status','Availability'],['cart','']];
+    const numCols=['qty','price','cost','size','hole'];
+    const cell=(i,k)=>{ const st=stockStatus(i); switch(k){
+      case 'img': return i.img?`<img src="${esc(thumbOf(i.img))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:'<div class="tph"></div>';
+      case 'name': return `<b>${esc(i.name)}</b>`;
+      case 'cat': return esc((catById(i.catId)||{}).name||'—');
+      case 'color': return i.color?`<span class="sw" style="display:inline-block;width:14px;height:14px;vertical-align:-2px;border-width:1px;background:${colorCss(i.color)}"></span> ${esc(i.color)}`:'';
+      case 'size': case 'hole': return i[k]?esc(i[k])+'mm':'';
+      case 'qty': return untracked(i)?'—':(+i.qty||0);
+      case 'price': return priceHtml(i,false);
+      case 'cost': return i.cost!==''&&i.cost!=null?money(i.cost):'';
+      case 'status': return `<span class="pill ${st}">${STOCK_LABEL[st]}</span>`;
+      case 'pid': return `<code class="pidc">${esc(i.pid||'')}</code>`;
+      case 'cart': return `<button class="btn small primary" data-addcart="${i.id}">${st==='out'?'Pre-order':'＋ Cart'}</button>`;
+      default: return esc(i[k]); } };
+    R.innerHTML=`<div class="card table-wrap"><table><thead><tr>${cols.map(([k,l])=>`<th data-tsort="${k}" class="${state.tSort===k?'sorted':''} ${numCols.includes(k)?'num':''}">${l}${state.tSort===k?(state.tDir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead>
+      <tbody>${shown.map(i=>`<tr data-id="${i.id}">${cols.map(([k])=>`<td class="${numCols.includes(k)?'num':''}" ${k==='name'?'style="white-space:normal;min-width:200px"':''}>${cell(i,k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${moreBtn}`;
+  }
+}
+
+// ---------- Detail view ----------
+let viewing=null;
+function openView(id){
+  const i=items.find(x=>x.id===id); if(!i) return; viewing=i; const st=stockStatus(i);
+  const row=(k,v)=> v!==''&&v!=null ? `<div>${k}</div><div>${v}</div>` : '';
+  const margin=(+i.price>0 && i.cost!==''&&i.cost!=null)?Math.round((1-(+i.cost)/(+i.price))*100)+'%':'';
+  $('#viewBody').innerHTML=`<div class="detail"><div class="thumb card">${i.img?`<img src="${esc(i.img)}" alt="" decoding="async" data-alt="${esc(thumbOf(i.imgAlt||''))}" onerror="imgFail(this,'${esc(i.color||'')}')">`:beadSVG(i.color)}</div><div>
+    <div class="crumbs">${catPath(i.catId).map(c=>esc(c.name)).join(' › ')}</div><h2>${esc(i.name)}</h2>
+    <div style="font-size:22px;font-weight:700;color:var(--accent);margin-top:6px">${priceHtml(i,false)} <small style="font-size:13px;color:var(--muted);font-weight:400">per ${esc(unitLabel(i))}</small></div>
+    ${(()=>{ const sl=saleInfo(i); return sl?`<div class="salenote">🏷️ <b>${esc(sl.ev.name)}</b> · ${esc(discountLabel(sl.ev))}${sl.ev.end?` · until ${new Date(sl.ev.end+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'short'})}`:''}${sl.ev.description?`<div>${esc(sl.ev.description)}</div>`:''}</div>`:''; })()}
+    ${untracked(i)?'':`<div style="margin-top:6px"><span class="pill ${st}">${STOCK_LABEL[st]}</span></div>`}
+    ${i.description?`<p style="margin:12px 0 0;line-height:1.5">${esc(i.description).replace(/\n/g,'<br>')}</p>`:''}
+    ${tagList(i).map(t=>`<div class="tagnote ${TAGS[t].cls}">${TAGS[t].note}</div>`).join('')}<div class="kv">${IS_ADMIN?row('Source store',srcHtml(i)):(settings.showSource&&i.supplier?row('Source store',esc(i.supplier)):'')}${row('Product ID','<code class="pidc">'+esc(i.pid||'')+'</code>')}${IS_ADMIN?row('SKU',esc(i.sku)):''}${row('Colour',esc(i.color))}${row('Shape',esc(i.shape))}${row('Type',esc(i.type))}${row('Brand',esc(i.brand))}${row('Material',esc(i.material))}${row('Dimensions',esc(i.dims))}${row('Made in',esc(i.origin))}
+      ${row('Size',i.size?esc(i.size)+' mm':'')}${row('Hole size',i.hole?esc(i.hole)+' mm':'')}${row('Finish',esc(i.finish))}
+      ${row('Pack size',esc(packText(i)))}${+i.bundle>1?row('Sold in',`bundles of ${+i.bundle} — the price is for the whole bundle`):''}
+      ${IS_ADMIN?row('Cost price',i.cost!==''&&i.cost!=null?money(i.cost):'')+row('Margin',margin)+row('Location',esc(i.location))+row('Private notes',esc(i.notes).replace(/\n/g,'<br>'))+row('Added',i.created?new Date(i.created).toLocaleDateString():'')+row('Last updated',i.updated?new Date(i.updated).toLocaleString():''):''}
+    </div>
+    ${IS_ADMIN?(untracked(i)?'':`<div class="qty-adjust"><b>Stock:</b> <span id="vQty" style="font-size:18px;font-weight:700">${untracked(i)?'not tracked':(+i.qty||0)}</span> ${esc(i.unit||'')}
+      <span style="margin-left:auto"></span><input type="number" id="adjN" value="1" min="1">
+      <button class="btn small" id="adjMinus">− Sold / used</button><button class="btn small" id="adjPlus">＋ Restocked</button></div>`)
+      :`<div class="qty-adjust"><b>Quantity</b><input type="number" id="cartN" value="1" min="1"> × ${esc(unitLabel(i))}<span style="margin-left:auto"></span>
+        <button class="btn primary" id="viewAdd">${st==='out'?'Pre-order this item':'＋ Add to cart'}</button></div>${st==='out'?'<p class="hint">Sold out right now — you can still pre-order and we\'ll contact you when it\'s back.</p>':''}`}
+  </div></div>${IS_ADMIN?'<div class="vqr" id="vQr"></div>':''}`;
+  if(IS_ADMIN&&typeof renderProductQr==='function') renderProductQr(i);
+  if(IS_ADMIN){ const adj=async d=>{ const n=Math.max(1,parseInt($('#adjN').value)||1); i.qty=Math.max(0,(+i.qty||0)+d*n); i.updated=Date.now();
+      await Store.put('items',i); $('#vQty').textContent=i.qty; renderAll(); toast(`Stock updated: ${i.qty}`); };
+    if($('#adjMinus')){ $('#adjMinus').onclick=()=>adj(-1); $('#adjPlus').onclick=()=>adj(1); } }
+  else $('#viewAdd').onclick=()=>{ addToCart(i.id,Math.max(1,parseInt($('#cartN').value)||1)); closeOv('#viewOv'); };
+  openOv('#viewOv');
+}
+
+// ---------- Modals ----------
+function openOv(s){ $(s).classList.add('open'); }
+function closeOv(s){ $(s).classList.remove('open'); }
+function wireModals(){
+  document.querySelectorAll('.overlay').forEach(o=>{
+    o.addEventListener('mousedown',e=>{ if(e.target===o) o.classList.remove('open'); });
+    o.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>o.classList.remove('open')); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.overlay.open').forEach(o=>o.classList.remove('open')); });
+}
+function applySettings(){
+  const n=settings.name||DEFAULT_SETTINGS.name; const m=n.match(/^(.*?)\s+(the\s+.*)$/i);
+  $('#shopName').innerHTML = m?`<b>${esc(m[1])}</b><i>${esc(m[2])}</i>`:`<b>${esc(n)}</b>`;
+  document.title = n + (IS_ADMIN?' — Admin':' — Bead Catalog');
+  document.querySelectorAll('.cur').forEach(e=>e.textContent=settings.currency);
+}
+
+// ---------- Shared browsing events ----------
+function setCat(id){ if((id||null)!==state.cat) state.types.clear(); state.cat=id||null; state.q=''; $('#q').value=''; if(id) catPath(id).forEach(c=>openTree.add(c.id)); renderAll(); window.scrollTo({top:0,behavior:'smooth'}); }
+function wireBrowsing(){
+  document.body.addEventListener('click',e=>{
+    if(e.target.closest('.overlay')) return;
+    const tog=e.target.closest('[data-tog]'); if(tog){ e.stopPropagation(); const id=tog.dataset.tog; openTree.has(id)?openTree.delete(id):openTree.add(id); renderTree(); return; }
+    const cat=e.target.closest('[data-cat]'); if(cat){ setCat(cat.dataset.cat); return; }
+    const cr=e.target.closest('[data-cmroot]'); if(cr){ cmRoot=cr.dataset.cmroot; renderCatMenu(); return; }
+    if(e.target.closest('#catBtn')){ openCatMenu(); return; }
+    const mr=e.target.closest('[data-more]'); if(mr){ if(mr.dataset.more==='all'){ loadParts(PARTS.parts.map(p=>p.file)); return; } state.limit+=PAGE; renderMain(); return; }
+    const tg=e.target.closest('[data-tagf]'); if(tg){ const v=tg.dataset.tagf; state.tags.has(v)?state.tags.delete(v):state.tags.add(v); renderFilters(); renderMain(); return; }
+    const so=e.target.closest('[data-source]'); if(so){ const v=so.dataset.source; state.sources.has(v)?state.sources.delete(v):state.sources.add(v); renderFilters(); renderMain(); return; }
+    const ty=e.target.closest('[data-type]'); if(ty){ const v=ty.dataset.type; state.types.has(v)?state.types.delete(v):state.types.add(v); renderFilters(); renderMain(); return; }
+    const br=e.target.closest('[data-brand]'); if(br){ const v=br.dataset.brand; state.brands.has(v)?state.brands.delete(v):state.brands.add(v); renderFilters(); renderMain(); return; }
+    const mt=e.target.closest('[data-material]'); if(mt){ const v=mt.dataset.material; state.materials.has(v)?state.materials.delete(v):state.materials.add(v); renderFilters(); renderMain(); return; }
+    const col=e.target.closest('[data-color]'); if(col){ const v=col.dataset.color; state.colors.has(v)?state.colors.delete(v):state.colors.add(v); renderFilters(); renderMain(); return; }
+    const sh=e.target.closest('[data-shape]'); if(sh){ const v=sh.dataset.shape; state.shapes.has(v)?state.shapes.delete(v):state.shapes.add(v); renderFilters(); renderMain(); return; }
+    const sz=e.target.closest('[data-size]'); if(sz){ const v=sz.dataset.size; state.sizes.has(v)?state.sizes.delete(v):state.sizes.add(v); renderFilters(); renderMain(); return; }
+    const stk=e.target.closest('[data-stock]'); if(stk){ state.stock=stk.dataset.stock; renderFilters(); renderMain(); return; }
+    const clr=e.target.closest('[data-clear]'); if(clr){ state[clr.dataset.clear].clear(); renderFilters(); renderMain(); return; }
+    const rm=e.target.closest('[data-rm]'); if(rm){ const k=rm.dataset.rm, v=rm.dataset.v;
+      if(k==='all'){ state.tags.clear(); state.sources.clear(); state.types.clear(); state.brands.clear(); state.materials.clear(); state.event=null; state.q='';$('#q').value='';state.colors.clear();state.shapes.clear();state.sizes.clear();state.stock='all';state.pMin=state.pMax='';$('#pMin').value=$('#pMax').value=''; }
+      else if(k==='q'){ state.q='';$('#q').value=''; } else if(k==='price'){ state.pMin=state.pMax='';$('#pMin').value=$('#pMax').value=''; }
+      else if(k==='stock') state.stock='all'; else if(k==='event') state.event=null; else state[k].delete(v);
+      renderFilters(); renderMain(); return; }
+    const ac=e.target.closest('[data-addcart]'); if(ac){ e.stopPropagation(); addToCart(ac.dataset.addcart,1); return; }
+    const evb=e.target.closest('[data-event]'); if(evb){ state.event=state.event===evb.dataset.event?null:evb.dataset.event; renderMain(); $('#results').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+    const card=e.target.closest('.item[data-id], tr[data-id]'); if(card){ openView(card.dataset.id); return; }
+    const ts=e.target.closest('[data-tsort]'); if(ts && ts.dataset.tsort!=='img'){ const k=ts.dataset.tsort; if(state.tSort===k) state.tDir*=-1; else {state.tSort=k;state.tDir=1;} renderMain(); return; }
+  });
+  document.addEventListener('mouseover',e=>{ const r=e.target.closest('[data-cmroot]'); if(r&&r.dataset.cmroot!==cmRoot){ cmRoot=r.dataset.cmroot; renderCatMenu(); } });
+  document.addEventListener('click',e=>{ const m=$('#catMenu'); if(m&&!m.hidden&&!e.target.closest('#catbar')) openCatMenu(false); },true);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') openCatMenu(false); });
+  $('#brand').onclick=()=>setCat(null);
+  $('#searchForm').onsubmit=e=>{ e.preventDefault(); state.q=$('#q').value.trim(); renderMain(); };
+  $('#q').addEventListener('input',()=>{ state.q=$('#q').value.trim(); renderMain(); });
+  $('#sort').onchange=e=>{ state.sort=e.target.value; state.tSort=null; renderMain(); };
+  document.querySelectorAll('#viewSeg button').forEach(b=>b.onclick=()=>{ state.view=b.dataset.view; renderMain(); try{localStorage.setItem('bead-view-'+window.MODE,state.view);}catch(_){} });
+  $('#pMin').oninput=e=>{ state.pMin=e.target.value; renderMain(); };
+  $('#pMax').oninput=e=>{ state.pMax=e.target.value; renderMain(); };
+  $('#filterToggle').onclick=()=>$('#aside').classList.toggle('show');
+  try{ state.view=localStorage.getItem('bead-view-'+window.MODE)||'grid'; }catch(_){}
+  wireModals();
+}
+
+// ---------- CSV reading (shared by admin import and online sync) ----------
+const CSV_MAP = {tags:'tags',labels:'tags',bundle:'bundle',bundleof:'bundle',minqty:'bundle',minimumquantity:'bundle',soldin:'bundle',imagesource:'imgAlt',imagealt:'imgAlt',backupimage:'imgAlt',sourceurl:'srcUrl',sourcelink:'srcUrl',srcurl:'srcUrl',sourcestore:'supplier',store:'supplier',type:'type',producttype:'type',kind:'type',brand:'brand',maker:'brand',material:'material',origin:'origin',madein:'origin',countryoforigin:'origin',coo:'origin',dimensions:'dims',dimension:'dims',dims:'dims',image:'img',imageurl:'img',photo:'img',photourl:'img',img:'img',picture:'img',productid:'pid',pid:'pid',productcode:'pid',hash:'pid',sku:'sku',code:'sku',itemcode:'sku',name:'name',itemname:'name',category:'category',maincategory:'category',subcategory:'subcategory',sub:'subcategory',
+  color:'color',colour:'color',shape:'shape',size:'size',sizemm:'size',hole:'hole',holemm:'hole',holesize:'hole',holesizemm:'hole',finish:'finish',effect:'finish',
+  unit:'unit',soldby:'unit',piecesperunit:'perUnit',perunit:'perUnit',pieces:'perUnit',qty:'qty',quantity:'qty',stock:'qty',lowstockat:'lowAt',lowat:'lowAt',lowstock:'lowAt',
+  price:'price',sellingprice:'price',cost:'cost',costprice:'cost',supplierpriceusd:'buyUsd',supplierprice:'buyUsd',buyusd:'buyUsd',location:'location',supplier:'supplier',description:'description',notes:'notes'};
+function parseCSV(text){
+  text=text.replace(/^﻿/,'');
+  const first=text.split(/\r?\n/)[0]||'';
+  const delim = (first.split(';').length>first.split(',').length) ? ';' : (first.split('\t').length>first.split(',').length ? '\t' : ',');
+  const rows=[]; let row=[], f='', q=false;
+  for(let i=0;i<text.length;i++){ const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c==='"') q=true;
+    else if(c===delim){ row.push(f); f=''; }
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(f); rows.push(row); row=[]; f=''; }
+    else f+=c; }
+  if(f!==''||row.length){ row.push(f); rows.push(row); }
+  return rows.filter(r=>r.some(x=>x.trim()!==''));
+}
+const numOnly=v=>{ v=String(v??'').replace(/[^0-9.\-]/g,''); return v===''||isNaN(+v)?'':v; };
+function findOrCreateCat(catName,subName,created){
+  const lc=s=>String(s).trim().toLowerCase();
+  catName=(catName||'').trim();
+  const subs=String(subName||'').split('>').map(x=>x.trim()).filter(Boolean);
+  if(!catName && !subs.length) return null;
+  const make=(name,parent,label)=>{ let id=stableCatId(parent,name); if(cats.some(x=>x.id===id)) id='c-'+uid(); const c={id,name,parent,order:cats.length}; cats.push(c); invalidate(); created.push(label); return c; };
+  let parent=null;
+  if(catName){
+    parent = roots().find(c=>lc(c.name)===lc(catName)) || cats.find(c=>lc(c.name)===lc(catName));
+    if(!parent) parent=make(catName,null,catName);
+  }
+  if(!subs.length) return parent.id;
+  if(subs.length===1){   // single sub-category: may sit anywhere below the main category
+    const pool = parent ? descendantIds(parent.id).map(catById).filter(c=>c&&c.id!==parent.id) : cats;
+    const hit = pool.find(c=>lc(c.name)===lc(subs[0]));
+    return (hit||make(subs[0],parent?parent.id:null,(catName?catName+' > ':'')+subs[0])).id;
+  }
+  let cur=parent, label=catName;   // a path like "Czech Glass > Superduo": walk / create each level
+  for(const n of subs){ label=(label?label+' > ':'')+n; const hit=childrenOf(cur?cur.id:null).find(c=>lc(c.name)===lc(n)); cur=hit||make(n,cur?cur.id:null,label); }
+  return cur.id;
+}
+
+function nextSku(catId,taken){
+  const root=catPath(catId)[0]; const pre=(root?root.name:'BD').replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase()||'BD';
+  const used=taken||new Set(items.map(i=>i.sku)); let n=1;
+  while(used.has(`${pre}-${String(n).padStart(4,'0')}`)) n++;
+  const s=`${pre}-${String(n).padStart(4,'0')}`; used.add(s); return s;
+}
+
+// Works out what a products CSV would add/update, against a list of existing items.
+// Used by the admin's "Import CSV", the admin's online sync and the website's online sync.
+function planCsvImport(text,baseItems){
+  let rows; try{ rows=parseCSV(String(text||'')); }catch(e){ return {error:'Could not read that CSV.'}; }
+  if(rows.length<2) return {error:'That CSV has no item rows.'};
+  const head=rows[0].map(h=>CSV_MAP[h.trim().toLowerCase().replace(/[^a-z]/g,'')]||null);
+  if(!head.includes('name')||!head.includes('category')) return {error:'The first row of the CSV must be the column headings, and it needs at least “name” and “category”.\n\nTip: download the template from the CSV guide.'};
+  const base=baseItems||[];
+  const bySku=new Map(base.map(i=>[String(i.sku||'').toLowerCase(),i]));
+  const byPid=new Map(base.map(i=>[String(i.pid||'').toUpperCase(),i]));
+  const pidsTaken=new Set(base.map(i=>i.pid).filter(Boolean)); const taken=new Set(base.map(i=>i.sku));
+  const createdCats=[], adds=[], updates=[], problems=[], keepIds=new Set(), seen=new Set();
+  rows.slice(1).forEach((r,ix)=>{
+    const line=ix+2; const v={}; head.forEach((k,j)=>{ if(k&&!(k in v)) v[k]=(r[j]??'').trim(); });
+    if(!v.name){ problems.push(`Row ${line}: skipped — no name`); return; }
+    if(!v.category && !v.subcategory){ problems.push(`Row ${line}: skipped — no category (“${v.name}”)`); return; }
+    const catId=findOrCreateCat(v.category,v.subcategory,createdCats);
+    const existing=(v.pid&&byPid.get(v.pid.toUpperCase()))||(v.sku?bySku.get(v.sku.toLowerCase()):null);
+    if(existing&&seen.has(existing.id)){ problems.push(`Row ${line}: skipped — “${v.name}” appears twice (same product ID / SKU)`); return; }
+    const b=existing?{...existing}:{id:'',created:Date.now()-ix,img:null};
+    if(!existing){
+      const want=(v.pid||'').toUpperCase();
+      if(/^FB-[A-Z0-9]{4,12}$/.test(want)&&!pidsTaken.has(want)) b.pid=want;
+      else { let p=pidFrom('csv|'+(v.sku||'')+'|'+v.name), n=0; while(pidsTaken.has(p)) p=pidFrom('csv|'+v.name+'#'+(++n)); b.pid=p; }
+      pidsTaken.add(b.pid); b.id='p-'+b.pid; byPid.set(b.pid,b);
+    }
+    const it=Object.assign(b,{ name:v.name, catId,
+      color:'color' in v?normColor(v.color):b.color||'', shape:'shape' in v?normShape(v.shape):b.shape||'',
+      size:'size' in v?numOnly(v.size):b.size||'', hole:'hole' in v?numOnly(v.hole):b.hole||'',
+      finish:v.finish??b.finish??'', unit:(v.unit||b.unit||'strand').toLowerCase(), perUnit:v.perUnit??b.perUnit??'', tags:'tags' in v?normTags(v.tags):(b.tags||''), bundle:'bundle' in v?(parseInt(v.bundle)>1?parseInt(v.bundle):''):(b.bundle||''),
+      qty:'qty' in v?(String(v.qty).trim()===''?'':Math.max(0,parseInt(numOnly(v.qty))||0)):(existing?b.qty:''), lowAt:'lowAt' in v?(v.lowAt===''?3:Math.max(0,parseInt(numOnly(v.lowAt))||0)):(b.lowAt??3),
+      price:'price' in v?numOnly(v.price):b.price||'', cost:'cost' in v?numOnly(v.cost):b.cost||'', buyUsd:'buyUsd' in v?numOnly(v.buyUsd):b.buyUsd||'',
+      location:v.location??b.location??'', supplier:v.supplier??b.supplier??'', srcUrl:v.srcUrl??b.srcUrl??'', description:v.description??b.description??'', notes:v.notes??b.notes??'',
+      type:'type' in v?v.type:b.type||'', brand:'brand' in v?v.brand:b.brand||'', material:'material' in v?v.material:b.material||'', origin:'origin' in v?v.origin:b.origin||'', dims:'dims' in v?v.dims:b.dims||'',
+      img:(v.img?((/^https?:/i.test(v.img)&&b.img&&!/^https?:/i.test(b.img)&&b.imgAlt===v.img)?b.img:v.img):('img' in v&&/beadsmith\.com\/site\/Product_Images\//i.test(b.img||'')?null:b.img))||null, imgAlt:v.imgAlt??b.imgAlt??'', updated:Date.now() });
+    if(!existing){ it.sku=v.sku||nextSku(catId,taken); taken.add(it.sku); bySku.set(it.sku.toLowerCase(),it); adds.push(it); }
+    else { if(v.sku&&v.sku!==existing.sku){ if(base.some(o=>o.id!==existing.id&&o.sku===v.sku)) problems.push(`Row ${line}: SKU “${v.sku}” is already used — kept “${existing.sku}” for “${v.name}”`); else it.sku=v.sku; } updates.push(it); }
+    keepIds.add(it.id); seen.add(it.id);
+  });
+  return {adds,updates,problems,createdCats,keepIds};
+}
+
+// ---------- Online product sync (e.g. a CSV on GitHub) ----------
+function rawCsvUrl(u){
+  u=String(u||'').trim(); if(!u) return '';
+  let m=u.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/(.+)$/i);
+  if(m) return `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3].replace(/^refs\/heads\//,'')}`;
+  return u;
+}
+async function fetchCsvFromUrl(url,timeoutMs=12000){
+  const u=rawCsvUrl(url); if(!u) throw new Error('No link set');
+  if(!navigator.onLine) throw new Error('offline');
+  const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),timeoutMs);
+  try{
+    const res=await fetch(u,{cache:'no-cache',signal:ctl.signal});   // re-checks with the server, but only downloads again if the file changed
+    if(!res.ok) throw new Error('The link answered with error '+res.status+(res.status===404?' (file not found — check the link, and that the repository is public)':''));
+    const text=await res.text();
+    if(/^\s*</.test(text)) throw new Error('That link opened a web page, not a CSV file. Use the “Raw” link to the file.');
+    return text;
+  } finally { clearTimeout(t); }
+}
+// Last downloaded product list, kept for offline visits (in its own small database: big catalogs don't fit in localStorage).
+function syncCacheDb(){ return new Promise((res,rej)=>{ const r=indexedDB.open('ferosa-sync-cache',1); r.onupgradeneeded=()=>r.result.createObjectStore('kv'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+async function saveSyncCache(url,text){ try{ const db=await syncCacheDb(); await new Promise((res,rej)=>{ const tx=db.transaction('kv','readwrite'); tx.objectStore('kv').put({url:rawCsvUrl(url),text,time:Date.now()},'csv'); tx.oncomplete=res; tx.onerror=()=>rej(tx.error); }); db.close(); }catch(_){} }
+async function readSyncCache(url){ try{ const db=await syncCacheDb(); const c=await new Promise((res,rej)=>{ const q=db.transaction('kv').objectStore('kv').get('csv'); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }); db.close(); return c&&c.url===rawCsvUrl(url)?c:null; }catch(_){ return null; } }
+
+// ---------- Sales events ----------
+// An event: {id,name,description,type:'pct'|'amt',amount,start,end,enabled,rules:{cats:[],colors:[],shapes:[],sizeMin,sizeMax,finishes:[],units:[],pids:[]}}
+let events=[];
+function todayStr(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function eventState(ev){
+  if(!ev||ev.enabled===false) return 'off';
+  const t=todayStr();
+  if(ev.start&&t<ev.start) return 'scheduled';
+  if(ev.end&&t>ev.end) return 'ended';
+  return 'live';
+}
+const liveEvents=()=>{ const m=memo(); if(!m.live||m.ev!==events||m.evlen!==events.length){ m.live=events.filter(e=>eventState(e)==='live'&&+e.amount>0); m.ev=events; m.evlen=events.length; } return m.live; };
+function eventMatches(ev,it){
+  const r=ev.rules||{}; const lc=s=>String(s||'').trim().toLowerCase();
+  if(r.cats&&r.cats.length){ if(!r.cats.some(c=>descendantIds(c).includes(it.catId))) return false; }
+  if(r.colors&&r.colors.length&&!r.colors.includes(it.color)) return false;
+  if(r.shapes&&r.shapes.length&&!r.shapes.includes(it.shape)) return false;
+  if(r.finishes&&r.finishes.length&&!r.finishes.some(f=>lc(f)===lc(it.finish))) return false;
+  if(r.units&&r.units.length&&!r.units.includes(it.unit)) return false;
+  const sz=parseFloat(it.size);
+  if(r.sizeMin!==''&&r.sizeMin!=null&&!(sz>=+r.sizeMin)) return false;
+  if(r.sizeMax!==''&&r.sizeMax!=null&&!(sz<=+r.sizeMax)) return false;
+  if(r.pids&&r.pids.length&&!r.pids.map(p=>p.toUpperCase()).includes(String(it.pid||'').toUpperCase())) return false;
+  return true;
+}
+function discounted(price,ev){ price=+price||0; const a=+ev.amount||0;
+  const v=ev.type==='amt'?price-a:price*(1-Math.min(100,a)/100); return Math.max(0,Math.round(v*100)/100); }
+// Best (lowest) price from any live event; sales never stack.
+function saleInfo(it,list){
+  const base=+it.price||0; let best=null;
+  for(const ev of (list||liveEvents())){ if(!eventMatches(ev,it)) continue; const p=discounted(base,ev); if(p<base&&(!best||p<best.price)) best={price:p,ev}; }
+  return best?{price:best.price,was:base,ev:best.ev,off:Math.round((1-best.price/base)*100)}:null;
+}
+const effPrice=it=>{ const s=saleInfo(it); return s?s.price:(+it.price||0); };
+const discountLabel=ev=>ev.type==='amt'?`${money(ev.amount)} off`:`${+ev.amount}% off`;
+function priceHtml(it,unit){
+  const s=saleInfo(it); const u=unit?`<small class="perunit" style="font-weight:400;color:var(--muted)">per ${esc(unitLabel(it))}</small>`:'';
+  return s?`<span class="price sale">${money(s.price)}${u}</span> <s class="was">${money(s.was)}</s>`:`<span class="price">${money(it.price)}${u}</span>`;
+}
+
+function renderEventBanners(){
+  const el=$('#eventBanners'); if(!el) return;
+  const live=liveEvents().map(ev=>({ev,n:(PARTS&&!partLoadedFor(null)&&PARTS.saleCounts&&ev.id in PARTS.saleCounts)?PARTS.saleCounts[ev.id]:items.filter(i=>saleInfo(i,[ev])).length})).filter(x=>x.n);
+  el.style.display=live.length?'':'none';
+  el.innerHTML=live.map(({ev,n})=>`<div class="evbanner ${state.event===ev.id?'on':''}">
+    <div class="evtag">${esc(discountLabel(ev))}</div>
+    <div class="evtext"><b>${esc(ev.name)}</b>${ev.description?`<p>${esc(ev.description)}</p>`:''}
+      <small>${n} item${n===1?'':'s'} on sale${ev.end?` · ends ${new Date(ev.end+'T12:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}`:''}</small></div>
+    <button class="btn ${state.event===ev.id?'':'primary'}" data-event="${esc(ev.id)}">${state.event===ev.id?'Show everything':'Shop the sale →'}</button></div>`).join('');
+}
+
+// ---------- Stale-tab guard: a tab opened before the files were replaced must not save data the old way ----------
+async function checkAppVersion(){
+  try{ const v=await Store.getMeta('appVer',0); if(v>APP_VER){ showStale(); return false; } if(v<APP_VER) await Store.setMeta('appVer',APP_VER); }catch(_){}
+  return true;
+}
+function showStale(){
+  if(document.getElementById('staleBar')) return;
+  const d=document.createElement('div'); d.id='staleBar';
+  d.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:20px';
+  d.innerHTML='<div style="background:#fff;border-radius:16px;padding:26px 30px;max-width:430px;text-align:center"><div style="font-size:19px;font-weight:700;margin-bottom:8px">This tab is out of date</div><div style="color:#555;margin-bottom:18px">A newer copy of this page has been opened. Reload this tab so nothing is saved the old way.</div><button class="btn primary" onclick="location.reload()">Reload now</button></div>';
+  document.body.appendChild(d);
+}
+
+// ---------- Category repair: fixes data left by an older import, and folds the old bead groups into "Beads" ----------
+const DEMO_SKUS=new Set(["GLA-1001", "GLA-1002", "GLA-1003", "GLA-1004", "GLA-1101", "GLA-1102", "GLA-1103", "GLA-1201", "GLA-1301", "GLA-1302", "GLA-1401", "GLA-1501", "GEM-2001", "GEM-2002", "GEM-2003", "GEM-2004", "GEM-2101", "GEM-2201", "GEM-2301", "PRL-3001", "PRL-3002", "PRL-3101", "PRL-3201", "MET-4001", "MET-4002", "MET-4003", "MET-4004", "MET-4005", "ACR-5001", "ACR-5002", "ACR-5101", "ACR-5201", "CLY-6001", "CLY-6002", "CLY-6101", "CER-7001", "WOD-8001", "WOD-8002", "RES-9001", "SHL-9101", "RHN-9201", "EUR-9301"]); const DEMO_SKU={test:s=>DEMO_SKUS.has(s)};
+const SUPPLIER_DEPTS=['Beads','Findings','Stringing & Chain','Tools','Wire','Supplies','Storage & Display','Books & Videos','Looms','Kits & Sets'];
+const DEPT_ICONS={'beads':'📿','findings':'🔗','stringing & chain':'🧵','tools':'🛠️','wire':'➰','supplies':'🧴','storage & display':'🗃️','books & videos':'📚','looms':'🪡','kits & sets':'🎁'};
+function catIcon(c){ const root=catPath(c.id)[0]||c; return CAT_ICONS[root.id]||DEPT_ICONS[String(root.name).toLowerCase()]||'📿'; }
+function stableCatId(parent,name){ let h=2166136261; for(const ch of (parent||'')+'>'+String(name).trim().toLowerCase()){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619)>>>0; } return 'c-r'+h.toString(36); }
+function groupFor(dept,cls,sub){ const rules=CONSOLIDATE[dept]||[]; if(!rules.length) return null;
+  for(const t of [String(cls).toLowerCase(),(cls+' '+sub).toLowerCase()]) for(const [g,rx] of rules) if(rx&&new RegExp(rx).test(t)) return g;
+  return rules[rules.length-1][0]; }
+function repairCatalog(){
+  const lc=s=>String(s||'').trim().toLowerCase(); const moved=new Set(); let catsChanged=false;
+  const childNamed=(parent,name)=>cats.find(c=>(c.parent||null)===parent&&lc(c.name)===lc(name));
+  const moveAll=(fromId,toId)=>{ for(const it of items) if(it.catId===fromId){ it.catId=toId; moved.add(it.id); }
+    for(const c of cats) if(c.parent===fromId) c.parent=toId; };
+  // 1) "Group > Type" stored as one category name -> real nested categories
+  for(const c of cats.filter(c=>/\s>\s/.test(c.name))){
+    let parent=c.parent||null; const parts=c.name.split('>').map(s=>s.trim()).filter(Boolean);
+    for(const p of parts){ let k=childNamed(parent,p); if(!k||k.id===c.id){ const id=stableCatId(parent,p); k=cats.find(x=>x.id===id); if(k) k.parent=parent; else { k={id,name:p,parent,order:cats.length}; cats.push(k); } } parent=k.id; }
+    moveAll(c.id,parent); cats=cats.filter(x=>x.id!==c.id); catsChanged=true; invalidate();
+  }
+  // 2) duplicate sibling categories (same name, same parent) -> merge into one
+  const seen=new Map();
+  for(const c of [...cats]){ const k=(c.parent||'')+'|'+lc(c.name); const first=seen.get(k);
+    if(first&&first.id!==c.id){ moveAll(c.id,first.id); cats=cats.filter(x=>x.id!==c.id); catsChanged=true; } else seen.set(k,c); }
+  // 3) the shop's original bead groups (Glass Beads, Gemstone Beads, …) sit inside "Beads" once the supplier catalogue is in
+  const beads=cats.find(c=>!c.parent&&lc(c.name)==='beads');
+  if(beads){ for(const d of DEFAULT_CATS.filter(d=>!d.parent)){ const c=cats.find(x=>x.id===d.id&&!x.parent); if(!c) continue;
+      const same=childNamed(beads.id,c.name); if(same){ moveAll(c.id,same.id); cats=cats.filter(x=>x.id!==c.id); } else c.parent=beads.id; catsChanged=true; } }
+  // 4) supplier products brought in by an older import got stock 0 ("Sold out") instead of "not tracked" — once only
+  if(!settings.fixedUntracked){ const deptIds=new Set(); for(const n of SUPPLIER_DEPTS){ const r=cats.find(c=>!c.parent&&lc(c.name)===lc(n)); if(r) descendantIds(r.id).forEach(x=>deptIds.add(x)); }
+    for(const it of items) if(it.qty===0&&deptIds.has(it.catId)&&it.sku&&!DEMO_SKU.test(it.sku)){ it.qty=''; moved.add(it.id); }
+    if(deptIds.size){ settings.fixedUntracked=true; catsChanged=true; } }
+  // 4b) supplier shade names -> colour swatches (once)
+  if(settings.colorsV!==2&&items.length){ for(const it of items){ if(!it.color) continue; const n=normColor(it.color); if(n!==it.color){ it.color=n; moved.add(it.id); } } settings.colorsV=2; catsChanged=true; }
+  // 4c) supplier products without a photo: link BeadSmith's own product photo by SKU (once; importing the CSV gives the exact links)
+  if(settings.photosV!==1){ const sup=new Set(); for(const n of SUPPLIER_DEPTS){ const r=cats.find(c=>!c.parent&&lc(c.name)===lc(n)); if(r) descendantIds(r.id).forEach(x=>sup.add(x)); }
+    if(sup.size){ for(const it of items) if(!it.img&&it.sku&&sup.has(it.catId)&&!DEMO_SKU.test(it.sku)){ it.img='https://www.beadsmith.com/site/Product_Images/'+encodeURIComponent(it.sku)+'_00.default.jpg'; moved.add(it.id); }
+      settings.photosV=1; catsChanged=true; } }
+  // 4e) mark where supplier products came from (once)
+  if(settings.supplierV!==1){ const sup=new Set(); for(const n of SUPPLIER_DEPTS){ const r=cats.find(c=>!c.parent&&lc(c.name)===lc(n)); if(r) descendantIds(r.id).forEach(x=>sup.add(x)); }
+    if(sup.size){ for(const it of items) if(!it.supplier&&sup.has(it.catId)&&!DEMO_SKU.test(it.sku||'')){ it.supplier='BeadSmith'; moved.add(it.id); } settings.supplierV=1; catsChanged=true; } }
+  // 4f) supplier minimum order: products sold in bundles (e.g. 3 cards) get the bundle size and bundle price from catalog-data.js (once)
+  if(settings.bundleV!==1&&window.CATALOG_DATA&&(CATALOG_DATA.items||[]).length){ const D=CATALOG_DATA; const byPid=new Map(), bySku=new Map();
+    for(const d of D.items) if(+d.bundle>1){ if(d.pid) byPid.set(d.pid,d); if(d.sku) bySku.set(String(d.sku).toLowerCase(),d); }
+    if(byPid.size||bySku.size){ for(const it of items){ if(+it.bundle>1) continue; const d=byPid.get(it.pid)||bySku.get(String(it.sku||'').toLowerCase()); if(!d) continue; it.bundle=+d.bundle; it.price=d.price; moved.add(it.id); }
+      settings.bundleV=1; catsChanged=true; } }
+  // 4g) supplier labels (New / Closeout) from catalog-data.js (once)
+  if(settings.tagsV!==1&&window.CATALOG_DATA&&(CATALOG_DATA.items||[]).length){ const D=CATALOG_DATA; const bySku=new Map();
+    for(const d of D.items) if(d.tags&&d.sku) bySku.set(String(d.sku).toLowerCase(),d.tags);
+    if(bySku.size){ for(const it of items){ if(it.tags||!/beadsmith/i.test(it.supplier||'')) continue; const t=bySku.get(String(it.sku||'').toLowerCase()); if(t){ it.tags=t; moved.add(it.id); } }
+      settings.tagsV=1; catsChanged=true; } }
+  // 4d) shop price rule: whole dollars ending 0-4 -> 0, 5-6 -> 5, 7-9 -> next ten (never below TT$5) — once
+  if(settings.priceRoundV!==1&&items.length){ for(const it of items){ if(it.price===''||it.price==null) continue; const r=roundShopPrice(it.price); if(r!==+it.price){ it.price=r.toFixed(2); moved.add(it.id); } } settings.priceRoundV=1; catsChanged=true; }
+  // 5) consolidate each supplier department into a short list of groups; the finer BeadSmith class/category becomes the product "Type" filter — once only
+  if(settings.consolidated!==1){ invalidate(); let anyDept=false;
+    for(const R of cats.filter(c=>!c.parent)){ const key=Object.keys(CONSOLIDATE).find(k=>lc(k)===lc(R.name)); if(!key) continue; anyDept=true;
+      const rules=CONSOLIDATE[key], groupNames=new Set(rules.map(r=>lc(r[0])));
+      const groupCat=name=>{ let g=childNamed(R.id,name); if(!g){ const id=stableCatId(R.id,name); g=cats.find(x=>x.id===id);
+          if(g){ g.parent=R.id; g.name=name; } else { g={id,name,parent:R.id,order:rules.findIndex(r=>r[0]===name)}; cats.push(g); } } return g; };
+      const desc=new Set(descendantIds(R.id));
+      for(const it of items){ if(!desc.has(it.catId)) continue; const p=catPath(it.catId);
+        if(p.length===1&&(!rules.length||!it.type)) continue;
+        if(p.length===2&&groupNames.has(lc(p[1].name))) continue;
+        const cls=p.length>1?p[1].name:'', sub=p.slice(2).map(c=>c.name).join(' › ');
+        const t=sub?(/^\d/.test(sub)?cls+' '+sub:sub):cls;
+        if(!it.type&&t) it.type=t;
+        it.catId=rules.length?groupCat(groupFor(key,cls||it.type||'',sub)).id:R.id; moved.add(it.id);
+      }
+      invalidate();
+      rules.forEach((r,i)=>{ const g=childNamed(R.id,r[0]); if(g) g.order=i; });
+      invalidate(); const drop=new Set(descendantIds(R.id).filter(id=>{ if(id===R.id) return false; const c=catById(id); return !(c.parent===R.id&&groupNames.has(lc(c.name)))&&!countIn(id); }));
+      cats=cats.filter(c=>!drop.has(c.id)); invalidate();
+    }
+    if(anyDept){ settings.consolidated=1; catsChanged=true; } }
+  if(catsChanged){ cats.forEach((c,i)=>c.order=c.order??i); invalidate(); }
+  return {changedItems:items.filter(i=>moved.has(i.id)), catsChanged};
+}
+
+function imgFail(el,color){ if(el.dataset.alt&&!el.dataset.tried){ el.dataset.tried=1; el.src=el.dataset.alt; return; } const p=el.parentNode; el.remove(); if(p&&!p.querySelector('svg')) p.insertAdjacentHTML('beforeend',beadSVG(color)); }
+
+// Supplier photos are linked from the supplier's own image server; cards use its small 250px version (about 25 KB)
+function thumbOf(u){ u=String(u||''); return /^https:\/\/(www\.)?beadsmith\.com\/site\/Product_Images\//i.test(u)&&!u.includes('?')?u+'?resizeid=2&resizeh=300&resizew=300':u; }
+
+function roundShopPrice(p){ const n=Math.floor((+p||0)+1e-9), d=n%10, base=n-d; return Math.max(5, d<5?base:d<7?base+5:base+10); }
+
+// Where a product came from (admin only): store name + link to it there
+const STORE_LINKS={beadsmith:s=>'https://www.beadsmith.com/search?keywords='+encodeURIComponent(s),pandahall:s=>'https://www.pandahall.com/search?keyword='+encodeURIComponent(s)};
+function srcLink(i){ if(i.srcUrl) return i.srcUrl; const f=STORE_LINKS[String(i.supplier||'').toLowerCase().replace(/[^a-z]/g,'')]; return f&&i.sku?f(i.sku):''; }
+function srcHtml(i){ if(!i.supplier&&!i.srcUrl) return '<span class="hint">not set — edit the item to add it</span>'; const u=srcLink(i);
+  return u?`<a href="${esc(u)}" target="_blank" rel="noopener">View at ${esc(i.supplier||'source store')} ↗</a>`:`<b>${esc(i.supplier)}</b>`; }
+
+function showBusy(msg){ let b=document.getElementById('busyOv'); if(!b){ b=document.createElement('div'); b.id='busyOv';
+  b.style.cssText='position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:20px';
+  b.innerHTML='<div style="background:#fff;border-radius:16px;padding:24px 28px;max-width:420px;text-align:center"><div class="pbar" style="margin-bottom:14px"><i style="width:100%;animation:none"></i></div><div id="busyMsg" style="font-weight:600"></div></div>'; document.body.appendChild(b); }
+  b.querySelector('#busyMsg').textContent=msg; b.style.display='flex'; }
+function hideBusy(){ const b=document.getElementById('busyOv'); if(b) b.style.display='none'; }
+// Products whose category went missing (e.g. an import that was closed half-way): put them back using the published catalogue data
+function rehomeOrphans(){
+  const D=window.CATALOG_DATA; const ok=new Set(cats.map(c=>c.id)); const orph=items.filter(i=>!ok.has(i.catId)); if(!orph.length||!D||!(D.items||[]).length) return [];
+  const dc=new Map((D.categories||[]).map(c=>[c.id,c])); const names=id=>{ const p=[]; let c=dc.get(id),g=0; while(c&&g++<20){ p.unshift(c.name); c=dc.get(c.parent); } return p; };
+  const byPid=new Map(), bySku=new Map(); for(const d of D.items){ if(d.pid) byPid.set(d.pid,d); if(d.sku) bySku.set(String(d.sku).toLowerCase(),d); }
+  const fixed=[]; for(const it of orph){ const d=byPid.get(it.pid)||bySku.get(String(it.sku||'').toLowerCase()); if(!d) continue; const p=names(d.catId); if(!p.length) continue;
+    it.catId=findOrCreateCat(p[0],p.slice(1).join(' > '),[]); for(const k of ['type','brand','material','origin','dims','img']) if(!it[k]&&d[k]) it[k]=d[k]; fixed.push(it); }
+  if(fixed.length){   // the import was cut short: also add the products it never reached, and keep the published category order
+    const havePid=new Set(items.map(i=>i.pid)), haveSku=new Set(items.map(i=>String(i.sku||'').toLowerCase()));
+    for(const d of D.items){ if(havePid.has(d.pid)||haveSku.has(String(d.sku||'').toLowerCase())) continue; const p=names(d.catId); if(!p.length) continue;
+      const it={...d, catId:findOrCreateCat(p[0],p.slice(1).join(' > '),[])}; items.push(it); fixed.push(it); }
+    invalidate(); const ord=new Map((D.categories||[]).map(c=>[names(c.id).join('>').toLowerCase(),c.order]));
+    for(const c of cats){ const o=ord.get(catPath(c.id).map(x=>x.name).join('>').toLowerCase()); if(o!=null) c.order=o; } }
+  invalidate(); return fixed;
+}
+
+// What one price buys: "bag of 720 pcs", "tube of 20 g", "6 strands (40 beads each)" — so nobody thinks a pack price is for 1 piece
+const PACK_ABBR=[[/\bpieces?\b|\bpcs?\b/gi,'pcs'],[/\bgrams?\b|\bgms?\b/gi,'g'],[/\bkilos?\b|\bkilograms?\b/gi,'kg'],[/\bcentimet(er|re)s?\b/gi,'cm'],[/\bmet(er|re)s?\b/gi,'m'],
+  [/\byards?\b|\byds?\b/gi,'yd'],[/\bfeet\b|\bfoot\b/gi,'ft'],[/\binch(es)?\b/gi,'in'],[/\bounces?\b|\boz\b/gi,'oz'],[/\bpounds?\b/gi,'lb'],[/\bml\b/gi,'ml'],[/\bspls?\b/gi,'spool']];
+function abbr(p){ p=String(p).replace(/(^|\s)\.(\d)/g,'$10.$2').replace(/(\d)([a-z])/gi,'$1 $2').replace(/\s+/g,' ').trim(); for(const [rx,a] of PACK_ABBR) p=p.replace(rx,a); return p; }
+function packInfo(i){ const raw=String(i.perUnit||'').trim(); if(!raw||/^(each|assorted|1 ?(pieces?|pcs?|sets?))$/i.test(raw)) return null;
+  let m;
+  if(m=raw.match(/^([\d.]+)\s*(\w+)?\s*per\s*(\w+)\s*-\s*([\d.]+)\s*(\w+)(\s*per\s*\w+)?$/i)){   // 40 Beads Per Strand - 6 Strands / 12 Per Card- 6 Cards Per Box
+    const what=m[2]?abbr(m[2]).toLowerCase():'pcs'; const many=m[5].toLowerCase(); return {text:`${m[4]} ${many} (${m[1]} ${what} each)`,whole:true}; }
+  if(m=raw.match(/^([\d.]+)\s*(\w+)\s*-\s*([\d.]+)\s*(\w+)$/i)) return {text:`${m[3]} ${abbr(m[4]).toLowerCase()} (${abbr(m[1]+' '+m[2])} each)`,whole:true};   // 77 Yards - 4 Spools
+  if(m=raw.match(/^([\d.]+)\s*cards?\s*-\s*([\d.]+)\s*(\w+)\s*each.*$/i)) return {text:`${m[1]} cards (${abbr(m[2]+' '+m[3])} each)`,whole:true};
+  if(m=raw.match(/^([\d.]+)\s*(?:pieces?\s*)?per\s*(pack|card|box)$/i)||(m=raw.match(/^([\d.]+)\s*pieces?\s*per\s*(box)$/i))) return {text:`${m[1]} pcs`};
+  if(m=raw.match(/^box of ([\d.]+)$/i)) return {text:`${m[1]} pcs`};
+  if(/^dozen$/i.test(raw)) return {text:'12 pcs'};
+  if(m=raw.match(/^([\d.]+)\s*(strands|spools|cards|sets|packs|boxes)$/i)) return {text:`${m[1]} ${m[2].toLowerCase()}`,whole:true};
+  if(/^([\d.]+)$/.test(raw)) return {text:raw+' pcs'};
+  return {text:abbr(raw).toLowerCase()};
+}
+function packText(i){ const p=packInfo(i); return p?p.text:''; }
+function plural(u,n){ return n===1?u:(/(s|x|ch|sh)$/.test(u)?u+'es':u+'s'); }
+function oneLabel(i){ const u=String(i.unit||'unit').toLowerCase(), p=packInfo(i); if(!p) return u; if(p.whole||/^(piece|unit|each|pc)$/.test(u)) return p.text; return `${u} of ${p.text}`; }
+function unitLabel(i){ const n=+i.bundle||1; if(n<=1) return oneLabel(i);
+  const u=String(i.unit||'piece').toLowerCase(), p=packInfo(i);
+  if(!p) return `bundle of ${n} ${plural(u,n)}`;
+  if(p.whole||/^(piece|unit|each|pc)$/.test(u)) return `bundle of ${n} × ${p.text}`;
+  return `bundle of ${n} ${plural(u,n)} (${p.text} each)`; }
+
+// Supplier products: price = supplier US$ per unit × bundle size × your multiplier, rounded to end in 0 or 5
+function shopPriceFor(i,mult){ const m=+(mult??settings.multiplier)||17; return roundShopPrice((+i.buyUsd||0)*(+i.bundle||1)*m); }
+
+// ---------- Split catalogue: catalog-data.js has the categories + a few featured products; each department's
+// products are in data/<department>.js and load only when someone opens that department (or searches) ----------
+let PARTS=null; const partLoaded=new Set(), partLoading=new Map();
+function initParts(d){ PARTS=(d&&Array.isArray(d.parts)&&d.parts.length)?{parts:d.parts,counts:d.counts||{},total:d.total||0,saleCounts:d.saleCounts||{},tagCounts:d.tagCounts||{}}:null; }
+function rootOf(catId){ const p=catPath(catId); return p.length?p[0].id:null; }
+function partsFor(catId){ if(!PARTS) return []; if(!catId) return PARTS.parts; const up=new Set(catPath(catId).map(c=>c.id)), down=new Set(descendantIds(catId)); return PARTS.parts.filter(p=>up.has(p.root)||down.has(p.root)); }
+function partFor(rootId){ return PARTS&&PARTS.parts.find(p=>p.root===rootId); }
+function partLoadedFor(catId){ if(!PARTS) return true; return partsFor(catId).every(p=>partLoaded.has(p.file)); }
+// Department files are stored compactly: shared values once per file, BeadSmith photo links rebuilt from the SKU
+function expandPart(raw){ const list=Array.isArray(raw)?raw:(raw&&raw.i)||[], defs=(raw&&raw.d)||{};
+  for(const o of list){ for(const k in defs) if(!(k in o)) o[k]=defs[k]; if(!o.id&&o.pid) o.id='p-'+o.pid;
+    if(!('img' in o)&&o.sku&&/beadsmith/i.test(o.supplier||'')) o.img='https://www.beadsmith.com/site/Product_Images/'+encodeURIComponent(o.sku)+'_00.default.jpg'; else if(o.img===0) delete o.img; }
+  return list; }
+function anyFilter(){ return !!(state.q||state.colors.size||state.shapes.size||state.sizes.size||state.tags.size||state.sources.size||state.types.size||state.brands.size||state.materials.size||(state.stock&&state.stock!=='all')||state.pMin!==''||state.pMax!==''||state.event); }
+function neededParts(){ if(!PARTS) return []; if(anyFilter()) return PARTS.parts.map(p=>p.file); if(state.cat) return partsFor(state.cat).map(p=>p.file); return []; }
+function partsReady(){ return neededParts().every(f=>partLoaded.has(f)); }
+function loadPartScript(file){ if(partLoaded.has(file)) return Promise.resolve(); if(partLoading.has(file)) return partLoading.get(file);
+  const pr=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=file; s.async=true; s.onload=()=>res(); s.onerror=()=>rej(new Error('Could not load '+file)); document.head.appendChild(s); })
+    .then(()=>{ const got=expandPart((window.CATALOG_PARTS||{})[file]); const have=new Set(items.map(i=>i.id)); for(const it of got) if(!have.has(it.id)) items.push(it); partLoaded.add(file); delete (window.CATALOG_PARTS||{})[file]; })
+    .finally(()=>partLoading.delete(file));
+  partLoading.set(file,pr); return pr; }
+async function loadParts(files){ files=files.filter(f=>!partLoaded.has(f)); if(!files.length) return;
+  try{ for(const f of files) await loadPartScript(f); }catch(e){ toast('Could not load some products. Check your connection and try again.'); }
+  invalidate(); renderAll(); }
+async function loadAllParts(){ const d=window.CATALOG_DATA; if(!d||!Array.isArray(d.parts)) return;      // admin: put every department into CATALOG_DATA.items
+  const have=new Set((d.items||[]).map(i=>i.id)); for(const p of d.parts){ await new Promise(res=>{ const s=document.createElement('script'); s.src=p.file; s.onload=res; s.onerror=res; document.head.appendChild(s); });
+    for(const it of expandPart((window.CATALOG_PARTS||{})[p.file])) if(!have.has(it.id)){ (d.items=d.items||[]).push(it); have.add(it.id); } delete (window.CATALOG_PARTS||{})[p.file]; }
+  d.parts=null; }
+function renderLoadingParts(){ const need=neededParts().filter(f=>!partLoaded.has(f)); const names=state.cat?[(catById(state.cat)||{}).name]:[];
+  const path=state.cat?catPath(state.cat):[];
+  $('#crumbs').innerHTML=`<span data-cat="">Home</span>`+path.map(c=>` › <span data-cat="${c.id}">${esc(c.name)}</span>`).join('');
+  $('#pageTitle').textContent=state.q?`Search: “${state.q}”`:(path.length?path[path.length-1].name:'All products');
+  $('#pageSub').textContent=need.length>1?`Loading all products…`:`Loading ${names[0]||'products'}…`;
+  $('#results').innerHTML=`<div class="empty"><div class="spinner"></div><p>${need.length>1?'Loading all departments to search them…':'Loading '+esc(names[0]||'products')+'…'}</p></div>`;
+  loadParts(need); }
+
+// ---------- Product labels (from the supplier): New, Closeout ----------
+const TAGS={new:{label:'New',cls:'t-new',note:'New at our supplier'},closeout:{label:'Closeout',cls:'t-close',note:'Closeout — while stocks last. Our supplier is clearing this item out, so order soon.'}};
+function normTags(v){ return String(v||'').toLowerCase().split(/[\s,;|]+/).map(t=>t==='closeouts'?'closeout':t).filter(t=>TAGS[t]).filter((t,i,a)=>a.indexOf(t)===i).join(','); }
+function tagList(i){ return String(i.tags||'').split(',').filter(t=>TAGS[t]); }
+function tagBadges(i){ return tagList(i).map(t=>`<span class="ptag ${TAGS[t].cls}">${TAGS[t].label}</span>`).join(''); }
+
+/* ============================================================
+   Public catalog — browsing, cart and pre-orders.
+   Never writes to the shop database. Data source: this browser's
+   catalog (same computer as the admin page) or catalog-data.js.
+   ============================================================ */
+let cart=[];   // [{id, pid, qty}]
+function loadCart(){ try{ cart=JSON.parse(localStorage.getItem('ferosa-cart')||'[]'); }catch(_){ cart=[]; } }
+function saveCart(){ if(typeof pendingOrder!=='undefined') pendingOrder=null; try{ localStorage.setItem('ferosa-cart',JSON.stringify(cart)); }catch(_){} renderCartCount(); }
+function cartLines(){ return cart.map(c=>({c,it:items.find(i=>i.id===c.id)||items.find(i=>i.pid&&i.pid===c.pid)})).filter(x=>x.it); }
+function cartTotal(){ return cartLines().reduce((a,{c,it})=>a+effPrice(it)*c.qty,0); }
+function renderCartCount(){ const n=cart.reduce((a,c)=>a+c.qty,0); const b=$('#cartCount'); if(b){ b.textContent=n; b.style.display=n?'':'none'; } }
+function addToCart(id,qty){
+  const it=items.find(i=>i.id===id); if(!it) return;
+  const ex=cart.find(c=>c.id===id); if(ex) ex.qty+=qty; else cart.push({id,pid:it.pid,qty});
+  saveCart(); toast(`Added to cart: ${it.name}`);
+  const btn=$('#cartBtn'); if(btn){ btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump'); }
+}
+function openCart(){ if($('#cartDone').style.display!=='none'&&cart.length){ $('#cartDone').style.display='none'; $('#cartBody').style.display=''; } if(!pendingOrder){ $('#cartSteps').style.display='none'; if($('#cartDone').style.display==='none') $('#cartBody').style.display=''; } if($('#cartDone').style.display==='none') fillCustomer(); renderCart(); $('#cartDrawer').classList.add('open'); $('#cartScrim').classList.add('open'); }
+function closeCart(){ $('#cartDrawer').classList.remove('open'); $('#cartScrim').classList.remove('open'); }
+function renderCart(){
+  const lines=cartLines();
+  $('#cartList').innerHTML = lines.length ? lines.map(({c,it})=>{ const st=stockStatus(it);
+    return `<div class="cline"><div class="cthumb">${it.img?`<img src="${esc(thumbOf(it.img))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:beadSVG(it.color)}</div>
+      <div class="cinfo"><b>${esc(it.name)}</b><div class="meta"><code class="pidc">${esc(it.pid||'')}</code> · ${priceHtml(it,false)} / ${esc(unitLabel(it))}${(()=>{ const sl=saleInfo(it); return sl?` · <span class="saletxt">🏷️ ${esc(sl.ev.name)}</span>`:''; })()}${st==='out'?' · <span style="color:var(--bad)">pre-order</span>':''}</div>
+      <div class="crow"><div class="qbox"><button data-cq="${c.id}" data-d="-1" aria-label="Less">−</button><span>${c.qty}</span><button data-cq="${c.id}" data-d="1" aria-label="More">＋</button></div>
+      <b>${money(effPrice(it)*c.qty)}</b></div><button class="linkbtn" data-crm="${c.id}">Remove</button></div></div>`; }).join('')
+    : `<div class="empty" style="padding:40px 10px"><div class="big">🛒</div><b>Your cart is empty.</b><p>Tap “＋ Cart” on any bead to add it.</p></div>`;
+  $('#cartTotal').textContent=money(cartTotal());
+  $('#orderForm').style.display=lines.length?'':'none'; updateSendButtons();
+  $('#cartNote').textContent=settings.preorderNote||'';
+  document.querySelectorAll('[data-cq]').forEach(b=>b.onclick=()=>{ const x=cart.find(c=>c.id===b.dataset.cq); x.qty=Math.max(1,x.qty+(+b.dataset.d)); saveCart(); renderCart(); });
+  document.querySelectorAll('[data-crm]').forEach(b=>b.onclick=()=>{ cart=cart.filter(c=>c.id!==b.dataset.crm); saveCart(); renderCart(); });
+}
+
+// ---------- Pre-order: sent by the customer on WhatsApp or by email, with the order CSV ----------
+const b64enc=s=>btoa(unescape(encodeURIComponent(s)));
+function orderNo(){ const d=new Date(); const p=n=>String(n).padStart(2,'0');
+  let r=''; const a=crypto.getRandomValues(new Uint32Array(4)); for(const n of a) r+=PID_ABC[n%PID_ABC.length];
+  return `FO-${String(d.getFullYear()).slice(2)}${p(d.getMonth()+1)}${p(d.getDate())}-${r}`; }
+function buildOrder(f){
+  const lines=cartLines();
+  return { format:'ferosa-order', v:1, no:orderNo(), created:new Date().toISOString(), shop:settings.name, currency:settings.currency,
+    customer:{ name:f.name.value.trim(), phone:f.phone.value.trim(), email:f.email.value.trim(), note:f.note.value.trim() },
+    items:lines.map(({c,it})=>({ pid:it.pid||'', sku:it.sku||'', name:it.name, qty:c.qty, price:effPrice(it), unit:unitLabel(it), preorder:stockStatus(it)==='out', ...(saleInfo(it)?{was:+it.price||0,sale:saleInfo(it).ev.name}:{}) })),
+    total:Math.round(cartTotal()*100)/100 };
+}
+const orderFileName=o=>`ferosa-order-${o.no}-${(o.customer.name.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'customer')}.csv`;
+const orderFile=o=>new File([ordersToCsv([o])],orderFileName(o),{type:'text/csv'});
+function orderSummaryText(o){
+  return `PRE-ORDER ${o.no} — ${o.shop}\nName: ${o.customer.name}\nPhone: ${o.customer.phone}${o.customer.email?'\nEmail: '+o.customer.email:''}${o.customer.note?'\nNote: '+o.customer.note:''}\n\n`+
+    o.items.map(i=>`• ${i.qty} × ${i.name} [${i.pid}] @ ${money(i.price)}${i.sale?` (${i.sale}, was ${money(i.was)})`:''} = ${money(i.price*i.qty)}${i.preorder?' (pre-order)':''}`).join('\n')+`\n\nTOTAL: ${money(o.total)}`;
+}
+// The ORDER CODE lets the shop's admin page load the order straight from the pasted message.
+const orderCodeBlock=o=>`\n\n---- ORDER CODE (for the shop, please don't edit) ----\n${b64enc(JSON.stringify(o))}\n---- END ORDER CODE ----`;
+const waNumber=()=>String(settings.whatsapp||'').replace(/\D/g,'');
+const canShareFile=o=>{ try{ return !!(navigator.canShare&&navigator.canShare({files:[orderFile(o)]})); }catch(_){ return false; } };
+function downloadCsv(o){
+  try{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ordersToCsv([o])],{type:'text/csv'})); a.download=orderFileName(o);
+    document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500); return true; }catch(_){ return false; }
+}
+async function shareCsv(o,extraText){
+  if(canShareFile(o)){
+    try{ await navigator.share({files:[orderFile(o)],title:`Pre-order ${o.no} — ${o.customer.name}`,text:extraText||`Pre-order ${o.no} for ${o.shop}`}); return 'shared'; }
+    catch(e){ if(e&&e.name==='AbortError') return 'cancelled'; }
+  }
+  return downloadCsv(o)?'downloaded':'failed';
+}
+// ---------- Full-screen pop-up ----------
+let popRetry=null;
+function showPop({icon='📡',title,msg,retry=true}){
+  $('#netIcon').textContent=icon; $('#netTitle').textContent=title; $('#netMsg').textContent=msg;
+  $('#netRetry').style.display=retry?'':'none'; $('#netPop').classList.add('open'); setTimeout(()=>(retry?$('#netRetry'):$('#netCancel')).focus(),50);
+}
+function hidePop(){ $('#netPop').classList.remove('open'); }
+let pendingOrder=null, lastOrder=null, sendMethod='';
+function validOrderForm(){
+  const f=$('#orderForm');
+  if(!cartLines().length) return false;
+  if(!f.name.value.trim()){ toast('Please enter your name'); f.name.focus(); return false; }
+  if(f.phone.value.replace(/\D/g,'').length<7){ toast('Please enter a valid phone number'); f.phone.focus(); return false; }
+  if(f.email.value.trim()&&!f.email.checkValidity()){ toast('That email address doesn\'t look right'); f.email.focus(); return false; }
+  return true;
+}
+function startSend(method){
+  if(!validOrderForm()) return;
+  if(!navigator.onLine){ popRetry=()=>startSend(method); showPop({title:'No internet connection',msg:'Your pre-order can only be sent while you\'re online. Check your Wi-Fi or mobile data, then tap Retry.'}); return; }
+  const f=$('#orderForm'); const o=pendingOrder||buildOrder(f); pendingOrder=o; sendMethod=method;
+  try{ localStorage.setItem('ferosa-customer',JSON.stringify({name:o.customer.name,phone:o.customer.phone,email:o.customer.email})); }catch(_){}
+  renderSteps(o,method);
+  $('#cartBody').style.display='none'; $('#cartSteps').style.display=''; $('#cartSteps').scrollTop=0;
+}
+function stepHtml(n,title,hint,btn,id){ return `<div class="step" id="${id}"><div class="stepn">${n}</div><div class="stepb"><b>${title}</b><p class="hint">${hint}</p><button class="btn primary" data-step="${id}">${btn}</button></div></div>`; }
+function renderSteps(o,method){
+  const share=canShareFile(o); const wa=waNumber(); const mail=settings.orderEmail||'';
+  $('#stTitle').textContent=`Send pre-order ${o.no}`;
+  if(method==='wa'){
+    $('#stIntro').textContent=`Two quick taps to send your order to ${settings.name} on WhatsApp.`;
+    $('#stList').innerHTML=
+      stepHtml(1,'Send the order message','WhatsApp opens a chat with the shop, with your order already typed in. Just press <b>Send</b>.','📱 Open WhatsApp','st1')+
+      stepHtml(2,'Send the order file (CSV)',share?'Choose <b>WhatsApp</b>, then pick the chat with the shop. It\'s at the top after step 1.':'Your order file downloads. In the WhatsApp chat, tap 📎 and attach it.',share?'📎 Share order file':'⇩ Download order file','st2');
+  } else {
+    $('#stIntro').innerHTML=share?`Your email app opens with the order file attached. Send it to <b class="mailaddr">${esc(mail)}</b> <button class="linkbtn" id="copyMail">Copy address</button>`
+      :`Your email opens addressed to the shop with your order typed in, and the order file downloads so you can attach it.`;
+    $('#stList').innerHTML=share
+      ?stepHtml(1,'Send the email with your order file','Choose your email app. Put the shop\'s address above in the <b>To</b> box, then press <b>Send</b>.','✉️ Open email app','st1')
+      :stepHtml(1,'Send the email','Your email opens addressed to the shop. Attach the downloaded order file, then press <b>Send</b>.','✉️ Open email','st1');
+  }
+  document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>doStep(o,method,b.dataset.step,b));
+  const cm=$('#copyMail'); if(cm) cm.onclick=async()=>{ try{ await navigator.clipboard.writeText(mail); toast('Email address copied'); }catch(_){ toast(mail); } };
+}
+async function doStep(o,method,id,btn){
+  if(!navigator.onLine){ popRetry=()=>doStep(o,method,id,btn); showPop({title:'No internet connection',msg:'You need to be online to send your pre-order. Check your Wi-Fi or mobile data, then tap Retry.'}); return; }
+  const text=orderSummaryText(o)+orderCodeBlock(o);
+  let ok=true;
+  if(method==='wa'&&id==='st1'){ const url=`https://wa.me/${waNumber()}?text=${encodeURIComponent(text)}`; const l=document.createElement('a'); l.href=url; l.target='_blank'; l.rel='noopener'; document.body.appendChild(l); l.click(); setTimeout(()=>l.remove(),500); }
+  else if(method==='wa'&&id==='st2'){ const r=await shareCsv(o,`Order file for ${o.no}`); ok=r!=='cancelled'&&r!=='failed'; if(r==='failed') toast('Could not create the file on this device. Your order message is enough.'); }
+  else if(method==='mail'){
+    const subject=`Pre-order ${o.no} — ${o.customer.name}`;
+    if(canShareFile(o)){ const r=await shareCsv(o,`To: ${settings.orderEmail}\n\n`+text); ok=r!=='cancelled'; }
+    else { downloadCsv(o); location.href=`mailto:${encodeURIComponent(settings.orderEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`; }
+  }
+  if(ok){ const st=$('#'+id); st.classList.add('done'); btn.textContent='✓ Done — tap to do it again'; btn.classList.remove('primary'); }
+}
+// ---- One-tap sending through the shop's own Google order inbox (runs in the background) ----
+const inboxUrl=()=>String(settings.orderScript||'').trim();
+let inboxSending=false;
+async function sendViaInbox(){
+  if(inboxSending||!validOrderForm()) return;
+  if(!navigator.onLine){ popRetry=sendViaInbox; showPop({title:'No internet connection',msg:'Your pre-order can only be sent while you\'re online. Check your Wi-Fi or mobile data, then tap Retry.'}); return; }
+  const f=$('#orderForm'); const o=pendingOrder||buildOrder(f); pendingOrder=o;
+  try{ localStorage.setItem('ferosa-customer',JSON.stringify({name:o.customer.name,phone:o.customer.phone,email:o.customer.email})); }catch(_){}
+  const btn=$('#sendInbox'); inboxSending=true; btn.disabled=true; btn.textContent='Sending…';
+  let ok=false;
+  try{
+    const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),25000);
+    const res=await fetch(inboxUrl(),{method:'POST',body:JSON.stringify({order:o}),redirect:'follow',signal:ctl.signal});
+    clearTimeout(t);
+    const j=await res.json(); ok=!!(j&&j.ok&&j.no===o.no);
+  }catch(_){ ok=false; }
+  inboxSending=false; btn.disabled=false; btn.textContent='Send pre-order';
+  if(ok){ finishOrder(); return; }
+  popRetry=sendViaInbox;
+  const alt=(waNumber()||settings.orderEmail)?' You can also use the WhatsApp or email button below the Send button.':'';
+  showPop({icon:'⚠️',title:'Your pre-order didn\'t send',msg:(navigator.onLine?'We couldn\'t reach the shop just now. Tap Retry to try again.':'You seem to be offline. Check your connection, then tap Retry.')+alt});
+}
+function finishOrder(){
+  const o=pendingOrder; if(!o) return;
+  lastOrder=o; pendingOrder=null; cart=[]; saveCart(); $('#orderForm').note.value='';
+  $('#doneName').textContent=o.customer.name.split(' ')[0]; $('#doneNo').textContent=o.no; $('#doneShop').textContent=settings.name; $('#donePhone').textContent=o.customer.phone;
+  $('#doneSummary').innerHTML=o.items.map(i=>`<div class="srow"><span>${i.qty} × ${esc(i.name)}</span><b>${money(i.price*i.qty)}</b></div>`).join('')+`<div class="srow tot"><span>Total</span><b>${money(o.total)}</b></div>`;
+  $('#cartSteps').style.display='none'; $('#cartBody').style.display='none'; $('#cartDone').style.display='';
+}
+function downloadCopy(){ if(lastOrder&&!downloadCsv(lastOrder)) toast('Download not available here'); }
+function fillCustomer(){ const f=$('#orderForm'); try{ const sv=JSON.parse(localStorage.getItem('ferosa-customer')||'{}'); ['name','phone','email'].forEach(k=>{ if(sv[k]&&!f[k].value) f[k].value=sv[k]; }); }catch(_){} }
+function updateSendButtons(){ const inbox=!!inboxUrl(), wa=!!waNumber(), mail=!!settings.orderEmail;
+  $('#sendInbox').style.display=inbox?'':'none';
+  $('#sendWa').style.display=wa?'':'none'; $('#sendMail').style.display=mail?'':'none';
+  $('#sendWa').classList.toggle('ghost',inbox); $('#sendMail').classList.toggle('primary',!inbox); $('#sendMail').classList.toggle('ghost',inbox);
+  $('#orSend').style.display=inbox&&(wa||mail)?'':'none';
+  $('#sendHint').textContent=inbox?'Send your pre-order straight to the shop. Nothing is charged now.':'Send your pre-order straight to the shop. Your order file (CSV) is included. Nothing is charged now.';
+  $('#noMethods').style.display=(inbox||wa||mail)?'none':''; }
+
+let syncInfo=null;   // {source:'online'|'saved', time}
+async function loadBase(){
+  if(!Store.db) await Store.open();
+  let live=[]; try{ live=Store.db?await Store.all('items'):[]; }catch(_){}
+  if(live.length){
+    items=live;
+    cats=(await Store.getMeta('categories',null))||DEFAULT_CATS;
+    settings={...DEFAULT_SETTINGS,...((await Store.getMeta('settings',null))||{})};
+    events=(await Store.getMeta('events',[]))||[];
+  } else if(window.CATALOG_DATA){
+    const d=window.CATALOG_DATA; items=(d.items||[]).slice(); cats=d.categories||DEFAULT_CATS; settings={...DEFAULT_SETTINGS,...(d.settings||{})}; events=d.events||[]; initParts(d);
+  } else { items=[]; cats=DEFAULT_CATS; }
+  cats=cats.map(c=>({...c}));
+  if(settings.name==='My Bead Shop') settings.name=DEFAULT_SETTINGS.name;
+  invalidate(); if(!PARTS){ rehomeOrphans(); repairCatalog(); } invalidate();
+  ensurePids(items);  // shows the same ID the admin page will save
+}
+// The online CSV (e.g. on GitHub) is the product list. Items keep photos/IDs from the base data when they match.
+function applySyncedCsv(text){
+  const r=planCsvImport(text,items.map(i=>({...i})));
+  if(r.error) return false;
+  items=[...r.updates,...r.adds]; invalidate(); repairCatalog(); invalidate(); return true;
+}
+function finishLoad(){
+  cart=cart.filter(c=>items.some(i=>i.id===c.id||(c.pid&&i.pid===c.pid)));
+  cart.forEach(c=>{ const it=items.find(i=>i.pid&&i.pid===c.pid); if(it) c.id=it.id; });
+  applySettings(); renderAll(); renderCartCount();
+}
+async function loadData(firstLoad){
+  await loadBase();
+  syncInfo=null;
+  if(settings.syncUrl&&settings.syncSite!==false){   // runs silently in the background — customers never see it
+    const cached=await readSyncCache(settings.syncUrl);
+    if(cached&&applySyncedCsv(cached.text)) syncInfo={source:'saved',time:cached.time};
+    finishLoad();                        // show something straight away
+    if(firstLoad){                       // first time the page loads: fetch the latest list if online
+      try{ const text=await fetchCsvFromUrl(settings.syncUrl);
+        if(cached&&cached.text===text){ saveSyncCache(settings.syncUrl,text); return; }   // nothing changed: leave the page alone
+        const keepScroll=window.scrollY;
+        await loadBase(); if(applySyncedCsv(text)){ saveSyncCache(settings.syncUrl,text); syncInfo={source:'online',time:Date.now()}; }
+        else if(cached) applySyncedCsv(cached.text);
+        finishLoad(); window.scrollTo(0,keepScroll);
+      }catch(_){ /* offline or link unreachable: keep the saved copy / built-in data */ }
+    }
+    return;
+  }
+  finishLoad();
+}
+(async function init(){
+  loadCart(); wireBrowsing();
+  $('#cartBtn').onclick=openCart; $('#cartClose').onclick=closeCart; $('#cartScrim').onclick=closeCart;
+  $('#orderForm').onsubmit=e=>e.preventDefault(); $('#doneCopy').onclick=downloadCopy;
+  $('#sendInbox').onclick=sendViaInbox; $('#sendWa').onclick=()=>startSend('wa'); $('#sendMail').onclick=()=>startSend('mail');
+  $('#stBack').onclick=()=>{ $('#cartSteps').style.display='none'; $('#cartBody').style.display=''; };
+  $('#stDone').onclick=()=>{ if(!document.querySelector('#stList .step.done')&&!confirmLocal()) return; finishOrder(); };
+  $('#doneClose').onclick=()=>{ closeCart(); setTimeout(()=>{ $('#cartDone').style.display='none'; $('#cartBody').style.display=''; },300); };
+  function confirmLocal(){ showPop({icon:'📨',title:'Send your order first',msg:'Use the button above to send your pre-order to the shop, then tap “I\'ve sent it”.',retry:false}); popRetry=null; return false; }
+  $('#netRetry').onclick=()=>{ hidePop(); if(popRetry) popRetry(); };
+  $('#netCancel').onclick=()=>{ hidePop(); popRetry=null; };
+  ['name','phone','email','note'].forEach(k=>$('#orderForm')[k].addEventListener('input',()=>{ pendingOrder=null; }));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if($('#netPop').classList.contains('open')) $('#netCancel').click(); else closeCart(); } });
+  // Save product photos in the visitor's browser after the first view (only works on a real website, not file://)
+  try{ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(_){}
+  await loadData(true);
+  await routeFromHash(); window.addEventListener('hashchange',routeFromHash);
+  // Pick up changes made in the admin page (same computer) when you come back to this tab
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) loadData(false); });
+})();
+
+// Links from QR codes: #c=<category>  #p=<product ID>&c=<its category>  #q=<search>  #sale=<sale>
+async function routeFromHash(){
+  const h=new URLSearchParams(location.hash.replace(/^#/,'')); const c=h.get('c'), p=h.get('p'), q=h.get('q'), s=h.get('sale');
+  if(!c&&!p&&!q&&!s) return;
+  try{
+    if(s&&events.some(e=>e.id===s)){ state.event=s; if(PARTS) await loadParts(PARTS.parts.map(x=>x.file)); renderAll(); }
+    if(q){ $('#q').value=q; state.q=q; if(PARTS) await loadParts(PARTS.parts.map(x=>x.file)); renderAll(); }
+    if(c&&catById(c)){ if(PARTS) await loadParts(partsFor(c).map(x=>x.file)); setCat(c); }
+    if(p){ let it=items.find(i=>i.pid===p||i.id===p);
+      if(!it&&PARTS){ await loadParts((c&&catById(c)?partsFor(c):PARTS.parts).map(x=>x.file)); it=items.find(i=>i.pid===p||i.id===p); }
+      if(!it&&PARTS){ await loadParts(PARTS.parts.map(x=>x.file)); it=items.find(i=>i.pid===p||i.id===p); }
+      if(it) openView(it.id); else toast('Sorry, that product is no longer in the catalogue'); }
+  }catch(e){ console.error(e); }
+}
+
+</script>
+</body>
+</html>
