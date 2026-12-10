@@ -418,6 +418,11 @@ s.was{color:var(--muted);font-size:12.5px;font-weight:400}
 .qrform [hidden]{display:none!important}
 .qrform input[type=color]{height:40px;padding:3px;cursor:pointer}
 .qrform{display:flex;flex-direction:column;gap:12px}
+
+.ptbl{border-collapse:collapse;margin:8px 0;font-size:13.5px}.ptbl td,.ptbl th{padding:4px 8px;border-bottom:1px solid var(--line,#eee);text-align:left}
+.ptbl input{width:72px;padding:5px 7px;border:1px solid var(--line,#ddd);border-radius:6px}
+#pricePreview .ptbl{width:100%}#pricePreview .down{color:#1f7a4d;font-weight:600}
+#priceForm .chk{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-weight:400}
 </style>
 </head>
 <body>
@@ -528,7 +533,7 @@ s.was{color:var(--muted);font-size:12.5px;font-weight:400}
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1796858673;
+const APP_VER=1796878867;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -580,7 +585,7 @@ const DEFAULT_CATS = [
   ['other','Other Beads',null]
 ].map(([id,name,parent],i)=>({id,name,parent,order:i}));
 const CAT_ICONS = {glass:'🔮',gem:'💎',pearl:'⚪',metal:'⚙️',acrylic:'🍬',clay:'🎨',ceramic:'🏺',wood:'🪵',resin:'🫧',shell:'🐚',rhinestone:'✨',european:'🧿',other:'📿'};
-const DEFAULT_SETTINGS = {multiplier:17,showSource:true,name:'Ferosa the Beads Lady',currency:'TT$',orderScript:'https://script.google.com/macros/s/AKfycbyDF7xMm04FXFf2plYisnUM0gCXYdYCPl_9q1sBfIQuljAYj95S3bhIWwIpmu0tibU2hQ/exec'};
+const DEFAULT_SETTINGS = {multiplier:17,priceMode:'graduated',showSource:true,name:'Ferosa the Beads Lady',currency:'TT$',orderScript:'https://script.google.com/macros/s/AKfycbyDF7xMm04FXFf2plYisnUM0gCXYdYCPl_9q1sBfIQuljAYj95S3bhIWwIpmu0tibU2hQ/exec'};
 
 // ---------- Storage (IndexedDB, shared by both pages in the same browser) ----------
 const Store = {
@@ -1026,7 +1031,8 @@ function planCsvImport(text,baseItems){
       location:v.location??b.location??'', supplier:v.supplier??b.supplier??'', srcUrl:v.srcUrl??b.srcUrl??'', description:v.description??b.description??'', notes:v.notes??b.notes??'',
       type:'type' in v?v.type:b.type||'', brand:'brand' in v?v.brand:b.brand||'', material:'material' in v?v.material:b.material||'', origin:'origin' in v?v.origin:b.origin||'', dims:'dims' in v?v.dims:b.dims||'',
       img:(v.img?((/^https?:/i.test(v.img)&&b.img&&!/^https?:/i.test(b.img)&&b.imgAlt===v.img)?b.img:v.img):('img' in v&&/beadsmith\.com\/site\/Product_Images\//i.test(b.img||'')?null:b.img))||null, imgAlt:v.imgAlt??b.imgAlt??'', updated:Date.now() });
-    if(!existing){ it.sku=v.sku||nextSku(catId,taken); taken.add(it.sku); bySku.set(it.sku.toLowerCase(),it); adds.push(it); }
+    if(!('price' in v&&v.price!=='')&&+it.buyUsd>0&&(!existing||!+it.price||'buyUsd' in v)) it.price=String(shopPriceFor(it));   // supplier file with only supplier prices
+    if(!existing){ it.sku=v.sku||nextSku(catId,taken); if(!v.sku) it.autoSku=true; taken.add(it.sku); bySku.set(it.sku.toLowerCase(),it); adds.push(it); }
     else { if(v.sku&&v.sku!==existing.sku){ if(base.some(o=>o.id!==existing.id&&o.sku===v.sku)) problems.push(`Row ${line}: SKU “${v.sku}” is already used — kept “${existing.sku}” for “${v.name}”`); else it.sku=v.sku; } updates.push(it); }
     keepIds.add(it.id); seen.add(it.id);
   });
@@ -1172,6 +1178,10 @@ function repairCatalog(){
     for(const d of D.items) if(d.tags&&d.sku) bySku.set(String(d.sku).toLowerCase(),d.tags);
     if(bySku.size){ for(const it of items){ if(it.tags||!/beadsmith/i.test(it.supplier||'')) continue; const t=bySku.get(String(it.sku||'').toLowerCase()); if(t){ it.tags=t; moved.add(it.id); } }
       settings.tagsV=1; catsChanged=true; } }
+  // 4h) graduated pricing (once): supplier items still on the old flat ×multiplier price move to the new rule
+  if(settings.priceRuleV!==1&&IS_ADMIN&&items.length){ const flat={mode:'flat',mult:+settings.multiplier||17};
+    for(const it of items){ if(!(+it.buyUsd>0)) continue; if(+it.price!==shopPriceFor(it,flat)) continue; const np=shopPriceFor(it); if(np!==+it.price){ it.price=np.toFixed(2); moved.add(it.id); } }
+    settings.priceRuleV=1; if(!settings.priceMode) settings.priceMode='graduated'; catsChanged=true; }
   // 4d) shop price rule: whole dollars ending 0-4 -> 0, 5-6 -> 5, 7-9 -> next ten (never below TT$5) — once
   if(settings.priceRoundV!==1&&items.length){ for(const it of items){ if(it.price===''||it.price==null) continue; const r=roundShopPrice(it.price); if(r!==+it.price){ it.price=r.toFixed(2); moved.add(it.id); } } settings.priceRoundV=1; catsChanged=true; }
   // 5) consolidate each supplier department into a short list of groups; the finer BeadSmith class/category becomes the product "Type" filter — once only
@@ -1208,7 +1218,7 @@ function roundShopPrice(p){ const n=Math.floor((+p||0)+1e-9), d=n%10, base=n-d; 
 
 // Where a product came from (admin only): store name + link to it there
 const STORE_LINKS={beadsmith:s=>'https://www.beadsmith.com/search?keywords='+encodeURIComponent(s),pandahall:s=>'https://www.pandahall.com/search?keyword='+encodeURIComponent(s)};
-function srcLink(i){ if(i.srcUrl) return i.srcUrl; const f=STORE_LINKS[String(i.supplier||'').toLowerCase().replace(/[^a-z]/g,'')]; return f&&i.sku?f(i.sku):''; }
+function srcLink(i){ if(i.srcUrl) return i.srcUrl; const f=STORE_LINKS[String(i.supplier||'').toLowerCase().replace(/[^a-z]/g,'')]; return f&&i.sku&&!i.autoSku?f(i.sku):(f&&i.name&&i.autoSku?f(i.name):''); }
 function srcHtml(i){ if(!i.supplier&&!i.srcUrl) return '<span class="hint">not set — edit the item to add it</span>'; const u=srcLink(i);
   return u?`<a href="${esc(u)}" target="_blank" rel="noopener">View at ${esc(i.supplier||'source store')} ↗</a>`:`<b>${esc(i.supplier)}</b>`; }
 
@@ -1260,7 +1270,14 @@ function unitLabel(i){ const n=+i.bundle||1; if(n<=1) return oneLabel(i);
   return `bundle of ${n} ${plural(u,n)} (${p.text} each)`; }
 
 // Supplier products: price = supplier US$ per unit × bundle size × your multiplier, rounded to end in 0 or 5
-function shopPriceFor(i,mult){ const m=+(mult??settings.multiplier)||17; return roundShopPrice((+i.buyUsd||0)*(+i.bundle||1)*m); }
+// Graduated pricing: each slice of the supplier price has its own multiplier (like tax bands), so expensive items
+// aren't marked up as steeply, a dearer item never costs less than a cheaper one, and there are no jumps at band edges.
+const DEFAULT_BANDS=[[10,17],[25,13],[60,11],[0,10]];      // [up to US$ (0 = everything above), multiplier]
+function bandsOf(s){ const b=s&&Array.isArray(s.priceBands)&&s.priceBands.length?s.priceBands:DEFAULT_BANDS; return b.map(([u,m])=>[+u||0,+m||0]); }
+function graduated(cost,bands){ let p=0,prev=0; for(const [u,m] of bands){ const top=u>0?u:Infinity; if(cost>prev) p+=(Math.min(cost,top)-prev)*m; if(cost<=top) return p; prev=top; } return p; }
+function priceRule(over){ return {mode:settings.priceMode||'graduated',mult:+settings.multiplier||17,bands:bandsOf(settings),...(over||{})}; }
+function rawShopPrice(cost,rule){ rule=rule||priceRule(); return rule.mode==='flat'?cost*rule.mult:graduated(cost,rule.bands); }
+function shopPriceFor(i,rule){ if(typeof rule==='number') rule={mode:'flat',mult:rule}; return roundShopPrice(rawShopPrice((+i.buyUsd||0)*(+i.bundle||1),priceRule(rule))); }
 
 // ---------- Split catalogue: catalog-data.js has the categories + a few featured products; each department's
 // products are in data/<department>.js and load only when someone opens that department (or searches) ----------
