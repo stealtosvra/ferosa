@@ -570,7 +570,7 @@ html[data-theme="dark"] body::before{background-image:url("data:image/svg+xml;ba
 html[data-theme="dark"] .btn.primary,html[data-theme="dark"] .search button,html[data-theme="dark"] .catbtn{box-shadow:0 1px 6px rgba(215,132,178,.18),inset 0 1px 0 rgba(255,255,255,.12)}
 
 /* ---------- Press / release animation for every button ---------- */
-.btn,.catbtn,.search button,.themebtn,.modesw button,.chip,.seg button,.mtile,.cm-root,[data-addcart]{transform-origin:center}
+.btn,.catbtn,.search button,.themebtn,.modesw button,.chip,.seg button,.mtile,.cm-root,[data-addcart],.tree .row,.sw,.subcat,.supl,.af,.cm-right [data-cat]{transform-origin:center}
 .fx-press{transform:scale(.93)!important;transition:transform .09s ease-out!important;filter:brightness(.95)}
 .fx-pop{animation:fxPop .5s cubic-bezier(.34,1.56,.64,1)}
 @keyframes fxPop{0%{transform:scale(.93)}55%{transform:scale(1.045)}100%{transform:scale(1)}}
@@ -594,6 +594,76 @@ html[data-theme="dark"] #themeAura{--aura:rgba(250,247,244,.30)}
 ::view-transition-new(root){animation:vtReveal .75s cubic-bezier(.4,0,.2,1) both!important}
 @keyframes vtReveal{from{clip-path:circle(0px at var(--vtx,90%) var(--vty,40px))}to{clip-path:circle(160vmax at var(--vtx,90%) var(--vty,40px))}}
 @media (prefers-reduced-motion:reduce){.themebtn{animation:none!important}#themeAura{display:none}.fx-pop,.fx-ripple{animation:none}}
+
+/* ---------- Categories (side list, category menu, tiles): glow in, words slide right ---------- */
+.tree .row{position:relative;overflow:hidden;transition:background-color .6s var(--fx-ease),box-shadow .9s var(--fx-ease),color .4s}
+.tree .row .name{transition:transform .45s var(--fx-ease)}
+.tree .row:hover .name{transform:translateX(7px)}
+.tree .row.active .name{transform:translateX(4px)}
+.tree .row:hover{box-shadow:inset 3px 0 0 var(--accent-2),0 0 14px rgba(194,94,143,.18)}
+.tree .row.active{box-shadow:inset 3px 0 0 var(--accent),0 0 10px rgba(194,94,143,.14)}
+.tree .row::after,.cm-root::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .8s cubic-bezier(.22,1,.36,1)}
+html[data-theme="dark"] .tree .row::after,html[data-theme="dark"] .cm-root::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.08),transparent)}
+.tree .row:hover::after,.cm-root:hover::after{left:130%}
+.cm-root{position:relative;overflow:hidden;transition:background-color .6s var(--fx-ease),box-shadow .9s var(--fx-ease),padding-left .45s var(--fx-ease)}
+.cm-root:hover,.cm-root.hover{padding-left:20px!important;box-shadow:inset 3px 0 0 var(--accent-2)}
+.cm-right [data-cat]{transition:transform .45s var(--fx-ease),color .3s}
+.cm-right [data-cat]:hover{transform:translateX(6px)}
+.subcat{transition:transform .45s var(--fx-ease),box-shadow .9s var(--fx-ease),border-color .6s}
+.subcat:hover{transform:translateY(-3px);border-color:var(--accent-2);box-shadow:0 0 0 1px rgba(194,94,143,.25),0 6px 20px rgba(194,94,143,.22)}
+
+/* ---------- Prices glow, building up slowly and then holding ---------- */
+.card.item .price,#viewOv .price,td .price,.cdrawer .price{animation:priceGlow 2.6s cubic-bezier(.45,0,.25,1) .3s both}
+@keyframes priceGlow{from{text-shadow:0 0 0 rgba(194,94,143,0)}to{text-shadow:0 0 6px rgba(194,94,143,.45),0 0 16px rgba(194,94,143,.22)}}
+html[data-theme="dark"] .card.item .price,html[data-theme="dark"] #viewOv .price,html[data-theme="dark"] td .price{animation-name:priceGlowDark}
+@keyframes priceGlowDark{from{text-shadow:0 0 0 rgba(215,132,178,0)}to{text-shadow:0 0 7px rgba(215,132,178,.6),0 0 18px rgba(215,132,178,.3)}}
+
+/* ---------- Catalog / List (database) switch: same look as the main buttons ---------- */
+.seg button{position:relative;overflow:hidden;transition:background-color .5s var(--fx-ease),color .3s,box-shadow .6s}
+.seg button.on{background-image:linear-gradient(135deg,var(--accent) 0%,var(--accent) 45%,var(--accent-2) 140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.seg button::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);transition:left .7s cubic-bezier(.22,1,.36,1)}
+.seg button:hover::after{left:130%}
+.seg button:not(.on):hover{background-color:var(--accent-soft)}
+
+/* ---------- Side filters (Specials, Brand, Material, Colour, Shape…): glow gradually when highlighted ---------- */
+.chip,.sw,.supl,.af{transition:box-shadow .9s var(--fx-ease),border-color .7s var(--fx-ease),background-color .5s,color .3s,transform .4s var(--fx-ease)}
+.chip:hover{border-color:var(--accent-2);box-shadow:0 0 0 1px rgba(194,94,143,.25),0 0 14px rgba(194,94,143,.35)}
+.chip.on{box-shadow:0 0 12px rgba(194,94,143,.45)}
+.sw:hover{transform:scale(1.12);box-shadow:0 0 0 1px var(--accent-2),0 0 14px rgba(194,94,143,.45)}
+.sw.on{box-shadow:0 0 0 2px var(--accent),0 0 14px rgba(194,94,143,.5)}
+.supl:hover,.af:hover{box-shadow:0 0 12px rgba(194,94,143,.3)}
+html[data-theme="dark"] .chip:hover{box-shadow:0 0 0 1px rgba(215,132,178,.35),0 0 16px rgba(215,132,178,.35)}
+@media (prefers-reduced-motion:reduce){.card.item .price,#viewOv .price,td .price{animation:none}}
+
+/* ---------- Highlight rule: in DARK mode things glow, in LIGHT mode they get darker (both build up gradually) ---------- */
+html:not([data-theme="dark"]) .tree .row:hover{background-color:rgba(60,20,50,.07);box-shadow:inset 3px 0 0 var(--accent),0 2px 8px rgba(40,20,40,.10)}
+html:not([data-theme="dark"]) .tree .row.active{background-color:rgba(138,59,107,.12);box-shadow:inset 3px 0 0 var(--accent)}
+html[data-theme="dark"] .tree .row:hover{background-color:rgba(215,132,178,.10);box-shadow:inset 3px 0 0 var(--accent-2),0 0 16px rgba(215,132,178,.28)}
+html[data-theme="dark"] .tree .row.active{box-shadow:inset 3px 0 0 var(--accent-2),0 0 12px rgba(215,132,178,.22)}
+.tree .row .count{transition:color .9s var(--fx-ease),text-shadow 1.2s var(--fx-ease)}
+html:not([data-theme="dark"]) .tree .row:hover .count{color:var(--ink)}
+html[data-theme="dark"] .tree .row:hover .count{color:#fff;text-shadow:0 0 8px rgba(215,132,178,.7)}
+html:not([data-theme="dark"]) .cm-root:hover,html:not([data-theme="dark"]) .cm-root.hover{background-color:rgba(60,20,50,.07)}
+html[data-theme="dark"] .cm-root:hover,html[data-theme="dark"] .cm-root.hover{background-color:rgba(215,132,178,.10);box-shadow:inset 3px 0 0 var(--accent-2),0 0 14px rgba(215,132,178,.25)}
+html:not([data-theme="dark"]) .subcat:hover{box-shadow:0 8px 20px rgba(40,20,40,.16);border-color:var(--accent);filter:brightness(.97)}
+html[data-theme="dark"] .subcat:hover{box-shadow:0 0 0 1px rgba(215,132,178,.35),0 0 22px rgba(215,132,178,.30)}
+html:not([data-theme="dark"]) .chip:hover{background-color:#eadce4;border-color:var(--accent);box-shadow:0 2px 6px rgba(40,20,40,.14);color:var(--ink)}
+html:not([data-theme="dark"]) .chip.on{box-shadow:0 2px 6px rgba(40,20,40,.18)}
+html[data-theme="dark"] .chip.on{box-shadow:0 0 14px rgba(215,132,178,.5)}
+html:not([data-theme="dark"]) .sw:hover{box-shadow:0 0 0 1px var(--accent),0 3px 8px rgba(40,20,40,.28);filter:brightness(.92)}
+html[data-theme="dark"] .sw:hover{box-shadow:0 0 0 1px var(--accent-2),0 0 16px rgba(215,132,178,.55)}
+html:not([data-theme="dark"]) .supl:hover,html:not([data-theme="dark"]) .af:hover{box-shadow:0 2px 6px rgba(40,20,40,.14);filter:brightness(.96)}
+html[data-theme="dark"] .supl:hover,html[data-theme="dark"] .af:hover{box-shadow:0 0 14px rgba(215,132,178,.35)}
+html:not([data-theme="dark"]) .seg button:not(.on):hover{background-color:#eadce4;color:var(--ink)}
+html[data-theme="dark"] .seg button:not(.on):hover{background-color:rgba(215,132,178,.12);box-shadow:0 0 14px rgba(215,132,178,.28)}
+html:not([data-theme="dark"]) .btn:not(.primary):hover{background-color:#f1e7ec;box-shadow:0 2px 6px rgba(40,20,40,.12)}
+html[data-theme="dark"] .btn:not(.primary):hover{box-shadow:0 0 14px rgba(215,132,178,.28)}
+.btn:not(.primary){transition:border-color .5s,background-color .6s,box-shadow .9s var(--fx-ease),transform .35s var(--fx-ease)}
+/* prices: in light mode the colour deepens with a soft glow; in dark mode it glows brighter */
+@keyframes priceGlow{from{color:var(--accent);text-shadow:0 0 0 rgba(194,94,143,0)}to{color:#5e1f47;text-shadow:0 0 6px rgba(194,94,143,.30),0 0 14px rgba(194,94,143,.14)}}
+.card.item:hover .price{text-shadow:0 0 8px rgba(194,94,143,.45),0 0 18px rgba(194,94,143,.22);transition:text-shadow 1.2s var(--fx-ease)}
+html[data-theme="dark"] .card.item:hover .price{text-shadow:0 0 10px rgba(215,132,178,.8),0 0 22px rgba(215,132,178,.4)}
+@keyframes priceGlowDark{from{color:var(--accent-2);text-shadow:0 0 0 rgba(215,132,178,0)}to{color:#f3b9d6;text-shadow:0 0 7px rgba(215,132,178,.6),0 0 18px rgba(215,132,178,.3)}}
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -662,6 +732,12 @@ html[data-theme="dark"] select option{background:var(--panel)}
 :where(html[data-theme="dark"]) .supl:hover,:where(html[data-theme="dark"]) .supl.on{border-color:var(--line,#48374c);background:#231b25}
 :where(html[data-theme="dark"]) .admin-flag::after{background:linear-gradient(100deg,transparent,rgba(31,24,33,.45),transparent)}
 :where(html[data-theme="dark"]) .btn.primary::after,:where(html[data-theme="dark"]) .search button::after,:where(html[data-theme="dark"]) .catbtn::after,:where(html[data-theme="dark"]) .modesw button.on::after{background:linear-gradient(100deg,transparent,rgba(31,24,33,.28),transparent)}
+:where(html[data-theme="dark"]) .tree .row::after,:where(html[data-theme="dark"]) .cm-root::after{background:linear-gradient(100deg,transparent,rgba(31,24,33,.35),transparent)}
+html[data-theme="dark"][data-theme="dark"] .tree .row::after,html[data-theme="dark"][data-theme="dark"] .cm-root::after{background:linear-gradient(100deg,transparent,rgba(31,24,33,.08),transparent)}
+:where(html[data-theme="dark"]) .seg button::after{background:linear-gradient(100deg,transparent,rgba(31,24,33,.3),transparent)}
+html[data-theme="dark"]:not([data-theme="dark"]) .chip:hover{background-color:#302432}
+html[data-theme="dark"]:not([data-theme="dark"]) .seg button:not(.on):hover{background-color:#302432}
+html[data-theme="dark"]:not([data-theme="dark"]) .btn:not(.primary):hover{background-color:#2a202d}
 html[data-theme="dark"]{color-scheme:dark;--bg:#16111a;--panel:#211a25;--ink:#efe7f0;--muted:#a99dad;--line:#3a2f3e;
   --accent:#a8487f;--accent-2:#d784b2;--accent-soft:#3a2234;--ok:#4fbf86;--warn:#e0a83a;--bad:#e56a5c;
   --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3)}
@@ -796,7 +872,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797051959;
+const APP_VER=1797052359;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -1668,7 +1744,7 @@ function preloadDone(){ const p=document.getElementById('preload'); if(!p||p.cla
 setTimeout(preloadDone,15000); // never leave it up if something goes wrong
 
 // ---------- Button press / release animation ----------
-(function(){ const SEL='.btn,.catbtn,.search button,.themebtn,.modesw button,.chip,.seg button,.mtile,.cm-root,[data-addcart]';
+(function(){ const SEL='.btn,.catbtn,.search button,.themebtn,.modesw button,.chip,.seg button,.mtile,.cm-root,[data-addcart],.tree .row,.sw,.subcat,.supl,.af,.cm-right [data-cat],.stat[data-tagf]';
   let held=null;
   document.addEventListener('pointerdown',e=>{ const b=e.target.closest(SEL); if(!b||b.disabled||fxCalm()) return; held=b; b.classList.remove('fx-pop'); b.classList.add('fx-press');
     const r=b.getBoundingClientRect(), d=Math.max(r.width,r.height)*2.2; const cs=getComputedStyle(b); if(cs.position==='static') b.style.position='relative'; if(cs.overflow!=='hidden') b.style.overflow='hidden';
