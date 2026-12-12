@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Ferosa the Beads Lady — Bead Catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('ferosa-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{
@@ -672,6 +674,33 @@ html[data-theme="dark"] .card.item:hover .price{text-shadow:0 0 10px rgba(215,13
 .card.item:hover .thumb{background-color:#f8f1f3;transition:background-color 18s cubic-bezier(.3,.1,.3,1)}
 html[data-theme="dark"] .card.item:hover{background-color:#2c2232}
 html[data-theme="dark"] .card.item:hover .thumb{background-color:#33273a}
+
+/* ---------- Animated logo: new fonts, gradient colours, a strand of beads that falls into place ---------- */
+.brand{position:relative;gap:0!important;align-items:center}
+.brand .bn{display:flex;flex-direction:column;line-height:1;padding:2px 2px 0}
+.brand .bn b{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:27px;letter-spacing:.015em;margin-bottom:16px;
+  background-image:linear-gradient(100deg,#5e1f47 0%,#a8487f 35%,#d0607f 55%,#c9893f 75%,#5e1f47 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:logoShimmer 9s ease-in-out infinite;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
+.brand .bn i{font-family:"Dancing Script",Georgia,cursive;font-style:normal;font-weight:700;font-size:16px;color:#b0577f;margin-top:-1px;letter-spacing:.01em}
+html[data-theme="dark"] .brand .bn b{-webkit-background-clip:text;background-clip:text;color:transparent;background-image:linear-gradient(100deg,#f3b9d6 0%,#ffffff 30%,#f0a9cc 50%,#ffd59a 72%,#f3b9d6 100%);filter:drop-shadow(0 0 8px rgba(215,132,178,.35))}
+html[data-theme="dark"] .brand .bn i{color:#f0b8d4}
+@keyframes logoShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.logo-beads{position:absolute;left:0;top:0;width:0;height:16px;pointer-events:none}
+.logo-beads svg{position:absolute;left:0;top:0;overflow:visible;opacity:0;transition:opacity .8s ease .2s}
+.logo-beads.ready svg{opacity:1}
+.logo-beads .bd{position:absolute;border-radius:50%;pointer-events:auto;cursor:pointer;transform:translateY(var(--fall,-200px));opacity:0;
+  background:radial-gradient(circle at 32% 28%,#fff 0 12%,var(--c1) 22%,var(--c2) 78%,var(--c3) 100%);box-shadow:0 1px 2px rgba(40,10,30,.35),inset 0 -1px 2px rgba(0,0,0,.18)}
+.logo-beads.ready .bd{animation:beadFall 1.15s cubic-bezier(.5,0,.75,0) var(--d) both}
+@keyframes beadFall{0%{transform:translateY(var(--fall));opacity:1}62%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.6,.35,1)}
+  76%{transform:translateY(-7px)}88%{transform:translateY(0)}94%{transform:translateY(-2px)}100%{transform:translateY(0);opacity:1}}
+.logo-beads .bd.jump{animation:beadJump .75s cubic-bezier(.3,.7,.4,1) both!important;opacity:1}
+@keyframes beadJump{0%{transform:translateY(0)}30%{transform:translateY(-15px) scale(1.12)}55%{transform:translateY(0) scale(.95,1.05)}
+  64%{transform:translate(-2px,0) rotate(-9deg)}72%{transform:translate(2px,0) rotate(8deg)}80%{transform:translate(-1.5px,0) rotate(-5deg)}88%{transform:translate(1px,0) rotate(3deg)}100%{transform:none}}
+.logo-beads .bd.jiggle{animation:beadJiggle .55s ease-out both!important;opacity:1}
+@keyframes beadJiggle{0%,100%{transform:none}30%{transform:translateY(-3px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
+.logo-beads.done .bd{animation:none;transform:none;opacity:1}
+@media (max-width:560px){.brand .bn b{font-size:22px;margin-bottom:14px}.brand .bn i{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.logo-beads .bd{animation:none!important;transform:none!important;opacity:1!important}.brand .bn b{animation:none}}
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -748,6 +777,7 @@ html[data-theme="dark"]:not([data-theme="dark"]) .seg button:not(.on):hover{back
 html[data-theme="dark"]:not([data-theme="dark"]) .btn:not(.primary):hover{background-color:#2a202d}
 :where(html[data-theme="dark"]) .card.item:hover{background-color:#211923}
 :where(html[data-theme="dark"]) .card.item:hover .thumb{background-color:#251c27}
+:where(html[data-theme="dark"]) .brand .bn i{color:#c584a2}
 html[data-theme="dark"]{color-scheme:dark;--bg:#16111a;--panel:#211a25;--ink:#efe7f0;--muted:#a99dad;--line:#3a2f3e;
   --accent:#a8487f;--accent-2:#d784b2;--accent-soft:#3a2234;--ok:#4fbf86;--warn:#e0a83a;--bad:#e56a5c;
   --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3)}
@@ -776,7 +806,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <div id="preload" role="status" aria-label="Loading"><div class="pl-in"><div class="pl-beads"><i></i><i></i><i></i><i></i><i></i></div><div class="pl-name"><b>Ferosa</b> <span>the Beads Lady</span></div><div class="pl-msg">Stringing the beads together…</div><div class="pl-bar"><i></i></div></div></div>
 <header>
   <div class="topbar">
-    <div class="brand" id="brand"><div class="brand-dot"></div><span class="bn" id="shopName"><b>Ferosa</b><i>the Beads Lady</i></span></div>
+    <div class="brand" id="brand"><span class="bn" id="shopName"><b>Ferosa</b><i>the Beads Lady</i></span><span class="logo-beads" id="logoBeads" aria-hidden="true"></span></div>
     <form class="search" id="searchForm">
       <input id="q" type="search" placeholder="Search beads by name, code, colour, shape…" autocomplete="off">
       <button type="submit">Search</button>
@@ -831,13 +861,13 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
   <header><h2>🛒 Your cart</h2><button class="x" id="cartClose" aria-label="Close">×</button></header>
   <div class="cbody" id="cartBody">
     <div class="clist" id="cartList"></div>
-    <form id="orderForm" class="coform" novalidate>
+    <form autocomplete="off" id="orderForm" class="coform" novalidate>
       <div class="ctot"><span>Total</span><b id="cartTotal"></b></div>
       <p class="hint" id="cartNote"></p>
       <h3>Pre-order details</h3>
-      <label class="f">Your name <span class="req">*</span><input name="name" required autocomplete="name"></label>
-      <label class="f">Phone number <span class="req">*</span><input name="phone" type="tel" required autocomplete="tel" placeholder="e.g. 868 555 1234"></label>
-      <label class="f">Email (optional)<input name="email" type="email" autocomplete="email"></label>
+      <label class="f">Your name <span class="req">*</span><input name="name" required autocomplete="off"></label>
+      <label class="f">Phone number <span class="req">*</span><input name="phone" type="tel" required autocomplete="off" placeholder="e.g. 868 555 1234"></label>
+      <label class="f">Email (optional)<input name="email" type="email" autocomplete="off"></label>
       <label class="f">Note (optional)<textarea name="note" rows="2" placeholder="Colours, pickup day, anything else"></textarea></label>
       <p class="hint" id="sendHint">Send your pre-order straight to the shop. Nothing is charged now.</p>
       <button class="btn primary big" type="button" id="sendInbox">Send pre-order</button>
@@ -882,7 +912,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797053055;
+const APP_VER=1797053341;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -1276,6 +1306,7 @@ function wireModals(){
 function applySettings(){
   const n=settings.name||DEFAULT_SETTINGS.name; const m=n.match(/^(.*?)\s+(the\s+.*)$/i);
   $('#shopName').innerHTML = m?`<b>${esc(m[1])}</b><i>${esc(m[2])}</i>`:`<b>${esc(n)}</b>`;
+  if(typeof logoBeadsLayout==='function'&&document.getElementById('logoBeads')?.firstChild) setTimeout(()=>logoBeadsLayout(false),0);
   document.title = n + (IS_ADMIN?' — Admin':' — Bead Catalog');
   document.querySelectorAll('.cur').forEach(e=>e.textContent=settings.currency);
 }
@@ -1777,6 +1808,30 @@ setTimeout(preloadDone,15000); // never leave it up if something goes wrong
     document.documentElement.addEventListener('pointerleave',off); addEventListener('blur',off); document.addEventListener('visibilitychange',off); };
   document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go(); })();
 
+// ---------- Animated logo: beads fall from the top of the page onto a thread under the name ----------
+const LOGO_BEADS=[['#f6c9da','#d784b2','#8a3b6b',12],['#e8c27a','#c9893f','#7a4a18',9],['#ffffff','#e9dfe6','#a99aa6',11],['#d9a6e0','#9b59a8','#4e2257',9],['#f6c9da','#c25e8f','#6d2a57',13],
+  ['#d9a6e0','#9b59a8','#4e2257',9],['#ffffff','#e9dfe6','#a99aa6',11],['#e8c27a','#c9893f','#7a4a18',9],['#f6c9da','#d784b2','#8a3b6b',12]];
+function logoBeadsLayout(first){ const box=document.getElementById('logoBeads'), b=document.querySelector('#shopName b'); if(!box||!b) return;
+  const W=Math.max(60,b.offsetWidth-4), top=b.offsetTop+b.offsetHeight+1, left=b.offsetLeft+2, sag=5, n=LOGO_BEADS.length;
+  box.style.left=left+'px'; box.style.top=top+'px'; box.style.width=W+'px';
+  if(first||!box.firstChild){ box.innerHTML=`<svg width="${W}" height="16"><path d="M-3 0 Q${W/2} ${sag*2.2} ${W+3} 0" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/></svg>`+
+      LOGO_BEADS.map((c,k)=>`<i class="bd" data-k="${k}" style="--c1:${c[0]};--c2:${c[1]};--c3:${c[2]};width:${c[3]}px;height:${c[3]}px;--d:${(.15+k*.12).toFixed(2)}s"></i>`).join(''); }
+  else box.querySelector('svg').outerHTML=`<svg width="${W}" height="16"><path d="M-3 0 Q${W/2} ${sag*2.2} ${W+3} 0" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/></svg>`;
+  box.style.color=getComputedStyle(document.querySelector('#shopName i')||b).color;
+  const r=box.getBoundingClientRect();
+  box.querySelectorAll('.bd').forEach((el,k)=>{ const t=n>1?k/(n-1):.5, sz=LOGO_BEADS[k][3], x=t*W, y=sag*1.1*(1-(2*t-1)**2);   // sits on the curved thread
+    el.style.left=(x-sz/2)+'px'; el.style.top=(y-sz/2+1)+'px'; el.style.setProperty('--fall',-(r.top+y+60)+'px'); }); }
+(function(){ const start=()=>{ const box=document.getElementById('logoBeads'); if(!box) return;
+    const go=()=>{ logoBeadsLayout(true); requestAnimationFrame(()=>box.classList.add('ready'));
+      setTimeout(()=>box.classList.add('done'),(0.15+LOGO_BEADS.length*0.12+1.2)*1000); };
+    (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(go,250));
+    addEventListener('resize',()=>{ if(box.classList.contains('done')) logoBeadsLayout(false); });
+    box.addEventListener('click',e=>{ const d=e.target.closest('.bd'); if(!d) return; e.stopPropagation(); e.preventDefault();
+      const all=[...box.querySelectorAll('.bd')], k=all.indexOf(d);
+      const kick=(el,cls)=>{ if(!el) return; el.classList.remove('jump','jiggle'); void el.offsetWidth; el.classList.add(cls); setTimeout(()=>el.classList.remove(cls),800); };
+      kick(d,'jump'); setTimeout(()=>{ kick(all[k-1],'jiggle'); kick(all[k+1],'jiggle'); },180); }); };
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start(); })();
+
 /* ============================================================
    Public catalog — browsing, cart and pre-orders.
    Never writes to the shop database. Data source: this browser's
@@ -1864,7 +1919,7 @@ function startSend(method){
   if(!validOrderForm()) return;
   if(!navigator.onLine){ popRetry=()=>startSend(method); showPop({title:'No internet connection',msg:'Your pre-order can only be sent while you\'re online. Check your Wi-Fi or mobile data, then tap Retry.'}); return; }
   const f=$('#orderForm'); const o=pendingOrder||buildOrder(f); pendingOrder=o; sendMethod=method;
-  try{ localStorage.setItem('ferosa-customer',JSON.stringify({name:o.customer.name,phone:o.customer.phone,email:o.customer.email})); }catch(_){}
+  try{ localStorage.removeItem('ferosa-customer'); }catch(_){}   // customer details are never kept on the device
   renderSteps(o,method);
   $('#cartBody').style.display='none'; $('#cartSteps').style.display=''; $('#cartSteps').scrollTop=0;
 }
@@ -1907,7 +1962,7 @@ async function sendViaInbox(){
   if(inboxSending||!validOrderForm()) return;
   if(!navigator.onLine){ popRetry=sendViaInbox; showPop({title:'No internet connection',msg:'Your pre-order can only be sent while you\'re online. Check your Wi-Fi or mobile data, then tap Retry.'}); return; }
   const f=$('#orderForm'); const o=pendingOrder||buildOrder(f); pendingOrder=o;
-  try{ localStorage.setItem('ferosa-customer',JSON.stringify({name:o.customer.name,phone:o.customer.phone,email:o.customer.email})); }catch(_){}
+  try{ localStorage.removeItem('ferosa-customer'); }catch(_){}   // customer details are never kept on the device
   const btn=$('#sendInbox'); inboxSending=true; btn.disabled=true; btn.textContent='Sending…';
   let ok=false;
   try{
@@ -1928,9 +1983,10 @@ function finishOrder(){
   $('#doneName').textContent=o.customer.name.split(' ')[0]; $('#doneNo').textContent=o.no; $('#doneShop').textContent=settings.name; $('#donePhone').textContent=o.customer.phone;
   $('#doneSummary').innerHTML=o.items.map(i=>`<div class="srow"><span>${i.qty} × ${esc(i.name)}</span><b>${money(i.price*i.qty)}</b></div>`).join('')+`<div class="srow tot"><span>Total</span><b>${money(o.total)}</b></div>`;
   $('#cartSteps').style.display='none'; $('#cartBody').style.display='none'; $('#cartDone').style.display='';
+  try{ $('#orderForm').reset(); }catch(_){}   // clear the details so the next customer starts with an empty form
 }
 function downloadCopy(){ if(lastOrder&&!downloadCsv(lastOrder)) toast('Download not available here'); }
-function fillCustomer(){ const f=$('#orderForm'); try{ const sv=JSON.parse(localStorage.getItem('ferosa-customer')||'{}'); ['name','phone','email'].forEach(k=>{ if(sv[k]&&!f[k].value) f[k].value=sv[k]; }); }catch(_){} }
+function fillCustomer(){ try{ localStorage.removeItem('ferosa-customer'); }catch(_){} }   // order details always start empty for every customer
 function updateSendButtons(){ const inbox=!!inboxUrl(), wa=!!waNumber(), mail=!!settings.orderEmail;
   $('#sendInbox').style.display=inbox?'':'none';
   $('#sendWa').style.display=wa?'':'none'; $('#sendMail').style.display=mail?'':'none';
