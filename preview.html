@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Ferosa the Beads Lady — Bead Catalog</title>
+<script>try{var t=localStorage.getItem('ferosa-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{
   --bg:#faf7f4; --panel:#ffffff; --ink:#2b2230; --muted:#7a6f7f; --line:#ebe4e0;
@@ -495,6 +496,88 @@ main{overflow:hidden}
 /* little notices */
 .toast{transition:transform .45s var(--fx-ease),opacity .3s var(--fx-ease)}
 @media (prefers-reduced-motion:reduce){.overlay,.overlay>.modal,.cdrawer,.cscrim{transition:none!important}.catmenu,aside.show,.fx-rise.fx-in{animation:none!important}.fx-rise{opacity:1;transform:none}}
+:where(html[data-theme="dark"]) .search input{background:var(--panel)}
+:where(html[data-theme="dark"]) .btn{background:var(--panel)}
+:where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
+:where(html[data-theme="dark"]) .menu{background:var(--panel)}
+:where(html[data-theme="dark"]) .catbar{background:var(--panel)}
+:where(html[data-theme="dark"]) .sw{border:2px solid #352938}
+:where(html[data-theme="dark"]) .chip{background:var(--panel)}
+:where(html[data-theme="dark"]) .toolbar select{background:var(--panel)}
+:where(html[data-theme="dark"]) .seg button{background:var(--panel)}
+:where(html[data-theme="dark"]) .thumb{background:#291f2b}
+:where(html[data-theme="dark"]) table{background:var(--panel)}
+:where(html[data-theme="dark"]) th{background:#251d28}
+:where(html[data-theme="dark"]) td img,:where(html[data-theme="dark"]) td .tph{background:#291f2b}
+:where(html[data-theme="dark"]) .pill.ok{background:#2b212d}
+:where(html[data-theme="dark"]) .pill.low{background:#362d19}
+:where(html[data-theme="dark"]) .pill.out{background:#331e1c}
+:where(html[data-theme="dark"]) .modal{background:var(--panel)}
+:where(html[data-theme="dark"]) label.f input,:where(html[data-theme="dark"]) label.f select,:where(html[data-theme="dark"]) label.f textarea{background:var(--panel)}
+:where(html[data-theme="dark"]) .photo-drop{background:#231b25}
+:where(html[data-theme="dark"]) .qty-adjust{background:#241b26}
+:where(html[data-theme="dark"]) .help-table th{background:#251d28}
+:where(html[data-theme="dark"]) .help-table code{background:#291f2b}
+:where(html[data-theme="dark"]) .import-report{background:#241b26}
+:where(html[data-theme="dark"]) code.pidc{background:#291f2b}
+:where(html[data-theme="dark"]) .pidbox{background:#241b26}
+:where(html[data-theme="dark"]) .cbadge{background:var(--panel)}
+:where(html[data-theme="dark"]) .cdrawer{background:var(--panel)}
+:where(html[data-theme="dark"]) .cthumb{background:#291f2b}
+:where(html[data-theme="dark"]) .qbox button{background:var(--panel)}
+:where(html[data-theme="dark"]) .osum{background:#241b26}
+:where(html[data-theme="dark"]) .ocard.st-confirmed{border-left-color:#4b668b}
+:where(html[data-theme="dark"]) .ocard.st-cancelled{border-left-color:#644c6a}
+:where(html[data-theme="dark"]) .ohead{background:#221a24}
+:where(html[data-theme="dark"]) .ostat select{background:var(--panel)}
+:where(html[data-theme="dark"]) .onote{background:#261d28}
+:where(html[data-theme="dark"]) .ocard tfoot td{background:#221a24}
+html[data-theme="dark"] input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]),html[data-theme="dark"] select,html[data-theme="dark"] textarea{background-color:#201922 !important;border:1px solid #49384d}
+html[data-theme="dark"] select option{background:var(--panel)}
+:where(html[data-theme="dark"]) .coform{background:#221a24}
+:where(html[data-theme="dark"]) .netcard{background:var(--panel)}
+:where(html[data-theme="dark"]) .btn.ghost{background:var(--panel)}
+:where(html[data-theme="dark"]) .btn.wa.ghost{color:#9fe3ba;border-color:#4e3c52}
+:where(html[data-theme="dark"]) .srcbox{border-color:#4c3a50;background:#211a23}
+:where(html[data-theme="dark"]) .salenote{background:#261d28;color:#e5aaa6}
+:where(html[data-theme="dark"]) .evbanner{background:linear-gradient(110deg,#261d28,#281f2b);border:1px solid #552e36}
+:where(html[data-theme="dark"]) .evrules{background:#201922}
+:where(html[data-theme="dark"]) .catmenu{background:var(--panel)}
+:where(html[data-theme="dark"]) .cm-left{background:#221a24}
+:where(html[data-theme="dark"]) .pbar{background:var(--line,#291f2b)}
+:where(html[data-theme="dark"]) .srctag{background:rgba(31,24,33,.92);color:#ddb5cf;border:1px solid #48374c}
+:where(html[data-theme="dark"]) .mtile{background:var(--card,var(--panel))}
+:where(html[data-theme="dark"]) .mtile .mic{background:#291f2b}
+:where(html[data-theme="dark"]) .spinner{border:3px solid #453549}
+:where(html[data-theme="dark"]) .tagnote.t-new{background:#2a202c;color:#b2e5ca}
+:where(html[data-theme="dark"]) .tagnote.t-close{background:#332319;color:#e4b9a1}
+:where(html[data-theme="dark"]) .vqr{border-top:1px solid var(--line,#3e3042)}
+:where(html[data-theme="dark"]) .qrimg{border:1px solid var(--line,#3e3042)}
+:where(html[data-theme="dark"]) .qrnote{background:#271e29}
+:where(html[data-theme="dark"]) .ptbl td,:where(html[data-theme="dark"]) .ptbl th{border-bottom:1px solid var(--line,#3e3042)}
+:where(html[data-theme="dark"]) .ptbl input{border:1px solid var(--line,#48374c)}
+:where(html[data-theme="dark"]) #pricePreview .down{color:#a2e4c3}
+:where(html[data-theme="dark"]) .grabtbl img,:where(html[data-theme="dark"]) .grabtbl .tph{background:#271e2a}
+:where(html[data-theme="dark"]) .grabtbl input,:where(html[data-theme="dark"]) .grabtbl select{border:1px solid var(--line,#48374c)}
+:where(html[data-theme="dark"]) .srctag.st-pandahall{background:#271e2a;color:#a3c5e4;border-color:#334659}
+:where(html[data-theme="dark"]) .srctag.st-beadsmith{background:#251c27;color:#dda2c2;border-color:#4f323f}
+:where(html[data-theme="dark"]) .supl:hover,:where(html[data-theme="dark"]) .supl.on{border-color:var(--line,#48374c);background:#231b25}
+html[data-theme="dark"]{color-scheme:dark;--bg:#16111a;--panel:#211a25;--ink:#efe7f0;--muted:#a99dad;--line:#3a2f3e;
+  --accent:#a8487f;--accent-2:#d784b2;--accent-soft:#3a2234;--ok:#4fbf86;--warn:#e0a83a;--bad:#e56a5c;
+  --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3)}
+html[data-theme="dark"] a{color:var(--accent-2)}
+html[data-theme="dark"] .thumb img,html[data-theme="dark"] .subcat .ic img{filter:brightness(.94)}
+html[data-theme="dark"] .overlay,html[data-theme="dark"] .cscrim{background:rgba(0,0,0,.6)}
+html[data-theme="dark"] .srctag{background:rgba(33,26,37,.92)}
+html[data-theme="dark"] .srctag.st-pandahall{background:#13283d;color:#9cc8f0;border-color:#24496d}
+html[data-theme="dark"] .srctag.st-beadsmith{background:#35172a;color:#f0a9cc;border-color:#5a2a46}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background-color:var(--panel);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .toast{background:#efe7f0;color:#211a25}
+html[data-theme="dark"] .supl:hover,html[data-theme="dark"] .supl.on{background:#2c2230}
+/* the light/dark switch */
+.themebtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;width:40px;height:40px;display:inline-grid;place-items:center;font-size:18px;flex:none;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.themebtn:hover{transform:rotate(-18deg) scale(1.06)}
+html.theme-fade,html.theme-fade *{transition:background-color .45s cubic-bezier(.22,1,.36,1),border-color .45s cubic-bezier(.22,1,.36,1),color .3s ease!important}
 </style>
 </head>
 <body>
@@ -505,7 +588,7 @@ main{overflow:hidden}
       <input id="q" type="search" placeholder="Search beads by name, code, colour, shape…" autocomplete="off">
       <button type="submit">Search</button>
     </form>
-    <div class="top-actions"><button class="btn primary" id="cartBtn" aria-label="Open cart">🛒 Cart <span class="cbadge" id="cartCount" style="display:none">0</span></button></div>
+    <div class="top-actions"><button class="themebtn" id="themeBtn" type="button" aria-label="Switch light / dark mode" title="Light / dark mode">🌙</button><button class="btn primary" id="cartBtn" aria-label="Open cart">🛒 Cart <span class="cbadge" id="cartCount" style="display:none">0</span></button></div>
   </div>
   <nav class="catbar"><div class="catbar-inner" id="catbar"></div></nav>
 </header>
@@ -605,7 +688,7 @@ main{overflow:hidden}
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797041232;
+const APP_VER=1797041498;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -1201,7 +1284,7 @@ function showStale(){
   if(document.getElementById('staleBar')) return;
   const d=document.createElement('div'); d.id='staleBar';
   d.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:20px';
-  d.innerHTML='<div style="background:#fff;border-radius:16px;padding:26px 30px;max-width:430px;text-align:center"><div style="font-size:19px;font-weight:700;margin-bottom:8px">This tab is out of date</div><div style="color:#555;margin-bottom:18px">A newer copy of this page has been opened. Reload this tab so nothing is saved the old way.</div><button class="btn primary" onclick="location.reload()">Reload now</button></div>';
+  d.innerHTML='<div style="background:var(--panel);border-radius:16px;padding:26px 30px;max-width:430px;text-align:center"><div style="font-size:19px;font-weight:700;margin-bottom:8px">This tab is out of date</div><div style="color:#555;margin-bottom:18px">A newer copy of this page has been opened. Reload this tab so nothing is saved the old way.</div><button class="btn primary" onclick="location.reload()">Reload now</button></div>';
   document.body.appendChild(d);
 }
 
@@ -1304,7 +1387,7 @@ function srcHtml(i){ if(!i.supplier&&!i.srcUrl) return '<span class="hint">not s
 
 function showBusy(msg){ let b=document.getElementById('busyOv'); if(!b){ b=document.createElement('div'); b.id='busyOv';
   b.style.cssText='position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:20px';
-  b.innerHTML='<div style="background:#fff;border-radius:16px;padding:24px 28px;max-width:420px;text-align:center"><div class="pbar" style="margin-bottom:14px"><i style="width:100%;animation:none"></i></div><div id="busyMsg" style="font-weight:600"></div></div>'; document.body.appendChild(b); }
+  b.innerHTML='<div style="background:var(--panel);border-radius:16px;padding:24px 28px;max-width:420px;text-align:center"><div class="pbar" style="margin-bottom:14px"><i style="width:100%;animation:none"></i></div><div id="busyMsg" style="font-weight:600"></div></div>'; document.body.appendChild(b); }
   b.querySelector('#busyMsg').textContent=msg; b.style.display='flex'; }
 function hideBusy(){ const b=document.getElementById('busyOv'); if(b) b.style.display='none'; }
 // Products whose category went missing (e.g. an import that was closed half-way): put them back using the published catalogue data
@@ -1425,6 +1508,15 @@ function fxRise(R,key){ if(!R) return;
       e.addEventListener('animationend',()=>{ e.classList.remove('fx-rise','fx-in'); e.style.animationDelay=''; },{once:true}); }); },{rootMargin:'0px 0px -6% 0px'});
   els.forEach(e=>{ if(fxSeen.has(e.dataset.id)) return; e.classList.add('fx-rise'); fxObs.observe(e); });
 }
+
+// ---------- Light / dark mode ----------
+function themeNow(){ return document.documentElement.dataset.theme==='dark'?'dark':'light'; }
+function themeIcon(){ const b=document.getElementById('themeBtn'); if(!b) return; const d=themeNow()==='dark'; b.textContent=d?'☀️':'🌙'; b.title=d?'Switch to light mode':'Switch to dark mode'; }
+function setTheme(t,save){ const h=document.documentElement; h.classList.add('theme-fade'); h.dataset.theme=t; if(save){ try{ localStorage.setItem('ferosa-theme',t); }catch(_){} }
+  themeIcon(); clearTimeout(setTheme._t); setTheme._t=setTimeout(()=>h.classList.remove('theme-fade'),600); }
+(function wireTheme(){ const go=()=>{ themeIcon(); const b=document.getElementById('themeBtn'); if(b) b.onclick=()=>setTheme(themeNow()==='dark'?'light':'dark',true);
+    try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{ if(!localStorage.getItem('ferosa-theme')) setTheme(e.matches?'dark':'light',false); }); }catch(_){} };
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go(); })();
 
 /* ============================================================
    Public catalog — browsing, cart and pre-orders.
