@@ -827,6 +827,41 @@ html[data-theme="dark"] .table-wrap tbody tr:hover{background-color:rgba(215,132
   .modesw button{padding:6px 8px;font-size:12px}
 }
 @media (max-width:600px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important} }
+
+/* ---------- Product details: the information as a proper table ---------- */
+.detail .kv{display:grid;grid-template-columns:minmax(108px,36%) 1fr;gap:0!important;margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background-color:color-mix(in srgb,var(--panel) 96%,transparent)}
+.detail .kv>div{padding:8px 12px;border-bottom:1px solid var(--line);min-width:0;overflow-wrap:anywhere;line-height:1.35;display:flex;align-items:center}
+.detail .kv>div:nth-last-child(-n+2){border-bottom:none}
+.detail .kv>div:nth-child(odd){color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;border-right:1px solid var(--line);
+  background-color:color-mix(in srgb,var(--accent-soft) 55%,transparent)}
+.detail .kv>div:nth-child(4n+3),.detail .kv>div:nth-child(4n+4){background-image:linear-gradient(rgba(138,59,107,.04),rgba(138,59,107,.04))}
+html[data-theme="dark"] .detail .kv>div:nth-child(odd){background-color:rgba(215,132,178,.08)}
+html[data-theme="dark"] .detail .kv>div:nth-child(4n+3),html[data-theme="dark"] .detail .kv>div:nth-child(4n+4){background-image:linear-gradient(rgba(215,132,178,.04),rgba(215,132,178,.04))}
+
+/* ---------- Buying area: quantity stepper with the pack size underneath, button lined up beside it ---------- */
+.buybox{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 16px;margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;
+  background-color:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
+.qcol{display:grid;grid-template-columns:auto auto;grid-template-areas:"lab step" ". unit";align-items:center;gap:4px 10px}
+.qlab{grid-area:lab;font-weight:700;font-size:13.5px}
+.qstep{grid-area:step;display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);height:38px}
+.qstep input{width:52px;border:none!important;border-left:1px solid var(--line)!important;border-right:1px solid var(--line)!important;border-radius:0!important;text-align:center;font-weight:600;background:transparent;-moz-appearance:textfield;padding:0!important}
+.qstep input::-webkit-outer-spin-button,.qstep input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.qbtn{width:36px;border:none;background:none;font-size:18px;font-weight:600;color:var(--accent);cursor:pointer;line-height:1}
+.qbtn:hover{background-color:var(--accent-soft)}
+html[data-theme="dark"] .qbtn{color:var(--accent-2)}
+.qunit{grid-area:unit;color:var(--muted);font-size:12px;line-height:1.3;max-width:220px;overflow-wrap:anywhere}
+#viewAdd{justify-self:end;min-height:42px;padding:0 20px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.qty-adjust{flex-wrap:wrap}
+@media (max-width:600px){
+  .buybox{grid-template-columns:1fr;padding:12px}
+  .qcol{justify-content:center}
+  #viewAdd{justify-self:stretch;width:100%;justify-content:center}
+  .detail .kv{grid-template-columns:minmax(96px,38%) 1fr}
+  .detail .kv>div{padding:7px 10px;font-size:13px}
+}
+.qstep{justify-self:start;width:auto}
+.qunit{justify-self:start}
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -1039,7 +1074,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797054491;
+const APP_VER=1797054740;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -1410,7 +1445,9 @@ function openView(id){
     ${IS_ADMIN?(untracked(i)?'':`<div class="qty-adjust"><b>Stock:</b> <span id="vQty" style="font-size:18px;font-weight:700">${untracked(i)?'not tracked':(+i.qty||0)}</span> ${esc(i.unit||'')}
       <span style="margin-left:auto"></span><input type="number" id="adjN" value="1" min="1">
       <button class="btn small" id="adjMinus">− Sold / used</button><button class="btn small" id="adjPlus">＋ Restocked</button></div>`)
-      :`<div class="qty-adjust"><b>Quantity</b><input type="number" id="cartN" value="1" min="1"> × ${esc(unitLabel(i))}<span style="margin-left:auto"></span>
+      :`<div class="buybox"><div class="qcol"><label class="qlab" for="cartN">Quantity</label>
+          <div class="qstep"><button type="button" class="qbtn" data-q="-1" aria-label="One less">−</button><input type="number" id="cartN" value="1" min="1" inputmode="numeric"><button type="button" class="qbtn" data-q="1" aria-label="One more">+</button></div>
+          <small class="qunit">× ${esc(unitLabel(i))}</small></div>
         <button class="btn primary" id="viewAdd">${st==='out'?'Pre-order this item':'＋ Add to cart'}</button></div>${st==='out'?'<p class="hint">Sold out right now — you can still pre-order and we\'ll contact you when it\'s back.</p>':''}`}
   </div></div>${IS_ADMIN?'<div class="vqr" id="vQr"></div>':''}`;
   if(IS_ADMIN&&typeof renderProductQr==='function') renderProductQr(i);
@@ -1418,6 +1455,7 @@ function openView(id){
       await Store.put('items',i); $('#vQty').textContent=i.qty; renderAll(); toast(`Stock updated: ${i.qty}`); };
     if($('#adjMinus')){ $('#adjMinus').onclick=()=>adj(-1); $('#adjPlus').onclick=()=>adj(1); } }
   else $('#viewAdd').onclick=()=>{ addToCart(i.id,Math.max(1,parseInt($('#cartN').value)||1)); closeOv('#viewOv'); };
+  if(!IS_ADMIN) document.querySelectorAll('#viewBody .qbtn').forEach(b=>b.onclick=()=>{ const n=$('#cartN'); n.value=Math.max(1,(parseInt(n.value)||1)+(+b.dataset.q)); });
   openOv('#viewOv');
 }
 
