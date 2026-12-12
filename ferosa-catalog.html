@@ -664,6 +664,14 @@ html[data-theme="dark"] .btn:not(.primary):hover{box-shadow:0 0 14px rgba(215,13
 .card.item:hover .price{text-shadow:0 0 8px rgba(194,94,143,.45),0 0 18px rgba(194,94,143,.22);transition:text-shadow 1.2s var(--fx-ease)}
 html[data-theme="dark"] .card.item:hover .price{text-shadow:0 0 10px rgba(215,132,178,.8),0 0 22px rgba(215,132,178,.4)}
 @keyframes priceGlowDark{from{color:var(--accent-2);text-shadow:0 0 0 rgba(215,132,178,0)}to{color:#f3b9d6;text-shadow:0 0 7px rgba(215,132,178,.6),0 0 18px rgba(215,132,178,.3)}}
+
+/* ---------- Product cards: on hover the card very slowly brightens (about 18 s); off-hover it returns quickly ---------- */
+.card.item{transition:transform .12s,box-shadow .12s,background-color .45s ease-out}
+.card.item .thumb{transition:background-color .45s ease-out}
+.card.item:hover{background-color:#fff8fb;transition:transform .12s,box-shadow .12s,background-color 18s cubic-bezier(.3,.1,.3,1)}
+.card.item:hover .thumb{background-color:#f8f1f3;transition:background-color 18s cubic-bezier(.3,.1,.3,1)}
+html[data-theme="dark"] .card.item:hover{background-color:#2c2232}
+html[data-theme="dark"] .card.item:hover .thumb{background-color:#33273a}
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -738,6 +746,8 @@ html[data-theme="dark"][data-theme="dark"] .tree .row::after,html[data-theme="da
 html[data-theme="dark"]:not([data-theme="dark"]) .chip:hover{background-color:#302432}
 html[data-theme="dark"]:not([data-theme="dark"]) .seg button:not(.on):hover{background-color:#302432}
 html[data-theme="dark"]:not([data-theme="dark"]) .btn:not(.primary):hover{background-color:#2a202d}
+:where(html[data-theme="dark"]) .card.item:hover{background-color:#211923}
+:where(html[data-theme="dark"]) .card.item:hover .thumb{background-color:#251c27}
 html[data-theme="dark"]{color-scheme:dark;--bg:#16111a;--panel:#211a25;--ink:#efe7f0;--muted:#a99dad;--line:#3a2f3e;
   --accent:#a8487f;--accent-2:#d784b2;--accent-soft:#3a2234;--ok:#4fbf86;--warn:#e0a83a;--bad:#e56a5c;
   --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3)}
@@ -872,7 +882,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797052476;
+const APP_VER=1797052540;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
