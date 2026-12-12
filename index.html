@@ -862,6 +862,19 @@ html[data-theme="dark"] .qbtn{color:var(--accent-2)}
 }
 .qstep{justify-self:start;width:auto}
 .qunit{justify-self:start}
+
+/* product name and price as the first rows of the details table */
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.detail .kv>.vname{font-size:17px;font-weight:700;line-height:1.3;color:var(--ink);padding-top:10px;padding-bottom:10px}
+.detail .kv>.vprice{flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding-top:10px;padding-bottom:10px}
+.detail .kv>.vprice .price{font-size:22px;font-weight:800}
+.detail .kv>.vprice small{color:var(--muted);font-size:12.5px;font-weight:400}
+.detail .kv>.vprice .was{font-size:13px}
+.detail .kv>.kvh:nth-child(odd){background-color:color-mix(in srgb,var(--accent-soft) 85%,transparent)}
+html[data-theme="dark"] .detail .kv>.kvh:nth-child(odd){background-color:rgba(215,132,178,.13)}
+.detail .kv>div:nth-child(4){border-bottom:2px solid color-mix(in srgb,var(--accent-2) 45%,var(--line))}
+.detail .kv>div:nth-child(3){border-bottom:2px solid color-mix(in srgb,var(--accent-2) 45%,var(--line))}
+@media (max-width:600px){.detail .kv>.vname{font-size:15.5px}.detail .kv>.vprice .price{font-size:20px}}
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -1074,7 +1087,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797054740;
+const APP_VER=1797054912;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -1432,12 +1445,14 @@ function openView(id){
   const row=(k,v)=> v!==''&&v!=null ? `<div>${k}</div><div>${v}</div>` : '';
   const margin=(+i.price>0 && i.cost!==''&&i.cost!=null)?Math.round((1-(+i.cost)/(+i.price))*100)+'%':'';
   $('#viewBody').innerHTML=`<div class="detail"><div class="thumb card">${i.img?`<img src="${esc(i.img)}" ${noRef(i.img)} alt="" decoding="async" data-alt="${esc(thumbOf(i.imgAlt||''))}" onerror="imgFail(this,'${esc(i.color||'')}')">`:beadSVG(i.color)}</div><div>
-    <div class="crumbs">${catPath(i.catId).map(c=>esc(c.name)).join(' › ')}</div><h2>${esc(i.name)}</h2>
-    <div style="font-size:22px;font-weight:700;color:var(--accent);margin-top:6px">${priceHtml(i,false)} <small style="font-size:13px;color:var(--muted);font-weight:400">per ${esc(unitLabel(i))}</small></div>
+    <div class="crumbs">${catPath(i.catId).map(c=>esc(c.name)).join(' › ')}</div><h2 class="sr-only">${esc(i.name)}</h2>
     ${(()=>{ const sl=saleInfo(i); return sl?`<div class="salenote">🏷️ <b>${esc(sl.ev.name)}</b> · ${esc(discountLabel(sl.ev))}${sl.ev.end?` · until ${new Date(sl.ev.end+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'short'})}`:''}${sl.ev.description?`<div>${esc(sl.ev.description)}</div>`:''}</div>`:''; })()}
-    ${untracked(i)?'':`<div style="margin-top:6px"><span class="pill ${st}">${STOCK_LABEL[st]}</span></div>`}
+
     ${i.description?`<p style="margin:12px 0 0;line-height:1.5">${esc(i.description).replace(/\n/g,'<br>')}</p>`:''}
-    ${tagList(i).map(t=>`<div class="tagnote ${TAGS[t].cls}">${TAGS[t].note}</div>`).join('')}<div class="kv">${IS_ADMIN?row('Source store',srcHtml(i)):''}${row('Product ID','<code class="pidc">'+esc(i.pid||'')+'</code>')}${IS_ADMIN?row('SKU',esc(i.sku)):''}${row('Colour',esc(i.color))}${row('Shape',esc(i.shape))}${row('Type',esc(i.type))}${row('Brand',IS_ADMIN?esc(i.brand):'')}${row('Material',esc(i.material))}${row('Dimensions',esc(i.dims))}${row('Made in',esc(i.origin))}
+    ${tagList(i).map(t=>`<div class="tagnote ${TAGS[t].cls}">${TAGS[t].note}</div>`).join('')}<div class="kv"><div class="kvh">Product</div><div class="kvh vname">${esc(i.name)}</div>
+      <div class="kvh">Price</div><div class="kvh vprice">${priceHtml(i,false)} <small>per ${esc(unitLabel(i))}</small></div>
+      ${untracked(i)?'':`<div>Availability</div><div><span class="pill ${st}">${STOCK_LABEL[st]}</span></div>`}
+      ${IS_ADMIN?row('Source store',srcHtml(i)):''}${row('Product ID','<code class="pidc">'+esc(i.pid||'')+'</code>')}${IS_ADMIN?row('SKU',esc(i.sku)):''}${row('Colour',esc(i.color))}${row('Shape',esc(i.shape))}${row('Type',esc(i.type))}${row('Brand',IS_ADMIN?esc(i.brand):'')}${row('Material',esc(i.material))}${row('Dimensions',esc(i.dims))}${row('Made in',esc(i.origin))}
       ${row('Size',i.size?esc(i.size)+' mm':'')}${row('Hole size',i.hole?esc(i.hole)+' mm':'')}${row('Finish',esc(i.finish))}
       ${row('Pack size',esc(packText(i)))}${+i.bundle>1?row('Sold in',`bundles of ${+i.bundle} — the price is for the whole bundle`):''}
       ${IS_ADMIN?row('Cost price',i.cost!==''&&i.cost!=null?money(i.cost):'')+row('Margin',margin)+row('Location',esc(i.location))+row('Private notes',esc(i.notes).replace(/\n/g,'<br>'))+row('Added',i.created?new Date(i.created).toLocaleDateString():'')+row('Last updated',i.updated?new Date(i.updated).toLocaleString():''):''}
