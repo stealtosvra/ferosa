@@ -776,6 +776,57 @@ html{scrollbar-gutter:stable}
 .cdrawer,.cbody,.clist,.overlay,.modal,.modal .content,.cm-left,.cm-right,.scrollchips,.table-wrap,.evrules,.evcats{overscroll-behavior:contain}
 .cdrawer{display:flex;flex-direction:column;max-height:100dvh}
 .cbody{min-height:0}
+
+/* ---------- Product cards: neater alignment and a slightly fancier finish (4% see-through) ---------- */
+.grid{align-items:stretch}
+.card.item{border-radius:16px;background-color:color-mix(in srgb,var(--panel) 96%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  border:1px solid color-mix(in srgb,var(--line) 85%,transparent);box-shadow:0 1px 2px rgba(40,20,40,.05),0 8px 22px rgba(40,20,40,.06)}
+.card.item:hover{background-color:color-mix(in srgb,#fff8fb 96%,transparent);box-shadow:0 2px 4px rgba(40,20,40,.06),0 14px 30px rgba(40,20,40,.10)}
+html[data-theme="dark"] .card.item{box-shadow:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.25)}
+html[data-theme="dark"] .card.item:hover{background-color:color-mix(in srgb,#2c2232 96%,transparent);box-shadow:0 0 0 1px rgba(215,132,178,.18),0 14px 30px rgba(0,0,0,.35)}
+.card.item .thumb{margin:8px 8px 0;border-radius:12px;width:auto!important}
+.item .body{padding:10px 12px 12px;gap:3px}
+.item .nm{min-height:2.6em;font-size:13.5px;letter-spacing:.005em}
+.item .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .meta.pid{font-family:ui-monospace,Consolas,monospace;font-size:11px;opacity:.85}
+.item .bottom{align-items:flex-end;gap:8px;padding-top:8px;margin-top:auto;border-top:1px dashed color-mix(in srgb,var(--line) 90%,transparent)}
+.item .pricewrap{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:2.7em;justify-content:flex-end}
+.item .perunit{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px!important}
+.item .bottom .btn.small{flex:none;border-radius:10px}
+@media (max-width:600px){.item .bottom{flex-direction:column;align-items:stretch}.card.item .thumb{margin:6px 6px 0;border-radius:10px}.card.item{border-radius:14px}}
+
+/* ---------- List view table: a little fancier ---------- */
+.table-wrap{border-radius:16px;overflow:hidden;background-color:color-mix(in srgb,var(--panel) 96%,transparent);box-shadow:0 1px 2px rgba(40,20,40,.05),0 8px 22px rgba(40,20,40,.06)}
+.table-wrap table{border-collapse:separate;border-spacing:0}
+.table-wrap thead th{position:sticky;top:0;z-index:1;background:linear-gradient(180deg,color-mix(in srgb,var(--accent-soft) 70%,var(--panel)),var(--panel));letter-spacing:.06em;font-size:11.5px;text-transform:uppercase}
+.table-wrap tbody tr{transition:background-color .5s var(--fx-ease)}
+.table-wrap tbody tr:nth-child(even){background-color:color-mix(in srgb,var(--accent-soft) 28%,transparent)}
+html:not([data-theme="dark"]) .table-wrap tbody tr:hover{background-color:rgba(60,20,50,.06)}
+html[data-theme="dark"] .table-wrap tbody tr:hover{background-color:rgba(215,132,178,.10)}
+.table-wrap td img{border-radius:8px}
+
+/* ---------- Text always fits: nothing spills out of buttons, cards or panels ---------- */
+.item .nm,.item .meta,.title-row h1,.cinfo b,.cinfo .meta,#viewOv h2,#viewOv .kv div,.crumbs,.catcrumb,.chip,.af,.subcat,.cm-root,.cm-right [data-cat],.tree .name,.stat .k{overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.btn,.chip,.af,.seg button,.modesw button,.catbtn{max-width:100%;min-width:0}
+.item .bottom .btn.small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.item .bottom .pricewrap{flex:1 1 auto;min-width:0}
+.item .price{white-space:nowrap}
+@media (max-width:600px){
+  .item .bottom{flex-direction:column;align-items:stretch!important;gap:6px}
+  .item .bottom .btn.small{width:100%!important;flex:none;justify-content:center;padding:7px 6px!important;font-size:12.5px}
+  .item .price{font-size:14.5px}
+  .item .perunit{font-size:11px!important}
+}
+@media (max-width:360px){
+  .grid{gap:6px!important}
+  .item .body{padding:6px 7px 8px!important}
+  .item .nm{font-size:12px!important}
+  .item .bottom .btn.small{font-size:12px;padding:6px 4px!important}
+  .item .price{font-size:13.5px}
+  .subcat{font-size:11px}
+  .modesw button{padding:6px 8px;font-size:12px}
+}
+@media (max-width:600px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important} }
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -853,6 +904,7 @@ html[data-theme="dark"]:not([data-theme="dark"]) .btn:not(.primary):hover{backgr
 :where(html[data-theme="dark"]) .card.item:hover{background-color:#211923}
 :where(html[data-theme="dark"]) .card.item:hover .thumb{background-color:#251c27}
 :where(html[data-theme="dark"]) .brand .bn i{color:#c584a2}
+:where(html[data-theme="dark"]) .card.item:hover{background-color:color-mix(in srgb,#211923 96%,transparent)}
 html[data-theme="dark"]{color-scheme:dark;--bg:#16111a;--panel:#211a25;--ink:#efe7f0;--muted:#a99dad;--line:#3a2f3e;
   --accent:#a8487f;--accent-2:#d784b2;--accent-soft:#3a2234;--ok:#4fbf86;--warn:#e0a83a;--bad:#e56a5c;
   --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3)}
@@ -987,7 +1039,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797054281;
+const APP_VER=1797054491;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
