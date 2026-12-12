@@ -455,7 +455,7 @@ main{overflow:hidden}
 @media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* Category page boxes: Products · Closeouts · Suppliers */
-.stats{grid-template-columns:repeat(3,minmax(110px,1fr)) minmax(220px,2fr)!important}
+.stats{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))!important}.stat.sup{grid-column:span 2}.stat[hidden]{display:none!important}.stockbox .v{color:var(--ok)}
 .stat[data-tagf]{cursor:pointer}.stat[data-tagf]:hover,.stat.on{border-color:var(--accent,#8a3a6e)}
 .suplist{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
 .supl{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;background:none;padding:3px 6px;border-radius:8px;cursor:pointer;font:inherit}
@@ -714,7 +714,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797046478;
+const APP_VER=1797049976;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -944,8 +944,8 @@ function renderTree(){
       <span class="name">${esc(c.name)}</span><span class="count">${countIn(c.id)}</span></div>${kids.length?`<ul>${build(kids)}</ul>`:''}</li>`; }).join('');
   $('#tree').innerHTML = `<li><div class="row ${!state.cat?'active':''}" data-cat=""><span class="tog"></span><span class="name">All products</span><span class="count">${allCount().toLocaleString()}</span></div></li>`+build(IS_ADMIN?supplierRoots():roots());
   const mt=$('#myTree'); if(mt){ const r=myRoot();
-    mt.innerHTML=r?`<li><div class="row ${state.cat===r.id?'active':''}" data-cat="${r.id}"><span class="tog"></span><span class="name">All my stock</span><span class="count">${countIn(r.id)}</span></div></li>`+build(childrenOf(r.id))
-      :'<li class="hint" style="padding:4px 2px">Nothing logged yet. Use <b>Log an order</b> after you buy from a supplier.</li>'; }
+    mt.innerHTML=r?`<li><div class="row ${state.cat===r.id?'active':''}" data-cat="${r.id}"><span class="tog"></span><span class="name">All in-store stock</span><span class="count">${countIn(r.id)}</span></div></li>`+build(childrenOf(r.id))
+      :'<li class="hint" style="padding:4px 2px">Nothing in store yet. Use <b>Log an order</b> after you buy from a supplier.</li>'; }
 }
 function renderFilters(){
   $('#fColors').innerHTML = allColors().map(([n,c])=>`<div class="sw ${state.colors.has(n)?'on':''}" data-color="${esc(n)}" title="${esc(n)}" style="background:${c}"></div>`).join('');
@@ -983,6 +983,9 @@ function renderMain(){
   if(IS_ADMIN){
     $('#sItems').textContent=list.length.toLocaleString();
     const scope=state.cat?(()=>{ const ids=new Set(descendantIds(state.cat)); return items.filter(i=>ids.has(i.catId)); })():items;
+    const mine=scope.filter(i=>i.mine); const sb=$('#sStockBox'); if(sb){ sb.hidden=!mine.length;
+      if(mine.length){ const units=mine.reduce((a,i)=>a+(untracked(i)?0:Math.max(0,+i.qty||0)),0), low=mine.filter(i=>stockStatus(i)!=='ok').length;
+        $('#sStock').textContent=units.toLocaleString(); $('#sStockSub').textContent=`${mine.length} product${mine.length===1?'':'s'} in store`+(low?` · ${low} low / out`:''); } }
     $('#sNew').textContent=scope.filter(i=>tagList(i).includes('new')).length.toLocaleString();
     $('#sClose').textContent=scope.filter(i=>tagList(i).includes('closeout')).length.toLocaleString();
     const sm=new Map(); scope.forEach(i=>{ const v=i.supplier||'(not set)'; sm.set(v,(sm.get(v)||0)+1); });
@@ -1208,6 +1211,8 @@ function planCsvImport(text,baseItems){
     if(!v.name){ problems.push(`Row ${line}: skipped — no name`); return; }
     if(!v.category && !v.subcategory){ problems.push(`Row ${line}: skipped — no category (“${v.name}”)`); return; }
     const catId=findOrCreateCat(v.category,v.subcategory,createdCats);
+    const mineHit=base.find(i=>i.mine&&((v.pid&&String(i.pid||'').toUpperCase()===v.pid.toUpperCase())||(v.sku&&String(i.sku||'').toLowerCase()===v.sku.toLowerCase())));
+    if(mineHit){ keepIds.add(mineHit.id); return; }   // already In store: the supplier file leaves it alone
     const existing=(v.pid&&byPid.get(v.pid.toUpperCase()))||(v.sku?bySku.get(v.sku.toLowerCase()):null);
     if(existing&&seen.has(existing.id)){ problems.push(`Row ${line}: skipped — “${v.name}” appears twice (same product ID / SKU)`); return; }
     const b=existing?{...existing}:{id:'',created:Date.now()-ix,img:null};
