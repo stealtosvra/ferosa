@@ -755,6 +755,21 @@ html[data-theme="dark"] .brand .bn i{color:#f0b8d4}
   #activeFilters{order:4;grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
   #activeFilters:not(:has(.af)){display:none!important}
 }
+
+/* phones: the List view shows only the product name and price (tap a row to see everything) */
+@media (max-width:600px){
+  .table-wrap{overflow-x:hidden!important}
+  .table-wrap table{width:100%;table-layout:auto}
+  .table-wrap th:not([data-tsort="name"]):not([data-tsort="price"]),.table-wrap td:not([data-col="name"]):not([data-col="price"]){display:none!important}
+  .table-wrap td[data-col="name"]{min-width:0!important;width:auto;white-space:normal!important;font-size:13px;line-height:1.35;padding:10px 8px 10px 12px}
+  .table-wrap td[data-col="price"],.table-wrap th[data-tsort="price"]{text-align:right;white-space:nowrap;padding-right:12px;width:1%}
+  .table-wrap td[data-col="price"] .perunit{display:block;font-size:11px}
+  .table-wrap tbody tr{cursor:pointer}
+}
+/* list rows: a quick, simple fade (sliding table rows can glitch on some phones) */
+tr.fx-rise{transform:none!important;opacity:0}
+tr.fx-rise.fx-in{animation:fxRowIn .35s ease-out both!important;animation-delay:0s!important}
+@keyframes fxRowIn{from{opacity:0}to{opacity:1}}
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -966,7 +981,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797053891;
+const APP_VER=1797054000;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -1312,7 +1327,7 @@ function renderMain(){
       case 'cart': return `<button class="btn small primary" data-addcart="${i.id}">${st==='out'?'Pre-order':'＋ Cart'}</button>`;
       default: return esc(i[k]); } };
     R.innerHTML=`<div class="card table-wrap"><table><thead><tr>${cols.map(([k,l])=>`<th data-tsort="${k}" class="${state.tSort===k?'sorted':''} ${numCols.includes(k)?'num':''}">${l}${state.tSort===k?(state.tDir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead>
-      <tbody>${shown.map(i=>`<tr data-id="${i.id}">${cols.map(([k])=>`<td class="${numCols.includes(k)?'num':''}" ${k==='name'?'style="white-space:normal;min-width:200px"':''}>${cell(i,k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${moreBtn}`;
+      <tbody>${shown.map(i=>`<tr data-id="${i.id}">${cols.map(([k])=>`<td data-col="${k}" class="${numCols.includes(k)?'num':''}" ${k==='name'?'style="white-space:normal;min-width:200px"':''}>${cell(i,k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${moreBtn}`;
   }
   fxRise(R,key);
 }
