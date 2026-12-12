@@ -599,6 +599,9 @@ html[data-theme="dark"] .themebtn{border-color:var(--accent-2);color:var(--accen
 @media (max-width:560px){.themebtn{padding:0;width:40px;justify-content:center}.themebtn .tl{display:none}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.6s;animation-timing-function:cubic-bezier(.4,0,.2,1);mix-blend-mode:normal}
 ::view-transition-group(root){animation-duration:.6s}
+html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.theme-switching *::after{transition:none!important}
+::view-transition-old(root){animation-name:fxThemeOut}::view-transition-new(root){animation-name:fxThemeIn}
+@keyframes fxThemeOut{from{opacity:1}to{opacity:0}}@keyframes fxThemeIn{from{opacity:0}to{opacity:1}}
 </style>
 </head>
 <body>
@@ -710,7 +713,7 @@ html[data-theme="dark"] .themebtn{border-color:var(--accent-2);color:var(--accen
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797043672;
+const APP_VER=1797043859;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -1536,15 +1539,17 @@ function fxRise(R,key){ if(!R) return;
 function themeNow(){ return document.documentElement.dataset.theme==='dark'?'dark':'light'; }
 function themeIcon(){ const b=document.getElementById('themeBtn'); if(!b) return; const d=themeNow()==='dark'; b.innerHTML=`<span class="ti">${d?'☀️':'🌙'}</span><span class="tl">${d?'Light':'Dark'}</span>`; b.title=d?'Switch to light mode':'Switch to dark mode'; }
 function setTheme(t,save){ const h=document.documentElement;
-  const apply=()=>{ h.dataset.theme=t; themeIcon(); };
+  // switch every colour at the same instant: no element is allowed its own little animation while the page swaps
+  const apply=()=>{ h.classList.add('theme-switching'); h.dataset.theme=t; themeIcon(); void h.offsetHeight; };
+  const done=()=>{ requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.remove('theme-switching'))); };
   if(save){ try{ localStorage.setItem('ferosa-theme',t); }catch(_){} }
   if(t===themeNow()&&h.dataset.theme){ themeIcon(); return; }
-  if(fxCalm()){ apply(); return; }
+  if(fxCalm()){ apply(); done(); return; }
   // one seamless cross-fade of the whole page: the browser takes a picture of the old look and fades it into the new one
-  if(document.startViewTransition){ document.startViewTransition(apply); return; }
+  if(document.startViewTransition){ const vt=document.startViewTransition(apply); vt.finished.then(done,done); return; }
   // older browsers: cover the page with the old background colour, switch underneath, then fade the cover away
   const c=document.createElement('div'); c.style.cssText='position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:'+getComputedStyle(document.body).backgroundColor+';opacity:1;transition:opacity .55s cubic-bezier(.22,1,.36,1)';
-  document.body.appendChild(c); apply(); requestAnimationFrame(()=>requestAnimationFrame(()=>{ c.style.opacity='0'; setTimeout(()=>c.remove(),650); })); }
+  document.body.appendChild(c); apply(); requestAnimationFrame(()=>requestAnimationFrame(()=>{ c.style.opacity='0'; setTimeout(()=>{ c.remove(); done(); },650); })); }
 (function wireTheme(){ const go=()=>{ themeIcon(); const b=document.getElementById('themeBtn'); if(b) b.onclick=()=>setTheme(themeNow()==='dark'?'light':'dark',true);
     try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{ if(!localStorage.getItem('ferosa-theme')) setTheme(e.matches?'dark':'light',false); }); }catch(_){} };
   document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go(); })();
