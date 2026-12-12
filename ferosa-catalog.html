@@ -770,6 +770,12 @@ html[data-theme="dark"] .brand .bn i{color:#f0b8d4}
 tr.fx-rise{transform:none!important;opacity:0}
 tr.fx-rise.fx-in{animation:fxRowIn .35s ease-out both!important;animation-delay:0s!important}
 @keyframes fxRowIn{from{opacity:0}to{opacity:1}}
+
+/* ---------- Scrolling: while the cart or a pop-up is open the page behind stays still ---------- */
+html{scrollbar-gutter:stable}
+.cdrawer,.cbody,.clist,.overlay,.modal,.modal .content,.cm-left,.cm-right,.scrollchips,.table-wrap,.evrules,.evcats{overscroll-behavior:contain}
+.cdrawer{display:flex;flex-direction:column;max-height:100dvh}
+.cbody{min-height:0}
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -981,7 +987,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797054000;
+const APP_VER=1797054281;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -1899,6 +1905,22 @@ function logoBeadsLayout(first){ const box=document.getElementById('logoBeads'),
       const all=[...box.querySelectorAll('.bd')], k=all.indexOf(d);
       const kick=(el,cls)=>{ if(!el) return; el.classList.remove('jump','jiggle'); void el.offsetWidth; el.classList.add(cls); setTimeout(()=>el.classList.remove(cls),800); };
       kick(d,'jump'); setTimeout(()=>{ kick(all[k-1],'jiggle'); kick(all[k+1],'jiggle'); },180); }); };
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start(); })();
+
+// ---------- Keep the page still while the cart or a pop-up is open (no double scrolling) ----------
+// The page is not frozen (so it never jumps); wheel / touch scrolling is simply only allowed inside the open cart or pop-up.
+(function(){ let locked=false;
+  const sync=()=>{ locked=!!document.querySelector('.overlay.open, #cartDrawer.open'); document.documentElement.classList.toggle('scroll-lock',locked); };
+  const canScroll=(el,dy)=>{ for(let e=el;e&&e!==document.body&&e!==document.documentElement;e=e.parentElement){ const cs=getComputedStyle(e);
+      if(/(auto|scroll)/.test(cs.overflowY)&&e.scrollHeight>e.clientHeight+1){ if(dy<0?e.scrollTop>0:e.scrollTop+e.clientHeight<e.scrollHeight-1) return true; }
+      if(e.matches('.cdrawer, .overlay')) return false; } return false; };
+  document.addEventListener('wheel',e=>{ if(!locked) return; const inside=e.target.closest('.cdrawer, .overlay.open');
+    if(!inside||!canScroll(e.target,e.deltaY)) e.preventDefault(); },{passive:false});
+  let ty=0; document.addEventListener('touchstart',e=>{ ty=e.touches[0]?e.touches[0].clientY:0; },{passive:true});
+  document.addEventListener('touchmove',e=>{ if(!locked) return; const y=e.touches[0]?e.touches[0].clientY:0, dy=ty-y; const inside=e.target.closest('.cdrawer, .overlay.open');
+    if(!inside||!canScroll(e.target,dy)) e.preventDefault(); },{passive:false});
+  addEventListener('keydown',e=>{ if(locked&&[' ','PageDown','PageUp','ArrowDown','ArrowUp','Home','End'].includes(e.key)&&!e.target.closest('input,textarea,select,.cdrawer,.overlay.open')) e.preventDefault(); });
+  const start=()=>{ const mo=new MutationObserver(sync); document.querySelectorAll('.overlay, #cartDrawer').forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['class']})); sync(); };
   document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start(); })();
 
 /* ============================================================
