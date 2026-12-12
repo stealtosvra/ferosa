@@ -1115,7 +1115,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797055336;
+const APP_VER=1797055519;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -2086,17 +2086,34 @@ function shareOpen(show){ const p=$('#sharePop'), b=$('#shareBtn'); if(!p) retur
   document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go(); })();
 
 // ---------- View counts (shared by all visitors, kept by a free counter service; no visitor details are sent) ----------
-const VIEWS_NS='ferosa-beads-lady';
+// Only genuine views count:
+//  - the product must stay open for at least 4 seconds, with the page visible (not a background tab)
+//  - the visitor must have actually used the page (scroll / tap / mouse / key) - simple bots don't
+//  - automated browsers (navigator.webdriver) never count
+//  - each browser counts a product at most once every 24 hours, and at most 30 different products per hour
+//  - your own views in the admin never count
+const VIEWS_NS='ferosa-beads-lady', VIEW_DWELL=4000, VIEW_EVERY=24*3600e3, VIEW_HOURLY=30;
+let viewHuman=false; ['pointerdown','pointermove','scroll','keydown','touchstart','wheel'].forEach(t=>addEventListener(t,()=>{ viewHuman=true; },{passive:true,once:true}));
 function viewKey(i){ return String(i.pid||i.id||'').replace(/[^A-Za-z0-9_.-]/g,'_').slice(0,60); }
-async function showViews(i){ const box=document.getElementById('vViews'); if(!box) return; const k=viewKey(i); if(!k){ box.hidden=true; return; }
+function viewLog(){ try{ return JSON.parse(localStorage.getItem('ferosa-view-log')||'{}'); }catch(_){ return {}; } }
+function viewAllowed(k){ if(IS_ADMIN||navigator.webdriver||!viewHuman) return false; const log=viewLog(), now=Date.now();
+  if(log[k]&&now-log[k]<VIEW_EVERY) return false;
+  return Object.values(log).filter(t=>now-t<3600e3).length<VIEW_HOURLY; }
+function viewRemember(k){ const log=viewLog(), now=Date.now(); log[k]=now; for(const x in log) if(now-log[x]>VIEW_EVERY) delete log[x]; try{ localStorage.setItem('ferosa-view-log',JSON.stringify(log)); }catch(_){} }
+async function viewFetch(kind,k){ const r=await fetch(`https://abacus.jasoncameron.dev/${kind}/${VIEWS_NS}/${encodeURIComponent(k)}`); const d=await r.json().catch(()=>({}));
+  return r.ok&&typeof d.value==='number'?d.value:(r.status===404?0:null); }
+function viewPaint(box,n){ box.querySelector('b').textContent=n.toLocaleString(); box.querySelector('small').textContent=n===1?'view':'views'; box.classList.remove('vpulse'); void box.offsetWidth; box.classList.add('vpulse'); }
+let viewTimer=null;
+async function showViews(i){ const box=document.getElementById('vViews'); if(!box) return; clearTimeout(viewTimer); const k=viewKey(i); if(!k){ box.hidden=true; return; }
   box.hidden=false; box.querySelector('b').textContent='…';
-  let seen={}; try{ seen=JSON.parse(sessionStorage.getItem('ferosa-viewed')||'{}'); }catch(_){}
-  const count=!IS_ADMIN&&!seen[k];   // customers count once per visit; your own admin views don't count
-  try{ const r=await fetch(`https://abacus.jasoncameron.dev/${count?'hit':'get'}/${VIEWS_NS}/${encodeURIComponent(k)}`); const d=await r.json().catch(()=>({}));
-    if(viewing!==i) return; const n=r.ok&&typeof d.value==='number'?d.value:0;
-    if(count&&r.ok){ seen[k]=1; try{ sessionStorage.setItem('ferosa-viewed',JSON.stringify(seen)); }catch(_){} }
-    box.querySelector('b').textContent=n.toLocaleString(); box.querySelector('small').textContent=n===1?'view':'views'; box.classList.remove('vpulse'); void box.offsetWidth; box.classList.add('vpulse');
-  }catch(_){ if(viewing===i) box.hidden=true; } }
+  try{ const n=await viewFetch('get',k); if(viewing!==i) return; if(n==null){ box.hidden=true; return; } viewPaint(box,n); }catch(_){ if(viewing===i) box.hidden=true; return; }
+  // count it only after the customer has really looked at it for a few seconds
+  const started=Date.now();
+  const tryCount=async()=>{ if(viewing!==i||!document.getElementById('viewOv').classList.contains('open')) return;
+    if(document.visibilityState!=='visible'||Date.now()-started<VIEW_DWELL){ viewTimer=setTimeout(tryCount,1000); return; }
+    if(!viewAllowed(k)) return; viewRemember(k);
+    try{ const n=await viewFetch('hit',k); if(n!=null&&viewing===i) viewPaint(box,n); }catch(_){} };
+  viewTimer=setTimeout(tryCount,VIEW_DWELL); }
 
 /* ============================================================
    Public catalog — browsing, cart and pre-orders.
