@@ -1179,6 +1179,10 @@ html.geo-locked,html.geo-locked body{overflow:hidden}
 .whoami span{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whoami em{font-style:normal;font-size:12px;color:var(--accent);margin-top:3px}
 .whoami .wav{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}.whoami .wav.ini{font-size:15px}
 #orderForm label[hidden]{display:none}
+.buybox .vbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media (max-width:600px){.buybox .vbtns{width:100%}.buybox .vbtns .btn{flex:1;justify-content:center}}
+#viewReq.done{border-color:#2e8c57;color:#2e8c57}
+@media (max-width:600px){#reqListBtn{font-size:0;padding:7px 9px}#reqListBtn::before{content:'📝';font-size:16px}#reqListBtn .cbadge{font-size:11px}}
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -1271,6 +1275,7 @@ html[data-theme="dark"] select option{background:var(--panel)}
 :where(html[data-theme="dark"]) .areq-note.st-accepted{color:#97ddb6}
 :where(html[data-theme="dark"]) .areq-note.st-postponed{color:#ddb98a}
 :where(html[data-theme="dark"]) .acctbtn .abg{background:var(--panel)!important}
+:where(html[data-theme="dark"]) #viewReq.done{color:#97ddb6}
 html[data-theme="dark"]{color-scheme:dark;--bg:#16111a;--panel:#211a25;--ink:#efe7f0;--muted:#a99dad;--line:#3a2f3e;
   --accent:#a8487f;--accent-2:#d784b2;--accent-soft:#3a2234;--ok:#4fbf86;--warn:#e0a83a;--bad:#e56a5c;
   --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3)}
@@ -1304,7 +1309,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
       <input id="q" type="search" placeholder="Search beads by name, code, colour, shape…" autocomplete="off">
       <button type="submit">Search</button>
     </form>
-    <div class="top-actions"><button class="themebtn" id="themeBtn" type="button" aria-label="Switch light / dark mode" title="Light / dark mode"><span class="ti">🌙</span><span class="tl">Dark</span></button><button class="btn" id="reqBtn" type="button" hidden title="Ask for an item in an upcoming shipment">📝 Request</button><button class="btn acctbtn" id="acctBtn" type="button" hidden></button><button class="btn primary" id="cartBtn" aria-label="Open cart">🛒 Cart <span class="cbadge" id="cartCount" style="display:none">0</span></button></div>
+    <div class="top-actions"><button class="themebtn" id="themeBtn" type="button" aria-label="Switch light / dark mode" title="Light / dark mode"><span class="ti">🌙</span><span class="tl">Dark</span></button><button class="btn" id="reqListBtn" type="button" hidden title="Items you want us to bring in">📝 Request list <span class="cbadge">0</span></button><button class="btn acctbtn" id="acctBtn" type="button" hidden></button><button class="btn primary" id="cartBtn" aria-label="Open cart">🛒 Cart <span class="cbadge" id="cartCount" style="display:none">0</span></button></div>
   </div>
   <nav class="catbar"><div class="catbar-inner" id="catbar"></div></nav>
 </header>
@@ -1482,7 +1487,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797144201;
+const APP_VER=1797144342;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -1879,13 +1884,14 @@ function openView(id){
       :`<div class="buybox"><div class="qcol"><label class="qlab" for="cartN">Quantity</label>
           <div class="qstep"><button type="button" class="qbtn" data-q="-1" aria-label="One less">−</button><input type="number" id="cartN" value="1" min="1" inputmode="numeric"><button type="button" class="qbtn" data-q="1" aria-label="One more">+</button></div>
           <small class="qunit">× ${esc(unitLabel(i))}</small></div>
-        <button class="btn primary" id="viewAdd">${st==='out'?'Pre-order this item':'＋ Add to cart'}</button></div>${st==='out'?'<p class="hint">Sold out right now — you can still pre-order and we\'ll contact you when it\'s back.</p>':''}`}
+        <div class="vbtns"><button class="btn primary" id="viewAdd">${st==='out'?'Pre-order this item':'＋ Add to cart'}</button>${typeof acctOn==='function'&&acctOn()?`<button class="btn" id="viewReq" title="Add it to your request list for a future shipment">${typeof rqHas==='function'&&rqHas(i)?'✓ In request list':'📝 Request item'}</button>`:''}</div></div>${st==='out'?'<p class="hint">Sold out right now — you can still pre-order and we\'ll contact you when it\'s back.</p>':''}`}
   </div></div>${IS_ADMIN?'<div class="vqr" id="vQr"></div>':''}`;
   if(IS_ADMIN&&typeof renderProductQr==='function') renderProductQr(i);
   if(IS_ADMIN){ const adj=async d=>{ const n=Math.max(1,parseInt($('#adjN').value)||1); i.qty=Math.max(0,(+i.qty||0)+d*n); i.updated=Date.now();
       await Store.put('items',i); $('#vQty').textContent=i.qty; renderAll(); toast(`Stock updated: ${i.qty}`); };
     if($('#adjMinus')){ $('#adjMinus').onclick=()=>adj(-1); $('#adjPlus').onclick=()=>adj(1); } }
-  else $('#viewAdd').onclick=()=>{ addToCart(i.id,Math.max(1,parseInt($('#cartN').value)||1)); closeOv('#viewOv'); };
+  else { $('#viewAdd').onclick=()=>{ addToCart(i.id,Math.max(1,parseInt($('#cartN').value)||1)); closeOv('#viewOv'); };
+    const rq=$('#viewReq'); if(rq) rq.onclick=()=>{ if(typeof requestProduct==='function') requestProduct(i,Math.max(1,parseInt($('#cartN').value)||1)); rq.textContent='✓ In request list'; rq.classList.add('done'); }; }
   if(!IS_ADMIN) document.querySelectorAll('#viewBody .qbtn').forEach(b=>b.onclick=()=>{ const n=$('#cartN'); n.value=Math.max(1,(parseInt(n.value)||1)+(+b.dataset.q)); });
   openOv('#viewOv'); showViews(i);
 }
@@ -2570,7 +2576,7 @@ function onCredential(r){ const p=jwtPayload(r&&r.credential||''); if(!p) return
 async function acctFresh(){ if(acctToken()) return acctToken(); if(!ACCT.user) return '';
   try{ await loadGis(); await new Promise(res=>{ ACCT.waiter=res; google.accounts.id.prompt(); setTimeout(res,9000); }); }catch(_){}
   return acctToken(); }
-function acctSetup(){ const on=acctOn(); $('#acctBtn').hidden=!on; const ab=$('#asReqBox'); if(ab) ab.hidden=!on; $('#reqBtn').hidden=!on;
+function acctSetup(){ const on=acctOn(); $('#acctBtn').hidden=!on; rqBadge(); const ab=$('#asReqBox'); if(ab) ab.hidden=!on; { const rb=$('#reqBtn'); if(rb) rb.hidden=true; }
   if(!on) return; if(!ACCT.user){ const s=acctSaved(); if(s&&s.sub) ACCT.user=s; }
   renderAcctBtn(); loadGis().then(()=>{ if(!ACCT.user) try{ google.accounts.id.prompt(); }catch(_){} }).catch(()=>{}); }
 function avatar(u,cls){ const ini=esc(((u&&(u.given||u.name))||'?').trim()[0]||'?').toUpperCase();
@@ -2624,8 +2630,16 @@ function renderAcct(){ const u=ACCT.user, signed=!!u;
 /* request basket: several items, like an order */
 function rqLine(x){ x=x||{}; return `<div class="rqline"${x.pid?` data-pid="${esc(x.pid)}"`:''}><input data-rqi maxlength="200" placeholder="What are you looking for? e.g. 11/0 Miyuki Delica, matte black" value="${esc(x.item||'')}"><input data-rqq maxlength="40" placeholder="How many?" value="${esc(x.qty||'')}"><input data-rql maxlength="300" placeholder="Link or code (optional)" value="${esc(x.link||'')}"><button type="button" class="btn small" data-rqdel title="Remove">✕</button></div>`; }
 function rqLines(){ return [...document.querySelectorAll('#rqLines .rqline')].map(r=>({item:r.querySelector('[data-rqi]').value.trim(),qty:r.querySelector('[data-rqq]').value.trim(),link:r.querySelector('[data-rql]').value.trim(),pid:r.dataset.pid||''})).filter(x=>x.item); }
-function rqSet(list){ $('#rqLines').innerHTML=(list&&list.length?list:[{}]).map(rqLine).join(''); }
+function rqSet(list){ $('#rqLines').innerHTML=(list&&list.length?list:[{}]).map(rqLine).join(''); rqSave((list||[]).filter(x=>x.item)); }
 function rqAddMany(list){ const have=rqLines(); const merged=have.concat(list.filter(x=>!have.some(h=>h.pid&&h.pid===x.pid))); rqSet(merged); }
+/* "Request item" on a product page adds it to a request list (kept on this device until sent) */
+function rqSave(list){ try{ localStorage.setItem('ferosa-reqlist',JSON.stringify(list)); }catch(_){} rqBadge(list); }
+function rqStored(){ try{ return JSON.parse(localStorage.getItem('ferosa-reqlist')||'[]'); }catch(_){ return []; } }
+function rqBadge(list){ list=list||rqStored(); const n=list.filter(x=>x.item).length, b=$('#reqListBtn'); if(!b) return; b.hidden=!(n&&acctOn()); const c=b.querySelector('.cbadge'); if(c) c.textContent=n; }
+function rqHas(it){ return rqStored().some(x=>x.pid&&x.pid===it.pid); }
+function requestProduct(it,qty){ const list=rqLines(); const line={item:it.name||'',qty:`${qty} × ${unitLabel(it)}`,link:it.pid||it.sku||'',pid:it.pid||''};
+  const k=list.findIndex(h=>h.pid&&h.pid===line.pid); if(k>=0) list[k]=line; else list.push(line);
+  rqSet(list); toast(`📝 Added to your request list (${list.length} item${list.length===1?'':'s'})`); }
 function cartToRequest(){ const lines=cartLines().map(({c,it})=>({item:it.name,qty:`${c.qty} × ${unitLabel(it)}`,link:'',pid:it.pid||''})); if(!lines.length) return;
   rqAddMany(lines); ACCT.fromCart=true; closeCart(); openAcct('request'); toast(`${lines.length} item${lines.length===1?'':'s'} added to your request`); }
 async function sendRequest(e){ e.preventDefault(); const f=$('#reqForm'), msg=$('#reqMsg'), btn=$('#reqSend');
@@ -2644,13 +2658,14 @@ function acctSignOut(){ try{ google.accounts.id.disableAutoSelect(); }catch(_){}
   const f=$('#orderForm'); if(f){ f.name.value=''; f.email.value=''; f.phone.value=''; } acctFill(); renderAcctBtn(); renderAcct(); toast('Signed out'); }
 function wireAccount(){
   $('#acctBtn').onclick=()=>openAcct(ACCT.user?'orders':null);
-  $('#reqBtn').onclick=()=>openAcct('request');
   document.addEventListener('click',e=>{ if(e.target.closest('[data-shipreq]')) openAcct('request'); });
   $('#acctOv').addEventListener('click',e=>{ const b=e.target.closest('[data-atab]'); if(!b) return; ACCT.tab=b.dataset.atab; renderAcct(); });
   $('#acctReload').onclick=()=>{ ACCT.data=null; renderAcct(); acctRefresh(); };
-  $('#reqForm').addEventListener('submit',sendRequest); rqSet([]);
+  $('#reqForm').addEventListener('submit',sendRequest); rqSet(rqStored());
+  $('#rqLines').addEventListener('input',()=>rqSave(rqLines()));
+  $('#reqListBtn').onclick=()=>openAcct('request');
   $('#rqAdd').onclick=()=>{ $('#rqLines').insertAdjacentHTML('beforeend',rqLine()); $('#rqLines').lastElementChild.querySelector('input').focus(); };
-  $('#rqLines').addEventListener('click',e=>{ const d=e.target.closest('[data-rqdel]'); if(!d) return; d.closest('.rqline').remove(); if(!$('#rqLines').children.length) rqSet([]); });
+  $('#rqLines').addEventListener('click',e=>{ const d=e.target.closest('[data-rqdel]'); if(!d) return; d.closest('.rqline').remove(); if(!$('#rqLines').children.length) rqSet([]); else rqSave(rqLines()); });
   $('#cartAsReq').onclick=()=>{ if(!ACCT.user){ ACCT.pendingCartReq=true; } cartToRequest(); };
   $('#profSave').onclick=saveProfile; $('#acctOut').onclick=acctSignOut;
   document.addEventListener('click',e=>{ if(e.target.closest('[data-whoout]')) acctSignOut(); });
