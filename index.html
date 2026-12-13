@@ -1323,6 +1323,15 @@ h1 .cico{margin-right:8px}
 .ad-card img,.ad-ph{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;background-color:var(--accent-soft);display:grid;place-items:center;font-size:26px}
 .ad-t{display:flex;flex-direction:column;min-width:0;font-size:13px}.ad-t b{font-size:14px}.ad-t span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.ad-t small{color:var(--accent);font-size:11.5px;margin-top:2px}
 @media (max-width:600px){.cd-crow{grid-template-columns:1fr 1fr}.ad-grid{grid-template-columns:1fr}}
+/* reCAPTCHA v3: badge hidden, disclosure text shown where customers send things */
+.grecaptcha-badge{visibility:hidden!important}
+.rc-note{font-size:10.5px;color:var(--muted);margin:6px 0 0;line-height:1.4}.rc-note a{color:inherit}
+#acctOv .modal>.rc-note,#rqOv .modal>.rc-note{padding:6px 18px 12px;margin:0;border-top:1px solid var(--line)}
+.rc-box{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.rc-box input[type=text],.rc-box input[type=password],.rc-box select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:var(--panel);color:var(--ink);box-sizing:border-box}
+.rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.rc-grid label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600}
+.rc-log{max-height:150px;overflow:auto;font-size:12px;margin-top:6px}.rc-log div{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+@media (max-width:600px){.rc-grid{grid-template-columns:1fr}}
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -1664,7 +1673,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797148586;
+const APP_VER=1797149298;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -2745,11 +2754,11 @@ function renderShip(){ const sc=shipCfg(); const all=sc&&sc.show!==false?shipLis
   const bar=$('#shipBar'); if(bar){ bar.hidden=true; }
   const rs=$('#reqShip'); if(rs){ const n=nextShip(), t=n&&shipText(n); if(t){ rs.hidden=false; rs.innerHTML=`🚚 Next shipment: <b>${esc(t.when)}</b>${t.rel?` (${t.rel})`:''}. Requests sent before then have the best chance of coming in it.`; } else if(all.length){ rs.hidden=false; rs.innerHTML='🚚 A shipment is on the way — awaiting confirmation of the arrival date.'; } else rs.hidden=true; } }
 async function acctLoadPublic(){
-  try{ const c=JSON.parse(localStorage.getItem('ferosa-public')||'null'); if(c){ ACCT.cfg=c; renderShip(); acctSetup(); geoGate(); renderAds(); } }catch(_){}
+  try{ const c=JSON.parse(localStorage.getItem('ferosa-public')||'null'); if(c){ ACCT.cfg=c; renderShip(); acctSetup(); geoGate(); renderAds(); rcLoad(); } }catch(_){}
   if(!acctUrl()||!navigator.onLine) return;
   try{ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),15000);
     const j=await (await fetch(acctUrl()+(acctUrl().includes('?')?'&':'?')+'action=public&_='+Date.now(),{redirect:'follow',signal:ctl.signal})).json(); clearTimeout(t);
-    if(j&&j.ok&&j.config){ ACCT.cfg=j.config; try{ localStorage.setItem('ferosa-public',JSON.stringify(j.config)); }catch(_){} renderShip(); acctSetup(); geoGate(); renderAds(); }
+    if(j&&j.ok&&j.config){ ACCT.cfg=j.config; try{ localStorage.setItem('ferosa-public',JSON.stringify(j.config)); }catch(_){} renderShip(); acctSetup(); geoGate(); renderAds(); rcLoad(); }
   }catch(_){}
 }
 const acctOn=()=>!!(ACCT.cfg&&ACCT.cfg.clientId&&window.MODE==='public');
@@ -2780,8 +2789,8 @@ function renderAcctBtn(){ const b=$('#acctBtn'); if(!b) return; const u=ACCT.use
   b.classList.toggle('signed',!!u); b.title=u?`Signed in as ${u.email}`:'Sign in with Google'; }
 async function acctPost(action,extra){ const tok=await acctFresh(); if(!tok) throw new Error('signin');
   const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),25000);
-  try{ const j=await (await fetch(acctUrl(),{method:'POST',body:JSON.stringify({action,idToken:tok,...extra}),redirect:'follow',signal:ctl.signal})).json();
-    if(j&&j.error==='signin'){ ACCT.user.exp=0; throw new Error('signin'); } return j; } finally{ clearTimeout(t); } }
+  try{ const bf=await botFields(action,extra); const j=await (await fetch(acctUrl(),{method:'POST',body:JSON.stringify({action,idToken:tok,...extra,...bf}),redirect:'follow',signal:ctl.signal})).json();
+    if(j&&j.error==='signin'){ ACCT.user.exp=0; throw new Error('signin'); } if(j&&j.error==='bot'&&action!=='me') botBlocked(); return j; } finally{ clearTimeout(t); } }
 async function acctRefresh(){ if(!ACCT.user||ACCT.busy) return; ACCT.busy=true;
   let ref=''; try{ ref=localStorage.getItem('ferosa-ref')||''; }catch(_){}
   try{ const j=await acctPost('me',ref?{ref}:{}); if(j&&j.ok){ ACCT.data=j; if(ref) try{ localStorage.removeItem('ferosa-ref'); }catch(_){} ACCT.user.phone=j.customer&&j.customer.phone||''; try{ localStorage.setItem('ferosa-acct',JSON.stringify(ACCT.user)); }catch(_){} acctFill(); if($('#acctOv').classList.contains('open')) renderAcct(); if($('#rqOv').classList.contains('open')) renderReq(); creditCartNote(); } }
@@ -2969,6 +2978,25 @@ function renderAds(){ const el=$('#adStrip'); if(!el) return; const ads=(ACCT.cf
   ads.forEach(a=>{ const k='fad_'+a.id; try{ if(!sessionStorage.getItem(k)){ sessionStorage.setItem(k,'1'); fetch(`https://abacus.jasoncameron.dev/hit/ferosa-beads-lady/ad-${encodeURIComponent(a.id)}-v`).catch(()=>{}); } }catch(_){} }); }
 document.addEventListener('click',e=>{ const a=e.target.closest('[data-ad]'); if(a) try{ fetch(`https://abacus.jasoncameron.dev/hit/ferosa-beads-lady/ad-${encodeURIComponent(a.dataset.ad)}-c`).catch(()=>{}); }catch(_){} });
 
+/* ---------- Bot protection: invisible reCAPTCHA v3 (customers only; never on the admin page) ---------- */
+const BOT_ACTS={order:1,request:1,access:1,promo:1,gift:1,me:1};
+let rcLoading=null;
+function rcKey(){ return window.MODE==='public'&&ACCT.cfg&&ACCT.cfg.captcha||''; }
+function rcLoad(){ const k=rcKey(); if(!k) return Promise.resolve(false); if(rcLoading) return rcLoading;
+  rcLoading=new Promise(res=>{ const s=document.createElement('script'); s.src='https://www.google.com/recaptcha/api.js?render='+encodeURIComponent(k); s.async=true;
+    s.onload=()=>{ try{ grecaptcha.ready(()=>res(true)); }catch(_){ res(false); } }; s.onerror=()=>res(false); document.head.appendChild(s); });
+  rcNotes(); return rcLoading; }
+async function botToken(action){ const k=rcKey(); if(!k) return '';
+  try{ if(!await Promise.race([rcLoad(),new Promise(r=>setTimeout(()=>r(false),5000))])) return '';
+    return await Promise.race([grecaptcha.execute(k,{action:String(action).replace(/[^A-Za-z_]/g,'_')}),new Promise(r=>setTimeout(()=>r(''),5000))]); }catch(_){ return ''; } }
+async function botFields(action,extra){ const o={}; if(window.MODE!=='public'&&settings.adminKey) o.key=settings.adminKey;
+  else if(BOT_ACTS[action]&&!(action==='me'&&!(extra&&extra.ref))){ const t=await botToken(action); if(t) o.captcha=t; } return o; }
+function botBlocked(){ const msg='Our spam filter couldn\'t confirm this was sent by a person. Please wait a minute and try again — or message us on WhatsApp and we\'ll sort it out.';
+  if(typeof showPop==='function') showPop({title:'Please try again',msg}); else alert(msg); }
+function rcNotes(){ const t='<p class="rc-note">Protected by reCAPTCHA — Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a> apply.</p>';
+  [['#sendHint','afterend'],['#acctOv .modal','beforeend'],['#rqOv .modal','beforeend']].forEach(([sel,pos])=>{ const el=document.querySelector(sel); if(el&&!el.parentNode.querySelector(':scope > .rc-note')&&!(pos==='beforeend'&&el.querySelector(':scope > .rc-note'))) el.insertAdjacentHTML(pos,t); });
+  document.documentElement.classList.add('rc-on'); }
+
 /* ============================================================
    Public catalog — browsing, cart and pre-orders.
    Never writes to the shop database. Data source: this browser's
@@ -3105,17 +3133,19 @@ async function sendViaInbox(){
   { const want=typeof creditWanted==='function'?creditWanted():0; if(want>0) o.creditUse=Math.round(want*100)/100; else delete o.creditUse; }
   try{ localStorage.removeItem('ferosa-customer'); }catch(_){}   // customer details are never kept on the device
   const btn=$('#sendInbox'); inboxSending=true; btn.disabled=true; btn.textContent='Sending…';
-  let ok=false;
+  let ok=false, blocked=false;
   if(typeof acctFresh==='function'&&ACCT.user&&!acctToken()){ try{ await acctFresh(); }catch(_){} }
   try{
     const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),25000);
-    const res=await fetch(inboxUrl(),{method:'POST',body:JSON.stringify({order:o,idToken:(typeof acctToken==='function'&&acctToken())||undefined}),redirect:'follow',signal:ctl.signal});
+    const bf=typeof botFields==='function'?await botFields('order'):{};
+    const res=await fetch(inboxUrl(),{method:'POST',body:JSON.stringify({order:o,idToken:(typeof acctToken==='function'&&acctToken())||undefined,...bf}),redirect:'follow',signal:ctl.signal});
     clearTimeout(t);
-    const j=await res.json(); ok=!!(j&&j.ok&&j.no===o.no); if(ok) o.creditUsed=+j.creditUse||0;
+    const j=await res.json(); ok=!!(j&&j.ok&&j.no===o.no); if(ok) o.creditUsed=+j.creditUse||0; if(j&&j.error==='bot') blocked=true;
   }catch(_){ ok=false; }
   inboxSending=false; btn.disabled=false; btn.textContent='Send pre-order';
   if(ok){ finishOrder(); if(typeof acctRefresh==='function'&&ACCT.user){ ACCT.data=null; setTimeout(acctRefresh,800); } return; }
   popRetry=sendViaInbox;
+  if(blocked){ const alt2=(waNumber()||settings.orderEmail)?' You can also send it with the WhatsApp or email button below.':''; showPop({icon:'🤖',title:'Please try again',msg:'Our spam filter couldn\'t confirm this pre-order came from a person. Wait a minute and tap Retry.'+alt2}); return; }
   const alt=(waNumber()||settings.orderEmail)?' You can also use the WhatsApp or email button below the Send button.':'';
   showPop({icon:'⚠️',title:'Your pre-order didn\'t send',msg:(navigator.onLine?'We couldn\'t reach the shop just now. Tap Retry to try again.':'You seem to be offline. Check your connection, then tap Retry.')+alt});
 }
