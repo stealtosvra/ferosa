@@ -1309,30 +1309,13 @@ h1 .cico{margin-right:8px}
 .accbox{margin-top:18px;padding:14px;border:1px dashed var(--line);border-radius:12px}.accbox[hidden]{display:none}.accbox h4{margin:0 0 6px}
 .accbox form[hidden]{display:none}
 /* ---------- store credit ---------- */
-.cr-bal{text-align:center;padding:16px 12px;border-radius:14px;background-image:linear-gradient(135deg,var(--accent-soft),transparent);border:1px solid var(--line);margin-bottom:12px}
-.cr-bal small{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:var(--muted)}.cr-bal b{display:block;font-size:30px;color:var(--accent);margin:2px 0}.cr-bal span{font-size:12.5px;color:var(--muted)}
-.cr-sec{padding:12px 0;border-top:1px solid var(--line)}.cr-sec h4{margin:0 0 4px}
-.cr-link{display:flex;gap:6px;margin:6px 0}.cr-link input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:12.5px;background:var(--panel);color:var(--ink)}
-.cr-hist{display:flex;flex-direction:column;gap:2px}.cr-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px}
-.cr-row small{display:block;color:var(--muted);font-size:11.5px}.cr-row em,.cr-led .neg,.cr-led .pos{font-style:normal;font-weight:700;white-space:nowrap}.cr-row em.pos,.cr-led .pos{color:#2e8c57}.cr-row em.neg,.cr-led .neg{color:#c0392b}
 .reqform select{padding:9px 11px;border:1px solid var(--line);border-radius:9px;font:inherit;font-weight:400;background:var(--panel);color:var(--ink)}
-.cr-pr .acard-h small a{color:var(--muted)}
-.usecredit{display:flex;align-items:center;gap:8px;margin:8px 0;padding:9px 12px;border-radius:10px;background-color:var(--accent-soft);font-size:13px;cursor:pointer}.usecredit[hidden]{display:none}
 .ocredit{font-size:12px;color:var(--accent);margin-top:4px;text-align:right}
 .cd-stats{grid-template-columns:repeat(4,1fr)!important}
 .cd-credit{margin:12px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
 .cd-crow{display:grid;grid-template-columns:auto 100px 1fr auto;gap:6px;margin-top:8px}.cd-crow input,.cd-crow select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:var(--panel);color:var(--ink);min-width:0}
-.cr-cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
-.ad-edit{padding:12px 14px;margin-bottom:10px}.ad-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ad-grid .wide{grid-column:1/-1}
-.ad-grid .f,.cr-cfg .f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600}.ad-grid input,.cr-cfg input{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:400;background:var(--panel);color:var(--ink)}
 .rc-f input[data-pamt]{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 /* sponsored strip on the shop */
-.adstrip{margin:0 0 14px}.adstrip[hidden]{display:none}.ad-h small{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.ad-list{display:flex;gap:10px;overflow-x:auto;padding:4px 0 2px;scrollbar-width:thin}
-.ad-card{flex:0 0 min(340px,85%);display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s}
-.ad-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(60,20,50,.12)}
-.ad-card img,.ad-ph{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;background-color:var(--accent-soft);display:grid;place-items:center;font-size:26px}
-.ad-t{display:flex;flex-direction:column;min-width:0;font-size:13px}.ad-t b{font-size:14px}.ad-t span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.ad-t small{color:var(--accent);font-size:11.5px;margin-top:2px}
 @media (max-width:600px){.cd-crow{grid-template-columns:1fr 1fr}.ad-grid{grid-template-columns:1fr}}
 .catbar{display:flex;align-items:center;gap:10px}.catbar .catbar-inner{flex:1;min-width:0}
 body.fh-open{overflow:hidden}
@@ -1353,18 +1336,7 @@ body.fh-open{overflow:hidden}
 .fh-modal{z-index:310}
 /* ---------- payments ---------- */
 #donePay{margin-top:14px;text-align:left}
-.paybox{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}
-.pay-amt{text-align:center;margin-bottom:12px}.pay-amt small{display:block;color:var(--muted);font-size:12px}.pay-amt b{display:block;font-size:28px;color:var(--accent);margin:2px 0}.pay-amt span{font-size:12.5px;color:var(--muted)}
-.pay-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
-.pay-opt{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,background-color .2s}
-.pay-opt span{grid-row:1/3;font-size:24px}.pay-opt b{font-size:14.5px}.pay-opt small{color:var(--muted);font-size:11.5px}
-.pay-opt:hover,.pay-opt.on{border-color:var(--accent);background-color:var(--accent-soft)}.pay-opt:disabled{opacity:.6;cursor:wait}
-.pay-test{margin:10px 0 0;padding:7px 10px;border-radius:8px;background:#fff6e0;color:#7a5600;font-size:12.5px}
 html[data-theme=dark] .pay-test{background:#3a2e12;color:#f3d48a}
-.pay-bank{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:13.5px}.pay-bank[hidden]{display:none}.pay-bank p{margin:0 0 8px}
-.pay-acct{display:flex;flex-direction:column;padding:8px 10px;border-radius:10px;background:var(--accent-soft);margin-bottom:6px}.pay-acct code{font-size:14px;font-weight:700;letter-spacing:.03em}
-.pay-bank .f{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px;margin:8px 0}.pay-bank input{padding:9px 11px;border:1px solid var(--line);border-radius:9px;font:inherit;background:var(--panel);color:var(--ink)}
-.pay-ok{text-align:center;padding:8px}.pay-ok p{margin:6px 0 0;font-size:13.5px}
 .apay{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;padding:8px 10px;border-radius:10px;font-size:13px;background:var(--accent-soft)}
 .apay.st-paid,.apay.st-deposit{background:#e7f6ee;color:#1f6b45}.apay.st-unpaid{background:#fff3df;color:#7a5600}
 html[data-theme=dark] .apay.st-paid,html[data-theme=dark] .apay.st-deposit{background:#16352a;color:#9fe0bf}html[data-theme=dark] .apay.st-unpaid{background:#3a2e12;color:#f3d48a}
@@ -1372,14 +1344,8 @@ html[data-theme=dark] .apay.st-paid,html[data-theme=dark] .apay.st-deposit{backg
 .opay-p{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .opay-add{width:100%}.opay-add summary{cursor:pointer;color:var(--accent);font-size:12.5px}
 .opay-f{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.opay-f select,.opay-f input{padding:6px 8px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:var(--panel);color:var(--ink)}.opay-f input[type=number]{width:110px}.opay-f input[data-payr]{flex:1;min-width:160px}
-.pay-brow{display:grid;grid-template-columns:1.2fr 1.2fr 1fr .8fr 1fr;gap:6px;margin:8px 0}.pay-brow input{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:var(--panel);color:var(--ink);min-width:0}
-.cr-cfg select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--panel);color:var(--ink)}
 @media (max-width:700px){.pay-brow{grid-template-columns:1fr 1fr}}
-.pay-status{padding:11px 14px;border-radius:12px;background:var(--accent-soft);margin-bottom:10px;font-size:14px}.pay-status.on{background:#e7f6ee;color:#1f6b45}
 html[data-theme=dark] .pay-status.on{background:#16352a;color:#9fe0bf}
-.pay-steps{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:6px}
-.pay-steps li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px}.pay-steps li span{font-size:16px;line-height:1.2}
-.pay-steps li b{display:block;font-size:13.5px}.pay-steps li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.pay-steps li.done{opacity:.7}.pay-steps li.done b{text-decoration:line-through;text-decoration-color:var(--muted)}
 /* addresses */
 .addrbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px 8px;margin:12px 0 6px;min-width:0}.addrbox legend{font-weight:700;font-size:13.5px;padding:0 6px}
 .addrbox .f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin-bottom:8px}
@@ -1391,13 +1357,6 @@ html[data-theme=dark] .pay-status.on{background:#16352a;color:#9fe0bf}
 .oaddr{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0;padding:8px 12px;border-radius:10px;background:var(--accent-soft);font-size:13px}
 .cd-addr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.cd-addr div{padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px}.cd-addr b{display:block;margin-bottom:3px}
 @media (max-width:600px){.cd-addr{grid-template-columns:1fr}}
-.pay-sec{margin:18px 0 6px;font-size:16px}
-.pay-mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-.pay-mcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.pay-mcard.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
-.pay-mcard>small{font-size:12px;line-height:1.4}
-.pay-mcard .f{display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600}.pay-mcard input,.pay-mcard select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:400;background:var(--panel);color:var(--ink);min-width:0}
-.pay-qr{display:block;width:160px;height:160px;object-fit:contain;margin-top:6px;border-radius:8px;background:#fff}
-.pay-h{margin:0 0 8px}.pay-link{display:inline-flex;margin:4px 0 6px;text-decoration:none}
 .seo-t{table-layout:fixed}.seo-t td{overflow-wrap:anywhere}.seo-t code{word-break:break-all}
 #seoOv .modal{max-width:min(980px,96vw)}#seoOv .content{overflow-x:hidden}
 /* in-shop info pages */
@@ -1432,6 +1391,54 @@ html:has(body.fh-open){overflow:hidden;scrollbar-gutter:auto}
 .pl-sw{position:relative;flex:none;width:46px;height:26px;cursor:pointer}.pl-sw input{position:absolute;opacity:0}.pl-sw span{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:.2s}
 .pl-sw span::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.2s}
 .pl-sw input:checked+span{background:var(--accent)}.pl-sw input:checked+span::after{left:23px}.pl-sw input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ===== plugin: store-credit — style.css ===== */
+.cr-bal{text-align:center;padding:16px 12px;border-radius:14px;background-image:linear-gradient(135deg,var(--accent-soft),transparent);border:1px solid var(--line);margin-bottom:12px}
+.cr-bal small{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:var(--muted)}.cr-bal b{display:block;font-size:30px;color:var(--accent);margin:2px 0}.cr-bal span{font-size:12.5px;color:var(--muted)}
+.cr-sec{padding:12px 0;border-top:1px solid var(--line)}.cr-sec h4{margin:0 0 4px}
+.cr-link{display:flex;gap:6px;margin:6px 0}.cr-link input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:12.5px;background:var(--panel);color:var(--ink)}
+.cr-hist{display:flex;flex-direction:column;gap:2px}.cr-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.cr-row small{display:block;color:var(--muted);font-size:11.5px}.cr-row em,.cr-led .neg,.cr-led .pos{font-style:normal;font-weight:700;white-space:nowrap}.cr-row em.pos,.cr-led .pos{color:#2e8c57}.cr-row em.neg,.cr-led .neg{color:#c0392b}
+.cr-pr .acard-h small a{color:var(--muted)}
+.usecredit{display:flex;align-items:center;gap:8px;margin:8px 0;padding:9px 12px;border-radius:10px;background-color:var(--accent-soft);font-size:13px;cursor:pointer}.usecredit[hidden]{display:none}
+.cr-cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.ad-edit{padding:12px 14px;margin-bottom:10px}.ad-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ad-grid .wide{grid-column:1/-1}
+.ad-grid .f,.cr-cfg .f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600}.ad-grid input,.cr-cfg input{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:400;background:var(--panel);color:var(--ink)}
+.adstrip{margin:0 0 14px}.adstrip[hidden]{display:none}.ad-h small{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.ad-list{display:flex;gap:10px;overflow-x:auto;padding:4px 0 2px;scrollbar-width:thin}
+.ad-card{flex:0 0 min(340px,85%);display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s}
+.ad-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(60,20,50,.12)}
+.ad-card img,.ad-ph{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;background-color:var(--accent-soft);display:grid;place-items:center;font-size:26px}
+.ad-t{display:flex;flex-direction:column;min-width:0;font-size:13px}.ad-t b{font-size:14px}.ad-t span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.ad-t small{color:var(--accent);font-size:11.5px;margin-top:2px}
+.cr-cfg select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--panel);color:var(--ink)}
+
+/* ===== plugin: payments — style.css ===== */
+.paybox{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}
+.pay-amt{text-align:center;margin-bottom:12px}.pay-amt small{display:block;color:var(--muted);font-size:12px}.pay-amt b{display:block;font-size:28px;color:var(--accent);margin:2px 0}.pay-amt span{font-size:12.5px;color:var(--muted)}
+.pay-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.pay-opt{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,background-color .2s}
+.pay-opt span{grid-row:1/3;font-size:24px}.pay-opt b{font-size:14.5px}.pay-opt small{color:var(--muted);font-size:11.5px}
+.pay-opt:hover,.pay-opt.on{border-color:var(--accent);background-color:var(--accent-soft)}.pay-opt:disabled{opacity:.6;cursor:wait}
+.pay-test{margin:10px 0 0;padding:7px 10px;border-radius:8px;background:#fff6e0;color:#7a5600;font-size:12.5px}
+.pay-bank{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:13.5px}.pay-bank[hidden]{display:none}.pay-bank p{margin:0 0 8px}
+.pay-acct{display:flex;flex-direction:column;padding:8px 10px;border-radius:10px;background:var(--accent-soft);margin-bottom:6px}.pay-acct code{font-size:14px;font-weight:700;letter-spacing:.03em}
+.pay-bank .f{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px;margin:8px 0}.pay-bank input{padding:9px 11px;border:1px solid var(--line);border-radius:9px;font:inherit;background:var(--panel);color:var(--ink)}
+.pay-ok{text-align:center;padding:8px}.pay-ok p{margin:6px 0 0;font-size:13.5px}
+.pay-brow{display:grid;grid-template-columns:1.2fr 1.2fr 1fr .8fr 1fr;gap:6px;margin:8px 0}.pay-brow input{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:var(--panel);color:var(--ink);min-width:0}
+.pay-status{padding:11px 14px;border-radius:12px;background:var(--accent-soft);margin-bottom:10px;font-size:14px}.pay-status.on{background:#e7f6ee;color:#1f6b45}
+.pay-steps{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:6px}
+.pay-steps li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px}.pay-steps li span{font-size:16px;line-height:1.2}
+.pay-steps li b{display:block;font-size:13.5px}.pay-steps li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.pay-steps li.done{opacity:.7}.pay-steps li.done b{text-decoration:line-through;text-decoration-color:var(--muted)}
+.pay-sec{margin:18px 0 6px;font-size:16px}
+.pay-mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.pay-mcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.pay-mcard.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.pay-mcard>small{font-size:12px;line-height:1.4}
+.pay-mcard .f{display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600}.pay-mcard input,.pay-mcard select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:400;background:var(--panel);color:var(--ink);min-width:0}
+.pay-qr{display:block;width:160px;height:160px;object-fit:contain;margin-top:6px;border-radius:8px;background:#fff}
+.pay-h{margin:0 0 8px}.pay-link{display:inline-flex;margin:4px 0 6px;text-decoration:none}
+.cr-cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.ad-grid .f,.cr-cfg .f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600}.ad-grid input,.cr-cfg input{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:400;background:var(--panel);color:var(--ink)}
+.cr-cfg select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--panel);color:var(--ink)}
 
 /* ===== plugin: bot-protection — style.css ===== */
 /* reCAPTCHA v3: badge hidden, disclosure text shown where customers send things */
@@ -1848,14 +1855,14 @@ html[data-theme="dark"] select option{background:var(--panel)}
 :where(html[data-theme="dark"]) #cartBtn .cbadge{background:var(--panel)}
 :where(html[data-theme="dark"]) .vz-delta.up{color:#97ddb6}
 :where(html[data-theme="dark"]) .vz-delta.down{color:#da887f}
+:where(html[data-theme="dark"]) .apay.st-paid,:where(html[data-theme="dark"]) .apay.st-deposit{background:#291f2b;color:#a9e6c7}
+:where(html[data-theme="dark"]) .apay.st-unpaid{background:#281f2b;color:#e8d7af}
+:where(html[data-theme="dark"]) .pl-sw span::after{background:var(--panel)}
 :where(html[data-theme="dark"]) .cr-row em.pos,:where(html[data-theme="dark"]) .cr-led .pos{color:#97ddb6}
 :where(html[data-theme="dark"]) .cr-row em.neg,:where(html[data-theme="dark"]) .cr-led .neg{color:#da887f}
 :where(html[data-theme="dark"]) .pay-test{background:#281f2a;color:#e8d7af}
-:where(html[data-theme="dark"]) .apay.st-paid,:where(html[data-theme="dark"]) .apay.st-deposit{background:#291f2b;color:#a9e6c7}
-:where(html[data-theme="dark"]) .apay.st-unpaid{background:#281f2b;color:#e8d7af}
 :where(html[data-theme="dark"]) .pay-status.on{background:#291f2b;color:#a9e6c7}
 :where(html[data-theme="dark"]) .pay-qr{background:var(--panel)}
-:where(html[data-theme="dark"]) .pl-sw span::after{background:var(--panel)}
 :where(html[data-theme="dark"]) .mk-tag{background:rgba(31,24,33,.92);color:#ccbfd0}
 :where(html[data-theme="dark"]) .mk-ver{background:#2a202d;color:#a9e6be}
 :where(html[data-theme="dark"]) .mk-ver.reg{background:#271e2a;color:#99b8e1}
@@ -1986,7 +1993,8 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
       <label class="f">Your name <span class="req">*</span><input name="name" required autocomplete="off"></label>
       <label class="f">Email <span class="req">*</span><input name="email" type="email" autocomplete="off" placeholder="so we can confirm your order"></label>
       <label class="f">Note (optional)<textarea name="note" rows="2" placeholder="Colours, pickup day, anything else"></textarea></label>
-      <label class="usecredit" id="useCreditBox" hidden><input type="checkbox" id="useCredit"> <span id="useCreditTxt">Use my store credit</span></label>
+            <label class="usecredit" id="useCreditBox" hidden><input type="checkbox" id="useCredit"> <span id="useCreditTxt">Use my store credit</span></label>
+
       <p class="hint" id="sendHint">Send your pre-order straight to the shop. Nothing is charged now.</p>
       <button class="btn primary big" type="button" id="sendInbox">Send pre-order</button>
       <p class="hint orsend" id="orSend">Or send it yourself:</p>
@@ -2048,7 +2056,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
         <div class="acct-row"><b>Your pre-orders</b><button class="linkbtn" id="acctReload">↻ Refresh</button></div>
         <div id="acctOrders" class="acct-list"><div class="acct-empty">Loading…</div></div>
       </section>
-      <section data-apane="credit" hidden>
+            <section data-apane="credit" hidden>
         <div class="cr-bal"><small>Your store credit</small><b id="crBal">—</b><span id="crHow"></span></div>
         <div class="cr-sec">
           <h4>🤝 Refer friends</h4>
@@ -2076,6 +2084,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
         </div>
         <div class="cr-sec"><h4>🧾 History</h4><div id="crHist" class="cr-hist"></div></div>
       </section>
+
       <section data-apane="profile" hidden>
         <div class="profbox">
           <label class="f">Name <input id="profName" disabled></label>
@@ -2158,9 +2167,9 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797193337;
+const APP_VER=1797194524;
 const FEROSA_STORE={"id": "beadstore", "name": "Ferosa the Beads Lady", "type": "Bead & jewellery supply store", "settings": {"multiplier": 17, "priceMode": "graduated", "showSource": true, "currency": "TT$", "orderScript": "https://script.google.com/macros/s/AKfycbyDF7xMm04FXFf2plYisnUM0gCXYdYCPl_9q1sBfIQuljAYj95S3bhIWwIpmu0tibU2hQ/exec"}, "rootCategory": "Ferosa the Beads Lady"};
-const FEROSA_PLUGINS=[{"id": "bot-protection", "name": "Bot protection", "icon": "\ud83e\udd16", "version": "1.0.0", "description": "Invisible Google reCAPTCHA v3 on customers' pre-orders, requests, sign-ups, payments and marketplace actions. The shop owner is never checked.", "tile": {"go": "bots", "label": "Bot protection", "sub": "Invisible reCAPTCHA on the customer shop", "open": "rcOpen"}, "wire": "wireBots", "bot": null}, {"id": "backups", "name": "Backups", "icon": "\u2601\ufe0f", "version": "1.0.0", "description": "Weekly copies of the order sheet and the catalog in your Google Drive (keeps the last 12 and 8).", "tile": {"go": "backups", "label": "Backups", "sub": "Weekly copies in your Google Drive", "open": "bkOpen"}, "wire": null, "bot": null}, {"id": "marketplace", "name": "Marketplace", "icon": "\ud83d\udecd\ufe0f", "version": "1.0.0", "description": "Verified local makers sell handmade pieces for store credit, held until collection; separate seller earnings with bank, wallet, cash or credit payouts.", "tile": {"go": "market", "label": "Marketplace", "sub": "Verify sellers, approve pieces, sales &amp; payouts", "open": "mkaOpen", "badge": "mkaBadge"}, "wire": "wireMka", "bot": ["market.apply", "market.list", "market.buy", "market.report", "market.sale", "market.payoutSet", "market.payout"]}, {"id": "ferosa-harold", "name": "Ferosa Harold page", "icon": "\ud83d\udd4a\ufe0f", "version": "1.0.0", "description": "A memorial page for Ferosa Harold: her bio, 110 crochet designs, photos, the spinning doily and falling petals, with an editor for her photos and words.", "tile": {"go": "fhedit", "label": "Ferosa Harold page", "sub": "Her photos, words and title on her page", "open": "fhEdOpen"}, "wire": "wireFhEdit", "bot": null}, {"id": "deliveries", "name": "Deliveries", "icon": "\ud83d\ude9a", "version": "1.0.0", "description": "Delivery at checkout with fees by area, delivery status in customers' profiles, and an admin map that plans the best road route with Google Maps links and QR codes.", "tile": {"go": "deliveries", "label": "Deliveries", "sub": "Map, best route, Google Maps link &amp; fees by area", "open": "dlvOpen"}, "wire": "wireDla", "bot": null}, {"id": "community", "name": "Community", "icon": "\ud83d\udcac", "version": "1.0.0", "description": "Reviews and comments on products, marketplace pieces and designs, public member profiles, reports and shop replies.", "tile": {"go": "community", "label": "Community", "sub": "Reviews, comments &amp; reports", "open": "cmaOpen"}, "wire": "wireCma", "bot": ["community.post", "community.report", "community.profile"]}, {"id": "seo-google", "name": "SEO & Google Ads", "icon": "\ud83d\udd0e", "version": "1.0.0", "description": "Edit how the shop shows up on Google (title, description, business details, terms), connect Search Console, and measure Google Ads / Analytics with a cookie notice.", "tile": {"go": "seo", "label": "SEO &amp; Google Ads", "sub": "How you show up on Google, and ad tracking", "open": "seoOpen"}, "wire": "wireSeo", "bot": null}];
+const FEROSA_PLUGINS=[{"id": "store-credit", "name": "Store credit & ads", "icon": "\ud83c\udf81", "version": "1.0.0", "description": "Customer store credit: referral links, promotion rewards, gifts between customers, credit used at checkout, plus local business ads on the shop.", "tile": {"go": "credit", "label": "Store credit &amp; ads", "sub": "Referrals, promotions, gifts and business ads", "open": "crOpen", "badge": "crBadge"}, "wire": "wireCreditAdmin", "bot": ["promo", "gift"], "requires": null}, {"id": "payments", "name": "Payments", "icon": "\ud83d\udcb3", "version": "1.0.0", "description": "Deposits and balances online: WiPay card, bank transfer, PayPal and local wallets/payment links, with admin checking and in-store payments.", "tile": {"go": "payments", "label": "Payments", "sub": "Deposits by card (WiPay) and bank transfer", "open": "payAdmOpen", "badge": "payBadge"}, "wire": "wirePayAdmin", "bot": ["pay"], "requires": null}, {"id": "bot-protection", "name": "Bot protection", "icon": "\ud83e\udd16", "version": "1.0.0", "description": "Invisible Google reCAPTCHA v3 on customers' pre-orders, requests, sign-ups, payments and marketplace actions. The shop owner is never checked.", "tile": {"go": "bots", "label": "Bot protection", "sub": "Invisible reCAPTCHA on the customer shop", "open": "rcOpen"}, "wire": "wireBots", "bot": null, "requires": null}, {"id": "backups", "name": "Backups", "icon": "\u2601\ufe0f", "version": "1.0.0", "description": "Weekly copies of the order sheet and the catalog in your Google Drive (keeps the last 12 and 8).", "tile": {"go": "backups", "label": "Backups", "sub": "Weekly copies in your Google Drive", "open": "bkOpen"}, "wire": null, "bot": null, "requires": null}, {"id": "marketplace", "name": "Marketplace", "icon": "\ud83d\udecd\ufe0f", "version": "1.0.0", "description": "Verified local makers sell handmade pieces for store credit, held until collection; separate seller earnings with bank, wallet, cash or credit payouts.", "tile": {"go": "market", "label": "Marketplace", "sub": "Verify sellers, approve pieces, sales &amp; payouts", "open": "mkaOpen", "badge": "mkaBadge"}, "wire": "wireMka", "bot": ["market.apply", "market.list", "market.buy", "market.report", "market.sale", "market.payoutSet", "market.payout"], "requires": ["store-credit"]}, {"id": "ferosa-harold", "name": "Ferosa Harold page", "icon": "\ud83d\udd4a\ufe0f", "version": "1.0.0", "description": "A memorial page for Ferosa Harold: her bio, 110 crochet designs, photos, the spinning doily and falling petals, with an editor for her photos and words.", "tile": {"go": "fhedit", "label": "Ferosa Harold page", "sub": "Her photos, words and title on her page", "open": "fhEdOpen"}, "wire": "wireFhEdit", "bot": null, "requires": null}, {"id": "deliveries", "name": "Deliveries", "icon": "\ud83d\ude9a", "version": "1.0.0", "description": "Delivery at checkout with fees by area, delivery status in customers' profiles, and an admin map that plans the best road route with Google Maps links and QR codes.", "tile": {"go": "deliveries", "label": "Deliveries", "sub": "Map, best route, Google Maps link &amp; fees by area", "open": "dlvOpen"}, "wire": "wireDla", "bot": null, "requires": null}, {"id": "community", "name": "Community", "icon": "\ud83d\udcac", "version": "1.0.0", "description": "Reviews and comments on products, marketplace pieces and designs, public member profiles, reports and shop replies.", "tile": {"go": "community", "label": "Community", "sub": "Reviews, comments &amp; reports", "open": "cmaOpen"}, "wire": "wireCma", "bot": ["community.post", "community.report", "community.profile"], "requires": null}, {"id": "seo-google", "name": "SEO & Google Ads", "icon": "\ud83d\udd0e", "version": "1.0.0", "description": "Edit how the shop shows up on Google (title, description, business details, terms), connect Search Console, and measure Google Ads / Analytics with a cookie notice.", "tile": {"go": "seo", "label": "SEO &amp; Google Ads", "sub": "How you show up on Google, and ad tracking", "open": "seoOpen"}, "wire": "wireSeo", "bot": null, "requires": null}];
 const FEROSA_LIBRARY=[];
 const Ferosa={ plugins:FEROSA_PLUGINS, has(id){ return FEROSA_PLUGINS.some(p=>p.id===id); }, on(id){ if(!this.has(id)) return false; const st=(typeof ACCT!=='undefined'&&ACCT.cfg&&ACCT.cfg.plugins)||null; return !st||st[id]!==false; } };
 const STOREFRONT={"id": "beadstore", "name": "Bead store", "wire": ["wireFGrab", "wireStores", "wireMyOrders", "wireDups", "wireLabels"], "shareText": "Shop beads at"};
@@ -3247,11 +3256,11 @@ function renderShip(){ const sc=shipCfg(); const all=sc&&sc.show!==false?shipLis
   const bar=$('#shipBar'); if(bar){ bar.hidden=true; }
   const rs=$('#reqShip'); if(rs){ const n=nextShip(), t=n&&shipText(n); if(t){ rs.hidden=false; rs.innerHTML=`🚚 Next shipment: <b>${esc(t.when)}</b>${t.rel?` (${t.rel})`:''}. Requests sent before then have the best chance of coming in it.`; } else if(all.length){ rs.hidden=false; rs.innerHTML='🚚 A shipment is on the way — awaiting confirmation of the arrival date.'; } else rs.hidden=true; } }
 async function acctLoadPublic(){
-  try{ const c=JSON.parse(localStorage.getItem('ferosa-public')||'null'); if(c){ ACCT.cfg=c; ACCT.cfgFresh=false; renderShip(); acctSetup(); geoGate(); renderAds(); if(typeof rcLoad==='function') rcLoad(); document.dispatchEvent(new CustomEvent('ferosa:config',{detail:c})); } }catch(_){}
+  try{ const c=JSON.parse(localStorage.getItem('ferosa-public')||'null'); if(c){ ACCT.cfg=c; ACCT.cfgFresh=false; renderShip(); acctSetup(); geoGate(); if(typeof renderAds==='function') renderAds(); if(typeof rcLoad==='function') rcLoad(); document.dispatchEvent(new CustomEvent('ferosa:config',{detail:c})); } }catch(_){}
   if(!acctUrl()||!navigator.onLine) return;
   try{ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),15000);
     const j=await (await fetch(acctUrl()+(acctUrl().includes('?')?'&':'?')+'action=public&_='+Date.now(),{redirect:'follow',signal:ctl.signal})).json(); clearTimeout(t);
-    if(j&&j.ok&&j.config){ ACCT.cfg=j.config; ACCT.cfgFresh=true; try{ localStorage.setItem('ferosa-public',JSON.stringify(j.config)); }catch(_){} renderShip(); acctSetup(); geoGate(); renderAds(); if(typeof rcLoad==='function') rcLoad(); document.dispatchEvent(new CustomEvent('ferosa:config',{detail:ACCT.cfg})); }
+    if(j&&j.ok&&j.config){ ACCT.cfg=j.config; ACCT.cfgFresh=true; try{ localStorage.setItem('ferosa-public',JSON.stringify(j.config)); }catch(_){} renderShip(); acctSetup(); geoGate(); if(typeof renderAds==='function') renderAds(); if(typeof rcLoad==='function') rcLoad(); document.dispatchEvent(new CustomEvent('ferosa:config',{detail:ACCT.cfg})); }
   }catch(_){}
 }
 const acctOn=()=>!!(ACCT.cfg&&ACCT.cfg.clientId&&window.MODE==='public');
@@ -3290,7 +3299,7 @@ async function acctPost(action,extra){ const tok=await acctFresh(); if(!tok) thr
     if(j&&j.error==='signin'){ ACCT.user.exp=0; throw new Error('signin'); } if(j&&j.error==='bot'&&action!=='me') botBlocked(); return j; } finally{ clearTimeout(t); } }
 async function acctRefresh(){ if(!ACCT.user||ACCT.busy) return; ACCT.busy=true;
   let ref=''; try{ ref=localStorage.getItem('ferosa-ref')||''; }catch(_){}
-  try{ const j=await acctPost('me',ref?{ref}:{}); if(j&&j.ok){ ACCT.data=j; if(ref) try{ localStorage.removeItem('ferosa-ref'); }catch(_){} ACCT.user.phone=j.customer&&j.customer.phone||''; try{ localStorage.setItem('ferosa-acct',JSON.stringify(ACCT.user)); }catch(_){} acctFill(); if($('#acctOv').classList.contains('open')) renderAcct(); if($('#rqOv').classList.contains('open')) renderReq(); creditCartNote(); } }
+  try{ const j=await acctPost('me',ref?{ref}:{}); if(j&&j.ok){ ACCT.data=j; if(ref) try{ localStorage.removeItem('ferosa-ref'); }catch(_){} ACCT.user.phone=j.customer&&j.customer.phone||''; try{ localStorage.setItem('ferosa-acct',JSON.stringify(ACCT.user)); }catch(_){} acctFill(); if($('#acctOv').classList.contains('open')) renderAcct(); if($('#rqOv').classList.contains('open')) renderReq(); if(typeof creditCartNote==='function') creditCartNote(); } }
   catch(e){ if(e.message==='signin'&&$('#acctOv').classList.contains('open')) renderAcct(); }
   finally{ ACCT.busy=false; } }
 /* signed-in customers don't retype their details: the form hides what we already know */
@@ -3326,7 +3335,7 @@ function renderAcct(){ const u=ACCT.user, signed=!!u;
   if(!signed){ loadGis().then(()=>{ $('#gsiBtn').innerHTML=''; google.accounts.id.renderButton($('#gsiBtn'),{theme:document.documentElement.dataset.theme==='dark'?'filled_black':'outline',size:'large',shape:'pill',text:'continue_with',width:260}); })
       .catch(()=>{ $('#gsiBtn').innerHTML='<p class="hint">Google sign-in could not load. Check your connection and try again.</p>'; }); return; }
   document.querySelectorAll('#acctTabs [data-atab]').forEach(b=>{ b.classList.toggle('on',b.dataset.atab===ACCT.tab); if(b.dataset.atab==='orders') b.hidden=geoView(); });
-  renderAccBox(); renderCredit(); { const ct=document.querySelector('#acctTabs [data-atab="credit"]'); if(ct) ct.hidden=geoView(); }
+  renderAccBox(); if(typeof renderCredit==='function') renderCredit(); { const ct=document.querySelector('#acctTabs [data-atab="credit"]'); if(ct) ct.hidden=geoView()||typeof renderCredit!=='function'||!Ferosa.on('store-credit'); }
   document.querySelectorAll('#acctPanes [data-apane]').forEach(p=>p.hidden=p.dataset.apane!==ACCT.tab);
   const d=ACCT.data;
   const wait=ACCT.needSign&&!d?'<div class="acct-empty resign"><b>🔑 Please sign in again</b><p>For your security, Google signs you out of the shop after a while. Tap below to see your pre-orders.</p><div id="gsiBtn3"></div></div>':'<div class="acct-empty">Loading…</div>';
@@ -3334,7 +3343,7 @@ function renderAcct(){ const u=ACCT.user, signed=!!u;
       <div class="acard-h"><div><b>${esc(o.no)}</b><small>${fmtDay(o.created)}</small></div>${statusPill(o.status,ORDER_ST)}</div>
       <div class="acard-items">${o.items.map(i=>`<div><span>${i.qty} × ${esc(i.name)}</span><b>${money(i.price*i.qty)}</b></div>`).join('')}</div>
       <div class="acard-t"><span>Total</span><b>${money(o.total)}</b></div>
-      ${payLineHtml(o)}${typeof delLineHtml==='function'?delLineHtml(o):''}
+      ${typeof payLineHtml==='function'?payLineHtml(o):''}${typeof delLineHtml==='function'?delLineHtml(o):''}
       ${o.reply?`<div class="areply"><b>💬 Message from ${esc(settings.name||'the shop')}</b><p>${esc(o.reply)}</p>${o.updated?`<small>${fmtDay(o.updated)}</small>`:''}</div>`:''}
     </div>`).join(''):'<div class="acct-empty">No pre-orders yet. Add items to your cart and tap <b>Send pre-order</b> while signed in — they\'ll show up here.</div>';
   $('#profName').value=u.name||''; $('#profEmail').value=u.email||''; if(document.activeElement!==$('#profPhone')) $('#profPhone').value=u.phone||''; renderAddr();
@@ -3396,7 +3405,7 @@ function wireAccount(){
   document.querySelectorAll('#shipRegion,#billRegion').forEach(sel=>{ sel.innerHTML='<option value="">Choose…</option>'+TT_REGIONS.map(r=>`<option>${r}</option>`).join(''); });
   document.addEventListener('click',e=>{ if(e.target.closest('[data-goprofile]')){ e.preventDefault(); openAcct('profile'); } }); $('#acctOut').onclick=acctSignOut;
   document.addEventListener('click',e=>{ if(e.target.closest('[data-whoout]')) acctSignOut(); });
-  wireGeo(); wireCredit(); acctLoadPublic();
+  wireGeo(); if(typeof wireCredit==='function') wireCredit(); acctLoadPublic();
 }
 
 /* ---------- Trinidad & Tobago-only shop (visitors elsewhere ask for access) ---------- */
@@ -3446,139 +3455,12 @@ function wireGeo(){ const bar=$('#geoBar'); if(!bar) return; { const h=document.
 (function captureRef(){ const m=location.hash.match(/(?:^#|&)ref=([A-Z0-9]{5,12})/i); if(!m) return;
   try{ if(!localStorage.getItem('ferosa-ref')) localStorage.setItem('ferosa-ref',m[1].toUpperCase()); }catch(_){}
   history.replaceState(null,'',location.pathname+location.search+location.hash.replace(/(^#|&)ref=[^&]*/,'$1').replace(/^#&?$/,'')); })();
-const crMoney=v=>money(v||0);
-const CR_TYPES={referral:'🤝 Referral',"referral-order":'🤝 Referral bonus',promo:'📣 Promotion',"gift-in":'🎁 Gift received',"gift-out":'🎁 Gift sent',order:'🧾 Used on pre-order',refund:'↩️ Refund',admin:'🏬 From the shop',counter:'🏬 Used in store'};
-function crBase(){ return String(settings.siteUrl||'https://stealtosvra.github.io/ferosa/').replace(/#.*$/,''); }
-function renderCredit(){ const d=ACCT.data, c=d&&d.credit; if(!$('#crBal')) return;
-  if(!c){ $('#crBal').textContent='…'; return; }
-  const cfg=c.config||{}; $('#crBal').textContent=crMoney(c.balance);
-  $('#crHow').textContent=c.balance>0?'Tick “Use my store credit” in your cart to take it off a pre-order, or use it in store.':'Earn credit below.';
-  const link=crBase()+'#ref='+c.code; $('#crLink').value=link;
-  $('#crRefTxt').innerHTML=`Share your link. You earn ${cfg.referSignup?`<b>${crMoney(cfg.referSignup)}</b> when a friend signs up and `:''}<b>${crMoney(cfg.referOrder||0)}</b> when they collect their first order.`;
-  $('#crRefCount').textContent=c.referrals?`${c.referrals} friend${c.referrals===1?'':'s'} joined with your link so far.`:'';
-  $('#crPromoTxt').innerHTML=`Post about us on social media, then paste the link to your post. We add <b>${crMoney(cfg.promo||0)}</b> once we've seen it.`;
-  const st={new:['Waiting for review','📥'],approved:['Credit added','✅'],rejected:['Not approved','✖️']};
-  $('#crPromos').innerHTML=(c.promos||[]).slice(0,6).map(p=>`<div class="acard cr-pr"><div class="acard-h"><div><b>${esc(p.platform)}</b><small><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.link.length>48?p.link.slice(0,48)+'…':p.link)}</a></small></div><span class="stp st-${p.status==='approved'?'accepted':p.status==='rejected'?'rejected':'new'}">${(st[p.status]||st.new)[1]} ${(st[p.status]||st.new)[0]}${p.credit?' · '+crMoney(p.credit):''}</span></div></div>`).join('');
-  $('#crHist').innerHTML=(c.entries||[]).length?c.entries.map(e=>`<div class="cr-row"><span><b>${esc(CR_TYPES[e.type]||e.type)}</b><small>${esc(e.note||'')} · ${fmtDay(e.date)}</small></span><em class="${e.amount<0?'neg':'pos'}">${e.amount<0?'−':'+'}${crMoney(Math.abs(e.amount))}</em></div>`).join(''):'<div class="acct-empty">No credit yet.</div>';
-  const g=$('#crGift'); g.amount.max=cfg.giftMax||''; }
-async function crPromoSend(e){ e.preventDefault(); const f=$('#crPromo'), m=$('#crPromoMsg'), b=$('#crPromoSend'); b.disabled=true; m.textContent='Sending…';
-  try{ const j=await acctPost('promo',{promo:{platform:f.platform.value,link:f.link.value.trim()}}); if(j&&j.ok){ f.reset(); m.textContent='✓ Sent — we\'ll check it and add your credit.'; ACCT.data=null; acctRefresh(); }
-    else m.textContent=j&&j.error==='duplicate'?'⚠️ That post was already sent.':j&&j.error==='link'?'⚠️ Paste the full link (starting with https://).':'⚠️ Could not send.'; }
-  catch(_){ m.textContent='⚠️ Could not reach the shop.'; } finally{ b.disabled=false; } }
-async function crGiftSend(e){ e.preventDefault(); const f=$('#crGift'), m=$('#crGiftMsg'), b=$('#crGiftSend'); const amt=+f.amount.value;
-  if(!confirm(`Send ${crMoney(amt)} of your store credit to ${f.to.value.trim()}? This can't be undone.`)) return;
-  b.disabled=true; m.textContent='Sending…';
-  try{ const j=await acctPost('gift',{to:f.to.value.trim(),amount:amt,note:f.note.value.trim()});
-    if(j&&j.ok){ f.reset(); m.textContent='✓ Gift sent!'; ACCT.data=null; acctRefresh(); }
-    else m.textContent='⚠️ '+({balance:'You don\'t have enough credit.',nocustomer:'No customer with that email — they need to sign in on the shop first.',self:'You can\'t send credit to yourself.',max:`The most you can send at once is ${crMoney(j&&j.max)}.`,amount:'Enter an amount.'}[j&&j.error]||'Could not send.'); }
-  catch(_){ m.textContent='⚠️ Could not reach the shop.'; } finally{ b.disabled=false; } }
-function wireCredit(){ if(!$('#crPromo')) return;
-  $('#crPromo').addEventListener('submit',crPromoSend); $('#crGift').addEventListener('submit',crGiftSend);
-  $('#crCopy').onclick=async()=>{ try{ await navigator.clipboard.writeText($('#crLink').value); toast('Link copied'); }catch(_){ $('#crLink').select(); } };
-  $('#crShare').onclick=async()=>{ const url=$('#crLink').value, text=`${STOREFRONT.shareText} ${settings.name||FEROSA_STORE.name} 💎`; if(navigator.share){ try{ await navigator.share({title:settings.name,text,url}); }catch(_){} } else { try{ await navigator.clipboard.writeText(text+' '+url); toast('Link copied — paste it anywhere'); }catch(_){} } };
-  $('#useCredit').addEventListener('change',()=>{ pendingOrder=null; creditCartNote(); }); }
-/* cart: take store credit off the pre-order */
-function creditCartNote(){ const box=$('#useCreditBox'); if(!box) return; const bal=ACCT.data&&ACCT.data.credit?ACCT.data.credit.balance:0;
-  if(!ACCT.user||!(bal>0)||geoView()){ box.hidden=true; $('#useCredit').checked=false; return; }
-  box.hidden=false; const tot=cartLines().reduce((a,{c,it})=>a+effPrice(it)*c.qty,0), use=Math.min(bal,tot);
-  $('#useCreditTxt').innerHTML=$('#useCredit').checked?`Using <b>${crMoney(use)}</b> of your credit — left to pay: <b>${crMoney(tot-use)}</b>`:`Use my store credit (<b>${crMoney(bal)}</b> available)`; }
-function creditWanted(){ return $('#useCredit')&&$('#useCredit').checked&&!$('#useCreditBox').hidden?(ACCT.data&&ACCT.data.credit?ACCT.data.credit.balance:0):0; }
-/* sponsored: ads from businesses */
-function renderAds(){ const el=$('#adStrip'); if(!el) return; const ads=(ACCT.cfg&&ACCT.cfg.ads)||[];
-  if(!ads.length||window.MODE!=='public'){ el.hidden=true; return; } el.hidden=false;
-  el.innerHTML=`<div class="ad-h"><small>Sponsored</small></div><div class="ad-list">${ads.map(a=>`<a class="ad-card" href="${esc(a.link||'#')}" target="_blank" rel="noopener sponsored" data-ad="${esc(a.id)}">${a.image?`<img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<span class="ad-ph">📣</span>'}<span class="ad-t"><b>${esc(a.title||a.business)}</b>${a.text?`<span>${esc(a.text)}</span>`:''}<small>${esc(a.business)}</small></span></a>`).join('')}</div>`;
-  ads.forEach(a=>{ const k='fad_'+a.id; try{ if(!sessionStorage.getItem(k)){ sessionStorage.setItem(k,'1'); fetch(`https://abacus.jasoncameron.dev/hit/ferosa-beads-lady/ad-${encodeURIComponent(a.id)}-v`).catch(()=>{}); } }catch(_){} }); }
-document.addEventListener('click',e=>{ const a=e.target.closest('[data-ad]'); if(a) try{ fetch(`https://abacus.jasoncameron.dev/hit/ferosa-beads-lady/ad-${encodeURIComponent(a.dataset.ad)}-c`).catch(()=>{}); }catch(_){} });
-
 /* ---------- Bot protection: invisible reCAPTCHA v3 (customers only; never on the admin page) ---------- */
-const BOT_ACTS={order:1,request:1,access:1,promo:1,gift:1,me:1,pay:1}; FEROSA_PLUGINS.forEach(p=>(p.bot||[]).forEach(a=>{ BOT_ACTS[a]=1; }));
+const BOT_ACTS={order:1,request:1,access:1,me:1}; FEROSA_PLUGINS.forEach(p=>(p.bot||[]).forEach(a=>{ BOT_ACTS[a]=1; }));
 async function botFields(action,extra){ const o={}; if(window.MODE!=='public'&&settings.adminKey) o.key=settings.adminKey;
   else if(BOT_ACTS[action]&&!(action==='me'&&!(extra&&extra.ref))){ const t=typeof botToken==='function'?await botToken(action):''; if(t) o.captcha=t; } return o; }
 function botBlocked(){ const msg='Our spam filter couldn\'t confirm this was sent by a person. Please wait a minute and try again — or message us on WhatsApp and we\'ll sort it out.';
   if(typeof showPop==='function') showPop({title:'Please try again',msg}); else alert(msg); }
-
-
-/* ---------- Payments: deposit by card (WiPay) or bank transfer ---------- */
-const PAY={ctx:null};
-function payOwner(){ return !!(ACCT.data&&ACCT.data.owner&&ACCT.user); }
-function payOn(){ const p=ACCT.cfg&&ACCT.cfg.pay; return !!p&&!geoView()&&(p.on||(p.cardTest&&payOwner())); }
-function payLineHtml(o){ const p=o.pay; if(!p||p.state==='none') return '';
-  const txt={paid:['✅','Fully paid'],deposit:['💳',`Deposit paid · ${money(p.balance)} to pay at pickup`],pending:['🏦',`Bank transfer of ${money(p.pending)} waiting for confirmation`],unpaid:['⏳',`Deposit of ${money(p.depositLeft)} not paid yet`]}[p.state]||['',''];
-  return `<div class="apay st-${p.state}"><span>${txt[0]} ${txt[1]}</span>${p.canPay&&payOn()?`<button class="btn small primary" type="button" data-payorder="${esc(o.no)}">Pay deposit</button>`:''}</div>`; }
-const PAY_ICON={paypal:'🅿️',paywise:'📱',wam:'📲',endcash:'💠',handypay:'🤳',epay:'🏛️',scotia:'🏦',powertranz:'💳'};
-function payBoxHtml(no,p,banks,methods){ const cfg=ACCT.cfg.pay; methods=methods||[]; const testCard=!cfg.card&&cfg.cardTest&&payOwner(); const cardOk=(cfg.card||testCard)&&p.depositLeft>=(p.cardMin||7);
-  const amt=money(p.depositLeft);
-  const opt=(attr,icon,title,sub)=>`<button type="button" class="pay-opt" ${attr}><span>${icon}</span><b>${title}</b><small>${sub}</small></button>`;
-  const manual=(id,title,body)=>`<form class="pay-bank" hidden data-paymanual="${id}" autocomplete="off"><p class="pay-h">${title}</p>${body}
-      <p class="hint">Put <b>${esc(no)}</b> as the reference / note of your payment.</p>
-      <label class="f">The confirmation or reference number of your payment <input name="ref" required maxlength="80" placeholder="e.g. 0045213"></label>
-      <div class="reqbtns"><button class="btn primary" type="submit">I've paid</button><span class="hint" data-paymsg></span></div></form>`;
-  const opts=[], panels=[];
-  if(cardOk) opts.push(opt('data-paycard','💳','Card','Visa or Mastercard · WiPay'));
-  methods.filter(m=>m.kind==='paypal').forEach(m=>{ const usd=m.rate?(p.depositLeft/m.rate).toFixed(2):''; opts.push(opt('data-paypal','🅿️','PayPal',usd?`About US$${usd} · PayPal converts`:'Pay with your PayPal account')); });
-  if(cfg.bank&&banks&&banks.length){ opts.push(opt('data-paytoggle="bank"','🏦','Bank transfer','From your online banking'));
-    panels.push(manual('bank',`Send <b>${amt}</b> to:`,(banks||[]).map(b=>`<div class="pay-acct"><b>${esc(b.bank)}</b><span>${esc(b.name)}</span><span>${esc(b.type||'Account')} <code>${esc(b.number)}</code>${b.branch?' · '+esc(b.branch):''}</span></div>`).join(''))); }
-  methods.filter(m=>m.kind==='wallet').forEach(m=>{ opts.push(opt(`data-paytoggle="${m.id}"`,PAY_ICON[m.id]||'📱',esc(m.label),'Pay from the app'));
-    panels.push(manual(m.id,`Open <b>${esc(m.label)}</b> and send <b>${amt}</b> to:`,`<div class="pay-acct"><b>${esc(m.handle||'')}</b>${m.name?`<span>${esc(m.name)}</span>`:''}${m.qr?`<img class="pay-qr" src="${esc(m.qr)}" alt="QR code to pay" referrerpolicy="no-referrer">`:''}</div>${m.note?`<p class="hint">${esc(m.note)}</p>`:''}`)); });
-  methods.filter(m=>m.kind==='link').forEach(m=>{ opts.push(opt(`data-paytoggle="${m.id}"`,PAY_ICON[m.id]||'🔗',esc(m.label),'Secure payment page'));
-    panels.push(manual(m.id,`Pay <b>${amt}</b> with ${esc(m.label)}:`,`<a class="btn primary pay-link" href="${esc(m.link)}" target="_blank" rel="noopener">Open ${esc(m.label)} ↗</a>${m.note?`<p class="hint">${esc(m.note)}</p>`:''}<p class="hint">Enter <b>${amt}</b> as the amount if the page asks.</p>`)); });
-  return `<div class="paybox" data-payno="${esc(no)}">
-    <div class="pay-amt"><small>Deposit to secure pre-order ${esc(no)} (${p.depositPct}%)</small><b>${amt}</b><span>${p.balance-p.depositLeft>0?`The rest, ${money(Math.max(0,p.balance-p.depositLeft))}, is paid when you collect.`:'That covers the full amount.'}</span></div>
-    <div class="pay-opts">${opts.join('')||'<p class="hint">No payment options are open right now — we\'ll contact you.</p>'}</div>
-    ${testCard&&cardOk?'<p class="pay-test">🧪 Test mode — only you can see card payments. No real money is taken: use card 4111 1111 1111 1111, any expiry, any 3-digit code.</p>':''}
-    ${methods.some(m=>m.kind==='paypal'&&m.test)?'<p class="pay-test">🧪 PayPal is in test mode (sandbox) — use a PayPal sandbox buyer account.</p>':''}
-    ${panels.join('')}
-    <p class="hint" data-paymsg2></p>
-  </div>`; }
-async function payPost(body){ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),30000);
-  try{ const tok=typeof acctToken==='function'?acctToken():''; const bf=await botFields(body.action||'pay',body);
-    const j=await (await fetch(acctUrl(),{method:'POST',body:JSON.stringify({...body,idToken:tok||undefined,...bf}),redirect:'follow',signal:ctl.signal})).json();
-    if(j&&j.error==='bot') botBlocked(); return j; } finally{ clearTimeout(t); } }
-function payDoneBox(o){ const el=$('#donePay'); if(!el) return; const p=o.payInfo; el.hidden=true; el.innerHTML='';
-  if(!p||!p.canPay||!payOn()) return; PAY.ctx={no:o.no,email:o.customer&&o.customer.email,banks:o.payBanks||[]};
-  el.innerHTML=payBoxHtml(o.no,p,o.payBanks,o.payMethods); el.hidden=false; }
-function payOpen(no){ const o=ACCT.data&&ACCT.data.orders.find(x=>x.no===no); if(!o||!o.pay) return;
-  PAY.ctx={no,email:ACCT.user&&ACCT.user.email,banks:ACCT.data.payBanks||[]}; $('#payBody').innerHTML=payBoxHtml(no,o.pay,ACCT.data.payBanks,ACCT.data.payMethods); openOv('#payOv'); }
-async function payCard(box){ const no=box.dataset.payno, m=box.querySelector('[data-paymsg2]'); box.querySelectorAll('button').forEach(b=>b.disabled=true); m.textContent='Opening the secure card page…';
-  try{ const j=await payPost({action:'pay',no,method:'card',email:PAY.ctx&&PAY.ctx.email,returnUrl:location.href});
-    if(j&&j.ok&&j.url){ try{ localStorage.setItem('ferosa-pay',JSON.stringify({no,payNo:j.payNo,t:Date.now()})); }catch(_){} location.href=j.url; return; }
-    m.textContent='⚠️ '+({min:'This amount is too small for a card payment — please use bank transfer.',nothing:'There\'s nothing left to pay on this deposit.',owner:'We couldn\'t match this order to you — sign in with the account you ordered with.',testonly:'Card payments are being tested and aren\'t open yet — please use bank transfer.',gateway:'The card service didn\'t answer. Please try again in a minute.'}[j&&j.error]||'Could not start the payment.'); }
-  catch(_){ m.textContent='⚠️ Could not reach the shop. Check your connection and try again.'; }
-  box.querySelectorAll('button').forEach(b=>b.disabled=false); }
-async function payManual(form){ const box=form.closest('.paybox'), no=box.dataset.payno, id=form.dataset.paymanual, m=form.querySelector('[data-paymsg]'), btn=form.querySelector('button[type=submit]'); btn.disabled=true; m.textContent='Sending…';
-  try{ const j=await payPost({action:'pay',no,method:id,ref:form.ref.value.trim(),email:PAY.ctx&&PAY.ctx.email});
-    if(j&&j.ok){ box.innerHTML=`<div class="pay-ok">✅ <b>Thank you!</b><p>We'll confirm your payment of ${money(j.pay.pending)} as soon as we see it${ACCT.user?' — you\'ll see it in 👤 Account → Pre-orders':''}.</p></div>`; if(ACCT.user){ ACCT.data=null; acctRefresh(); } return; }
-    m.textContent='⚠️ '+({ref:'Enter the reference of your payment.',nothing:'There\'s nothing left to pay on this deposit.',owner:'We couldn\'t match this order to you.',off:'That way of paying isn\'t available right now.'}[j&&j.error]||'Could not send.'); }
-  catch(_){ m.textContent='⚠️ Could not reach the shop.'; } btn.disabled=false; }
-async function payPaypal(box){ const no=box.dataset.payno, m=box.querySelector('[data-paymsg2]'); box.querySelectorAll('button').forEach(b=>b.disabled=true); m.textContent='Opening PayPal…';
-  try{ const j=await payPost({action:'pay',no,method:'paypal',email:PAY.ctx&&PAY.ctx.email,returnUrl:location.href});
-    if(j&&j.ok&&j.url){ location.href=j.url; return; }
-    m.textContent='⚠️ '+({min:'This amount is too small for PayPal.',gateway:'PayPal didn\'t answer. Please try again in a minute.',nothing:'There\'s nothing left to pay on this deposit.'}[j&&j.error]||'Could not start PayPal.'); }
-  catch(_){ m.textContent='⚠️ Could not reach the shop.'; } box.querySelectorAll('button').forEach(b=>b.disabled=false); }
-document.addEventListener('click',e=>{ const po=e.target.closest('[data-payorder]'); if(po){ payOpen(po.dataset.payorder); return; }
-  const c=e.target.closest('[data-paycard]'); if(c){ payCard(c.closest('.paybox')); return; }
-  const pp=e.target.closest('[data-paypal]'); if(pp){ payPaypal(pp.closest('.paybox')); return; }
-  const bt=e.target.closest('[data-paytoggle]'); if(bt){ const box=bt.closest('.paybox'); box.querySelectorAll('[data-paymanual]').forEach(f=>{ f.hidden=f.dataset.paymanual!==bt.dataset.paytoggle||!f.hidden; });
-    box.querySelectorAll('[data-paytoggle]').forEach(x=>x.classList.toggle('on',x===bt&&!box.querySelector(`[data-paymanual="${bt.dataset.paytoggle}"]`).hidden));
-    const f=box.querySelector(`[data-paymanual="${bt.dataset.paytoggle}"]`); if(f&&!f.hidden) f.ref.focus(); } });
-document.addEventListener('submit',e=>{ const f=e.target.closest('[data-paymanual]'); if(f){ e.preventDefault(); payManual(f); } });
-/* back from WiPay: the shop checks WiPay's signature on the server before marking anything paid */
-(async function payReturnCheck(){ if(window.MODE!=='public') return; const q=new URLSearchParams(location.search.replace(/\?/g,'&')); if(!q.get('transaction_id')&&!q.get('wipay')&&!q.get('paypal')) return;
-  const params={}; ['status','transaction_id','order_id','total','hash','message','card','date','currency','paypal','pn','token'].forEach(k=>{ if(q.get(k)!=null) params[k]=q.get(k); });
-  history.replaceState(null,'',location.pathname+location.hash);
-  if(!params.order_id&&!params.pn) return;
-  const show=(icon,title,msg)=>{ if(typeof showPop==='function') showPop({icon,title,msg,retry:false}); else alert(title+'\n'+msg); };
-  const wait=()=>new Promise(r=>{ const go=()=>acctUrl()?r():setTimeout(go,300); go(); });
-  await wait();
-  try{ const ctl=new AbortController(); setTimeout(()=>ctl.abort(),30000);
-    const j=await (await fetch(acctUrl(),{method:'POST',body:JSON.stringify({action:'payReturn',params}),redirect:'follow',signal:ctl.signal})).json();
-    try{ localStorage.removeItem('ferosa-pay'); }catch(_){}
-    if(j&&j.ok&&j.status==='success'&&!j.again) document.dispatchEvent(new CustomEvent('ferosa:paid',{detail:{amount:j.amount,method:params.paypal?'paypal':'card',ref:params.pn||params.order_id||''}}));
-    if(j&&j.ok&&j.status==='success') show('✅','Payment received',`Thank you! ${money(j.amount)} was paid on pre-order ${j.orderNo}.${j.pay&&j.pay.balance>0?` The rest, ${money(j.pay.balance)}, is paid when you collect.`:''} A receipt is on its way to your email.`);
-    else if(j&&j.ok) show('⚠️','Payment not completed',`Your card wasn't charged for pre-order ${j.orderNo}. ${j.message?'('+j.message+') ':''}You can try again from 👤 Account → Pre-orders.`);
-    else show('⚠️','We couldn\'t confirm the payment','If money left your account, don\'t worry — we\'ll check it with WiPay and update your order. Please contact us if you have questions.');
-    if(ACCT.user){ ACCT.data=null; acctRefresh(); } }
-  catch(_){ show('📡','Checking your payment…','We couldn\'t reach the shop to confirm your payment. Please refresh in a minute — your payment is safe.'); } })();
 
 /* ============================================================
    Public catalog — browsing, cart and pre-orders.
@@ -4005,6 +3887,137 @@ const FH_DATA = {"bio":["Hi, my name is Ferosa Harold, I come from a family of f
 {"n":"Zaria","u":"zaria","c":"Skirt","s":"Ferosah Crochet Design Studio FCDS03, Gathered Skirts","d":"July 2008","p":3,"i":"ferosah/523676024/2546786977_f60048457f_b.jpg","t":[76],"f":{"Suggested yarn":"Aunt Lydia's Classic 10 Crochet Thread","Yarn weight":"Thread","Hook size":"1.5 mm","Sizes available":"Waist= 17 ins x Length= 10 inches"}}
 ]}
 ;
+
+/* ===== plugin: store-credit — credit.js ===== */
+/* Store credit & ads — customer side (shop + admin preview) */
+const crMoney=v=>money(v||0);
+const CR_TYPES={referral:'🤝 Referral',"referral-order":'🤝 Referral bonus',promo:'📣 Promotion',"gift-in":'🎁 Gift received',"gift-out":'🎁 Gift sent',order:'🧾 Used on pre-order',refund:'↩️ Refund',admin:'🏬 From the shop',counter:'🏬 Used in store'};
+function crBase(){ return String(settings.siteUrl||'https://stealtosvra.github.io/ferosa/').replace(/#.*$/,''); }
+function renderCredit(){ const d=ACCT.data, c=d&&d.credit; if(!$('#crBal')) return;
+  if(!c){ $('#crBal').textContent='…'; return; }
+  const cfg=c.config||{}; $('#crBal').textContent=crMoney(c.balance);
+  $('#crHow').textContent=c.balance>0?'Tick “Use my store credit” in your cart to take it off a pre-order, or use it in store.':'Earn credit below.';
+  const link=crBase()+'#ref='+c.code; $('#crLink').value=link;
+  $('#crRefTxt').innerHTML=`Share your link. You earn ${cfg.referSignup?`<b>${crMoney(cfg.referSignup)}</b> when a friend signs up and `:''}<b>${crMoney(cfg.referOrder||0)}</b> when they collect their first order.`;
+  $('#crRefCount').textContent=c.referrals?`${c.referrals} friend${c.referrals===1?'':'s'} joined with your link so far.`:'';
+  $('#crPromoTxt').innerHTML=`Post about us on social media, then paste the link to your post. We add <b>${crMoney(cfg.promo||0)}</b> once we've seen it.`;
+  const st={new:['Waiting for review','📥'],approved:['Credit added','✅'],rejected:['Not approved','✖️']};
+  $('#crPromos').innerHTML=(c.promos||[]).slice(0,6).map(p=>`<div class="acard cr-pr"><div class="acard-h"><div><b>${esc(p.platform)}</b><small><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.link.length>48?p.link.slice(0,48)+'…':p.link)}</a></small></div><span class="stp st-${p.status==='approved'?'accepted':p.status==='rejected'?'rejected':'new'}">${(st[p.status]||st.new)[1]} ${(st[p.status]||st.new)[0]}${p.credit?' · '+crMoney(p.credit):''}</span></div></div>`).join('');
+  $('#crHist').innerHTML=(c.entries||[]).length?c.entries.map(e=>`<div class="cr-row"><span><b>${esc(CR_TYPES[e.type]||e.type)}</b><small>${esc(e.note||'')} · ${fmtDay(e.date)}</small></span><em class="${e.amount<0?'neg':'pos'}">${e.amount<0?'−':'+'}${crMoney(Math.abs(e.amount))}</em></div>`).join(''):'<div class="acct-empty">No credit yet.</div>';
+  const g=$('#crGift'); g.amount.max=cfg.giftMax||''; }
+async function crPromoSend(e){ e.preventDefault(); const f=$('#crPromo'), m=$('#crPromoMsg'), b=$('#crPromoSend'); b.disabled=true; m.textContent='Sending…';
+  try{ const j=await acctPost('promo',{promo:{platform:f.platform.value,link:f.link.value.trim()}}); if(j&&j.ok){ f.reset(); m.textContent='✓ Sent — we\'ll check it and add your credit.'; ACCT.data=null; acctRefresh(); }
+    else m.textContent=j&&j.error==='duplicate'?'⚠️ That post was already sent.':j&&j.error==='link'?'⚠️ Paste the full link (starting with https://).':'⚠️ Could not send.'; }
+  catch(_){ m.textContent='⚠️ Could not reach the shop.'; } finally{ b.disabled=false; } }
+async function crGiftSend(e){ e.preventDefault(); const f=$('#crGift'), m=$('#crGiftMsg'), b=$('#crGiftSend'); const amt=+f.amount.value;
+  if(!confirm(`Send ${crMoney(amt)} of your store credit to ${f.to.value.trim()}? This can't be undone.`)) return;
+  b.disabled=true; m.textContent='Sending…';
+  try{ const j=await acctPost('gift',{to:f.to.value.trim(),amount:amt,note:f.note.value.trim()});
+    if(j&&j.ok){ f.reset(); m.textContent='✓ Gift sent!'; ACCT.data=null; acctRefresh(); }
+    else m.textContent='⚠️ '+({balance:'You don\'t have enough credit.',nocustomer:'No customer with that email — they need to sign in on the shop first.',self:'You can\'t send credit to yourself.',max:`The most you can send at once is ${crMoney(j&&j.max)}.`,amount:'Enter an amount.'}[j&&j.error]||'Could not send.'); }
+  catch(_){ m.textContent='⚠️ Could not reach the shop.'; } finally{ b.disabled=false; } }
+function wireCredit(){ if(!$('#crPromo')) return;
+  $('#crPromo').addEventListener('submit',crPromoSend); $('#crGift').addEventListener('submit',crGiftSend);
+  $('#crCopy').onclick=async()=>{ try{ await navigator.clipboard.writeText($('#crLink').value); toast('Link copied'); }catch(_){ $('#crLink').select(); } };
+  $('#crShare').onclick=async()=>{ const url=$('#crLink').value, text=`${STOREFRONT.shareText} ${settings.name||FEROSA_STORE.name} 💎`; if(navigator.share){ try{ await navigator.share({title:settings.name,text,url}); }catch(_){} } else { try{ await navigator.clipboard.writeText(text+' '+url); toast('Link copied — paste it anywhere'); }catch(_){} } };
+  $('#useCredit').addEventListener('change',()=>{ pendingOrder=null; creditCartNote(); }); }
+/* cart: take store credit off the pre-order */
+function creditCartNote(){ const box=$('#useCreditBox'); if(!box) return; const bal=ACCT.data&&ACCT.data.credit?ACCT.data.credit.balance:0;
+  if(!ACCT.user||!(bal>0)||geoView()){ box.hidden=true; $('#useCredit').checked=false; return; }
+  box.hidden=false; const tot=cartLines().reduce((a,{c,it})=>a+effPrice(it)*c.qty,0), use=Math.min(bal,tot);
+  $('#useCreditTxt').innerHTML=$('#useCredit').checked?`Using <b>${crMoney(use)}</b> of your credit — left to pay: <b>${crMoney(tot-use)}</b>`:`Use my store credit (<b>${crMoney(bal)}</b> available)`; }
+function creditWanted(){ return $('#useCredit')&&$('#useCredit').checked&&!$('#useCreditBox').hidden?(ACCT.data&&ACCT.data.credit?ACCT.data.credit.balance:0):0; }
+/* sponsored: ads from businesses */
+function renderAds(){ const el=$('#adStrip'); if(!el) return; const ads=(ACCT.cfg&&ACCT.cfg.ads)||[];
+  if(!ads.length||window.MODE!=='public'){ el.hidden=true; return; } el.hidden=false;
+  el.innerHTML=`<div class="ad-h"><small>Sponsored</small></div><div class="ad-list">${ads.map(a=>`<a class="ad-card" href="${esc(a.link||'#')}" target="_blank" rel="noopener sponsored" data-ad="${esc(a.id)}">${a.image?`<img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<span class="ad-ph">📣</span>'}<span class="ad-t"><b>${esc(a.title||a.business)}</b>${a.text?`<span>${esc(a.text)}</span>`:''}<small>${esc(a.business)}</small></span></a>`).join('')}</div>`;
+  ads.forEach(a=>{ const k='fad_'+a.id; try{ if(!sessionStorage.getItem(k)){ sessionStorage.setItem(k,'1'); fetch(`https://abacus.jasoncameron.dev/hit/ferosa-beads-lady/ad-${encodeURIComponent(a.id)}-v`).catch(()=>{}); } }catch(_){} }); }
+document.addEventListener('click',e=>{ const a=e.target.closest('[data-ad]'); if(a) try{ fetch(`https://abacus.jasoncameron.dev/hit/ferosa-beads-lady/ad-${encodeURIComponent(a.dataset.ad)}-c`).catch(()=>{}); }catch(_){} });
+
+
+/* ===== plugin: payments — pay.js ===== */
+/* ---------- Payments: deposit by card (WiPay) or bank transfer ---------- */
+const PAY={ctx:null};
+function payOwner(){ return !!(ACCT.data&&ACCT.data.owner&&ACCT.user); }
+function payOn(){ const p=ACCT.cfg&&ACCT.cfg.pay; return !!p&&!geoView()&&(p.on||(p.cardTest&&payOwner())); }
+function payLineHtml(o){ const p=o.pay; if(!p||p.state==='none') return '';
+  const txt={paid:['✅','Fully paid'],deposit:['💳',`Deposit paid · ${money(p.balance)} to pay at pickup`],pending:['🏦',`Bank transfer of ${money(p.pending)} waiting for confirmation`],unpaid:['⏳',`Deposit of ${money(p.depositLeft)} not paid yet`]}[p.state]||['',''];
+  return `<div class="apay st-${p.state}"><span>${txt[0]} ${txt[1]}</span>${p.canPay&&payOn()?`<button class="btn small primary" type="button" data-payorder="${esc(o.no)}">Pay deposit</button>`:''}</div>`; }
+const PAY_ICON={paypal:'🅿️',paywise:'📱',wam:'📲',endcash:'💠',handypay:'🤳',epay:'🏛️',scotia:'🏦',powertranz:'💳'};
+function payBoxHtml(no,p,banks,methods){ const cfg=ACCT.cfg.pay; methods=methods||[]; const testCard=!cfg.card&&cfg.cardTest&&payOwner(); const cardOk=(cfg.card||testCard)&&p.depositLeft>=(p.cardMin||7);
+  const amt=money(p.depositLeft);
+  const opt=(attr,icon,title,sub)=>`<button type="button" class="pay-opt" ${attr}><span>${icon}</span><b>${title}</b><small>${sub}</small></button>`;
+  const manual=(id,title,body)=>`<form class="pay-bank" hidden data-paymanual="${id}" autocomplete="off"><p class="pay-h">${title}</p>${body}
+      <p class="hint">Put <b>${esc(no)}</b> as the reference / note of your payment.</p>
+      <label class="f">The confirmation or reference number of your payment <input name="ref" required maxlength="80" placeholder="e.g. 0045213"></label>
+      <div class="reqbtns"><button class="btn primary" type="submit">I've paid</button><span class="hint" data-paymsg></span></div></form>`;
+  const opts=[], panels=[];
+  if(cardOk) opts.push(opt('data-paycard','💳','Card','Visa or Mastercard · WiPay'));
+  methods.filter(m=>m.kind==='paypal').forEach(m=>{ const usd=m.rate?(p.depositLeft/m.rate).toFixed(2):''; opts.push(opt('data-paypal','🅿️','PayPal',usd?`About US$${usd} · PayPal converts`:'Pay with your PayPal account')); });
+  if(cfg.bank&&banks&&banks.length){ opts.push(opt('data-paytoggle="bank"','🏦','Bank transfer','From your online banking'));
+    panels.push(manual('bank',`Send <b>${amt}</b> to:`,(banks||[]).map(b=>`<div class="pay-acct"><b>${esc(b.bank)}</b><span>${esc(b.name)}</span><span>${esc(b.type||'Account')} <code>${esc(b.number)}</code>${b.branch?' · '+esc(b.branch):''}</span></div>`).join(''))); }
+  methods.filter(m=>m.kind==='wallet').forEach(m=>{ opts.push(opt(`data-paytoggle="${m.id}"`,PAY_ICON[m.id]||'📱',esc(m.label),'Pay from the app'));
+    panels.push(manual(m.id,`Open <b>${esc(m.label)}</b> and send <b>${amt}</b> to:`,`<div class="pay-acct"><b>${esc(m.handle||'')}</b>${m.name?`<span>${esc(m.name)}</span>`:''}${m.qr?`<img class="pay-qr" src="${esc(m.qr)}" alt="QR code to pay" referrerpolicy="no-referrer">`:''}</div>${m.note?`<p class="hint">${esc(m.note)}</p>`:''}`)); });
+  methods.filter(m=>m.kind==='link').forEach(m=>{ opts.push(opt(`data-paytoggle="${m.id}"`,PAY_ICON[m.id]||'🔗',esc(m.label),'Secure payment page'));
+    panels.push(manual(m.id,`Pay <b>${amt}</b> with ${esc(m.label)}:`,`<a class="btn primary pay-link" href="${esc(m.link)}" target="_blank" rel="noopener">Open ${esc(m.label)} ↗</a>${m.note?`<p class="hint">${esc(m.note)}</p>`:''}<p class="hint">Enter <b>${amt}</b> as the amount if the page asks.</p>`)); });
+  return `<div class="paybox" data-payno="${esc(no)}">
+    <div class="pay-amt"><small>Deposit to secure pre-order ${esc(no)} (${p.depositPct}%)</small><b>${amt}</b><span>${p.balance-p.depositLeft>0?`The rest, ${money(Math.max(0,p.balance-p.depositLeft))}, is paid when you collect.`:'That covers the full amount.'}</span></div>
+    <div class="pay-opts">${opts.join('')||'<p class="hint">No payment options are open right now — we\'ll contact you.</p>'}</div>
+    ${testCard&&cardOk?'<p class="pay-test">🧪 Test mode — only you can see card payments. No real money is taken: use card 4111 1111 1111 1111, any expiry, any 3-digit code.</p>':''}
+    ${methods.some(m=>m.kind==='paypal'&&m.test)?'<p class="pay-test">🧪 PayPal is in test mode (sandbox) — use a PayPal sandbox buyer account.</p>':''}
+    ${panels.join('')}
+    <p class="hint" data-paymsg2></p>
+  </div>`; }
+async function payPost(body){ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),30000);
+  try{ const tok=typeof acctToken==='function'?acctToken():''; const bf=await botFields(body.action||'pay',body);
+    const j=await (await fetch(acctUrl(),{method:'POST',body:JSON.stringify({...body,idToken:tok||undefined,...bf}),redirect:'follow',signal:ctl.signal})).json();
+    if(j&&j.error==='bot') botBlocked(); return j; } finally{ clearTimeout(t); } }
+function payDoneBox(o){ const el=$('#donePay'); if(!el) return; const p=o.payInfo; el.hidden=true; el.innerHTML='';
+  if(!p||!p.canPay||!payOn()) return; PAY.ctx={no:o.no,email:o.customer&&o.customer.email,banks:o.payBanks||[]};
+  el.innerHTML=payBoxHtml(o.no,p,o.payBanks,o.payMethods); el.hidden=false; }
+function payOpen(no){ const o=ACCT.data&&ACCT.data.orders.find(x=>x.no===no); if(!o||!o.pay) return;
+  PAY.ctx={no,email:ACCT.user&&ACCT.user.email,banks:ACCT.data.payBanks||[]}; $('#payBody').innerHTML=payBoxHtml(no,o.pay,ACCT.data.payBanks,ACCT.data.payMethods); openOv('#payOv'); }
+async function payCard(box){ const no=box.dataset.payno, m=box.querySelector('[data-paymsg2]'); box.querySelectorAll('button').forEach(b=>b.disabled=true); m.textContent='Opening the secure card page…';
+  try{ const j=await payPost({action:'pay',no,method:'card',email:PAY.ctx&&PAY.ctx.email,returnUrl:location.href});
+    if(j&&j.ok&&j.url){ try{ localStorage.setItem('ferosa-pay',JSON.stringify({no,payNo:j.payNo,t:Date.now()})); }catch(_){} location.href=j.url; return; }
+    m.textContent='⚠️ '+({min:'This amount is too small for a card payment — please use bank transfer.',nothing:'There\'s nothing left to pay on this deposit.',owner:'We couldn\'t match this order to you — sign in with the account you ordered with.',testonly:'Card payments are being tested and aren\'t open yet — please use bank transfer.',gateway:'The card service didn\'t answer. Please try again in a minute.'}[j&&j.error]||'Could not start the payment.'); }
+  catch(_){ m.textContent='⚠️ Could not reach the shop. Check your connection and try again.'; }
+  box.querySelectorAll('button').forEach(b=>b.disabled=false); }
+async function payManual(form){ const box=form.closest('.paybox'), no=box.dataset.payno, id=form.dataset.paymanual, m=form.querySelector('[data-paymsg]'), btn=form.querySelector('button[type=submit]'); btn.disabled=true; m.textContent='Sending…';
+  try{ const j=await payPost({action:'pay',no,method:id,ref:form.ref.value.trim(),email:PAY.ctx&&PAY.ctx.email});
+    if(j&&j.ok){ box.innerHTML=`<div class="pay-ok">✅ <b>Thank you!</b><p>We'll confirm your payment of ${money(j.pay.pending)} as soon as we see it${ACCT.user?' — you\'ll see it in 👤 Account → Pre-orders':''}.</p></div>`; if(ACCT.user){ ACCT.data=null; acctRefresh(); } return; }
+    m.textContent='⚠️ '+({ref:'Enter the reference of your payment.',nothing:'There\'s nothing left to pay on this deposit.',owner:'We couldn\'t match this order to you.',off:'That way of paying isn\'t available right now.'}[j&&j.error]||'Could not send.'); }
+  catch(_){ m.textContent='⚠️ Could not reach the shop.'; } btn.disabled=false; }
+async function payPaypal(box){ const no=box.dataset.payno, m=box.querySelector('[data-paymsg2]'); box.querySelectorAll('button').forEach(b=>b.disabled=true); m.textContent='Opening PayPal…';
+  try{ const j=await payPost({action:'pay',no,method:'paypal',email:PAY.ctx&&PAY.ctx.email,returnUrl:location.href});
+    if(j&&j.ok&&j.url){ location.href=j.url; return; }
+    m.textContent='⚠️ '+({min:'This amount is too small for PayPal.',gateway:'PayPal didn\'t answer. Please try again in a minute.',nothing:'There\'s nothing left to pay on this deposit.'}[j&&j.error]||'Could not start PayPal.'); }
+  catch(_){ m.textContent='⚠️ Could not reach the shop.'; } box.querySelectorAll('button').forEach(b=>b.disabled=false); }
+document.addEventListener('click',e=>{ const po=e.target.closest('[data-payorder]'); if(po){ payOpen(po.dataset.payorder); return; }
+  const c=e.target.closest('[data-paycard]'); if(c){ payCard(c.closest('.paybox')); return; }
+  const pp=e.target.closest('[data-paypal]'); if(pp){ payPaypal(pp.closest('.paybox')); return; }
+  const bt=e.target.closest('[data-paytoggle]'); if(bt){ const box=bt.closest('.paybox'); box.querySelectorAll('[data-paymanual]').forEach(f=>{ f.hidden=f.dataset.paymanual!==bt.dataset.paytoggle||!f.hidden; });
+    box.querySelectorAll('[data-paytoggle]').forEach(x=>x.classList.toggle('on',x===bt&&!box.querySelector(`[data-paymanual="${bt.dataset.paytoggle}"]`).hidden));
+    const f=box.querySelector(`[data-paymanual="${bt.dataset.paytoggle}"]`); if(f&&!f.hidden) f.ref.focus(); } });
+document.addEventListener('submit',e=>{ const f=e.target.closest('[data-paymanual]'); if(f){ e.preventDefault(); payManual(f); } });
+/* back from WiPay: the shop checks WiPay's signature on the server before marking anything paid */
+(async function payReturnCheck(){ if(window.MODE!=='public') return; const q=new URLSearchParams(location.search.replace(/\?/g,'&')); if(!q.get('transaction_id')&&!q.get('wipay')&&!q.get('paypal')) return;
+  const params={}; ['status','transaction_id','order_id','total','hash','message','card','date','currency','paypal','pn','token'].forEach(k=>{ if(q.get(k)!=null) params[k]=q.get(k); });
+  history.replaceState(null,'',location.pathname+location.hash);
+  if(!params.order_id&&!params.pn) return;
+  const show=(icon,title,msg)=>{ if(typeof showPop==='function') showPop({icon,title,msg,retry:false}); else alert(title+'\n'+msg); };
+  const wait=()=>new Promise(r=>{ const go=()=>acctUrl()?r():setTimeout(go,300); go(); });
+  await wait();
+  try{ const ctl=new AbortController(); setTimeout(()=>ctl.abort(),30000);
+    const j=await (await fetch(acctUrl(),{method:'POST',body:JSON.stringify({action:'payReturn',params}),redirect:'follow',signal:ctl.signal})).json();
+    try{ localStorage.removeItem('ferosa-pay'); }catch(_){}
+    if(j&&j.ok&&j.status==='success'&&!j.again) document.dispatchEvent(new CustomEvent('ferosa:paid',{detail:{amount:j.amount,method:params.paypal?'paypal':'card',ref:params.pn||params.order_id||''}}));
+    if(j&&j.ok&&j.status==='success') show('✅','Payment received',`Thank you! ${money(j.amount)} was paid on pre-order ${j.orderNo}.${j.pay&&j.pay.balance>0?` The rest, ${money(j.pay.balance)}, is paid when you collect.`:''} A receipt is on its way to your email.`);
+    else if(j&&j.ok) show('⚠️','Payment not completed',`Your card wasn't charged for pre-order ${j.orderNo}. ${j.message?'('+j.message+') ':''}You can try again from 👤 Account → Pre-orders.`);
+    else show('⚠️','We couldn\'t confirm the payment','If money left your account, don\'t worry — we\'ll check it with WiPay and update your order. Please contact us if you have questions.');
+    if(ACCT.user){ ACCT.data=null; acctRefresh(); } }
+  catch(_){ show('📡','Checking your payment…','We couldn\'t reach the shop to confirm your payment. Please refresh in a minute — your payment is safe.'); } })();
+
 
 /* ===== plugin: bot-protection — rc.js ===== */
 /* Bot protection — invisible reCAPTCHA v3 for customers (never on the admin page). The core's botFields() asks botToken() for a token. */
