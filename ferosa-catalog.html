@@ -1334,15 +1334,6 @@ h1 .cico{margin-right:8px}
 .ad-card img,.ad-ph{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;background-color:var(--accent-soft);display:grid;place-items:center;font-size:26px}
 .ad-t{display:flex;flex-direction:column;min-width:0;font-size:13px}.ad-t b{font-size:14px}.ad-t span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.ad-t small{color:var(--accent);font-size:11.5px;margin-top:2px}
 @media (max-width:600px){.cd-crow{grid-template-columns:1fr 1fr}.ad-grid{grid-template-columns:1fr}}
-/* reCAPTCHA v3: badge hidden, disclosure text shown where customers send things */
-.grecaptcha-badge{visibility:hidden!important}
-.rc-note{font-size:10.5px;color:var(--muted);margin:6px 0 0;line-height:1.4}.rc-note a{color:inherit}
-.footer-note .rc-note{margin-top:4px;font-size:10.5px;opacity:.8}
-.rc-box{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
-.rc-box input[type=text],.rc-box input[type=password],.rc-box select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:var(--panel);color:var(--ink);box-sizing:border-box}
-.rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.rc-grid label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600}
-.rc-log{max-height:150px;overflow:auto;font-size:12px;margin-top:6px}.rc-log div{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
-@media (max-width:600px){.rc-grid{grid-template-columns:1fr}}
 .catbar{display:flex;align-items:center;gap:10px}.catbar .catbar-inner{flex:1;min-width:0}
 body.fh-open{overflow:hidden}
 .fhpage{position:fixed;inset:0;z-index:300;overflow-y:auto;background:var(--bg);color:var(--ink);-webkit-overflow-scrolling:touch}
@@ -1407,9 +1398,6 @@ html[data-theme=dark] .pay-status.on{background:#16352a;color:#9fe0bf}
 .pay-mcard .f{display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600}.pay-mcard input,.pay-mcard select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:400;background:var(--panel);color:var(--ink);min-width:0}
 .pay-qr{display:block;width:160px;height:160px;object-fit:contain;margin-top:6px;border-radius:8px;background:#fff}
 .pay-h{margin:0 0 8px}.pay-link{display:inline-flex;margin:4px 0 6px;text-decoration:none}
-.bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}@media (max-width:600px){.bk-grid{grid-template-columns:1fr}}
-.bk-card{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:13.5px}.bk-card small{color:var(--muted);font-size:12.5px;line-height:1.4}.bk-card .btn{align-self:flex-start}
-.bk-setup{margin:10px 0;padding:10px 12px;border:1px dashed var(--accent);border-radius:12px}
 .seo-t{table-layout:fixed}.seo-t td{overflow-wrap:anywhere}.seo-t code{word-break:break-all}
 #seoOv .modal{max-width:min(980px,96vw)}#seoOv .content{overflow-x:hidden}
 /* in-shop info pages */
@@ -1437,6 +1425,31 @@ html[data-theme=dark] .pay-status.on{background:#16352a;color:#9fe0bf}
 html:has(body.fh-open){overflow:hidden;scrollbar-gutter:auto}
 .fhpage{overflow-x:hidden;overscroll-behavior:contain}
 .fh-photobig .fh-x{position:absolute;top:-14px;right:-14px}
+/* plugins page */
+.pl-list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.pl-card{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}.pl-card.off{opacity:.75}
+.pl-card>div{flex:1;min-width:0}.pl-card p{margin:3px 0 0;font-size:13px;color:var(--muted)}.pl-card small{color:var(--muted)}.pl-ic{font-size:26px}
+.pl-sw{position:relative;flex:none;width:46px;height:26px;cursor:pointer}.pl-sw input{position:absolute;opacity:0}.pl-sw span{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:.2s}
+.pl-sw span::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.2s}
+.pl-sw input:checked+span{background:var(--accent)}.pl-sw input:checked+span::after{left:23px}.pl-sw input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ===== plugin: bot-protection — style.css ===== */
+/* reCAPTCHA v3: badge hidden, disclosure text shown where customers send things */
+.grecaptcha-badge{visibility:hidden!important}
+.rc-note{font-size:10.5px;color:var(--muted);margin:6px 0 0;line-height:1.4}.rc-note a{color:inherit}
+.footer-note .rc-note{margin-top:4px;font-size:10.5px;opacity:.8}
+.rc-box{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.rc-box input[type=text],.rc-box input[type=password],.rc-box select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:var(--panel);color:var(--ink);box-sizing:border-box}
+.rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.rc-grid label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600}
+.rc-log{max-height:150px;overflow:auto;font-size:12px;margin-top:6px}.rc-log div{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+@media (max-width:600px){.rc-grid{grid-template-columns:1fr}}
+
+/* ===== plugin: backups — style.css ===== */
+.bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}@media (max-width:600px){.bk-grid{grid-template-columns:1fr}}
+.bk-card{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:13.5px}.bk-card small{color:var(--muted);font-size:12.5px;line-height:1.4}.bk-card .btn{align-self:flex-start}
+.bk-setup{margin:10px 0;padding:10px 12px;border:1px dashed var(--accent);border-radius:12px}
+
+/* ===== plugin: marketplace — style.css ===== */
 /* ===== Marketplace ===== */
 .catbar .mkbtn{flex:none;display:inline-flex;align-items:center;gap:6px;margin:4px 8px 4px 0;padding:6px 14px 6px 11px;border-radius:999px;border:1px solid var(--accent);background:var(--panel);color:var(--accent);font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
 .catbar .mkbtn:hover{background:var(--accent-soft)}.catbar .mkbtn[hidden]{display:none}
@@ -1532,13 +1545,6 @@ html[data-theme=dark] .mk-ver{background:#1d3a28;color:#9fe0b4}html[data-theme=d
 .mka-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.mka-note{flex:1;min-width:180px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
 .mk-badge{position:absolute;top:8px;right:10px;background:#c0392b;color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:1px 8px}.mtile{position:relative}
 @media (max-width:700px){.mka-l{grid-template-columns:1fr}}
-/* plugins page */
-.pl-list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
-.pl-card{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}.pl-card.off{opacity:.75}
-.pl-card>div{flex:1;min-width:0}.pl-card p{margin:3px 0 0;font-size:13px;color:var(--muted)}.pl-card small{color:var(--muted)}.pl-ic{font-size:26px}
-.pl-sw{position:relative;flex:none;width:46px;height:26px;cursor:pointer}.pl-sw input{position:absolute;opacity:0}.pl-sw span{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:.2s}
-.pl-sw span::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.2s}
-.pl-sw input:checked+span{background:var(--accent)}.pl-sw input:checked+span::after{left:23px}.pl-sw input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 
 /* ===== plugin: ferosa-harold — style.css ===== */
 /* ================= Ferosa Harold — designs page ================= */
@@ -1849,6 +1855,7 @@ html[data-theme="dark"] select option{background:var(--panel)}
 :where(html[data-theme="dark"]) .apay.st-unpaid{background:#281f2b;color:#e8d7af}
 :where(html[data-theme="dark"]) .pay-status.on{background:#291f2b;color:#a9e6c7}
 :where(html[data-theme="dark"]) .pay-qr{background:var(--panel)}
+:where(html[data-theme="dark"]) .pl-sw span::after{background:var(--panel)}
 :where(html[data-theme="dark"]) .mk-tag{background:rgba(31,24,33,.92);color:#ccbfd0}
 :where(html[data-theme="dark"]) .mk-ver{background:#2a202d;color:#a9e6be}
 :where(html[data-theme="dark"]) .mk-ver.reg{background:#271e2a;color:#99b8e1}
@@ -1862,7 +1869,6 @@ html[data-theme="dark"] select option{background:var(--panel)}
 :where(html[data-theme="dark"]) .mka-st.pending,:where(html[data-theme="dark"]) .mka-st.held,:where(html[data-theme="dark"]) .mka-st.requested{color:#e1c597}
 :where(html[data-theme="dark"]) .mka-st.verified,:where(html[data-theme="dark"]) .mka-st.live,:where(html[data-theme="dark"]) .mka-st.completed,:where(html[data-theme="dark"]) .mka-st.paid,:where(html[data-theme="dark"]) .mka-st.dropped{color:#a2e4be}
 :where(html[data-theme="dark"]) .mka-st.rejected,:where(html[data-theme="dark"]) .mka-st.suspended,:where(html[data-theme="dark"]) .mka-st.hidden,:where(html[data-theme="dark"]) .mka-st.dispute{color:#db9584}
-:where(html[data-theme="dark"]) .pl-sw span::after{background:var(--panel)}
 :where(html[data-theme="dark"]) .fh-hero .fh-mem{color:#ccbfd0}
 :where(html[data-theme="dark"]) .dlv-line.out{background:#281e2a}
 :where(html[data-theme="dark"]) .dlv-line.delivered{border-color:#69516f}
@@ -2152,9 +2158,9 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797192598;
+const APP_VER=1797193337;
 const FEROSA_STORE={"id": "beadstore", "name": "Ferosa the Beads Lady", "type": "Bead & jewellery supply store", "settings": {"multiplier": 17, "priceMode": "graduated", "showSource": true, "currency": "TT$", "orderScript": "https://script.google.com/macros/s/AKfycbyDF7xMm04FXFf2plYisnUM0gCXYdYCPl_9q1sBfIQuljAYj95S3bhIWwIpmu0tibU2hQ/exec"}, "rootCategory": "Ferosa the Beads Lady"};
-const FEROSA_PLUGINS=[{"id": "ferosa-harold", "name": "Ferosa Harold page", "icon": "\ud83d\udd4a\ufe0f", "version": "1.0.0", "description": "A memorial page for Ferosa Harold: her bio, 110 crochet designs, photos, the spinning doily and falling petals, with an editor for her photos and words.", "tile": {"go": "fhedit", "label": "Ferosa Harold page", "sub": "Her photos, words and title on her page", "open": "fhEdOpen"}, "wire": "wireFhEdit", "bot": null}, {"id": "deliveries", "name": "Deliveries", "icon": "\ud83d\ude9a", "version": "1.0.0", "description": "Delivery at checkout with fees by area, delivery status in customers' profiles, and an admin map that plans the best road route with Google Maps links and QR codes.", "tile": {"go": "deliveries", "label": "Deliveries", "sub": "Map, best route, Google Maps link &amp; fees by area", "open": "dlvOpen"}, "wire": "wireDla", "bot": null}, {"id": "community", "name": "Community", "icon": "\ud83d\udcac", "version": "1.0.0", "description": "Reviews and comments on products, marketplace pieces and designs, public member profiles, reports and shop replies.", "tile": {"go": "community", "label": "Community", "sub": "Reviews, comments &amp; reports", "open": "cmaOpen"}, "wire": "wireCma", "bot": ["community.post", "community.report", "community.profile"]}, {"id": "seo-google", "name": "SEO & Google Ads", "icon": "\ud83d\udd0e", "version": "1.0.0", "description": "Edit how the shop shows up on Google (title, description, business details, terms), connect Search Console, and measure Google Ads / Analytics with a cookie notice.", "tile": {"go": "seo", "label": "SEO &amp; Google Ads", "sub": "How you show up on Google, and ad tracking", "open": "seoOpen"}, "wire": "wireSeo", "bot": null}];
+const FEROSA_PLUGINS=[{"id": "bot-protection", "name": "Bot protection", "icon": "\ud83e\udd16", "version": "1.0.0", "description": "Invisible Google reCAPTCHA v3 on customers' pre-orders, requests, sign-ups, payments and marketplace actions. The shop owner is never checked.", "tile": {"go": "bots", "label": "Bot protection", "sub": "Invisible reCAPTCHA on the customer shop", "open": "rcOpen"}, "wire": "wireBots", "bot": null}, {"id": "backups", "name": "Backups", "icon": "\u2601\ufe0f", "version": "1.0.0", "description": "Weekly copies of the order sheet and the catalog in your Google Drive (keeps the last 12 and 8).", "tile": {"go": "backups", "label": "Backups", "sub": "Weekly copies in your Google Drive", "open": "bkOpen"}, "wire": null, "bot": null}, {"id": "marketplace", "name": "Marketplace", "icon": "\ud83d\udecd\ufe0f", "version": "1.0.0", "description": "Verified local makers sell handmade pieces for store credit, held until collection; separate seller earnings with bank, wallet, cash or credit payouts.", "tile": {"go": "market", "label": "Marketplace", "sub": "Verify sellers, approve pieces, sales &amp; payouts", "open": "mkaOpen", "badge": "mkaBadge"}, "wire": "wireMka", "bot": ["market.apply", "market.list", "market.buy", "market.report", "market.sale", "market.payoutSet", "market.payout"]}, {"id": "ferosa-harold", "name": "Ferosa Harold page", "icon": "\ud83d\udd4a\ufe0f", "version": "1.0.0", "description": "A memorial page for Ferosa Harold: her bio, 110 crochet designs, photos, the spinning doily and falling petals, with an editor for her photos and words.", "tile": {"go": "fhedit", "label": "Ferosa Harold page", "sub": "Her photos, words and title on her page", "open": "fhEdOpen"}, "wire": "wireFhEdit", "bot": null}, {"id": "deliveries", "name": "Deliveries", "icon": "\ud83d\ude9a", "version": "1.0.0", "description": "Delivery at checkout with fees by area, delivery status in customers' profiles, and an admin map that plans the best road route with Google Maps links and QR codes.", "tile": {"go": "deliveries", "label": "Deliveries", "sub": "Map, best route, Google Maps link &amp; fees by area", "open": "dlvOpen"}, "wire": "wireDla", "bot": null}, {"id": "community", "name": "Community", "icon": "\ud83d\udcac", "version": "1.0.0", "description": "Reviews and comments on products, marketplace pieces and designs, public member profiles, reports and shop replies.", "tile": {"go": "community", "label": "Community", "sub": "Reviews, comments &amp; reports", "open": "cmaOpen"}, "wire": "wireCma", "bot": ["community.post", "community.report", "community.profile"]}, {"id": "seo-google", "name": "SEO & Google Ads", "icon": "\ud83d\udd0e", "version": "1.0.0", "description": "Edit how the shop shows up on Google (title, description, business details, terms), connect Search Console, and measure Google Ads / Analytics with a cookie notice.", "tile": {"go": "seo", "label": "SEO &amp; Google Ads", "sub": "How you show up on Google, and ad tracking", "open": "seoOpen"}, "wire": "wireSeo", "bot": null}];
 const FEROSA_LIBRARY=[];
 const Ferosa={ plugins:FEROSA_PLUGINS, has(id){ return FEROSA_PLUGINS.some(p=>p.id===id); }, on(id){ if(!this.has(id)) return false; const st=(typeof ACCT!=='undefined'&&ACCT.cfg&&ACCT.cfg.plugins)||null; return !st||st[id]!==false; } };
 const STOREFRONT={"id": "beadstore", "name": "Bead store", "wire": ["wireFGrab", "wireStores", "wireMyOrders", "wireDups", "wireLabels"], "shareText": "Shop beads at"};
@@ -3241,11 +3247,11 @@ function renderShip(){ const sc=shipCfg(); const all=sc&&sc.show!==false?shipLis
   const bar=$('#shipBar'); if(bar){ bar.hidden=true; }
   const rs=$('#reqShip'); if(rs){ const n=nextShip(), t=n&&shipText(n); if(t){ rs.hidden=false; rs.innerHTML=`🚚 Next shipment: <b>${esc(t.when)}</b>${t.rel?` (${t.rel})`:''}. Requests sent before then have the best chance of coming in it.`; } else if(all.length){ rs.hidden=false; rs.innerHTML='🚚 A shipment is on the way — awaiting confirmation of the arrival date.'; } else rs.hidden=true; } }
 async function acctLoadPublic(){
-  try{ const c=JSON.parse(localStorage.getItem('ferosa-public')||'null'); if(c){ ACCT.cfg=c; ACCT.cfgFresh=false; renderShip(); acctSetup(); geoGate(); renderAds(); rcLoad(); document.dispatchEvent(new CustomEvent('ferosa:config',{detail:c})); } }catch(_){}
+  try{ const c=JSON.parse(localStorage.getItem('ferosa-public')||'null'); if(c){ ACCT.cfg=c; ACCT.cfgFresh=false; renderShip(); acctSetup(); geoGate(); renderAds(); if(typeof rcLoad==='function') rcLoad(); document.dispatchEvent(new CustomEvent('ferosa:config',{detail:c})); } }catch(_){}
   if(!acctUrl()||!navigator.onLine) return;
   try{ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),15000);
     const j=await (await fetch(acctUrl()+(acctUrl().includes('?')?'&':'?')+'action=public&_='+Date.now(),{redirect:'follow',signal:ctl.signal})).json(); clearTimeout(t);
-    if(j&&j.ok&&j.config){ ACCT.cfg=j.config; ACCT.cfgFresh=true; try{ localStorage.setItem('ferosa-public',JSON.stringify(j.config)); }catch(_){} renderShip(); acctSetup(); geoGate(); renderAds(); rcLoad(); document.dispatchEvent(new CustomEvent('ferosa:config',{detail:ACCT.cfg})); }
+    if(j&&j.ok&&j.config){ ACCT.cfg=j.config; ACCT.cfgFresh=true; try{ localStorage.setItem('ferosa-public',JSON.stringify(j.config)); }catch(_){} renderShip(); acctSetup(); geoGate(); renderAds(); if(typeof rcLoad==='function') rcLoad(); document.dispatchEvent(new CustomEvent('ferosa:config',{detail:ACCT.cfg})); }
   }catch(_){}
 }
 const acctOn=()=>!!(ACCT.cfg&&ACCT.cfg.clientId&&window.MODE==='public');
@@ -3485,23 +3491,12 @@ function renderAds(){ const el=$('#adStrip'); if(!el) return; const ads=(ACCT.cf
 document.addEventListener('click',e=>{ const a=e.target.closest('[data-ad]'); if(a) try{ fetch(`https://abacus.jasoncameron.dev/hit/ferosa-beads-lady/ad-${encodeURIComponent(a.dataset.ad)}-c`).catch(()=>{}); }catch(_){} });
 
 /* ---------- Bot protection: invisible reCAPTCHA v3 (customers only; never on the admin page) ---------- */
-const BOT_ACTS={order:1,request:1,access:1,promo:1,gift:1,me:1,pay:1,'market.apply':1,'market.list':1,'market.buy':1,'market.report':1,'market.sale':1,'market.payoutSet':1,'market.payout':1}; FEROSA_PLUGINS.forEach(p=>(p.bot||[]).forEach(a=>{ BOT_ACTS[a]=1; }));
-let rcLoading=null;
-function rcKey(){ return window.MODE==='public'&&ACCT.cfg&&ACCT.cfg.captcha||''; }
-function rcLoad(){ const k=rcKey(); if(!k) return Promise.resolve(false); if(rcLoading) return rcLoading;
-  rcLoading=new Promise(res=>{ const s=document.createElement('script'); s.src='https://www.google.com/recaptcha/api.js?render='+encodeURIComponent(k); s.async=true;
-    s.onload=()=>{ try{ grecaptcha.ready(()=>res(true)); }catch(_){ res(false); } }; s.onerror=()=>res(false); document.head.appendChild(s); });
-  rcNotes(); return rcLoading; }
-async function botToken(action){ const k=rcKey(); if(!k) return '';
-  try{ if(!await Promise.race([rcLoad(),new Promise(r=>setTimeout(()=>r(false),5000))])) return '';
-    return await Promise.race([grecaptcha.execute(k,{action:String(action).replace(/[^A-Za-z_]/g,'_')}),new Promise(r=>setTimeout(()=>r(''),5000))]); }catch(_){ return ''; } }
+const BOT_ACTS={order:1,request:1,access:1,promo:1,gift:1,me:1,pay:1}; FEROSA_PLUGINS.forEach(p=>(p.bot||[]).forEach(a=>{ BOT_ACTS[a]=1; }));
 async function botFields(action,extra){ const o={}; if(window.MODE!=='public'&&settings.adminKey) o.key=settings.adminKey;
-  else if(BOT_ACTS[action]&&!(action==='me'&&!(extra&&extra.ref))){ const t=await botToken(action); if(t) o.captcha=t; } return o; }
+  else if(BOT_ACTS[action]&&!(action==='me'&&!(extra&&extra.ref))){ const t=typeof botToken==='function'?await botToken(action):''; if(t) o.captcha=t; } return o; }
 function botBlocked(){ const msg='Our spam filter couldn\'t confirm this was sent by a person. Please wait a minute and try again — or message us on WhatsApp and we\'ll sort it out.';
   if(typeof showPop==='function') showPop({title:'Please try again',msg}); else alert(msg); }
-function rcNotes(){ const foot=document.querySelector('.footer-note'); if(!foot||foot.querySelector('.rc-note')) return;
-  foot.insertAdjacentHTML('beforeend','<div class="rc-note">This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.</div>');
-  document.documentElement.classList.add('rc-on'); }
+
 
 /* ---------- Payments: deposit by card (WiPay) or bank transfer ---------- */
 const PAY={ctx:null};
@@ -3895,250 +3890,6 @@ function infoClose(push){ const el=$('#infoPage'); if(!el||el.hidden) return; el
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
 
-/* ---------- Marketplace: handmade pieces by verified local makers, paid with store credit ---------- */
-const MK={tab:'browse',pub:null,mine:null,q:'',cat:'',sort:'new',sel:null,img:0,loading:false,draft:null,app:null,busy:false};
-const MK_TYPES=['Jewellery maker','Home décor','Crochet & textiles','Mixed crafts','Other'];
-const MK_COLOURS=['Black','White','Red','Pink','Orange','Yellow','Gold','Silver','Green','Blue','Teal','Purple','Brown','Clear','Multicolour'];
-const MK_JEWEL=['Necklaces','Bracelets','Earrings','Rings','Anklets','Brooches & pins','Hair accessories','Jewellery sets','Keychains & bag charms'];
-const MK_REASONS=[['scam','Looks like a scam'],['not-handmade','Not handmade / resold'],['stolen-photos','Photos look copied'],['prohibited','Not allowed / unsafe'],['offensive','Offensive'],['wrong-price','Wrong price or details'],['other','Something else']];
-const MK_SALE={held:'Paid — waiting for the seller',dropped:'Ready to collect at the shop',handed:'Handed over — please confirm',dispute:'Problem reported — the shop is checking',completed:'Completed',refunded:'Cancelled — credit returned'};
-const mkMoney=n=>'TT$'+(Number(n)||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-const mkImg=(id,w)=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+(w||600);
-const mkImgTag=(id,w,alt,cls)=>`<img${cls?` class="${cls}"`:''} src="${esc(mkImg(id,w))}" alt="${esc(alt||'')}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/${esc(id)}=w${w||600}'">`;
-const mkSocialName=u=>{ const h=(u.match(/^https:\/\/(?:www\.|m\.|web\.)?([^\/]+)/i)||[])[1]||''; return ({'facebook.com':'Facebook','fb.com':'Facebook','instagram.com':'Instagram','tiktok.com':'TikTok','x.com':'X','twitter.com':'X','pinterest.com':'Pinterest','etsy.com':'Etsy','youtube.com':'YouTube','linktr.ee':'Linktree','wa.me':'WhatsApp','threads.net':'Threads','snapchat.com':'Snapchat'})[h.toLowerCase()]||h; };
-const MK_ERR={signin:'Please sign in again.',slow:'You\'ve done that a lot in a short time. Please try again later.',off:'The marketplace is closed right now.',social:'Add at least one link to your business page on Facebook, Instagram, TikTok, Etsy, Pinterest or similar.',evidence:'Add photos of your workspace and of your products, or your business registration document.',phone:'Enter a Trinidad & Tobago phone number (868…).',fields:'Please fill in all the required fields.',filetype:'One of the files isn\'t a photo (JPG, PNG or WebP) or PDF we can accept.',filesize:'One of the files is too big. Try a smaller photo.',exists:'You already applied — we\'re checking your details.',suspended:'Your seller account is paused. Contact the shop.',tries:'You\'ve applied too many times. Please contact the shop.',notverified:'Only verified sellers can post.',links:'Please remove website links, email addresses and phone numbers from the text — buyers pay through the shop.',max:'You\'ve reached the most pieces you can have on sale at once.',photos:'Add 1 to 5 photos.',hidden:'This piece was hidden by the shop and can\'t be changed. Contact the shop.',gone:'Sorry — this piece is no longer available.',own:'That\'s your own piece.',stock:'Not that many left.',balance:'You don\'t have enough store credit for this.',open:'This piece has an order in progress — finish or cancel it first.',step:'That can\'t be done right now.',notfound:'Not found.',payfields:'Please fill in the payout account details.',amount:'Enter an amount.',min:'The smallest withdrawal is shown below.',nopayto:'Set up your payout account first.',nocash:'Cash withdrawals are not available right now.',earnings:'You don\'t have that much in earnings.',cashmax:'That\'s more than your cash limit.',method:'Choose how to be paid.',bot:'Our spam filter couldn\'t confirm this was you. Wait a minute and try again.'};
-const mkErr=j=>MK_ERR[j&&j.error]||'Something went wrong. Please try again.';
-function mkOn(){ return !(typeof ACCT!=='undefined'&&ACCT.cfg&&ACCT.cfg.market===false); }
-async function mkLoad(force){ if(MK.loading||(MK.pub&&!force)) return; MK.loading=true;
-  try{ const r=await fetch(acctUrl()+'?action=market',{redirect:'follow'}); MK.pub=await r.json(); }catch(_){ MK.pub={error:1}; } MK.loading=false; mkRender(); }
-async function mkLoadMine(){ if(!ACCT.user) return; try{ const j=await acctPost('market.mine',{}); if(j&&j.ok){ MK.mine=j; if(ACCT.data&&ACCT.data.credit) ACCT.data.credit.balance=j.balance; } else MK.mine={error:mkErr(j)}; }catch(e){ MK.mine={error:String(e.message)==='signin'?'signin':'Could not load — check your connection.'}; } mkRender(); }
-function mkBalance(){ return MK.mine&&MK.mine.ok?MK.mine.balance:(ACCT.data&&ACCT.data.credit?ACCT.data.credit.balance:null); }
-function mkList(){ const L=(MK.pub&&MK.pub.listings)||[]; const q=MK.q.trim().toLowerCase();
-  let r=L.filter(l=>(!MK.cat||l.cat===MK.cat)&&(!q||[l.title,l.cat,l.seller&&l.seller.business,(l.details.materials||[]).join(' '),(l.details.colours||[]).join(' '),l.details.desc].join(' ').toLowerCase().includes(q)));
-  if(MK.sort==='low') r=r.slice().sort((a,b)=>a.price-b.price); else if(MK.sort==='high') r=r.slice().sort((a,b)=>b.price-a.price); return r; }
-function mkCard(l){ return `<button type="button" class="mk-card" data-mkitem="${esc(l.no)}"><span class="mk-ph">${l.photos[0]?mkImgTag(l.photos[0],500,l.title):'<span class="mk-noimg">💎</span>'}${l.details.madeToOrder?'<span class="mk-tag">Made to order</span>':''}</span>
-  <span class="mk-ct"><b>${esc(l.title)}</b><small>${esc(l.cat)}</small><span class="mk-price">${mkMoney(l.price)} <small>credit</small></span><span class="mk-by">✓ ${esc(l.seller?l.seller.business:'')}${l.seller&&l.seller.town?' · '+esc(l.seller.town):''}</span></span></button>`; }
-function mkBrowseHtml(){ if(!MK.pub) return '<div class="mk-empty">Loading the marketplace…</div>'; if(MK.pub.error) return '<div class="mk-empty">⚠️ Couldn\'t load the marketplace. Check your connection and try again. <button type="button" class="btn small" data-mkreload>Retry</button></div>';
-  if(MK.pub.on===false) return '<div class="mk-empty">The marketplace is closed right now. Please check back soon.</div>';
-  const cats=(MK.pub.cfg&&MK.pub.cfg.cats)||[], all=MK.pub.listings||[], list=mkList(), used=new Set(all.map(l=>l.cat));
-  return `<div class="mk-how"><div><b>1</b><span>Pick a handmade piece from a verified local maker</span></div><div><b>2</b><span>Pay with your store credit — it's held safely by the shop</span></div><div><b>3</b><span>${MK.pub.cfg&&MK.pub.cfg.handover==='both'?'Collect it at the shop or from the maker':'Collect it at the shop'} — then the maker gets paid</span></div></div>
-  <div class="mk-tools"><input type="search" id="mkQ" placeholder="Search handmade pieces…" value="${esc(MK.q)}"><select id="mkSort"><option value="new">Newest</option><option value="low" ${MK.sort==='low'?'selected':''}>Price: low to high</option><option value="high" ${MK.sort==='high'?'selected':''}>Price: high to low</option></select></div>
-  <div class="mk-chips"><button type="button" data-mkcat="" class="${!MK.cat?'on':''}">All <span>${all.length}</span></button>${cats.filter(c=>used.has(c)).map(c=>`<button type="button" data-mkcat="${esc(c)}" class="${MK.cat===c?'on':''}">${esc(c)} <span>${all.filter(l=>l.cat===c).length}</span></button>`).join('')}</div>
-  ${list.length?`<div class="mk-grid">${list.map(mkCard).join('')}</div>`:`<div class="mk-empty">${all.length?'Nothing matches that search.':'No pieces on the marketplace yet. Are you a maker? <button type="button" class="btn small primary" data-mktab="sell">Sell your work</button>'}</div>`}`; }
-function mkDetailHtml(l){ const d=l.details||{}, s=l.seller||{}, bal=mkBalance(), max=Math.min(l.qty,20);
-  const rows=[['Category',l.cat],['Materials',(d.materials||[]).join(', ')],['Colours',(d.colours||[]).join(', ')],['Size / length',d.size],['Closure',d.closure&&d.closure!=='Not applicable'?d.closure:''],['Weight',d.weight],['Made to order',d.madeToOrder?(d.days?'Yes — about '+d.days+' days':'Yes'):''],['Can be customised',d.custom?'Yes — ask the shop':''],['Nickel-free',d.nickelFree?'Yes':''],['Care',d.care],['Available',l.qty+' left']].filter(r=>r[1]);
-  return `<div class="mk-box"><button type="button" class="fh-x" data-mkclose aria-label="Close">×</button>
-  <div class="mk-gal"><div class="mk-big">${l.photos[MK.img]?mkImgTag(l.photos[MK.img],1200,l.title):'<span class="mk-noimg">💎</span>'}</div>${l.photos.length>1?`<div class="mk-thumbs">${l.photos.map((p,i)=>`<button type="button" data-mkimg="${i}" class="${i===MK.img?'on':''}">${mkImgTag(p,160,'')}</button>`).join('')}</div>`:''}</div>
-  <div class="mk-info"><small class="mk-cat">${esc(l.cat)}</small><h2>${esc(l.title)}</h2><div class="mk-pr">${mkMoney(l.price)} <small>in store credit</small></div>
-    ${d.desc?`<p class="mk-desc">${esc(d.desc)}</p>`:''}
-    <table class="mk-dt"><tbody>${rows.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
-    <div class="mk-seller"><div class="mk-sh"><b>${esc(s.business||'')}</b><span class="mk-ver">✓ Verified seller</span>${s.registered?'<span class="mk-ver reg">Registered business</span>':''}</div>
-      <small>${esc([s.type,s.town,s.region!==s.town?s.region:''].filter(Boolean).join(' · '))}</small>${s.about?`<p>${esc(s.about)}</p>`:''}
-      ${(s.social||[]).length?`<div class="mk-soc">${s.social.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow ugc">${esc(mkSocialName(u))} ↗</a>`).join('')}</div>`:''}${s.pid?`<button type="button" class="link mk-prof" data-cmprof="${esc(s.pid)}">View their profile &amp; reviews →</button>`:''}</div>
-    <div class="mk-buy" id="mkBuy">${!ACCT.user?`<p class="hint">Sign in to buy with your store credit.</p><div id="gsiBtnMk"></div>`
-      :`<label class="mk-qty">Quantity <select id="mkQty">${Array.from({length:max},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label>
-      <button type="button" class="btn primary" id="mkBuyBtn">Buy with store credit</button>
-      <p class="hint">${bal==null?'':'Your store credit: <b>'+mkMoney(bal)+'</b>. '}Your credit is held by the shop and only goes to the maker once you have your piece. <a href="#" data-mkcredit>How to get store credit</a></p>`}</div>
-    <p class="mk-safe">🔒 Pay only through the shop. Never send money to a seller directly. <button type="button" class="link" data-mkreport>Report this listing</button></p>
-    <div id="mkRep" hidden></div></div></div>`; }
-function mkOpenItem(no,push){ const l=((MK.pub&&MK.pub.listings)||[]).find(x=>x.no===no); if(!l){ if(MK.pub&&!MK.pub.error) toast('Sorry — that piece is no longer available'); return; }
-  MK.sel=no; MK.img=0; const m=$('#mkModal'); m.innerHTML=mkDetailHtml(l); m.hidden=false; document.body.classList.add('fh-modal-open');
-  if(push!==false&&location.hash!=='#marketplace/'+no) history.replaceState({mk:1},'','#marketplace/'+no);
-  if(!ACCT.user) mkGsi('#gsiBtnMk'); else if(!MK.mine) mkLoadMine().then(()=>{ if(MK.sel===no){ const h=$('#mkBuy .hint'); if(h&&mkBalance()!=null) h.innerHTML=h.innerHTML.replace(/^(Your store credit: <b>[^<]*<\/b>\. )?/,'Your store credit: <b>'+mkMoney(mkBalance())+'</b>. '); } }); }
-function mkCloseItem(){ const m=$('#mkModal'); if(m){ m.hidden=true; m.innerHTML=''; } MK.sel=null; document.body.classList.remove('fh-modal-open'); if(/^#marketplace\//.test(location.hash)) history.replaceState({mk:1},'','#marketplace'); }
-function mkGsi(sel){ if(typeof loadGis!=='function') return; loadGis().then(()=>{ const el=$(sel); if(!el) return; el.innerHTML=''; google.accounts.id.renderButton(el,{theme:document.documentElement.dataset.theme==='dark'?'filled_black':'outline',size:'large',shape:'pill',text:'signin_with'}); }).catch(()=>{}); }
-/* ---- sell ---- */
-function mkSellHtml(){ if(!ACCT.user) return `<div class="mk-panel mk-center"><h2>Sell your handmade pieces</h2><p>Local jewellery and décor makers can sell on our marketplace. Buyers pay with store credit and collect at the shop, and you receive store credit when they do.</p><p>Sign in with Google to apply.</p><div id="gsiBtnMk2"></div></div>`;
-  if(typeof geoView==='function'&&geoView()) return '<div class="mk-panel mk-center"><h2>Selling is for makers in Trinidad &amp; Tobago</h2><p>You can browse the marketplace from anywhere.</p></div>';
-  if(!MK.mine) return '<div class="mk-empty">Loading your seller account…</div>'; if(MK.mine.error) return `<div class="mk-empty">⚠️ ${esc(MK.mine.error==='signin'?'Please sign in again.':MK.mine.error)}</div>`;
-  const s=MK.mine.seller;
-  if(!s||s.status==='rejected') return mkApplyHtml(s);
-  if(s.status==='pending') return `<div class="mk-panel mk-center"><h2>⏳ We're checking your business</h2><p>Thanks, ${esc(ACCT.user.given||ACCT.user.name)}! The shop is looking at your social pages and photos. You'll get an email when you're verified — usually within a few days.</p></div>`;
-  if(s.status==='suspended') return `<div class="mk-panel mk-center"><h2>Your seller account is paused</h2><p>${esc(s.note||'Please contact the shop.')}</p></div>`;
-  if(MK.draft) return mkListFormHtml();
-  const L=MK.mine.listings||[], ST={live:'🟢 On sale',pending:'⏳ Waiting for approval',rejected:'⚠️ Needs changes',hidden:'⛔ Hidden by the shop',sold:'✅ Sold out'};
-  return `<div class="mk-panel"><div class="mk-row"><div><h2>${esc(s.business)} <span class="mk-ver">✓ Verified seller</span></h2><small>${L.filter(l=>l.status==='live').length} on sale · ${L.length} pieces</small></div><button type="button" class="btn primary" data-mknew>+ Post a piece</button></div>
-    ${L.length?`<div class="mk-mine">${L.map(l=>`<div class="mk-ml"><span class="mk-mph">${l.photos[0]?mkImgTag(l.photos[0],200,''):''}</span><div><b>${esc(l.title)}</b><small>${mkMoney(l.price)} · ${l.qty} left · ${esc(l.cat)}</small><span class="mk-st ${esc(l.status)}">${ST[l.status]||esc(l.status)}</span>${l.note?`<small class="mk-note">${esc(l.note)}</small>`:''}</div>
-      <div class="mk-mb">${l.status!=='hidden'?`<button type="button" class="btn small" data-mkedit="${esc(l.no)}">Edit</button>`:''}<button type="button" class="btn small" data-mkunlist="${esc(l.no)}">Remove</button></div></div>`).join('')}</div>`:'<p class="hint">You haven\'t posted anything yet.</p>'}
-    <p class="hint">${MK.mine.cfg.approve?'The shop checks each piece before it goes on sale. ':''}${MK.mine.cfg.fee?'The shop keeps '+MK.mine.cfg.fee+'% of each sale. ':''}You get store credit when the buyer collects.</p></div>`; }
-function mkApplyHtml(s){ const A=MK.app||(MK.app={files:{location:[],products:[],registration:[]}}); const f=(s||{});
-  const up=(kind,label,hint,max,pdf)=>`<div class="mk-up"><b>${label}</b><small>${hint}</small><div class="mk-files">${A.files[kind].map((x,i)=>`<span class="mk-file">${x.pdf?'📄 PDF':`<img src="${x.data}" alt="">`}<button type="button" data-mkrmfile="${kind}:${i}" aria-label="Remove">×</button></span>`).join('')}${A.files[kind].length<max?`<label class="mk-add">＋<input type="file" accept="image/*${pdf?',application/pdf':''}" data-mkfile="${kind}" hidden ${max>1?'multiple':''}></label>`:''}</div></div>`;
-  return `<div class="mk-panel"><h2>Apply to sell</h2>${s&&s.status==='rejected'?`<div class="mk-warn">Your last application wasn't approved${s.note?': '+esc(s.note):'.'} Please update it and try again.</div>`:''}
-  <p class="hint">To keep buyers safe, every seller is checked by the shop. Your phone number and documents are only seen by the shop.</p>
-  <form id="mkApply" class="mk-form" novalidate>
-    <div class="mk-g2"><label>Business name *<input name="business" maxlength="80" required value="${esc(f.business||'')}"></label>
-      <label>What you make *<select name="type">${MK_TYPES.map(t=>`<option ${f.type===t?'selected':''}>${t}</option>`).join('')}</select></label></div>
-    <label>About your business<textarea name="about" maxlength="600" rows="3" placeholder="What you make and how long you've been making it">${esc(f.about||'')}</textarea></label>
-    <div class="mk-g3"><label>Town *<input name="town" maxlength="60" required value="${esc(f.town||'')}"></label>
-      <label>Region *<select name="region"><option value="">Choose…</option>${TT_REGIONS.map(r=>`<option ${f.region===r?'selected':''}>${r}</option>`).join('')}</select></label>
-      <label>Phone / WhatsApp * <small>only the shop sees it</small><input name="phone" inputmode="tel" maxlength="25" placeholder="868 …" value="${esc(f.phone||'')}"></label></div>
-    <fieldset><legend>Your business pages * <small>at least one</small></legend>${[0,1,2].map(i=>`<input name="social" type="url" maxlength="200" placeholder="${['https://www.instagram.com/yourbusiness','https://www.facebook.com/yourbusiness','https://www.tiktok.com/@yourbusiness'][i]}" value="${esc((f.social||[])[i]||'')}">`).join('')}
-      <small class="hint">Facebook, Instagram, TikTok, Etsy, Pinterest, YouTube, X, Threads, Linktree or WhatsApp links.</small></fieldset>
-    <fieldset><legend>Proof of your business *</legend><p class="hint">Add <b>photos of your workspace or shop and of your products</b>, <b>or</b> your <b>business registration document</b>.</p>
-      ${up('location','📍 Your workspace or shop','up to 3 photos',3)}${up('products','💎 Your products','up to 3 photos',3)}${up('registration','📄 Business registration (optional if you add photos)','photo or PDF',1,true)}
-      <label>Registration number (if registered)<input name="regNo" maxlength="40" value="${esc(f.regNo||'')}"></label></fieldset>
-    ${MK.mine.cfg.rules?`<details class="mk-rules"><summary>Marketplace rules</summary><div>${esc(MK.mine.cfg.rules).replace(/\n/g,'<br>')}</div></details>`:''}
-    <label class="chk"><input type="checkbox" name="agree"> I make what I sell myself (or with my team), and I agree to the <a href="terms.html" target="_blank" rel="noopener">terms</a> and marketplace rules.</label>
-    <div class="mk-act"><button type="submit" class="btn primary">Send application</button><span class="hint" id="mkAppMsg"></span></div></form></div>`; }
-function mkListFormHtml(){ const D=MK.draft, d=D.details||{}, cfg=MK.mine.cfg, jewel=!D.cat||MK_JEWEL.includes(D.cat);
-  const ph=[...(D.keep||[]).map(id=>({id})),...(D.adds||[]).map(data=>({data}))];
-  return `<div class="mk-panel"><div class="mk-row"><h2>${D.no?'Edit your piece':'Post a piece'}</h2><button type="button" class="btn" data-mkcancel>Cancel</button></div>
-  <form id="mkListF" class="mk-form" novalidate>
-    <fieldset><legend>Photos * <small>1 to 5 — the first is the cover. Use your own photos.</small></legend><div class="mk-files">${ph.map((p,i)=>`<span class="mk-file">${p.id?mkImgTag(p.id,200,''):`<img src="${p.data}" alt="">`}${i===0?'<em>Cover</em>':''}<button type="button" data-mkrmph="${i}" aria-label="Remove">×</button></span>`).join('')}${ph.length<5?'<label class="mk-add">＋<input type="file" accept="image/*" id="mkPhotoIn" hidden multiple></label>':''}</div></fieldset>
-    <label>Title *<input name="title" maxlength="80" required value="${esc(D.title||'')}" placeholder="e.g. Ocean blue beaded necklace"></label>
-    <div class="mk-g3"><label>Category *<select name="cat"><option value="">Choose…</option>${cfg.cats.map(c=>`<option ${D.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
-      <label>Price (TT$ store credit) *<input name="price" type="number" min="1" max="${cfg.maxPrice}" step="0.01" value="${D.price||''}"></label>
-      <label>How many *<input name="qty" type="number" min="1" max="99" step="1" value="${D.qty||1}"></label></div>
-    <label>Description<textarea name="desc" maxlength="1500" rows="4" placeholder="What makes it special, the style, the occasion…">${esc(d.desc||'')}</textarea></label>
-    <fieldset><legend>Materials</legend><div class="mk-pick">${cfg.materials.map(m=>`<label><input type="checkbox" name="materials" value="${esc(m)}" ${(d.materials||[]).includes(m)?'checked':''}><span>${esc(m)}</span></label>`).join('')}</div></fieldset>
-    <fieldset><legend>Colours</legend><div class="mk-pick">${MK_COLOURS.map(c=>`<label><input type="checkbox" name="colours" value="${c}" ${(d.colours||[]).includes(c)?'checked':''}><span>${c}</span></label>`).join('')}</div></fieldset>
-    <div class="mk-g3"><label>${jewel?'Length / size':'Size'}<input name="size" maxlength="80" value="${esc(d.size||'')}" placeholder="${jewel?'e.g. 18 in, adjustable':'e.g. 30 × 20 cm'}"></label>
-      ${jewel?`<label>Closure<select name="closure"><option value="">—</option>${cfg.closures.map(c=>`<option ${d.closure===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>`:''}
-      <label>Weight (optional)<input name="weight" maxlength="30" value="${esc(d.weight||'')}" placeholder="e.g. 25 g"></label></div>
-    <label>Care instructions<input name="care" maxlength="200" value="${esc(d.care||'')}" placeholder="e.g. Keep dry, store flat"></label>
-    <div class="mk-checks"><label class="chk"><input type="checkbox" name="madeToOrder" ${d.madeToOrder?'checked':''}> Made to order <input name="days" type="number" min="0" max="60" value="${d.days||''}" placeholder="days" class="mk-days"></label>
-      <label class="chk"><input type="checkbox" name="custom" ${d.custom?'checked':''}> Can be customised</label>
-      ${jewel?`<label class="chk"><input type="checkbox" name="nickelFree" ${d.nickelFree?'checked':''}> Nickel-free / hypoallergenic</label>`:''}</div>
-    <label class="chk"><input type="checkbox" name="handmade" ${d.handmade?'checked':''}> I made this myself and the photos are my own *</label>
-    <p class="hint">Don't put website links, emails or phone numbers in the text — buyers pay and collect through the shop.</p>
-    <div class="mk-act"><button type="submit" class="btn primary">${cfg.approve?'Send for approval':'Put it on sale'}</button><span class="hint" id="mkListMsg"></span></div></form></div>`; }
-/* ---- my marketplace ---- */
-function mkOrdersHtml(){ if(!ACCT.user) return `<div class="mk-panel mk-center"><h2>Your marketplace orders</h2><p>Sign in to see what you've bought and sold.</p><div id="gsiBtnMk2"></div></div>`;
-  if(!MK.mine) return '<div class="mk-empty">Loading…</div>'; if(MK.mine.error) return `<div class="mk-empty">⚠️ ${esc(MK.mine.error)}</div>`;
-  const P=MK.mine.purchases||[], S=MK.mine.sales||[];
-  const pRow=x=>`<div class="mk-ord"><div><b>${esc(x.title)}</b>${x.qty>1?' × '+x.qty:''}<small>${esc(x.business)} · ${mkMoney(x.total)} · ${new Date(x.date).toLocaleDateString()}</small><span class="mk-st ${esc(x.status)}">${MK_SALE[x.status]||esc(x.status)}</span></div>
-    <div class="mk-mb">${x.status==='held'?`<button type="button" class="btn small" data-mksale="${esc(x.no)}:cancel">Cancel</button>`:''}${['dropped','handed'].includes(x.status)?`<button type="button" class="btn small primary" data-mksale="${esc(x.no)}:received">I have it</button>`:''}${['held','dropped','handed'].includes(x.status)?`<button type="button" class="btn small" data-mksale="${esc(x.no)}:problem">Problem</button>`:''}</div></div>`;
-  const sRow=x=>`<div class="mk-ord"><div><b>${esc(x.title)}</b>${x.qty>1?' × '+x.qty:''}<small>Bought by ${esc(x.buyer)} · ${mkMoney(x.total)}${x.fee?' (you get '+mkMoney(x.total-x.fee)+')':''} · ${new Date(x.date).toLocaleDateString()}</small><span class="mk-st ${esc(x.status)}">${x.status==='held'?(x.handover==='meet'?'Paid — hand it to the buyer or drop it at the shop':'Paid — please drop it off at the shop'):x.status==='dropped'?'At the shop — waiting for the buyer':MK_SALE[x.status]||esc(x.status)}</span></div>
-    <div class="mk-mb">${x.status==='held'?`<button type="button" class="btn small primary" data-mksale="${esc(x.no)}:dropped">${x.handover==='meet'?'Handed over / dropped off':'I dropped it off'}</button><button type="button" class="btn small" data-mksale="${esc(x.no)}:cancel">Can't sell it</button>`:''}</div></div>`;
-  return `<div class="mk-panel"><div class="mk-row"><h2>Your store credit: ${mkMoney(MK.mine.balance)}</h2><a href="#" class="btn small" data-mkcredit>Credit history</a></div>
-    <h3>🛍️ What you bought</h3>${P.length?P.map(pRow).join(''):'<p class="hint">Nothing yet.</p>'}
-    ${MK.mine.seller&&MK.mine.seller.status!=='pending'?`<h3>💎 What you sold</h3>${S.length?S.map(sRow).join(''):'<p class="hint">No sales yet.</p>'}`:''}</div>
-    ${MK.mine.earnings?mkEarnHtml():''}`; }
-function mkEarnHtml(){ const E=MK.mine.earnings, c=MK.mine.cfg, po=MK.mine.seller.payout, f=MK.payForm, pct=m=>m==='cash'?c.cashFee:m==='credit'?0:c.bankFee;
-  const PS={requested:'⏳ Waiting for the shop to pay',paid:'✅ Paid',cancelled:'Cancelled — returned to your earnings'}, PM={bank:'Bank deposit',wallet:'Wallet',cash:'Cash at the shop'};
-  const meth=MK.payMethod||(po?po.method:'credit'), amt=+MK.payAmt||0, fee=Math.round(amt*pct(meth))/100;
-  return `<div class="mk-panel mk-earn"><div class="mk-row"><div><h2>💰 Marketplace earnings: ${mkMoney(E.balance)}</h2><small>Money from your sales — kept separate from your store credit.</small></div></div>
-    <div class="mk-payto"><b>Payout account:</b> ${po?`${esc(po.label)} <small>(${esc(po.name)})</small>`:'<span class="hint">not set up yet</span>'} <button type="button" class="btn small" data-mkpayform>${po?'Change':'Set up'}</button></div>
-    ${f?`<form id="mkPayF" class="mk-form mk-payf" novalidate><div class="mk-pick one"><label><input type="radio" name="pm" value="bank" ${f.m!=='wallet'?'checked':''}><span>🏦 Bank account</span></label><label><input type="radio" name="pm" value="wallet" ${f.m==='wallet'?'checked':''}><span>📱 Mobile wallet</span></label></div>
-      ${f.m!=='wallet'?`<div class="mk-g2"><label>Bank *<select name="bank"><option value="">Choose…</option>${c.banks.map(b=>`<option>${esc(b)}</option>`).join('')}</select></label><label>Branch<input name="branch" maxlength="60"></label>
-        <label>Account holder name *<input name="name" maxlength="80" autocomplete="name"></label><label>Account number *<input name="number" maxlength="30" inputmode="numeric" autocomplete="off"></label>
-        <label>Account type<select name="type"><option>Savings</option><option>Chequing</option></select></label></div>`
-      :`<div class="mk-g2"><label>Wallet *<select name="wallet"><option value="">Choose…</option>${c.wallets.map(w=>`<option>${esc(w)}</option>`).join('')}</select></label><label>Wallet phone number or ID *<input name="id" maxlength="40" autocomplete="off"></label><label>Name on the wallet *<input name="name" maxlength="80"></label></div>`}
-      <p class="hint">🔒 Only the shop sees these details. We'll email you whenever they change.</p><div class="mk-act"><button type="submit" class="btn primary">Save payout account</button><button type="button" class="btn" data-mkpaycancel>Cancel</button><span class="hint" id="mkPayMsg"></span></div></form>`:''}
-    ${E.balance>0?`<div class="mk-wd"><b>Withdraw</b><div class="mk-pick one">
-      ${['bank','wallet'].map(m=>`<label class="${po&&po.method===m?'':'off'}"><input type="radio" name="wm" value="${m}" ${meth===m?'checked':''} ${po&&po.method===m?'':'disabled'}><span>${m==='bank'?'🏦 Bank deposit':'📱 To my wallet'}${c.bankFee?' · '+c.bankFee+'% fee':''}</span></label>`).join('')}
-      ${c.cashOn?`<label class="${E.cashLeft>0?'':'off'}"><input type="radio" name="wm" value="cash" ${meth==='cash'?'checked':''} ${E.cashLeft>0?'':'disabled'}><span>💵 Cash at the shop · ${c.cashFee}% deducted · up to ${mkMoney(E.cashLeft)} left this month</span></label>`:''}
-      <label><input type="radio" name="wm" value="credit" ${meth==='credit'?'checked':''}><span>🎁 Move to my store credit · no fee</span></label></div>
-      <div class="mk-wrow"><label>Amount (TT$)<input id="mkWAmt" type="number" min="1" step="0.01" max="${E.balance}" value="${esc(MK.payAmt||'')}" placeholder="${E.balance.toFixed(2)}"></label><button type="button" class="btn small" data-mkwall>All</button>
-        <span class="mk-wnet" id="mkWNet">${amt>0?`You get <b>${mkMoney(amt-fee)}</b>${fee?' ('+mkMoney(fee)+' fee)':''}`:''}</span></div>
-      <p class="hint">${meth==='credit'?'Goes straight into your store credit.':'Smallest withdrawal: '+mkMoney(c.payoutMin)+'. The shop pays withdrawals by hand — you\'ll get an email when it\'s done.'}${c.cashOn?' Cash is limited to '+mkMoney(c.cashMax)+' every 30 days as we move away from cash.':''}</p>
-      <div class="mk-act"><button type="button" class="btn primary" id="mkWGo">Withdraw</button><span class="hint" id="mkWMsg"></span></div></div>`:''}
-    ${E.payouts.length?`<h3>Withdrawals</h3>${E.payouts.map(p=>`<div class="mk-ord"><div><b>${p.method==='credit'?'To store credit':PM[p.method]||esc(p.method)} · ${mkMoney(p.amount)}</b><small>${new Date(p.date).toLocaleDateString()}${p.fee?' · fee '+mkMoney(p.fee)+' · you get '+mkMoney(p.net):''}${p.ref?' · ref '+esc(p.ref):''}</small><span class="mk-st ${esc(p.status)}">${PS[p.status]||esc(p.status)}</span></div></div>`).join('')}`:''}
-    ${E.entries.length?`<details class="mk-hist"><summary>Earnings history</summary>${E.entries.map(e=>`<div class="mk-eh"><span>${new Date(e.date).toLocaleDateString()} · ${esc(e.note)}</span><b class="${e.amount<0?'neg':''}">${e.amount<0?'−':'+'}${mkMoney(Math.abs(e.amount))}</b></div>`).join('')}</details>`:''}</div>`; }
-/* ---- page ---- */
-function mkRender(){ const el=$('#mkPage'); if(!el||el.hidden) return; const t=MK.tab;
-  const body=t==='sell'?mkSellHtml():t==='mine'?mkOrdersHtml():mkBrowseHtml();
-  el.querySelector('#mkBody').innerHTML=body; el.querySelectorAll('[data-mktab]').forEach(b=>b.classList.toggle('on',b.dataset.mktab===t&&!!b.closest('.ip-tabs')));
-  if(!ACCT.user&&t!=='browse') mkGsi('#gsiBtnMk2'); }
-function mkOpen(push,tab){ const el=$('#mkPage'); if(!el) return; if(typeof fhClose==='function') fhClose(false); if(typeof infoClose==='function') infoClose(false);
-  if(tab) MK.tab=tab; el.hidden=false; document.body.classList.add('fh-open'); el.scrollTop=0;
-  el.innerHTML=`<header class="ip-top"><button type="button" class="btn" id="mkBack">← Back to the shop</button><nav class="ip-tabs"><button type="button" data-mktab="browse">🛍️ Browse</button><button type="button" data-mktab="sell">💎 Sell</button><button type="button" data-mktab="mine">📦 My marketplace</button></nav></header>
-    <section class="mk-hero"><h1>Marketplace</h1><p>Handmade jewellery &amp; décor by verified makers in Trinidad &amp; Tobago</p></section><div class="mk-body" id="mkBody"></div><div class="fh-modal mk-modal" id="mkModal" hidden></div>`;
-  mkRender(); mkLoad(); if(ACCT.user&&!MK.mine) mkLoadMine();
-  if(push!==false&&!/^#marketplace/.test(location.hash)) history.pushState({mk:1},'',location.pathname+location.search+'#marketplace'); document.title='Marketplace | Ferosa the Beads Lady'; }
-function mkClose(push){ const el=$('#mkPage'); if(!el||el.hidden) return; mkCloseItem(); el.hidden=true; document.body.classList.remove('fh-open');
-  if(push!==false&&/^#marketplace/.test(location.hash)) history.pushState({},'',location.pathname+location.search); document.title=window.SHOP_TITLE||'Ferosa the Beads Lady'; }
-function mkPhoto(file,max){ return new Promise((res,rej)=>{ if(file.type==='application/pdf'){ if(file.size>4.5e6) return rej(new Error('filesize')); const r=new FileReader(); r.onload=()=>res({data:r.result,pdf:true}); r.onerror=()=>rej(new Error('filetype')); r.readAsDataURL(file); return; }
-  if(!/^image\//.test(file.type)) return rej(new Error('filetype')); const url=URL.createObjectURL(file), im=new Image();
-  im.onload=()=>{ const k=Math.min(1,(max||1600)/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(url); res({data:c.toDataURL('image/jpeg',.85)}); };
-  im.onerror=()=>{ URL.revokeObjectURL(url); rej(new Error('filetype')); }; im.src=url; }); }
-function mkDraftRead(){ const f=$('#mkListF'); if(!f||!MK.draft) return; const v=n=>(f.elements[n]?f.elements[n].value:'').trim(), all=n=>[...f.querySelectorAll(`[name="${n}"]:checked`)].map(x=>x.value), on=n=>!!(f.elements[n]&&f.elements[n].checked);
-  Object.assign(MK.draft,{title:v('title'),cat:v('cat'),price:v('price'),qty:v('qty'),details:{desc:v('desc'),materials:all('materials'),colours:all('colours'),size:v('size'),closure:v('closure'),weight:v('weight'),care:v('care'),madeToOrder:on('madeToOrder'),days:v('days'),custom:on('custom'),nickelFree:on('nickelFree'),handmade:on('handmade')}}); }
-function mkAppRead(){ const f=$('#mkApply'); if(!f) return null; const v=n=>(f.elements[n]?f.elements[n].value:'').trim();
-  return {business:v('business'),type:v('type'),about:v('about'),town:v('town'),region:v('region'),phone:v('phone'),regNo:v('regNo'),social:[...f.querySelectorAll('[name=social]')].map(x=>x.value.trim()).filter(Boolean)}; }
-(function wireMk(){
-  const go=()=>{ const el=$('#mkPage'); if(!el) return;
-    const btn=$('#mkBtn'); if(btn) btn.addEventListener('click',()=>mkOpen());
-    el.addEventListener('click',async e=>{ const t=e.target;
-      if(t.closest('#mkBack')){ mkClose(); return; }
-      const tb=t.closest('[data-mktab]'); if(tb){ if(MK.sel) mkCloseItem(); MK.tab=tb.dataset.mktab; if(MK.tab!=='browse'&&ACCT.user&&!MK.mine) mkLoadMine(); mkRender(); el.scrollTop=0; return; }
-      if(t.closest('[data-mkreload]')){ mkLoad(true); return; }
-      const c=t.closest('[data-mkcat]'); if(c){ MK.cat=c.dataset.mkcat; mkRender(); return; }
-      const it=t.closest('[data-mkitem]'); if(it){ mkOpenItem(it.dataset.mkitem); return; }
-      if(t.closest('[data-mkclose]')||t.id==='mkModal'){ mkCloseItem(); return; }
-      const im=t.closest('[data-mkimg]'); if(im){ MK.img=+im.dataset.mkimg; const l=MK.pub.listings.find(x=>x.no===MK.sel); $('#mkModal .mk-big').innerHTML=mkImgTag(l.photos[MK.img],1200,l.title); el.querySelectorAll('[data-mkimg]').forEach(b=>b.classList.toggle('on',b===im)); return; }
-      if(t.closest('[data-mkcredit]')){ e.preventDefault(); mkClose(); if(typeof openAcct==='function') openAcct('credit'); return; }
-      if(t.closest('[data-mkreport]')){ const r=$('#mkRep'); r.hidden=!r.hidden; r.innerHTML=ACCT.user?`<b>What's wrong?</b><div class="mk-pick one">${MK_REASONS.map(([k,v],i)=>`<label><input type="radio" name="mkr" value="${k}" ${i===0?'checked':''}><span>${v}</span></label>`).join('')}</div><textarea id="mkRepTxt" maxlength="500" rows="2" placeholder="Tell us more (optional)"></textarea><button type="button" class="btn small" id="mkRepSend">Send report</button>`:'<p class="hint">Sign in to report a listing.</p>'; return; }
-      if(t.id==='mkRepSend'){ t.disabled=true; try{ const j=await acctPost('market.report',{no:MK.sel,reason:(el.querySelector('[name=mkr]:checked')||{}).value,details:$('#mkRepTxt').value}); if(j&&j.ok){ $('#mkRep').innerHTML='<p class="hint">✓ Thanks — the shop will look at it.</p>'; } else { toast(mkErr(j)); t.disabled=false; } }catch(err){ toast(mkErr({error:err.message})); t.disabled=false; } return; }
-      if(t.id==='mkBuyBtn'){ const l=MK.pub.listings.find(x=>x.no===MK.sel), q=+$('#mkQty').value||1, total=l.price*q, bal=mkBalance();
-        if(bal!=null&&bal<total){ $('#mkBuy .hint').innerHTML=`You need ${mkMoney(total)} in store credit and you have ${mkMoney(bal)}. <a href="#" data-mkcredit>How to get store credit</a>`; return; }
-        if(!t.dataset.sure){ t.dataset.sure='1'; t.textContent='Confirm — pay '+mkMoney(total)+' in credit'; return; }
-        t.disabled=true; t.textContent='Buying…';
-        try{ const j=await acctPost('market.buy',{no:MK.sel,qty:q}); if(j&&j.ok){ $('#mkBuy').innerHTML=`<div class="mk-okbox">✅ <b>It's yours!</b> ${mkMoney(total)} in credit is held by the shop. We've emailed the maker — you'll get an email when it's ready to collect.<br><button type="button" class="btn small" data-mktab="mine">See my orders</button></div>`; MK.mine=null; mkLoadMine(); mkLoad(true); }
-          else { toast(mkErr(j)); t.disabled=false; delete t.dataset.sure; t.textContent='Buy with store credit'; if(j&&j.error==='gone') mkLoad(true); } }
-        catch(err){ toast(mkErr({error:err.message})); t.disabled=false; delete t.dataset.sure; t.textContent='Buy with store credit'; } return; }
-      const rf=t.closest('[data-mkrmfile]'); if(rf){ const [k,i]=rf.dataset.mkrmfile.split(':'); const keep=mkAppRead(); MK.app.files[k].splice(+i,1); MK.mine.seller={...(MK.mine.seller||{}),...keep,status:MK.mine.seller?MK.mine.seller.status:''}; if(!MK.mine.seller.status) MK.mine.seller=null, MK.app.form=keep; mkRender(); mkAppRefill(keep); return; }
-      if(t.closest('[data-mknew]')){ MK.draft={qty:1,keep:[],adds:[],details:{}}; mkRender(); el.scrollTop=0; return; }
-      const ed=t.closest('[data-mkedit]'); if(ed){ const l=MK.mine.listings.find(x=>x.no===ed.dataset.mkedit); MK.draft={no:l.no,title:l.title,cat:l.cat,price:l.price,qty:l.qty,details:{...l.details},keep:[...l.photos],adds:[]}; mkRender(); el.scrollTop=0; return; }
-      if(t.closest('[data-mkcancel]')){ MK.draft=null; mkRender(); return; }
-      const rp=t.closest('[data-mkrmph]'); if(rp){ mkDraftRead(); const i=+rp.dataset.mkrmph, nk=MK.draft.keep.length; if(i<nk) MK.draft.keep.splice(i,1); else MK.draft.adds.splice(i-nk,1); mkRender(); return; }
-      const un=t.closest('[data-mkunlist]'); if(un){ if(!un.dataset.sure){ un.dataset.sure='1'; un.textContent='Sure?'; return; } un.disabled=true; try{ const j=await acctPost('market.unlist',{no:un.dataset.mkunlist}); if(j&&j.ok){ toast('Removed'); mkLoadMine(); mkLoad(true); } else { toast(mkErr(j)); un.disabled=false; } }catch(err){ toast(mkErr({error:err.message})); un.disabled=false; } return; }
-      if(t.closest('[data-mkpayform]')){ MK.payForm={m:(MK.mine.seller.payout||{}).method||'bank'}; mkRender(); return; }
-      if(t.closest('[data-mkpaycancel]')){ MK.payForm=null; mkRender(); return; }
-      if(t.closest('[data-mkwall]')){ MK.payAmt=String(MK.mine.earnings.balance); mkRender(); return; }
-      if(t.id==='mkWGo'){ const m=MK.payMethod||((MK.mine.seller.payout||{}).method)||'credit', a=+MK.payAmt||0, msg=$('#mkWMsg');
-        if(!(a>0)){ msg.textContent='⚠️ '+MK_ERR.amount; return; } if(!t.dataset.sure){ t.dataset.sure='1'; t.textContent='Confirm withdrawal'; return; }
-        t.disabled=true; try{ const j=await acctPost('market.payout',{method:m,amount:a}); if(j&&j.ok){ MK.payAmt=''; toast(m==='credit'?'Moved to your store credit':'Withdrawal requested — the shop will pay it soon'); mkLoadMine(); }
-          else { msg.textContent='⚠️ '+mkErr(j)+(j&&j.error==='min'?' ('+mkMoney(j.min)+')':j&&j.error==='cashmax'?' You can take '+mkMoney(j.left)+' more in cash this month.':''); t.disabled=false; delete t.dataset.sure; t.textContent='Withdraw'; } }
-        catch(err){ msg.textContent='⚠️ '+mkErr({error:err.message}); t.disabled=false; delete t.dataset.sure; t.textContent='Withdraw'; } return; }
-      const sa=t.closest('[data-mksale]'); if(sa){ const [no,step]=sa.dataset.mksale.split(':'); let note='';
-        if(step==='problem'){ note=prompt('What\'s the problem? The shop will help sort it out.')||''; if(!note.trim()) return; }
-        else if(!sa.dataset.sure){ sa.dataset.sure='1'; sa.textContent={cancel:'Sure? Cancel',received:'Confirm — I have it',dropped:'Confirm'}[step]||'Sure?'; return; }
-        sa.disabled=true; try{ const j=await acctPost('market.sale',{no,step,note}); if(j&&j.ok){ toast({cancel:'Cancelled — credit returned to the buyer',received:'Thanks! The maker has been paid.',dropped:'Thanks — we\'ve let the buyer know',problem:'Sent to the shop'}[step]); mkLoadMine(); if(step==='cancel') mkLoad(true); } else { toast(mkErr(j)); sa.disabled=false; } }catch(err){ toast(mkErr({error:err.message})); sa.disabled=false; } return; } });
-    el.addEventListener('input',e=>{ if(e.target.id==='mkWAmt'){ MK.payAmt=e.target.value; const c=MK.mine.cfg, m=MK.payMethod||((MK.mine.seller.payout||{}).method)||'credit', a=+MK.payAmt||0, fee=Math.round(a*(m==='cash'?c.cashFee:m==='credit'?0:c.bankFee))/100; $('#mkWNet').innerHTML=a>0?`You get <b>${mkMoney(a-fee)}</b>${fee?' ('+mkMoney(fee)+' fee)':''}`:''; return; }
-      if(e.target.id==='mkQ'){ MK.q=e.target.value; clearTimeout(MK.qt); MK.qt=setTimeout(()=>{ const pos=e.target.selectionStart; mkRender(); const q=$('#mkQ'); if(q){ q.focus(); q.setSelectionRange(pos,pos); } },250); } });
-    el.addEventListener('change',async e=>{ const t=e.target;
-      if(t.name==='pm'&&t.closest('#mkPayF')){ MK.payForm={m:t.value}; mkRender(); return; }
-      if(t.name==='wm'){ MK.payMethod=t.value; mkRender(); return; }
-      if(t.id==='mkSort'){ MK.sort=t.value; mkRender(); return; }
-      if(t.name==='cat'&&t.closest('#mkListF')){ mkDraftRead(); mkRender(); return; }
-      if(t.dataset.mkfile){ const k=t.dataset.mkfile, keep=mkAppRead(); const max=k==='registration'?1:3;
-        try{ for(const f of [...t.files].slice(0,max-MK.app.files[k].length)) MK.app.files[k].push(await mkPhoto(f,1600)); }catch(err){ toast(MK_ERR[err.message]||'That file can\'t be used.'); }
-        mkRender(); mkAppRefill(keep); return; }
-      if(t.id==='mkPhotoIn'){ mkDraftRead(); try{ for(const f of [...t.files]){ if(MK.draft.keep.length+MK.draft.adds.length>=5) break; MK.draft.adds.push((await mkPhoto(f,1600)).data); } }catch(err){ toast(MK_ERR[err.message]||'That file can\'t be used.'); } mkRender(); return; } });
-    el.addEventListener('submit',async e=>{ e.preventDefault(); if(MK.busy) return; const f=e.target;
-      if(f.id==='mkApply'){ const msg=$('#mkAppMsg'), d=mkAppRead(), A=MK.app.files;
-        if(!d.business||!d.town||!d.region||!d.phone){ msg.textContent='⚠️ '+MK_ERR.fields; return; }
-        if(!d.social.length){ msg.textContent='⚠️ '+MK_ERR.social; return; }
-        if(!A.registration.length&&!(A.location.length&&A.products.length)){ msg.textContent='⚠️ '+MK_ERR.evidence; return; }
-        if(!f.elements.agree.checked){ msg.textContent='⚠️ Please tick the box to agree.'; return; }
-        MK.busy=true; msg.textContent='Sending… (uploading your photos)';
-        try{ const j=await acctPost('market.apply',{seller:{...d,evidence:[...A.location.map(x=>({kind:'location',data:x.data})),...A.products.map(x=>({kind:'products',data:x.data})),...A.registration.map(x=>({kind:'registration',data:x.data}))]}});
-          if(j&&j.ok){ MK.app=null; toast('Application sent!'); await mkLoadMine(); } else msg.textContent='⚠️ '+mkErr(j); }
-        catch(err){ msg.textContent='⚠️ '+mkErr({error:err.message}); } finally{ MK.busy=false; } return; }
-      if(f.id==='mkPayF'){ const v=n=>(f.elements[n]?f.elements[n].value:'').trim(), m=MK.payForm.m==='wallet'?'wallet':'bank', msg=$('#mkPayMsg');
-        const d=m==='bank'?{method:m,bank:v('bank'),branch:v('branch'),name:v('name'),number:v('number'),type:v('type')}:{method:m,wallet:v('wallet'),id:v('id'),name:v('name')};
-        if(m==='bank'?(!d.bank||!d.name||!d.number):(!d.wallet||!d.id||!d.name)){ msg.textContent='⚠️ '+MK_ERR.payfields; return; }
-        MK.busy=true; msg.textContent='Saving…'; try{ const j=await acctPost('market.payoutSet',{payout:d}); if(j&&j.ok){ MK.payForm=null; MK.payMethod=m; toast('Payout account saved'); await mkLoadMine(); } else msg.textContent='⚠️ '+mkErr(j); }
-        catch(err){ msg.textContent='⚠️ '+mkErr({error:err.message}); } finally{ MK.busy=false; } return; }
-      if(f.id==='mkListF'){ mkDraftRead(); const D=MK.draft, msg=$('#mkListMsg'), maxP=MK.mine.cfg.maxPrice;
-        if(!D.keep.length&&!D.adds.length){ msg.textContent='⚠️ '+MK_ERR.photos; return; }
-        if(!D.title||!D.cat||!(+D.price>=1)||!(+D.qty>=1)){ msg.textContent='⚠️ '+MK_ERR.fields; return; }
-        if(+D.price>maxP){ msg.textContent='⚠️ The most you can ask is '+mkMoney(maxP)+'.'; return; }
-        if(!D.details.handmade){ msg.textContent='⚠️ Please confirm you made it and the photos are yours.'; return; }
-        MK.busy=true; msg.textContent='Saving… (uploading photos)';
-        try{ const j=await acctPost('market.list',{listing:{no:D.no||'',title:D.title,cat:D.cat,price:+D.price,qty:+D.qty,details:D.details,keep:D.keep,photos:D.adds}});
-          if(j&&j.ok){ MK.draft=null; toast(j.status==='live'?'Your piece is on sale!':'Sent — the shop will check it soon'); await mkLoadMine(); mkLoad(true); } else msg.textContent='⚠️ '+mkErr(j)+(j&&j.error==='max'?' ('+j.max+')':''); }
-        catch(err){ msg.textContent='⚠️ '+mkErr({error:err.message}); } finally{ MK.busy=false; } } });
-    document.addEventListener('keydown',e=>{ if(e.key!=='Escape'||$('#mkPage').hidden) return; if(MK.sel) mkCloseItem(); else mkClose(); e.stopPropagation(); },true);
-    window.addEventListener('popstate',()=>{ if(/^#marketplace/.test(location.hash)){ if($('#mkPage').hidden) mkOpen(false); } else mkClose(false); });
-    document.addEventListener('ferosa:signin',()=>{ MK.mine=null; if(!$('#mkPage').hidden){ mkLoadMine(); mkRender(); if(MK.sel) mkOpenItem(MK.sel,false); } });
-    document.addEventListener('ferosa:config',()=>{ const b=$('#mkBtn'); if(b) b.hidden=!mkOn(); });
-    const h=location.hash.match(/^#marketplace(?:\/([\w-]+))?$/); if(h){ mkOpen(false); if(h[1]){ const w=setInterval(()=>{ if(MK.pub){ clearInterval(w); mkOpenItem(h[1],false); } },200); setTimeout(()=>clearInterval(w),15000); } } };
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
-})();
-function mkAppRefill(d){ const f=$('#mkApply'); if(!f||!d) return; ['business','type','about','town','region','phone','regNo'].forEach(n=>{ if(f.elements[n]&&d[n]!=null) f.elements[n].value=d[n]; }); const s=f.querySelectorAll('[name=social]'); (d.social||[]).forEach((u,i)=>{ if(s[i]) s[i].value=u; }); }
-
 const FH_DATA = {"bio":["Hi, my name is Ferosa Harold, I come from a family of five; I have two brothers, Haniff who is one year older than me and Faarad who is younger than me by Four years. Yep I’m the only girl sandwich between two boys lol. My mom; Mrs. Haniffa Daniel is no longer with us; she passed away in 1990 at the age of 46. My dad, Mr. David Daniel is still alive and well.","I am married to Neil, my wonderful and supportive husband of 26 years. I have one son, Joel. He is 22yrs. I am a stay at home mom/Crochet Designer.","I am a self-taught Crocheter for 29 years, and designing professionally since 2000. Annie’s Attic published my first booklet ‘Irish Lace Doilies’ in 2001. Since then I have had 12 crochet booklets published and have 35 designs published in various crochet publications. Some of my favourite techniques are: Irish crochet, Thread Painting, Crochet Tatted Lace and Filet.","Caring for my family and of course designing are the greatest loves of my life. While at times, they are both challenging full time jobs; I do enjoy the fulfilment that they each bring to my life.","With the help and support of my Family and a lot of wonderful Crocheters worldwide, I have decided to be daring and self publish my work. My first self publish Book to the crocheting community is a set of Crochet Tatted Lace Doilies. I hope that this book will meet the standards of all Crocheters. My purpose is to not only produce crochet patterns but also impart my knowledge of crochet techniques for both right and left handed Crocheters."],
 "N":["Alabaster Filet Afghan fearured in “Classic White Afghans” published by American School of Needlework","Pattern was Designed by Ferosa Harold and featured in the Magazine “Annie’s Favorite Crochet!” October 2006","Design Featired in the book Shimmering Doilies and Coasters, published by Ferosah Crochet Design Studio. Designed by Ferosa Harold","The designs in this book concentrate solely on the basics stitches in Crochet Tatted Lace for both right and left-handed Crocheters with an added bonus of visual “How To” Instructions for hairpin lace for right and left-handed Crocheters. The only requirements to start your journey into this beautiful craft is a basic knowledge of crochet stitches and a crochet tatted lace hook to do these 12 designs. The designs are formulated to teach and test your skills in the basics of Crochet Tatted Lace. Instructions has been tested and approved to be user friendly for beginners to advanced Crocheters.","Pattern Designed by Ferosa Harold and featured in the book “Distinctive Doilies” published by Annie’s Attic.","Pattern was Designed by Ferosa Harold and featured in the Magazine “Annie’s Favorite Crochet!” August 2005","Design made from Learn Beaded filet Book by Crochet Designer Ferosa Harold","Pattern was Designed by Ferosa Harold and featured in the book “Learn Beaded Filet“ published by Ferosah Crochet Design Studio.","Learn how to add Beads to your filet crochet effortlessly with this comprehensive guide. Included are concise step-by-step lessons for right and left handed individuals wanting to learn the basic in filet and visual lessons for adding beads to your filet work. A fantastic array of designs, including doilies, coasters, wall hanging, eye glasses case, bible cover and bookmark, will have you mastering Beaded Filet in no time! Projects are worked in size 10, 20 and 30 threads using 2.5, 3, 4 & 5 mm beads. A must have booklet for the avid crocheter.","Pattern was Designed by Ferosa Harold and featured in the book ”Learn Beaded Filet” published by Ferosah Crochet Design Studio.","Pattern was Designed by Ferosa Harold and featured in the Magazine “Annie’s Favourite Crochet!” April 2006 issue","The pattern calls for three strands of sewing thread held together and a US size 10 (1.15mm) hook. Finished size: 5”.","The pattern calls for three strands of sewing thread held together and a US size 10 (1.15mm) hook. Finished size: 6”.","Pattern was Designed by Ferosa Harold and featured in the Magazine “Hooked on Crochet” April 2003","A touch of Pink Floral Doilies FCDS04 6 pretty doilies to decorate your home. Doily sizes range from 9.75 inches to 22.5 x 17.7 inches. Each doily concentrates on a different technique ranging from Crochet Tatted Lace, Rick Rack Crochet, Bruges Lace, Irish Lace cords, Filet and Rice stitch(bullions) doilies. Publication produced by Ferosah Crochet Design Studio, Release date is July 15th 2008","Pattern was Designed by Ferosa Harold and featured in the Book “Table Top Elegance” Published in 2005","Formerly available at Crochet World","Pattern featured in the book “Fairy Tale Filet” published by Kustom Krafts. Designed by Ferosa Harold","Christening Blanket featured in the Book Top Technique and Special Stitch Afghans, published by The Needlecraft Shop","Design Featured in the book Shimmering Doilies and Coasters.Published by Ferosah Crochet Design Studio designed by Ferosa Harold","Pattern featured in the book “Irish Lace Doilies” published by Annie’s attic.","“Corded Cluster Doily” Published in “Ultimate Christmas Book” by Annie’s Attic","Pattern featured in the book “Irish Lace Doilies” published by Kustom Krafts. Designed by Ferosa Harold","Pattern Designed by Ferosa Harold and featured in the book “Learn to Cro Tat the new and Improved Way” published by Annie’s Attic.","Pattern was Designed by Ferosa Harold and is featured in the Magazine “Crochet!” November 2004.","Was online at free patterns.com NB: FreePatterns.com site requires free registration to access patterns. Was also available at Free-Crochet.com.","Three strands of sewing thread held together and changed one at a time for gradual fade of colors.","3 spools each color Coats Dual Duty All-Purpose thread: Ming Cherry #331 Fuchsia #35A Pink #31 Light Pink #30 Palest Pink #385 White #1","Crochet tatting hook.","Pattern Designed by Ferosa Harold and featured in the book “Learn to Cro Tat the new and Improved Way” published by Annie’s Attic in 2005.","Pattern Designed by Ferosa Harold and is available as a free pattern at her website Ferosah Crochet Design Studio. Visual Instructions on learning Crochet Tatted Lace (crotat) for left and handed crocheters","Pattern Designed by Ferosa Harold and is available as a free pattern at her website Ferosah Crochet Design Studio. Visual Instructions on learning Crochet Tatted Lace (crotat) for right and handed crocheters","“Ornate Crosses” published by Annie’s Attic designed by Ferosa Harold","Pattern featured in the book “Irish Lace Doilies” published by Annie’s attic. Designed by Ferosa Harold","Pattern was Designed by Ferosa Harold and featured in the Magazine “Hooked on Crochet” August 2005","Pattern was Designed by Ferosa Harold and featured in the Magazine “Crochet!” Jan. 2004","The pattern calls for three strands of sewing thread held together and a US size 10 (1.15mm) hook. Finished size: 5 x 7”.","Pattern Designed by Ferosa Harold is available as a free pattern at her website Ferosah Crochet Design Studio. Instructions on learning to increase and decrease for both right and left handed crocheters","First rights for Filet Fairy Pattern by Designer Ferosa Harold featured in the book “Fairy Tale Filet” published by Kustom Krafts has expired. I can now offer the pattern for sale.","Free Pattern available at Ferosah crochet Design Studio","Pattern Designed by Ferosa Harold and was featured in Crochet! March 2004.","Pattern was available as a free pattern from Crochet! Magazine Website as a PDF Link, but no longer.","Floral oval Doily and coaster featured in the Book Lovely Doiliies, published by American School of Needlework","Pattern Designed by Ferosa Harold is available as a free pattern at her website Ferosah Crochet Design Studio. Instructions on learning hairpin lace for both right and left handed crocheters","Pattern was Designed by Ferosa Harold and featured in the Magazine “Annie’s Favorite Crochet!” April 2007","Pattern was Designed by Ferosa Harold and featured in the Magazine “Hooked on Crochet” December 2004","Pattern was Designed by Ferosa Harold and featured in the Magazine “Crochet!” March 2004.","First rights for Knight Pattern by Designer Ferosa Harold featured in the book “Fairy Tale Filet” published by Kustom Krafts has expired. I can now offer the pattern for sale.","Skill Level: Intermediate","Finished Size: 41 x 56 inches","Materials: • Aunt Lydia’s Classic Crochet size 10 crochet cotton (350 yds per ball): 4 balls #458 purple • Kreinik Blending Filament: 1,200 yds #001 silver • Size 6/1.80mm steel crochet hook or size needed to obtain gauge","Gauge: Rows 1–3 = 2 inches","“Filet Crochet Afghan” published by Kustom Krafts. Designed by Ferosa Harold","First rights for Pegasus Pattern by Designer Ferosa Harold featured in the book “Fairy Tale Filet” published by Kustom Krafts has expired. I can now offer the pattern for sale.","Pattern was Designed by Ferosa Harold and featured in the Magazine “Hooked on Crochet!” April 2005 issue","The pattern calls for three strands of sewing thread held together and a US size 10 (1.15mm) hook. Finished size: 7”.","Doily uses 3-strands of sewing thread, changing colors one at a time.","Shown on cover in purple.","3 spools each color Coats Dual Duty Plus all-purpose thread art. 210 Purple #98 Deep violet #97B Violet #96 White #1 Coats Dual Duty Plus all-purpose thread art. 200 (smaller spools) Light Violet #487 Purple Mist #558","Pattern Designed by Ferosa Harold and featured in the book “Irish Lace Doilies” published by Annie’s Attic.","Pattern was Designed by Ferosa Harold and featured in the Magazine “Annie’s Favorite Crochet!” December 2006.","Pattern calls for TLC Baby light (sport) weight yarn (6 oz/490 yds/170g per skein): 5 skeins","A Crochet Tatting hook is required to make picot rings written instructions only South Maid or size 10 crochet cotton thread Gauge: Rnds 1-3 = 1 1/2” across","The pattern calls for three strands of sewing thread held together and a US size 10 (1.15mm) hook. Finished size:4 x 7”.","Made with three strands of sewing thread.","Pattern Designed by Ferosa Harold and was featured in Crochet! March 2003. Pattern is also available as a free pattern from Crochet! Magazine.","Roses In the Snow published in Crochet Home and Holiday Magazine January 2002 issue","Pattern was Designed by Ferosa Harold and featured in the Book “Table Top Elegance” in 2005","Pattern was Designed by Ferosa Harold and featured in the Magazine “Crochet!” May 2004 and 876527 Sensational shawls and scarves published by Drg Publishing","The pattern calls for three strands of sewing thread held together and a US size 10 (1.15mm) hook. Finished size: 6.75”.","Pattern was Designed by Ferosa Harold and featured in the Magazine “ Crochet!” November 2002","Design featured in the book Shimmering Doilies and Coasters, published by Ferosah Crochet Design Studio.Designed by Ferosa Harold","Free Pattern designed by Ferosa Harold is available at Ferosah Crochet Design Studio","Pattern was Designed by Ferosa Harold and featured in the Magazine “Annie’s Favorite Crochet!” October 2005","Pattern featured in the book “Fantasy Filet” published in 2002 by Annie’s Attic designed by Ferosa Harold","patterns “Wedding Favor Bags” featured in the book : Easy as 1-2-3 Crochet by House of White Birches","Gathered Skirts FCDS03 5 simply beautiful skirts to crochet for the young at heart. Included are instruction to customize and make each skirt to fit any size waist using any type of materials of your choice. Publication produced by Ferosah Crochet Design Studio, Release date is July 15th 2008"],
 "d":[
@@ -4254,6 +4005,21 @@ const FH_DATA = {"bio":["Hi, my name is Ferosa Harold, I come from a family of f
 {"n":"Zaria","u":"zaria","c":"Skirt","s":"Ferosah Crochet Design Studio FCDS03, Gathered Skirts","d":"July 2008","p":3,"i":"ferosah/523676024/2546786977_f60048457f_b.jpg","t":[76],"f":{"Suggested yarn":"Aunt Lydia's Classic 10 Crochet Thread","Yarn weight":"Thread","Hook size":"1.5 mm","Sizes available":"Waist= 17 ins x Length= 10 inches"}}
 ]}
 ;
+
+/* ===== plugin: bot-protection — rc.js ===== */
+/* Bot protection — invisible reCAPTCHA v3 for customers (never on the admin page). The core's botFields() asks botToken() for a token. */
+let rcLoading=null;
+function rcKey(){ return window.MODE==='public'&&Ferosa.on('bot-protection')&&ACCT.cfg&&ACCT.cfg.captcha||''; }
+function rcLoad(){ const k=rcKey(); if(!k) return Promise.resolve(false); if(rcLoading) return rcLoading;
+  rcLoading=new Promise(res=>{ const s=document.createElement('script'); s.src='https://www.google.com/recaptcha/api.js?render='+encodeURIComponent(k); s.async=true;
+    s.onload=()=>{ try{ grecaptcha.ready(()=>res(true)); }catch(_){ res(false); } }; s.onerror=()=>res(false); document.head.appendChild(s); });
+  rcNotes(); return rcLoading; }
+async function botToken(action){ const k=rcKey(); if(!k) return '';
+  try{ if(!await Promise.race([rcLoad(),new Promise(r=>setTimeout(()=>r(false),5000))])) return '';
+    return await Promise.race([grecaptcha.execute(k,{action:String(action).replace(/[^A-Za-z_]/g,'_')}),new Promise(r=>setTimeout(()=>r(''),5000))]); }catch(_){ return ''; } }
+function rcNotes(){ const foot=document.querySelector('.footer-note'); if(!foot||foot.querySelector('.rc-note')) return;
+  foot.insertAdjacentHTML('beforeend','<div class="rc-note">This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.</div>');
+  document.documentElement.classList.add('rc-on'); }
 
 /* ===== plugin: ferosa-harold — fh.js ===== */
 /* ---------- Ferosa Harold — her crochet designs (a page of its own) ---------- */
@@ -4393,6 +4159,251 @@ document.addEventListener('visibilitychange',()=>{ const pg=document.getElementB
 document.addEventListener('ferosa:config',()=>{ const el=document.getElementById('fhPage'); if(el&&!el.hidden&&FH.sel===null) fhRender(); });
 
 document.addEventListener('ferosa:config',()=>{ const b=document.getElementById('fhBtn'); if(b) b.hidden=!Ferosa.on('ferosa-harold'); if(!Ferosa.on('ferosa-harold')) fhClose(false); });
+
+/* ===== plugin: marketplace — market.js ===== */
+/* ---------- Marketplace: handmade pieces by verified local makers, paid with store credit ---------- */
+const MK={tab:'browse',pub:null,mine:null,q:'',cat:'',sort:'new',sel:null,img:0,loading:false,draft:null,app:null,busy:false};
+const MK_TYPES=['Jewellery maker','Home décor','Crochet & textiles','Mixed crafts','Other'];
+const MK_COLOURS=['Black','White','Red','Pink','Orange','Yellow','Gold','Silver','Green','Blue','Teal','Purple','Brown','Clear','Multicolour'];
+const MK_JEWEL=['Necklaces','Bracelets','Earrings','Rings','Anklets','Brooches & pins','Hair accessories','Jewellery sets','Keychains & bag charms'];
+const MK_REASONS=[['scam','Looks like a scam'],['not-handmade','Not handmade / resold'],['stolen-photos','Photos look copied'],['prohibited','Not allowed / unsafe'],['offensive','Offensive'],['wrong-price','Wrong price or details'],['other','Something else']];
+const MK_SALE={held:'Paid — waiting for the seller',dropped:'Ready to collect at the shop',handed:'Handed over — please confirm',dispute:'Problem reported — the shop is checking',completed:'Completed',refunded:'Cancelled — credit returned'};
+const mkMoney=n=>'TT$'+(Number(n)||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const mkImg=(id,w)=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+(w||600);
+const mkImgTag=(id,w,alt,cls)=>`<img${cls?` class="${cls}"`:''} src="${esc(mkImg(id,w))}" alt="${esc(alt||'')}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/${esc(id)}=w${w||600}'">`;
+const mkSocialName=u=>{ const h=(u.match(/^https:\/\/(?:www\.|m\.|web\.)?([^\/]+)/i)||[])[1]||''; return ({'facebook.com':'Facebook','fb.com':'Facebook','instagram.com':'Instagram','tiktok.com':'TikTok','x.com':'X','twitter.com':'X','pinterest.com':'Pinterest','etsy.com':'Etsy','youtube.com':'YouTube','linktr.ee':'Linktree','wa.me':'WhatsApp','threads.net':'Threads','snapchat.com':'Snapchat'})[h.toLowerCase()]||h; };
+const MK_ERR={signin:'Please sign in again.',slow:'You\'ve done that a lot in a short time. Please try again later.',off:'The marketplace is closed right now.',social:'Add at least one link to your business page on Facebook, Instagram, TikTok, Etsy, Pinterest or similar.',evidence:'Add photos of your workspace and of your products, or your business registration document.',phone:'Enter a Trinidad & Tobago phone number (868…).',fields:'Please fill in all the required fields.',filetype:'One of the files isn\'t a photo (JPG, PNG or WebP) or PDF we can accept.',filesize:'One of the files is too big. Try a smaller photo.',exists:'You already applied — we\'re checking your details.',suspended:'Your seller account is paused. Contact the shop.',tries:'You\'ve applied too many times. Please contact the shop.',notverified:'Only verified sellers can post.',links:'Please remove website links, email addresses and phone numbers from the text — buyers pay through the shop.',max:'You\'ve reached the most pieces you can have on sale at once.',photos:'Add 1 to 5 photos.',hidden:'This piece was hidden by the shop and can\'t be changed. Contact the shop.',gone:'Sorry — this piece is no longer available.',own:'That\'s your own piece.',stock:'Not that many left.',balance:'You don\'t have enough store credit for this.',open:'This piece has an order in progress — finish or cancel it first.',step:'That can\'t be done right now.',notfound:'Not found.',payfields:'Please fill in the payout account details.',amount:'Enter an amount.',min:'The smallest withdrawal is shown below.',nopayto:'Set up your payout account first.',nocash:'Cash withdrawals are not available right now.',earnings:'You don\'t have that much in earnings.',cashmax:'That\'s more than your cash limit.',method:'Choose how to be paid.',bot:'Our spam filter couldn\'t confirm this was you. Wait a minute and try again.'};
+const mkErr=j=>MK_ERR[j&&j.error]||'Something went wrong. Please try again.';
+function mkOn(){ return Ferosa.on('marketplace')&&!(typeof ACCT!=='undefined'&&ACCT.cfg&&ACCT.cfg.market===false); }
+async function mkLoad(force){ if(MK.loading||(MK.pub&&!force)) return; MK.loading=true;
+  try{ const r=await fetch(acctUrl()+'?action=market',{redirect:'follow'}); MK.pub=await r.json(); }catch(_){ MK.pub={error:1}; } MK.loading=false; mkRender(); }
+async function mkLoadMine(){ if(!ACCT.user) return; try{ const j=await acctPost('market.mine',{}); if(j&&j.ok){ MK.mine=j; if(ACCT.data&&ACCT.data.credit) ACCT.data.credit.balance=j.balance; } else MK.mine={error:mkErr(j)}; }catch(e){ MK.mine={error:String(e.message)==='signin'?'signin':'Could not load — check your connection.'}; } mkRender(); }
+function mkBalance(){ return MK.mine&&MK.mine.ok?MK.mine.balance:(ACCT.data&&ACCT.data.credit?ACCT.data.credit.balance:null); }
+function mkList(){ const L=(MK.pub&&MK.pub.listings)||[]; const q=MK.q.trim().toLowerCase();
+  let r=L.filter(l=>(!MK.cat||l.cat===MK.cat)&&(!q||[l.title,l.cat,l.seller&&l.seller.business,(l.details.materials||[]).join(' '),(l.details.colours||[]).join(' '),l.details.desc].join(' ').toLowerCase().includes(q)));
+  if(MK.sort==='low') r=r.slice().sort((a,b)=>a.price-b.price); else if(MK.sort==='high') r=r.slice().sort((a,b)=>b.price-a.price); return r; }
+function mkCard(l){ return `<button type="button" class="mk-card" data-mkitem="${esc(l.no)}"><span class="mk-ph">${l.photos[0]?mkImgTag(l.photos[0],500,l.title):'<span class="mk-noimg">💎</span>'}${l.details.madeToOrder?'<span class="mk-tag">Made to order</span>':''}</span>
+  <span class="mk-ct"><b>${esc(l.title)}</b><small>${esc(l.cat)}</small><span class="mk-price">${mkMoney(l.price)} <small>credit</small></span><span class="mk-by">✓ ${esc(l.seller?l.seller.business:'')}${l.seller&&l.seller.town?' · '+esc(l.seller.town):''}</span></span></button>`; }
+function mkBrowseHtml(){ if(!MK.pub) return '<div class="mk-empty">Loading the marketplace…</div>'; if(MK.pub.error) return '<div class="mk-empty">⚠️ Couldn\'t load the marketplace. Check your connection and try again. <button type="button" class="btn small" data-mkreload>Retry</button></div>';
+  if(MK.pub.on===false) return '<div class="mk-empty">The marketplace is closed right now. Please check back soon.</div>';
+  const cats=(MK.pub.cfg&&MK.pub.cfg.cats)||[], all=MK.pub.listings||[], list=mkList(), used=new Set(all.map(l=>l.cat));
+  return `<div class="mk-how"><div><b>1</b><span>Pick a handmade piece from a verified local maker</span></div><div><b>2</b><span>Pay with your store credit — it's held safely by the shop</span></div><div><b>3</b><span>${MK.pub.cfg&&MK.pub.cfg.handover==='both'?'Collect it at the shop or from the maker':'Collect it at the shop'} — then the maker gets paid</span></div></div>
+  <div class="mk-tools"><input type="search" id="mkQ" placeholder="Search handmade pieces…" value="${esc(MK.q)}"><select id="mkSort"><option value="new">Newest</option><option value="low" ${MK.sort==='low'?'selected':''}>Price: low to high</option><option value="high" ${MK.sort==='high'?'selected':''}>Price: high to low</option></select></div>
+  <div class="mk-chips"><button type="button" data-mkcat="" class="${!MK.cat?'on':''}">All <span>${all.length}</span></button>${cats.filter(c=>used.has(c)).map(c=>`<button type="button" data-mkcat="${esc(c)}" class="${MK.cat===c?'on':''}">${esc(c)} <span>${all.filter(l=>l.cat===c).length}</span></button>`).join('')}</div>
+  ${list.length?`<div class="mk-grid">${list.map(mkCard).join('')}</div>`:`<div class="mk-empty">${all.length?'Nothing matches that search.':'No pieces on the marketplace yet. Are you a maker? <button type="button" class="btn small primary" data-mktab="sell">Sell your work</button>'}</div>`}`; }
+function mkDetailHtml(l){ const d=l.details||{}, s=l.seller||{}, bal=mkBalance(), max=Math.min(l.qty,20);
+  const rows=[['Category',l.cat],['Materials',(d.materials||[]).join(', ')],['Colours',(d.colours||[]).join(', ')],['Size / length',d.size],['Closure',d.closure&&d.closure!=='Not applicable'?d.closure:''],['Weight',d.weight],['Made to order',d.madeToOrder?(d.days?'Yes — about '+d.days+' days':'Yes'):''],['Can be customised',d.custom?'Yes — ask the shop':''],['Nickel-free',d.nickelFree?'Yes':''],['Care',d.care],['Available',l.qty+' left']].filter(r=>r[1]);
+  return `<div class="mk-box"><button type="button" class="fh-x" data-mkclose aria-label="Close">×</button>
+  <div class="mk-gal"><div class="mk-big">${l.photos[MK.img]?mkImgTag(l.photos[MK.img],1200,l.title):'<span class="mk-noimg">💎</span>'}</div>${l.photos.length>1?`<div class="mk-thumbs">${l.photos.map((p,i)=>`<button type="button" data-mkimg="${i}" class="${i===MK.img?'on':''}">${mkImgTag(p,160,'')}</button>`).join('')}</div>`:''}</div>
+  <div class="mk-info"><small class="mk-cat">${esc(l.cat)}</small><h2>${esc(l.title)}</h2><div class="mk-pr">${mkMoney(l.price)} <small>in store credit</small></div>
+    ${d.desc?`<p class="mk-desc">${esc(d.desc)}</p>`:''}
+    <table class="mk-dt"><tbody>${rows.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
+    <div class="mk-seller"><div class="mk-sh"><b>${esc(s.business||'')}</b><span class="mk-ver">✓ Verified seller</span>${s.registered?'<span class="mk-ver reg">Registered business</span>':''}</div>
+      <small>${esc([s.type,s.town,s.region!==s.town?s.region:''].filter(Boolean).join(' · '))}</small>${s.about?`<p>${esc(s.about)}</p>`:''}
+      ${(s.social||[]).length?`<div class="mk-soc">${s.social.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow ugc">${esc(mkSocialName(u))} ↗</a>`).join('')}</div>`:''}${s.pid?`<button type="button" class="link mk-prof" data-cmprof="${esc(s.pid)}">View their profile &amp; reviews →</button>`:''}</div>
+    <div class="mk-buy" id="mkBuy">${!ACCT.user?`<p class="hint">Sign in to buy with your store credit.</p><div id="gsiBtnMk"></div>`
+      :`<label class="mk-qty">Quantity <select id="mkQty">${Array.from({length:max},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label>
+      <button type="button" class="btn primary" id="mkBuyBtn">Buy with store credit</button>
+      <p class="hint">${bal==null?'':'Your store credit: <b>'+mkMoney(bal)+'</b>. '}Your credit is held by the shop and only goes to the maker once you have your piece. <a href="#" data-mkcredit>How to get store credit</a></p>`}</div>
+    <p class="mk-safe">🔒 Pay only through the shop. Never send money to a seller directly. <button type="button" class="link" data-mkreport>Report this listing</button></p>
+    <div id="mkRep" hidden></div></div></div>`; }
+function mkOpenItem(no,push){ const l=((MK.pub&&MK.pub.listings)||[]).find(x=>x.no===no); if(!l){ if(MK.pub&&!MK.pub.error) toast('Sorry — that piece is no longer available'); return; }
+  MK.sel=no; MK.img=0; const m=$('#mkModal'); m.innerHTML=mkDetailHtml(l); m.hidden=false; document.body.classList.add('fh-modal-open');
+  if(push!==false&&location.hash!=='#marketplace/'+no) history.replaceState({mk:1},'','#marketplace/'+no);
+  if(!ACCT.user) mkGsi('#gsiBtnMk'); else if(!MK.mine) mkLoadMine().then(()=>{ if(MK.sel===no){ const h=$('#mkBuy .hint'); if(h&&mkBalance()!=null) h.innerHTML=h.innerHTML.replace(/^(Your store credit: <b>[^<]*<\/b>\. )?/,'Your store credit: <b>'+mkMoney(mkBalance())+'</b>. '); } }); }
+function mkCloseItem(){ const m=$('#mkModal'); if(m){ m.hidden=true; m.innerHTML=''; } MK.sel=null; document.body.classList.remove('fh-modal-open'); if(/^#marketplace\//.test(location.hash)) history.replaceState({mk:1},'','#marketplace'); }
+function mkGsi(sel){ if(typeof loadGis!=='function') return; loadGis().then(()=>{ const el=$(sel); if(!el) return; el.innerHTML=''; google.accounts.id.renderButton(el,{theme:document.documentElement.dataset.theme==='dark'?'filled_black':'outline',size:'large',shape:'pill',text:'signin_with'}); }).catch(()=>{}); }
+/* ---- sell ---- */
+function mkSellHtml(){ if(!ACCT.user) return `<div class="mk-panel mk-center"><h2>Sell your handmade pieces</h2><p>Local jewellery and décor makers can sell on our marketplace. Buyers pay with store credit and collect at the shop, and you receive store credit when they do.</p><p>Sign in with Google to apply.</p><div id="gsiBtnMk2"></div></div>`;
+  if(typeof geoView==='function'&&geoView()) return '<div class="mk-panel mk-center"><h2>Selling is for makers in Trinidad &amp; Tobago</h2><p>You can browse the marketplace from anywhere.</p></div>';
+  if(!MK.mine) return '<div class="mk-empty">Loading your seller account…</div>'; if(MK.mine.error) return `<div class="mk-empty">⚠️ ${esc(MK.mine.error==='signin'?'Please sign in again.':MK.mine.error)}</div>`;
+  const s=MK.mine.seller;
+  if(!s||s.status==='rejected') return mkApplyHtml(s);
+  if(s.status==='pending') return `<div class="mk-panel mk-center"><h2>⏳ We're checking your business</h2><p>Thanks, ${esc(ACCT.user.given||ACCT.user.name)}! The shop is looking at your social pages and photos. You'll get an email when you're verified — usually within a few days.</p></div>`;
+  if(s.status==='suspended') return `<div class="mk-panel mk-center"><h2>Your seller account is paused</h2><p>${esc(s.note||'Please contact the shop.')}</p></div>`;
+  if(MK.draft) return mkListFormHtml();
+  const L=MK.mine.listings||[], ST={live:'🟢 On sale',pending:'⏳ Waiting for approval',rejected:'⚠️ Needs changes',hidden:'⛔ Hidden by the shop',sold:'✅ Sold out'};
+  return `<div class="mk-panel"><div class="mk-row"><div><h2>${esc(s.business)} <span class="mk-ver">✓ Verified seller</span></h2><small>${L.filter(l=>l.status==='live').length} on sale · ${L.length} pieces</small></div><button type="button" class="btn primary" data-mknew>+ Post a piece</button></div>
+    ${L.length?`<div class="mk-mine">${L.map(l=>`<div class="mk-ml"><span class="mk-mph">${l.photos[0]?mkImgTag(l.photos[0],200,''):''}</span><div><b>${esc(l.title)}</b><small>${mkMoney(l.price)} · ${l.qty} left · ${esc(l.cat)}</small><span class="mk-st ${esc(l.status)}">${ST[l.status]||esc(l.status)}</span>${l.note?`<small class="mk-note">${esc(l.note)}</small>`:''}</div>
+      <div class="mk-mb">${l.status!=='hidden'?`<button type="button" class="btn small" data-mkedit="${esc(l.no)}">Edit</button>`:''}<button type="button" class="btn small" data-mkunlist="${esc(l.no)}">Remove</button></div></div>`).join('')}</div>`:'<p class="hint">You haven\'t posted anything yet.</p>'}
+    <p class="hint">${MK.mine.cfg.approve?'The shop checks each piece before it goes on sale. ':''}${MK.mine.cfg.fee?'The shop keeps '+MK.mine.cfg.fee+'% of each sale. ':''}You get store credit when the buyer collects.</p></div>`; }
+function mkApplyHtml(s){ const A=MK.app||(MK.app={files:{location:[],products:[],registration:[]}}); const f=(s||{});
+  const up=(kind,label,hint,max,pdf)=>`<div class="mk-up"><b>${label}</b><small>${hint}</small><div class="mk-files">${A.files[kind].map((x,i)=>`<span class="mk-file">${x.pdf?'📄 PDF':`<img src="${x.data}" alt="">`}<button type="button" data-mkrmfile="${kind}:${i}" aria-label="Remove">×</button></span>`).join('')}${A.files[kind].length<max?`<label class="mk-add">＋<input type="file" accept="image/*${pdf?',application/pdf':''}" data-mkfile="${kind}" hidden ${max>1?'multiple':''}></label>`:''}</div></div>`;
+  return `<div class="mk-panel"><h2>Apply to sell</h2>${s&&s.status==='rejected'?`<div class="mk-warn">Your last application wasn't approved${s.note?': '+esc(s.note):'.'} Please update it and try again.</div>`:''}
+  <p class="hint">To keep buyers safe, every seller is checked by the shop. Your phone number and documents are only seen by the shop.</p>
+  <form id="mkApply" class="mk-form" novalidate>
+    <div class="mk-g2"><label>Business name *<input name="business" maxlength="80" required value="${esc(f.business||'')}"></label>
+      <label>What you make *<select name="type">${MK_TYPES.map(t=>`<option ${f.type===t?'selected':''}>${t}</option>`).join('')}</select></label></div>
+    <label>About your business<textarea name="about" maxlength="600" rows="3" placeholder="What you make and how long you've been making it">${esc(f.about||'')}</textarea></label>
+    <div class="mk-g3"><label>Town *<input name="town" maxlength="60" required value="${esc(f.town||'')}"></label>
+      <label>Region *<select name="region"><option value="">Choose…</option>${TT_REGIONS.map(r=>`<option ${f.region===r?'selected':''}>${r}</option>`).join('')}</select></label>
+      <label>Phone / WhatsApp * <small>only the shop sees it</small><input name="phone" inputmode="tel" maxlength="25" placeholder="868 …" value="${esc(f.phone||'')}"></label></div>
+    <fieldset><legend>Your business pages * <small>at least one</small></legend>${[0,1,2].map(i=>`<input name="social" type="url" maxlength="200" placeholder="${['https://www.instagram.com/yourbusiness','https://www.facebook.com/yourbusiness','https://www.tiktok.com/@yourbusiness'][i]}" value="${esc((f.social||[])[i]||'')}">`).join('')}
+      <small class="hint">Facebook, Instagram, TikTok, Etsy, Pinterest, YouTube, X, Threads, Linktree or WhatsApp links.</small></fieldset>
+    <fieldset><legend>Proof of your business *</legend><p class="hint">Add <b>photos of your workspace or shop and of your products</b>, <b>or</b> your <b>business registration document</b>.</p>
+      ${up('location','📍 Your workspace or shop','up to 3 photos',3)}${up('products','💎 Your products','up to 3 photos',3)}${up('registration','📄 Business registration (optional if you add photos)','photo or PDF',1,true)}
+      <label>Registration number (if registered)<input name="regNo" maxlength="40" value="${esc(f.regNo||'')}"></label></fieldset>
+    ${MK.mine.cfg.rules?`<details class="mk-rules"><summary>Marketplace rules</summary><div>${esc(MK.mine.cfg.rules).replace(/\n/g,'<br>')}</div></details>`:''}
+    <label class="chk"><input type="checkbox" name="agree"> I make what I sell myself (or with my team), and I agree to the <a href="terms.html" target="_blank" rel="noopener">terms</a> and marketplace rules.</label>
+    <div class="mk-act"><button type="submit" class="btn primary">Send application</button><span class="hint" id="mkAppMsg"></span></div></form></div>`; }
+function mkListFormHtml(){ const D=MK.draft, d=D.details||{}, cfg=MK.mine.cfg, jewel=!D.cat||MK_JEWEL.includes(D.cat);
+  const ph=[...(D.keep||[]).map(id=>({id})),...(D.adds||[]).map(data=>({data}))];
+  return `<div class="mk-panel"><div class="mk-row"><h2>${D.no?'Edit your piece':'Post a piece'}</h2><button type="button" class="btn" data-mkcancel>Cancel</button></div>
+  <form id="mkListF" class="mk-form" novalidate>
+    <fieldset><legend>Photos * <small>1 to 5 — the first is the cover. Use your own photos.</small></legend><div class="mk-files">${ph.map((p,i)=>`<span class="mk-file">${p.id?mkImgTag(p.id,200,''):`<img src="${p.data}" alt="">`}${i===0?'<em>Cover</em>':''}<button type="button" data-mkrmph="${i}" aria-label="Remove">×</button></span>`).join('')}${ph.length<5?'<label class="mk-add">＋<input type="file" accept="image/*" id="mkPhotoIn" hidden multiple></label>':''}</div></fieldset>
+    <label>Title *<input name="title" maxlength="80" required value="${esc(D.title||'')}" placeholder="e.g. Ocean blue beaded necklace"></label>
+    <div class="mk-g3"><label>Category *<select name="cat"><option value="">Choose…</option>${cfg.cats.map(c=>`<option ${D.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+      <label>Price (TT$ store credit) *<input name="price" type="number" min="1" max="${cfg.maxPrice}" step="0.01" value="${D.price||''}"></label>
+      <label>How many *<input name="qty" type="number" min="1" max="99" step="1" value="${D.qty||1}"></label></div>
+    <label>Description<textarea name="desc" maxlength="1500" rows="4" placeholder="What makes it special, the style, the occasion…">${esc(d.desc||'')}</textarea></label>
+    <fieldset><legend>Materials</legend><div class="mk-pick">${cfg.materials.map(m=>`<label><input type="checkbox" name="materials" value="${esc(m)}" ${(d.materials||[]).includes(m)?'checked':''}><span>${esc(m)}</span></label>`).join('')}</div></fieldset>
+    <fieldset><legend>Colours</legend><div class="mk-pick">${MK_COLOURS.map(c=>`<label><input type="checkbox" name="colours" value="${c}" ${(d.colours||[]).includes(c)?'checked':''}><span>${c}</span></label>`).join('')}</div></fieldset>
+    <div class="mk-g3"><label>${jewel?'Length / size':'Size'}<input name="size" maxlength="80" value="${esc(d.size||'')}" placeholder="${jewel?'e.g. 18 in, adjustable':'e.g. 30 × 20 cm'}"></label>
+      ${jewel?`<label>Closure<select name="closure"><option value="">—</option>${cfg.closures.map(c=>`<option ${d.closure===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>`:''}
+      <label>Weight (optional)<input name="weight" maxlength="30" value="${esc(d.weight||'')}" placeholder="e.g. 25 g"></label></div>
+    <label>Care instructions<input name="care" maxlength="200" value="${esc(d.care||'')}" placeholder="e.g. Keep dry, store flat"></label>
+    <div class="mk-checks"><label class="chk"><input type="checkbox" name="madeToOrder" ${d.madeToOrder?'checked':''}> Made to order <input name="days" type="number" min="0" max="60" value="${d.days||''}" placeholder="days" class="mk-days"></label>
+      <label class="chk"><input type="checkbox" name="custom" ${d.custom?'checked':''}> Can be customised</label>
+      ${jewel?`<label class="chk"><input type="checkbox" name="nickelFree" ${d.nickelFree?'checked':''}> Nickel-free / hypoallergenic</label>`:''}</div>
+    <label class="chk"><input type="checkbox" name="handmade" ${d.handmade?'checked':''}> I made this myself and the photos are my own *</label>
+    <p class="hint">Don't put website links, emails or phone numbers in the text — buyers pay and collect through the shop.</p>
+    <div class="mk-act"><button type="submit" class="btn primary">${cfg.approve?'Send for approval':'Put it on sale'}</button><span class="hint" id="mkListMsg"></span></div></form></div>`; }
+/* ---- my marketplace ---- */
+function mkOrdersHtml(){ if(!ACCT.user) return `<div class="mk-panel mk-center"><h2>Your marketplace orders</h2><p>Sign in to see what you've bought and sold.</p><div id="gsiBtnMk2"></div></div>`;
+  if(!MK.mine) return '<div class="mk-empty">Loading…</div>'; if(MK.mine.error) return `<div class="mk-empty">⚠️ ${esc(MK.mine.error)}</div>`;
+  const P=MK.mine.purchases||[], S=MK.mine.sales||[];
+  const pRow=x=>`<div class="mk-ord"><div><b>${esc(x.title)}</b>${x.qty>1?' × '+x.qty:''}<small>${esc(x.business)} · ${mkMoney(x.total)} · ${new Date(x.date).toLocaleDateString()}</small><span class="mk-st ${esc(x.status)}">${MK_SALE[x.status]||esc(x.status)}</span></div>
+    <div class="mk-mb">${x.status==='held'?`<button type="button" class="btn small" data-mksale="${esc(x.no)}:cancel">Cancel</button>`:''}${['dropped','handed'].includes(x.status)?`<button type="button" class="btn small primary" data-mksale="${esc(x.no)}:received">I have it</button>`:''}${['held','dropped','handed'].includes(x.status)?`<button type="button" class="btn small" data-mksale="${esc(x.no)}:problem">Problem</button>`:''}</div></div>`;
+  const sRow=x=>`<div class="mk-ord"><div><b>${esc(x.title)}</b>${x.qty>1?' × '+x.qty:''}<small>Bought by ${esc(x.buyer)} · ${mkMoney(x.total)}${x.fee?' (you get '+mkMoney(x.total-x.fee)+')':''} · ${new Date(x.date).toLocaleDateString()}</small><span class="mk-st ${esc(x.status)}">${x.status==='held'?(x.handover==='meet'?'Paid — hand it to the buyer or drop it at the shop':'Paid — please drop it off at the shop'):x.status==='dropped'?'At the shop — waiting for the buyer':MK_SALE[x.status]||esc(x.status)}</span></div>
+    <div class="mk-mb">${x.status==='held'?`<button type="button" class="btn small primary" data-mksale="${esc(x.no)}:dropped">${x.handover==='meet'?'Handed over / dropped off':'I dropped it off'}</button><button type="button" class="btn small" data-mksale="${esc(x.no)}:cancel">Can't sell it</button>`:''}</div></div>`;
+  return `<div class="mk-panel"><div class="mk-row"><h2>Your store credit: ${mkMoney(MK.mine.balance)}</h2><a href="#" class="btn small" data-mkcredit>Credit history</a></div>
+    <h3>🛍️ What you bought</h3>${P.length?P.map(pRow).join(''):'<p class="hint">Nothing yet.</p>'}
+    ${MK.mine.seller&&MK.mine.seller.status!=='pending'?`<h3>💎 What you sold</h3>${S.length?S.map(sRow).join(''):'<p class="hint">No sales yet.</p>'}`:''}</div>
+    ${MK.mine.earnings?mkEarnHtml():''}`; }
+function mkEarnHtml(){ const E=MK.mine.earnings, c=MK.mine.cfg, po=MK.mine.seller.payout, f=MK.payForm, pct=m=>m==='cash'?c.cashFee:m==='credit'?0:c.bankFee;
+  const PS={requested:'⏳ Waiting for the shop to pay',paid:'✅ Paid',cancelled:'Cancelled — returned to your earnings'}, PM={bank:'Bank deposit',wallet:'Wallet',cash:'Cash at the shop'};
+  const meth=MK.payMethod||(po?po.method:'credit'), amt=+MK.payAmt||0, fee=Math.round(amt*pct(meth))/100;
+  return `<div class="mk-panel mk-earn"><div class="mk-row"><div><h2>💰 Marketplace earnings: ${mkMoney(E.balance)}</h2><small>Money from your sales — kept separate from your store credit.</small></div></div>
+    <div class="mk-payto"><b>Payout account:</b> ${po?`${esc(po.label)} <small>(${esc(po.name)})</small>`:'<span class="hint">not set up yet</span>'} <button type="button" class="btn small" data-mkpayform>${po?'Change':'Set up'}</button></div>
+    ${f?`<form id="mkPayF" class="mk-form mk-payf" novalidate><div class="mk-pick one"><label><input type="radio" name="pm" value="bank" ${f.m!=='wallet'?'checked':''}><span>🏦 Bank account</span></label><label><input type="radio" name="pm" value="wallet" ${f.m==='wallet'?'checked':''}><span>📱 Mobile wallet</span></label></div>
+      ${f.m!=='wallet'?`<div class="mk-g2"><label>Bank *<select name="bank"><option value="">Choose…</option>${c.banks.map(b=>`<option>${esc(b)}</option>`).join('')}</select></label><label>Branch<input name="branch" maxlength="60"></label>
+        <label>Account holder name *<input name="name" maxlength="80" autocomplete="name"></label><label>Account number *<input name="number" maxlength="30" inputmode="numeric" autocomplete="off"></label>
+        <label>Account type<select name="type"><option>Savings</option><option>Chequing</option></select></label></div>`
+      :`<div class="mk-g2"><label>Wallet *<select name="wallet"><option value="">Choose…</option>${c.wallets.map(w=>`<option>${esc(w)}</option>`).join('')}</select></label><label>Wallet phone number or ID *<input name="id" maxlength="40" autocomplete="off"></label><label>Name on the wallet *<input name="name" maxlength="80"></label></div>`}
+      <p class="hint">🔒 Only the shop sees these details. We'll email you whenever they change.</p><div class="mk-act"><button type="submit" class="btn primary">Save payout account</button><button type="button" class="btn" data-mkpaycancel>Cancel</button><span class="hint" id="mkPayMsg"></span></div></form>`:''}
+    ${E.balance>0?`<div class="mk-wd"><b>Withdraw</b><div class="mk-pick one">
+      ${['bank','wallet'].map(m=>`<label class="${po&&po.method===m?'':'off'}"><input type="radio" name="wm" value="${m}" ${meth===m?'checked':''} ${po&&po.method===m?'':'disabled'}><span>${m==='bank'?'🏦 Bank deposit':'📱 To my wallet'}${c.bankFee?' · '+c.bankFee+'% fee':''}</span></label>`).join('')}
+      ${c.cashOn?`<label class="${E.cashLeft>0?'':'off'}"><input type="radio" name="wm" value="cash" ${meth==='cash'?'checked':''} ${E.cashLeft>0?'':'disabled'}><span>💵 Cash at the shop · ${c.cashFee}% deducted · up to ${mkMoney(E.cashLeft)} left this month</span></label>`:''}
+      <label><input type="radio" name="wm" value="credit" ${meth==='credit'?'checked':''}><span>🎁 Move to my store credit · no fee</span></label></div>
+      <div class="mk-wrow"><label>Amount (TT$)<input id="mkWAmt" type="number" min="1" step="0.01" max="${E.balance}" value="${esc(MK.payAmt||'')}" placeholder="${E.balance.toFixed(2)}"></label><button type="button" class="btn small" data-mkwall>All</button>
+        <span class="mk-wnet" id="mkWNet">${amt>0?`You get <b>${mkMoney(amt-fee)}</b>${fee?' ('+mkMoney(fee)+' fee)':''}`:''}</span></div>
+      <p class="hint">${meth==='credit'?'Goes straight into your store credit.':'Smallest withdrawal: '+mkMoney(c.payoutMin)+'. The shop pays withdrawals by hand — you\'ll get an email when it\'s done.'}${c.cashOn?' Cash is limited to '+mkMoney(c.cashMax)+' every 30 days as we move away from cash.':''}</p>
+      <div class="mk-act"><button type="button" class="btn primary" id="mkWGo">Withdraw</button><span class="hint" id="mkWMsg"></span></div></div>`:''}
+    ${E.payouts.length?`<h3>Withdrawals</h3>${E.payouts.map(p=>`<div class="mk-ord"><div><b>${p.method==='credit'?'To store credit':PM[p.method]||esc(p.method)} · ${mkMoney(p.amount)}</b><small>${new Date(p.date).toLocaleDateString()}${p.fee?' · fee '+mkMoney(p.fee)+' · you get '+mkMoney(p.net):''}${p.ref?' · ref '+esc(p.ref):''}</small><span class="mk-st ${esc(p.status)}">${PS[p.status]||esc(p.status)}</span></div></div>`).join('')}`:''}
+    ${E.entries.length?`<details class="mk-hist"><summary>Earnings history</summary>${E.entries.map(e=>`<div class="mk-eh"><span>${new Date(e.date).toLocaleDateString()} · ${esc(e.note)}</span><b class="${e.amount<0?'neg':''}">${e.amount<0?'−':'+'}${mkMoney(Math.abs(e.amount))}</b></div>`).join('')}</details>`:''}</div>`; }
+/* ---- page ---- */
+function mkRender(){ const el=$('#mkPage'); if(!el||el.hidden) return; const t=MK.tab;
+  const body=t==='sell'?mkSellHtml():t==='mine'?mkOrdersHtml():mkBrowseHtml();
+  el.querySelector('#mkBody').innerHTML=body; el.querySelectorAll('[data-mktab]').forEach(b=>b.classList.toggle('on',b.dataset.mktab===t&&!!b.closest('.ip-tabs')));
+  if(!ACCT.user&&t!=='browse') mkGsi('#gsiBtnMk2'); }
+function mkOpen(push,tab){ const el=$('#mkPage'); if(!el||!mkOn()) return; if(typeof fhClose==='function') fhClose(false); if(typeof infoClose==='function') infoClose(false);
+  if(tab) MK.tab=tab; el.hidden=false; document.body.classList.add('fh-open'); el.scrollTop=0;
+  el.innerHTML=`<header class="ip-top"><button type="button" class="btn" id="mkBack">← Back to the shop</button><nav class="ip-tabs"><button type="button" data-mktab="browse">🛍️ Browse</button><button type="button" data-mktab="sell">💎 Sell</button><button type="button" data-mktab="mine">📦 My marketplace</button></nav></header>
+    <section class="mk-hero"><h1>Marketplace</h1><p>Handmade jewellery &amp; décor by verified makers in Trinidad &amp; Tobago</p></section><div class="mk-body" id="mkBody"></div><div class="fh-modal mk-modal" id="mkModal" hidden></div>`;
+  mkRender(); mkLoad(); if(ACCT.user&&!MK.mine) mkLoadMine();
+  if(push!==false&&!/^#marketplace/.test(location.hash)) history.pushState({mk:1},'',location.pathname+location.search+'#marketplace'); document.title='Marketplace | Ferosa the Beads Lady'; }
+function mkClose(push){ const el=$('#mkPage'); if(!el||el.hidden) return; mkCloseItem(); el.hidden=true; document.body.classList.remove('fh-open');
+  if(push!==false&&/^#marketplace/.test(location.hash)) history.pushState({},'',location.pathname+location.search); document.title=window.SHOP_TITLE||'Ferosa the Beads Lady'; }
+function mkPhoto(file,max){ return new Promise((res,rej)=>{ if(file.type==='application/pdf'){ if(file.size>4.5e6) return rej(new Error('filesize')); const r=new FileReader(); r.onload=()=>res({data:r.result,pdf:true}); r.onerror=()=>rej(new Error('filetype')); r.readAsDataURL(file); return; }
+  if(!/^image\//.test(file.type)) return rej(new Error('filetype')); const url=URL.createObjectURL(file), im=new Image();
+  im.onload=()=>{ const k=Math.min(1,(max||1600)/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(url); res({data:c.toDataURL('image/jpeg',.85)}); };
+  im.onerror=()=>{ URL.revokeObjectURL(url); rej(new Error('filetype')); }; im.src=url; }); }
+function mkDraftRead(){ const f=$('#mkListF'); if(!f||!MK.draft) return; const v=n=>(f.elements[n]?f.elements[n].value:'').trim(), all=n=>[...f.querySelectorAll(`[name="${n}"]:checked`)].map(x=>x.value), on=n=>!!(f.elements[n]&&f.elements[n].checked);
+  Object.assign(MK.draft,{title:v('title'),cat:v('cat'),price:v('price'),qty:v('qty'),details:{desc:v('desc'),materials:all('materials'),colours:all('colours'),size:v('size'),closure:v('closure'),weight:v('weight'),care:v('care'),madeToOrder:on('madeToOrder'),days:v('days'),custom:on('custom'),nickelFree:on('nickelFree'),handmade:on('handmade')}}); }
+function mkAppRead(){ const f=$('#mkApply'); if(!f) return null; const v=n=>(f.elements[n]?f.elements[n].value:'').trim();
+  return {business:v('business'),type:v('type'),about:v('about'),town:v('town'),region:v('region'),phone:v('phone'),regNo:v('regNo'),social:[...f.querySelectorAll('[name=social]')].map(x=>x.value.trim()).filter(Boolean)}; }
+(function wireMk(){
+  const go=()=>{ const el=$('#mkPage'); if(!el) return;
+    const btn=$('#mkBtn'); if(btn) btn.addEventListener('click',()=>mkOpen());
+    el.addEventListener('click',async e=>{ const t=e.target;
+      if(t.closest('#mkBack')){ mkClose(); return; }
+      const tb=t.closest('[data-mktab]'); if(tb){ if(MK.sel) mkCloseItem(); MK.tab=tb.dataset.mktab; if(MK.tab!=='browse'&&ACCT.user&&!MK.mine) mkLoadMine(); mkRender(); el.scrollTop=0; return; }
+      if(t.closest('[data-mkreload]')){ mkLoad(true); return; }
+      const c=t.closest('[data-mkcat]'); if(c){ MK.cat=c.dataset.mkcat; mkRender(); return; }
+      const it=t.closest('[data-mkitem]'); if(it){ mkOpenItem(it.dataset.mkitem); return; }
+      if(t.closest('[data-mkclose]')||t.id==='mkModal'){ mkCloseItem(); return; }
+      const im=t.closest('[data-mkimg]'); if(im){ MK.img=+im.dataset.mkimg; const l=MK.pub.listings.find(x=>x.no===MK.sel); $('#mkModal .mk-big').innerHTML=mkImgTag(l.photos[MK.img],1200,l.title); el.querySelectorAll('[data-mkimg]').forEach(b=>b.classList.toggle('on',b===im)); return; }
+      if(t.closest('[data-mkcredit]')){ e.preventDefault(); mkClose(); if(typeof openAcct==='function') openAcct('credit'); return; }
+      if(t.closest('[data-mkreport]')){ const r=$('#mkRep'); r.hidden=!r.hidden; r.innerHTML=ACCT.user?`<b>What's wrong?</b><div class="mk-pick one">${MK_REASONS.map(([k,v],i)=>`<label><input type="radio" name="mkr" value="${k}" ${i===0?'checked':''}><span>${v}</span></label>`).join('')}</div><textarea id="mkRepTxt" maxlength="500" rows="2" placeholder="Tell us more (optional)"></textarea><button type="button" class="btn small" id="mkRepSend">Send report</button>`:'<p class="hint">Sign in to report a listing.</p>'; return; }
+      if(t.id==='mkRepSend'){ t.disabled=true; try{ const j=await acctPost('market.report',{no:MK.sel,reason:(el.querySelector('[name=mkr]:checked')||{}).value,details:$('#mkRepTxt').value}); if(j&&j.ok){ $('#mkRep').innerHTML='<p class="hint">✓ Thanks — the shop will look at it.</p>'; } else { toast(mkErr(j)); t.disabled=false; } }catch(err){ toast(mkErr({error:err.message})); t.disabled=false; } return; }
+      if(t.id==='mkBuyBtn'){ const l=MK.pub.listings.find(x=>x.no===MK.sel), q=+$('#mkQty').value||1, total=l.price*q, bal=mkBalance();
+        if(bal!=null&&bal<total){ $('#mkBuy .hint').innerHTML=`You need ${mkMoney(total)} in store credit and you have ${mkMoney(bal)}. <a href="#" data-mkcredit>How to get store credit</a>`; return; }
+        if(!t.dataset.sure){ t.dataset.sure='1'; t.textContent='Confirm — pay '+mkMoney(total)+' in credit'; return; }
+        t.disabled=true; t.textContent='Buying…';
+        try{ const j=await acctPost('market.buy',{no:MK.sel,qty:q}); if(j&&j.ok){ $('#mkBuy').innerHTML=`<div class="mk-okbox">✅ <b>It's yours!</b> ${mkMoney(total)} in credit is held by the shop. We've emailed the maker — you'll get an email when it's ready to collect.<br><button type="button" class="btn small" data-mktab="mine">See my orders</button></div>`; MK.mine=null; mkLoadMine(); mkLoad(true); }
+          else { toast(mkErr(j)); t.disabled=false; delete t.dataset.sure; t.textContent='Buy with store credit'; if(j&&j.error==='gone') mkLoad(true); } }
+        catch(err){ toast(mkErr({error:err.message})); t.disabled=false; delete t.dataset.sure; t.textContent='Buy with store credit'; } return; }
+      const rf=t.closest('[data-mkrmfile]'); if(rf){ const [k,i]=rf.dataset.mkrmfile.split(':'); const keep=mkAppRead(); MK.app.files[k].splice(+i,1); MK.mine.seller={...(MK.mine.seller||{}),...keep,status:MK.mine.seller?MK.mine.seller.status:''}; if(!MK.mine.seller.status) MK.mine.seller=null, MK.app.form=keep; mkRender(); mkAppRefill(keep); return; }
+      if(t.closest('[data-mknew]')){ MK.draft={qty:1,keep:[],adds:[],details:{}}; mkRender(); el.scrollTop=0; return; }
+      const ed=t.closest('[data-mkedit]'); if(ed){ const l=MK.mine.listings.find(x=>x.no===ed.dataset.mkedit); MK.draft={no:l.no,title:l.title,cat:l.cat,price:l.price,qty:l.qty,details:{...l.details},keep:[...l.photos],adds:[]}; mkRender(); el.scrollTop=0; return; }
+      if(t.closest('[data-mkcancel]')){ MK.draft=null; mkRender(); return; }
+      const rp=t.closest('[data-mkrmph]'); if(rp){ mkDraftRead(); const i=+rp.dataset.mkrmph, nk=MK.draft.keep.length; if(i<nk) MK.draft.keep.splice(i,1); else MK.draft.adds.splice(i-nk,1); mkRender(); return; }
+      const un=t.closest('[data-mkunlist]'); if(un){ if(!un.dataset.sure){ un.dataset.sure='1'; un.textContent='Sure?'; return; } un.disabled=true; try{ const j=await acctPost('market.unlist',{no:un.dataset.mkunlist}); if(j&&j.ok){ toast('Removed'); mkLoadMine(); mkLoad(true); } else { toast(mkErr(j)); un.disabled=false; } }catch(err){ toast(mkErr({error:err.message})); un.disabled=false; } return; }
+      if(t.closest('[data-mkpayform]')){ MK.payForm={m:(MK.mine.seller.payout||{}).method||'bank'}; mkRender(); return; }
+      if(t.closest('[data-mkpaycancel]')){ MK.payForm=null; mkRender(); return; }
+      if(t.closest('[data-mkwall]')){ MK.payAmt=String(MK.mine.earnings.balance); mkRender(); return; }
+      if(t.id==='mkWGo'){ const m=MK.payMethod||((MK.mine.seller.payout||{}).method)||'credit', a=+MK.payAmt||0, msg=$('#mkWMsg');
+        if(!(a>0)){ msg.textContent='⚠️ '+MK_ERR.amount; return; } if(!t.dataset.sure){ t.dataset.sure='1'; t.textContent='Confirm withdrawal'; return; }
+        t.disabled=true; try{ const j=await acctPost('market.payout',{method:m,amount:a}); if(j&&j.ok){ MK.payAmt=''; toast(m==='credit'?'Moved to your store credit':'Withdrawal requested — the shop will pay it soon'); mkLoadMine(); }
+          else { msg.textContent='⚠️ '+mkErr(j)+(j&&j.error==='min'?' ('+mkMoney(j.min)+')':j&&j.error==='cashmax'?' You can take '+mkMoney(j.left)+' more in cash this month.':''); t.disabled=false; delete t.dataset.sure; t.textContent='Withdraw'; } }
+        catch(err){ msg.textContent='⚠️ '+mkErr({error:err.message}); t.disabled=false; delete t.dataset.sure; t.textContent='Withdraw'; } return; }
+      const sa=t.closest('[data-mksale]'); if(sa){ const [no,step]=sa.dataset.mksale.split(':'); let note='';
+        if(step==='problem'){ note=prompt('What\'s the problem? The shop will help sort it out.')||''; if(!note.trim()) return; }
+        else if(!sa.dataset.sure){ sa.dataset.sure='1'; sa.textContent={cancel:'Sure? Cancel',received:'Confirm — I have it',dropped:'Confirm'}[step]||'Sure?'; return; }
+        sa.disabled=true; try{ const j=await acctPost('market.sale',{no,step,note}); if(j&&j.ok){ toast({cancel:'Cancelled — credit returned to the buyer',received:'Thanks! The maker has been paid.',dropped:'Thanks — we\'ve let the buyer know',problem:'Sent to the shop'}[step]); mkLoadMine(); if(step==='cancel') mkLoad(true); } else { toast(mkErr(j)); sa.disabled=false; } }catch(err){ toast(mkErr({error:err.message})); sa.disabled=false; } return; } });
+    el.addEventListener('input',e=>{ if(e.target.id==='mkWAmt'){ MK.payAmt=e.target.value; const c=MK.mine.cfg, m=MK.payMethod||((MK.mine.seller.payout||{}).method)||'credit', a=+MK.payAmt||0, fee=Math.round(a*(m==='cash'?c.cashFee:m==='credit'?0:c.bankFee))/100; $('#mkWNet').innerHTML=a>0?`You get <b>${mkMoney(a-fee)}</b>${fee?' ('+mkMoney(fee)+' fee)':''}`:''; return; }
+      if(e.target.id==='mkQ'){ MK.q=e.target.value; clearTimeout(MK.qt); MK.qt=setTimeout(()=>{ const pos=e.target.selectionStart; mkRender(); const q=$('#mkQ'); if(q){ q.focus(); q.setSelectionRange(pos,pos); } },250); } });
+    el.addEventListener('change',async e=>{ const t=e.target;
+      if(t.name==='pm'&&t.closest('#mkPayF')){ MK.payForm={m:t.value}; mkRender(); return; }
+      if(t.name==='wm'){ MK.payMethod=t.value; mkRender(); return; }
+      if(t.id==='mkSort'){ MK.sort=t.value; mkRender(); return; }
+      if(t.name==='cat'&&t.closest('#mkListF')){ mkDraftRead(); mkRender(); return; }
+      if(t.dataset.mkfile){ const k=t.dataset.mkfile, keep=mkAppRead(); const max=k==='registration'?1:3;
+        try{ for(const f of [...t.files].slice(0,max-MK.app.files[k].length)) MK.app.files[k].push(await mkPhoto(f,1600)); }catch(err){ toast(MK_ERR[err.message]||'That file can\'t be used.'); }
+        mkRender(); mkAppRefill(keep); return; }
+      if(t.id==='mkPhotoIn'){ mkDraftRead(); try{ for(const f of [...t.files]){ if(MK.draft.keep.length+MK.draft.adds.length>=5) break; MK.draft.adds.push((await mkPhoto(f,1600)).data); } }catch(err){ toast(MK_ERR[err.message]||'That file can\'t be used.'); } mkRender(); return; } });
+    el.addEventListener('submit',async e=>{ e.preventDefault(); if(MK.busy) return; const f=e.target;
+      if(f.id==='mkApply'){ const msg=$('#mkAppMsg'), d=mkAppRead(), A=MK.app.files;
+        if(!d.business||!d.town||!d.region||!d.phone){ msg.textContent='⚠️ '+MK_ERR.fields; return; }
+        if(!d.social.length){ msg.textContent='⚠️ '+MK_ERR.social; return; }
+        if(!A.registration.length&&!(A.location.length&&A.products.length)){ msg.textContent='⚠️ '+MK_ERR.evidence; return; }
+        if(!f.elements.agree.checked){ msg.textContent='⚠️ Please tick the box to agree.'; return; }
+        MK.busy=true; msg.textContent='Sending… (uploading your photos)';
+        try{ const j=await acctPost('market.apply',{seller:{...d,evidence:[...A.location.map(x=>({kind:'location',data:x.data})),...A.products.map(x=>({kind:'products',data:x.data})),...A.registration.map(x=>({kind:'registration',data:x.data}))]}});
+          if(j&&j.ok){ MK.app=null; toast('Application sent!'); await mkLoadMine(); } else msg.textContent='⚠️ '+mkErr(j); }
+        catch(err){ msg.textContent='⚠️ '+mkErr({error:err.message}); } finally{ MK.busy=false; } return; }
+      if(f.id==='mkPayF'){ const v=n=>(f.elements[n]?f.elements[n].value:'').trim(), m=MK.payForm.m==='wallet'?'wallet':'bank', msg=$('#mkPayMsg');
+        const d=m==='bank'?{method:m,bank:v('bank'),branch:v('branch'),name:v('name'),number:v('number'),type:v('type')}:{method:m,wallet:v('wallet'),id:v('id'),name:v('name')};
+        if(m==='bank'?(!d.bank||!d.name||!d.number):(!d.wallet||!d.id||!d.name)){ msg.textContent='⚠️ '+MK_ERR.payfields; return; }
+        MK.busy=true; msg.textContent='Saving…'; try{ const j=await acctPost('market.payoutSet',{payout:d}); if(j&&j.ok){ MK.payForm=null; MK.payMethod=m; toast('Payout account saved'); await mkLoadMine(); } else msg.textContent='⚠️ '+mkErr(j); }
+        catch(err){ msg.textContent='⚠️ '+mkErr({error:err.message}); } finally{ MK.busy=false; } return; }
+      if(f.id==='mkListF'){ mkDraftRead(); const D=MK.draft, msg=$('#mkListMsg'), maxP=MK.mine.cfg.maxPrice;
+        if(!D.keep.length&&!D.adds.length){ msg.textContent='⚠️ '+MK_ERR.photos; return; }
+        if(!D.title||!D.cat||!(+D.price>=1)||!(+D.qty>=1)){ msg.textContent='⚠️ '+MK_ERR.fields; return; }
+        if(+D.price>maxP){ msg.textContent='⚠️ The most you can ask is '+mkMoney(maxP)+'.'; return; }
+        if(!D.details.handmade){ msg.textContent='⚠️ Please confirm you made it and the photos are yours.'; return; }
+        MK.busy=true; msg.textContent='Saving… (uploading photos)';
+        try{ const j=await acctPost('market.list',{listing:{no:D.no||'',title:D.title,cat:D.cat,price:+D.price,qty:+D.qty,details:D.details,keep:D.keep,photos:D.adds}});
+          if(j&&j.ok){ MK.draft=null; toast(j.status==='live'?'Your piece is on sale!':'Sent — the shop will check it soon'); await mkLoadMine(); mkLoad(true); } else msg.textContent='⚠️ '+mkErr(j)+(j&&j.error==='max'?' ('+j.max+')':''); }
+        catch(err){ msg.textContent='⚠️ '+mkErr({error:err.message}); } finally{ MK.busy=false; } } });
+    document.addEventListener('keydown',e=>{ if(e.key!=='Escape'||$('#mkPage').hidden) return; if(MK.sel) mkCloseItem(); else mkClose(); e.stopPropagation(); },true);
+    window.addEventListener('popstate',()=>{ if(/^#marketplace/.test(location.hash)){ if($('#mkPage').hidden) mkOpen(false); } else mkClose(false); });
+    document.addEventListener('ferosa:signin',()=>{ MK.mine=null; if(!$('#mkPage').hidden){ mkLoadMine(); mkRender(); if(MK.sel) mkOpenItem(MK.sel,false); } });
+    document.addEventListener('ferosa:config',()=>{ const b=$('#mkBtn'); if(b) b.hidden=!mkOn(); });
+    const h=location.hash.match(/^#marketplace(?:\/([\w-]+))?$/); if(h){ mkOpen(false); if(h[1]){ const w=setInterval(()=>{ if(MK.pub){ clearInterval(w); mkOpenItem(h[1],false); } },200); setTimeout(()=>clearInterval(w),15000); } } };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+})();
+function mkAppRefill(d){ const f=$('#mkApply'); if(!f||!d) return; ['business','type','about','town','region','phone','regNo'].forEach(n=>{ if(f.elements[n]&&d[n]!=null) f.elements[n].value=d[n]; }); const s=f.querySelectorAll('[name=social]'); (d.social||[]).forEach((u,i)=>{ if(s[i]) s[i].value=u; }); }
 
 /* ===== plugin: deliveries — delivery.js ===== */
 /* ---------- Delivery at checkout (fees by area, set in admin) + delivery status in the customer's profile ---------- */
