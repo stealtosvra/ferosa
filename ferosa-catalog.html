@@ -1297,6 +1297,32 @@ h1 .cico{margin-right:8px}
 
 .accbox{margin-top:18px;padding:14px;border:1px dashed var(--line);border-radius:12px}.accbox[hidden]{display:none}.accbox h4{margin:0 0 6px}
 .accbox form[hidden]{display:none}
+/* ---------- store credit ---------- */
+.cr-bal{text-align:center;padding:16px 12px;border-radius:14px;background-image:linear-gradient(135deg,var(--accent-soft),transparent);border:1px solid var(--line);margin-bottom:12px}
+.cr-bal small{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:var(--muted)}.cr-bal b{display:block;font-size:30px;color:var(--accent);margin:2px 0}.cr-bal span{font-size:12.5px;color:var(--muted)}
+.cr-sec{padding:12px 0;border-top:1px solid var(--line)}.cr-sec h4{margin:0 0 4px}
+.cr-link{display:flex;gap:6px;margin:6px 0}.cr-link input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:12.5px;background:var(--panel);color:var(--ink)}
+.cr-hist{display:flex;flex-direction:column;gap:2px}.cr-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.cr-row small{display:block;color:var(--muted);font-size:11.5px}.cr-row em,.cr-led .neg,.cr-led .pos{font-style:normal;font-weight:700;white-space:nowrap}.cr-row em.pos,.cr-led .pos{color:#2e8c57}.cr-row em.neg,.cr-led .neg{color:#c0392b}
+.reqform select{padding:9px 11px;border:1px solid var(--line);border-radius:9px;font:inherit;font-weight:400;background:var(--panel);color:var(--ink)}
+.cr-pr .acard-h small a{color:var(--muted)}
+.usecredit{display:flex;align-items:center;gap:8px;margin:8px 0;padding:9px 12px;border-radius:10px;background-color:var(--accent-soft);font-size:13px;cursor:pointer}.usecredit[hidden]{display:none}
+.ocredit{font-size:12px;color:var(--accent);margin-top:4px;text-align:right}
+.cd-stats{grid-template-columns:repeat(4,1fr)!important}
+.cd-credit{margin:12px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.cd-crow{display:grid;grid-template-columns:auto 100px 1fr auto;gap:6px;margin-top:8px}.cd-crow input,.cd-crow select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:var(--panel);color:var(--ink);min-width:0}
+.cr-cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.ad-edit{padding:12px 14px;margin-bottom:10px}.ad-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ad-grid .wide{grid-column:1/-1}
+.ad-grid .f,.cr-cfg .f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600}.ad-grid input,.cr-cfg input{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:400;background:var(--panel);color:var(--ink)}
+.rc-f input[data-pamt]{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+/* sponsored strip on the shop */
+.adstrip{margin:0 0 14px}.adstrip[hidden]{display:none}.ad-h small{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.ad-list{display:flex;gap:10px;overflow-x:auto;padding:4px 0 2px;scrollbar-width:thin}
+.ad-card{flex:0 0 min(340px,85%);display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s}
+.ad-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(60,20,50,.12)}
+.ad-card img,.ad-ph{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;background-color:var(--accent-soft);display:grid;place-items:center;font-size:26px}
+.ad-t{display:flex;flex-direction:column;min-width:0;font-size:13px}.ad-t b{font-size:14px}.ad-t span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.ad-t small{color:var(--accent);font-size:11.5px;margin-top:2px}
+@media (max-width:600px){.cd-crow{grid-template-columns:1fr 1fr}.ad-grid{grid-template-columns:1fr}}
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -1393,6 +1419,8 @@ html[data-theme="dark"] select option{background:var(--panel)}
 :where(html[data-theme="dark"]) #cartBtn .cbadge{background:var(--panel)}
 :where(html[data-theme="dark"]) .vz-delta.up{color:#97ddb6}
 :where(html[data-theme="dark"]) .vz-delta.down{color:#da887f}
+:where(html[data-theme="dark"]) .cr-row em.pos,:where(html[data-theme="dark"]) .cr-led .pos{color:#97ddb6}
+:where(html[data-theme="dark"]) .cr-row em.neg,:where(html[data-theme="dark"]) .cr-led .neg{color:#da887f}
 html[data-theme="dark"]{color-scheme:dark;--bg:#16111a;--panel:#211a25;--ink:#efe7f0;--muted:#a99dad;--line:#3a2f3e;
   --accent:#a8487f;--accent-2:#d784b2;--accent-soft:#3a2234;--ok:#4fbf86;--warn:#e0a83a;--bad:#e56a5c;
   --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3)}
@@ -1449,6 +1477,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
   </aside>
   <main>
     <section class="shipstrip" id="shipStrip" hidden></section>
+    <section class="adstrip" id="adStrip" hidden></section>
     <div class="crumbs" id="crumbs"></div>
     <div class="title-row"><h1 id="pageTitle">All Beads</h1><span class="sub" id="pageSub"></span></div>
     
@@ -1489,6 +1518,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
       <label class="f">Phone number <span class="req">*</span><input name="phone" type="tel" required autocomplete="off" placeholder="e.g. 868 555 1234"></label>
       <label class="f">Email (optional)<input name="email" type="email" autocomplete="off"></label>
       <label class="f">Note (optional)<textarea name="note" rows="2" placeholder="Colours, pickup day, anything else"></textarea></label>
+      <label class="usecredit" id="useCreditBox" hidden><input type="checkbox" id="useCredit"> <span id="useCreditTxt">Use my store credit</span></label>
       <p class="hint" id="sendHint">Send your pre-order straight to the shop. Nothing is charged now.</p>
       <button class="btn primary big" type="button" id="sendInbox">Send pre-order</button>
       <p class="hint orsend" id="orSend">Or send it yourself:</p>
@@ -1530,7 +1560,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <div class="overlay" id="acctOv"><div class="modal acctm">
   <header><div class="acct-h"><span class="acct-av" id="acctAv"></span><div><h2 id="acctTitle">Your account</h2><small id="acctSub"></small></div></div><button class="x" data-close>×</button></header>
   <div class="acct-tabs" id="acctTabs">
-    <button data-atab="orders" class="on">🧾 Pre-orders</button><button data-atab="profile">👤 Profile</button>
+    <button data-atab="orders" class="on">🧾 Pre-orders</button><button data-atab="credit">💳 Credit</button><button data-atab="profile">👤 Profile</button>
   </div>
   <div class="content acct-body">
     <div id="acctSignin" class="acct-signin" hidden>
@@ -1544,6 +1574,34 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
       <section data-apane="orders">
         <div class="acct-row"><b>Your pre-orders</b><button class="linkbtn" id="acctReload">↻ Refresh</button></div>
         <div id="acctOrders" class="acct-list"><div class="acct-empty">Loading…</div></div>
+      </section>
+      <section data-apane="credit" hidden>
+        <div class="cr-bal"><small>Your store credit</small><b id="crBal">—</b><span id="crHow"></span></div>
+        <div class="cr-sec">
+          <h4>🤝 Refer friends</h4>
+          <p class="hint" id="crRefTxt">Share your link. You earn credit when friends sign up and collect their first order.</p>
+          <div class="cr-link"><input id="crLink" readonly><button class="btn small" type="button" id="crCopy">Copy</button><button class="btn small primary" type="button" id="crShare">Share</button></div>
+          <small class="hint" id="crRefCount"></small>
+        </div>
+        <div class="cr-sec">
+          <h4>📣 Share &amp; promote</h4>
+          <p class="hint" id="crPromoTxt">Post about us on social media, then paste the link to your post. We'll add credit once we've seen it.</p>
+          <form id="crPromo" class="reqform" autocomplete="off">
+            <div class="reqgrid"><label class="f">Where did you post? <select name="platform"><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>WhatsApp Status</option><option>X (Twitter)</option><option>YouTube</option><option>Pinterest</option><option>Other</option></select></label>
+            <label class="f">Link to your post <input name="link" type="url" required placeholder="https://…"></label></div>
+            <div class="reqbtns"><button class="btn primary" id="crPromoSend" type="submit">Send for credit</button><span class="hint" id="crPromoMsg"></span></div>
+          </form>
+          <div id="crPromos" class="acct-list"></div>
+        </div>
+        <div class="cr-sec">
+          <h4>🎁 Gift credit</h4>
+          <form id="crGift" class="reqform" autocomplete="off">
+            <div class="reqgrid"><label class="f">Their email (they need an account here) <input name="to" type="email" required></label><label class="f">Amount <input name="amount" type="number" min="1" step="1" required></label></div>
+            <label class="f">Message (optional) <input name="note" maxlength="140" placeholder="Happy birthday!"></label>
+            <div class="reqbtns"><button class="btn primary" id="crGiftSend" type="submit">Send gift</button><span class="hint" id="crGiftMsg"></span></div>
+          </form>
+        </div>
+        <div class="cr-sec"><h4>🧾 History</h4><div id="crHist" class="cr-hist"></div></div>
       </section>
       <section data-apane="profile" hidden>
         <div class="profbox">
@@ -1606,7 +1664,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797147783;
+const APP_VER=1797148586;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -2687,11 +2745,11 @@ function renderShip(){ const sc=shipCfg(); const all=sc&&sc.show!==false?shipLis
   const bar=$('#shipBar'); if(bar){ bar.hidden=true; }
   const rs=$('#reqShip'); if(rs){ const n=nextShip(), t=n&&shipText(n); if(t){ rs.hidden=false; rs.innerHTML=`🚚 Next shipment: <b>${esc(t.when)}</b>${t.rel?` (${t.rel})`:''}. Requests sent before then have the best chance of coming in it.`; } else if(all.length){ rs.hidden=false; rs.innerHTML='🚚 A shipment is on the way — awaiting confirmation of the arrival date.'; } else rs.hidden=true; } }
 async function acctLoadPublic(){
-  try{ const c=JSON.parse(localStorage.getItem('ferosa-public')||'null'); if(c){ ACCT.cfg=c; renderShip(); acctSetup(); geoGate(); } }catch(_){}
+  try{ const c=JSON.parse(localStorage.getItem('ferosa-public')||'null'); if(c){ ACCT.cfg=c; renderShip(); acctSetup(); geoGate(); renderAds(); } }catch(_){}
   if(!acctUrl()||!navigator.onLine) return;
   try{ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),15000);
     const j=await (await fetch(acctUrl()+(acctUrl().includes('?')?'&':'?')+'action=public&_='+Date.now(),{redirect:'follow',signal:ctl.signal})).json(); clearTimeout(t);
-    if(j&&j.ok&&j.config){ ACCT.cfg=j.config; try{ localStorage.setItem('ferosa-public',JSON.stringify(j.config)); }catch(_){} renderShip(); acctSetup(); geoGate(); }
+    if(j&&j.ok&&j.config){ ACCT.cfg=j.config; try{ localStorage.setItem('ferosa-public',JSON.stringify(j.config)); }catch(_){} renderShip(); acctSetup(); geoGate(); renderAds(); }
   }catch(_){}
 }
 const acctOn=()=>!!(ACCT.cfg&&ACCT.cfg.clientId&&window.MODE==='public');
@@ -2725,7 +2783,8 @@ async function acctPost(action,extra){ const tok=await acctFresh(); if(!tok) thr
   try{ const j=await (await fetch(acctUrl(),{method:'POST',body:JSON.stringify({action,idToken:tok,...extra}),redirect:'follow',signal:ctl.signal})).json();
     if(j&&j.error==='signin'){ ACCT.user.exp=0; throw new Error('signin'); } return j; } finally{ clearTimeout(t); } }
 async function acctRefresh(){ if(!ACCT.user||ACCT.busy) return; ACCT.busy=true;
-  try{ const j=await acctPost('me',{}); if(j&&j.ok){ ACCT.data=j; ACCT.user.phone=j.customer&&j.customer.phone||''; try{ localStorage.setItem('ferosa-acct',JSON.stringify(ACCT.user)); }catch(_){} acctFill(); if($('#acctOv').classList.contains('open')) renderAcct(); if($('#rqOv').classList.contains('open')) renderReq(); } }
+  let ref=''; try{ ref=localStorage.getItem('ferosa-ref')||''; }catch(_){}
+  try{ const j=await acctPost('me',ref?{ref}:{}); if(j&&j.ok){ ACCT.data=j; if(ref) try{ localStorage.removeItem('ferosa-ref'); }catch(_){} ACCT.user.phone=j.customer&&j.customer.phone||''; try{ localStorage.setItem('ferosa-acct',JSON.stringify(ACCT.user)); }catch(_){} acctFill(); if($('#acctOv').classList.contains('open')) renderAcct(); if($('#rqOv').classList.contains('open')) renderReq(); creditCartNote(); } }
   catch(e){ if(e.message==='signin'&&$('#acctOv').classList.contains('open')) renderAcct(); }
   finally{ ACCT.busy=false; } }
 /* signed-in customers don't retype their details: the form hides what we already know */
@@ -2761,7 +2820,7 @@ function renderAcct(){ const u=ACCT.user, signed=!!u;
   if(!signed){ loadGis().then(()=>{ $('#gsiBtn').innerHTML=''; google.accounts.id.renderButton($('#gsiBtn'),{theme:document.documentElement.dataset.theme==='dark'?'filled_black':'outline',size:'large',shape:'pill',text:'continue_with',width:260}); })
       .catch(()=>{ $('#gsiBtn').innerHTML='<p class="hint">Google sign-in could not load. Check your connection and try again.</p>'; }); return; }
   document.querySelectorAll('#acctTabs [data-atab]').forEach(b=>{ b.classList.toggle('on',b.dataset.atab===ACCT.tab); if(b.dataset.atab==='orders') b.hidden=geoView(); });
-  renderAccBox();
+  renderAccBox(); renderCredit(); { const ct=document.querySelector('#acctTabs [data-atab="credit"]'); if(ct) ct.hidden=geoView(); }
   document.querySelectorAll('#acctPanes [data-apane]').forEach(p=>p.hidden=p.dataset.apane!==ACCT.tab);
   const d=ACCT.data;
   const wait='<div class="acct-empty">Loading…</div>';
@@ -2816,7 +2875,7 @@ function wireAccount(){
   $('#cartAsReq').onclick=()=>{ if(!ACCT.user){ ACCT.pendingCartReq=true; } cartToRequest(); };
   $('#profSave').onclick=saveProfile; $('#acctOut').onclick=acctSignOut;
   document.addEventListener('click',e=>{ if(e.target.closest('[data-whoout]')) acctSignOut(); });
-  wireGeo(); acctLoadPublic();
+  wireGeo(); wireCredit(); acctLoadPublic();
 }
 
 /* ---------- Trinidad & Tobago-only shop (visitors elsewhere ask for access) ---------- */
@@ -2862,6 +2921,54 @@ function wireGeo(){ const bar=$('#geoBar'); if(!bar) return; { const h=document.
   $('#geoBarMore').onclick=()=>{ openAcct('profile'); setTimeout(()=>{ const b=$('#accBox'); if(b&&!b.hidden) b.scrollIntoView({block:'center',behavior:'smooth'}); },250); };
   $('#accForm').addEventListener('submit',accSend); }
 
+/* ---------- Store credit: referrals, promotions, gifts ---------- */
+(function captureRef(){ const m=location.hash.match(/(?:^#|&)ref=([A-Z0-9]{5,12})/i); if(!m) return;
+  try{ if(!localStorage.getItem('ferosa-ref')) localStorage.setItem('ferosa-ref',m[1].toUpperCase()); }catch(_){}
+  history.replaceState(null,'',location.pathname+location.search+location.hash.replace(/(^#|&)ref=[^&]*/,'$1').replace(/^#&?$/,'')); })();
+const crMoney=v=>money(v||0);
+const CR_TYPES={referral:'🤝 Referral',"referral-order":'🤝 Referral bonus',promo:'📣 Promotion',"gift-in":'🎁 Gift received',"gift-out":'🎁 Gift sent',order:'🧾 Used on pre-order',refund:'↩️ Refund',admin:'🏬 From the shop',counter:'🏬 Used in store'};
+function crBase(){ return String(settings.siteUrl||'https://stealtosvra.github.io/ferosa/').replace(/#.*$/,''); }
+function renderCredit(){ const d=ACCT.data, c=d&&d.credit; if(!$('#crBal')) return;
+  if(!c){ $('#crBal').textContent='…'; return; }
+  const cfg=c.config||{}; $('#crBal').textContent=crMoney(c.balance);
+  $('#crHow').textContent=c.balance>0?'Tick “Use my store credit” in your cart to take it off a pre-order, or use it in store.':'Earn credit below.';
+  const link=crBase()+'#ref='+c.code; $('#crLink').value=link;
+  $('#crRefTxt').innerHTML=`Share your link. You earn ${cfg.referSignup?`<b>${crMoney(cfg.referSignup)}</b> when a friend signs up and `:''}<b>${crMoney(cfg.referOrder||0)}</b> when they collect their first order.`;
+  $('#crRefCount').textContent=c.referrals?`${c.referrals} friend${c.referrals===1?'':'s'} joined with your link so far.`:'';
+  $('#crPromoTxt').innerHTML=`Post about us on social media, then paste the link to your post. We add <b>${crMoney(cfg.promo||0)}</b> once we've seen it.`;
+  const st={new:['Waiting for review','📥'],approved:['Credit added','✅'],rejected:['Not approved','✖️']};
+  $('#crPromos').innerHTML=(c.promos||[]).slice(0,6).map(p=>`<div class="acard cr-pr"><div class="acard-h"><div><b>${esc(p.platform)}</b><small><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.link.length>48?p.link.slice(0,48)+'…':p.link)}</a></small></div><span class="stp st-${p.status==='approved'?'accepted':p.status==='rejected'?'rejected':'new'}">${(st[p.status]||st.new)[1]} ${(st[p.status]||st.new)[0]}${p.credit?' · '+crMoney(p.credit):''}</span></div></div>`).join('');
+  $('#crHist').innerHTML=(c.entries||[]).length?c.entries.map(e=>`<div class="cr-row"><span><b>${esc(CR_TYPES[e.type]||e.type)}</b><small>${esc(e.note||'')} · ${fmtDay(e.date)}</small></span><em class="${e.amount<0?'neg':'pos'}">${e.amount<0?'−':'+'}${crMoney(Math.abs(e.amount))}</em></div>`).join(''):'<div class="acct-empty">No credit yet.</div>';
+  const g=$('#crGift'); g.amount.max=cfg.giftMax||''; }
+async function crPromoSend(e){ e.preventDefault(); const f=$('#crPromo'), m=$('#crPromoMsg'), b=$('#crPromoSend'); b.disabled=true; m.textContent='Sending…';
+  try{ const j=await acctPost('promo',{promo:{platform:f.platform.value,link:f.link.value.trim()}}); if(j&&j.ok){ f.reset(); m.textContent='✓ Sent — we\'ll check it and add your credit.'; ACCT.data=null; acctRefresh(); }
+    else m.textContent=j&&j.error==='duplicate'?'⚠️ That post was already sent.':j&&j.error==='link'?'⚠️ Paste the full link (starting with https://).':'⚠️ Could not send.'; }
+  catch(_){ m.textContent='⚠️ Could not reach the shop.'; } finally{ b.disabled=false; } }
+async function crGiftSend(e){ e.preventDefault(); const f=$('#crGift'), m=$('#crGiftMsg'), b=$('#crGiftSend'); const amt=+f.amount.value;
+  if(!confirm(`Send ${crMoney(amt)} of your store credit to ${f.to.value.trim()}? This can't be undone.`)) return;
+  b.disabled=true; m.textContent='Sending…';
+  try{ const j=await acctPost('gift',{to:f.to.value.trim(),amount:amt,note:f.note.value.trim()});
+    if(j&&j.ok){ f.reset(); m.textContent='✓ Gift sent!'; ACCT.data=null; acctRefresh(); }
+    else m.textContent='⚠️ '+({balance:'You don\'t have enough credit.',nocustomer:'No customer with that email — they need to sign in on the shop first.',self:'You can\'t send credit to yourself.',max:`The most you can send at once is ${crMoney(j&&j.max)}.`,amount:'Enter an amount.'}[j&&j.error]||'Could not send.'); }
+  catch(_){ m.textContent='⚠️ Could not reach the shop.'; } finally{ b.disabled=false; } }
+function wireCredit(){ if(!$('#crPromo')) return;
+  $('#crPromo').addEventListener('submit',crPromoSend); $('#crGift').addEventListener('submit',crGiftSend);
+  $('#crCopy').onclick=async()=>{ try{ await navigator.clipboard.writeText($('#crLink').value); toast('Link copied'); }catch(_){ $('#crLink').select(); } };
+  $('#crShare').onclick=async()=>{ const url=$('#crLink').value, text=`Shop beads at ${settings.name||'Ferosa the Beads Lady'} 💎`; if(navigator.share){ try{ await navigator.share({title:settings.name,text,url}); }catch(_){} } else { try{ await navigator.clipboard.writeText(text+' '+url); toast('Link copied — paste it anywhere'); }catch(_){} } };
+  $('#useCredit').addEventListener('change',()=>{ pendingOrder=null; creditCartNote(); }); }
+/* cart: take store credit off the pre-order */
+function creditCartNote(){ const box=$('#useCreditBox'); if(!box) return; const bal=ACCT.data&&ACCT.data.credit?ACCT.data.credit.balance:0;
+  if(!ACCT.user||!(bal>0)||geoView()){ box.hidden=true; $('#useCredit').checked=false; return; }
+  box.hidden=false; const tot=cartLines().reduce((a,{c,it})=>a+effPrice(it)*c.qty,0), use=Math.min(bal,tot);
+  $('#useCreditTxt').innerHTML=$('#useCredit').checked?`Using <b>${crMoney(use)}</b> of your credit — left to pay: <b>${crMoney(tot-use)}</b>`:`Use my store credit (<b>${crMoney(bal)}</b> available)`; }
+function creditWanted(){ return $('#useCredit')&&$('#useCredit').checked&&!$('#useCreditBox').hidden?(ACCT.data&&ACCT.data.credit?ACCT.data.credit.balance:0):0; }
+/* sponsored: ads from businesses */
+function renderAds(){ const el=$('#adStrip'); if(!el) return; const ads=(ACCT.cfg&&ACCT.cfg.ads)||[];
+  if(!ads.length||window.MODE!=='public'){ el.hidden=true; return; } el.hidden=false;
+  el.innerHTML=`<div class="ad-h"><small>Sponsored</small></div><div class="ad-list">${ads.map(a=>`<a class="ad-card" href="${esc(a.link||'#')}" target="_blank" rel="noopener sponsored" data-ad="${esc(a.id)}">${a.image?`<img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<span class="ad-ph">📣</span>'}<span class="ad-t"><b>${esc(a.title||a.business)}</b>${a.text?`<span>${esc(a.text)}</span>`:''}<small>${esc(a.business)}</small></span></a>`).join('')}</div>`;
+  ads.forEach(a=>{ const k='fad_'+a.id; try{ if(!sessionStorage.getItem(k)){ sessionStorage.setItem(k,'1'); fetch(`https://abacus.jasoncameron.dev/hit/ferosa-beads-lady/ad-${encodeURIComponent(a.id)}-v`).catch(()=>{}); } }catch(_){} }); }
+document.addEventListener('click',e=>{ const a=e.target.closest('[data-ad]'); if(a) try{ fetch(`https://abacus.jasoncameron.dev/hit/ferosa-beads-lady/ad-${encodeURIComponent(a.dataset.ad)}-c`).catch(()=>{}); }catch(_){} });
+
 /* ============================================================
    Public catalog — browsing, cart and pre-orders.
    Never writes to the shop database. Data source: this browser's
@@ -2883,7 +2990,7 @@ function addToCart(id,qty){
 }
 function openCart(){ if(typeof geoView==='function'&&geoView()){ geoNotice(); return; } if($('#cartDone').style.display!=='none'&&cart.length){ $('#cartDone').style.display='none'; $('#cartBody').style.display=''; } if(!pendingOrder){ $('#cartSteps').style.display='none'; if($('#cartDone').style.display==='none') $('#cartBody').style.display=''; } if($('#cartDone').style.display==='none') fillCustomer(); renderCart(); $('#cartDrawer').classList.add('open'); $('#cartScrim').classList.add('open'); }
 function closeCart(){ $('#cartDrawer').classList.remove('open'); $('#cartScrim').classList.remove('open'); }
-function renderCart(){
+function renderCart(){ setTimeout(()=>{ if(typeof creditCartNote==='function') creditCartNote(); },0);
   const lines=cartLines();
   $('#cartList').innerHTML = lines.length ? lines.map(({c,it})=>{ const st=stockStatus(it);
     return `<div class="cline"><div class="cthumb">${it.img?`<img src="${esc(thumbOf(it.img))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:beadSVG(it.color)}</div>
@@ -2950,7 +3057,8 @@ function validOrderForm(){
 function startSend(method){
   if(!validOrderForm()) return;
   if(!navigator.onLine){ popRetry=()=>startSend(method); showPop({title:'No internet connection',msg:'Your pre-order can only be sent while you\'re online. Check your Wi-Fi or mobile data, then tap Retry.'}); return; }
-  const f=$('#orderForm'); const o=pendingOrder||buildOrder(f); pendingOrder=o; sendMethod=method;
+  const f=$('#orderForm'); const o=pendingOrder||buildOrder(f); pendingOrder=o;
+  { const want=typeof creditWanted==='function'?creditWanted():0; if(want>0) o.creditUse=Math.round(want*100)/100; else delete o.creditUse; } sendMethod=method;
   try{ localStorage.removeItem('ferosa-customer'); }catch(_){}   // customer details are never kept on the device
   renderSteps(o,method);
   $('#cartBody').style.display='none'; $('#cartSteps').style.display=''; $('#cartSteps').scrollTop=0;
@@ -2994,6 +3102,7 @@ async function sendViaInbox(){
   if(inboxSending||!validOrderForm()) return;
   if(!navigator.onLine){ popRetry=sendViaInbox; showPop({title:'No internet connection',msg:'Your pre-order can only be sent while you\'re online. Check your Wi-Fi or mobile data, then tap Retry.'}); return; }
   const f=$('#orderForm'); const o=pendingOrder||buildOrder(f); pendingOrder=o;
+  { const want=typeof creditWanted==='function'?creditWanted():0; if(want>0) o.creditUse=Math.round(want*100)/100; else delete o.creditUse; }
   try{ localStorage.removeItem('ferosa-customer'); }catch(_){}   // customer details are never kept on the device
   const btn=$('#sendInbox'); inboxSending=true; btn.disabled=true; btn.textContent='Sending…';
   let ok=false;
@@ -3002,7 +3111,7 @@ async function sendViaInbox(){
     const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),25000);
     const res=await fetch(inboxUrl(),{method:'POST',body:JSON.stringify({order:o,idToken:(typeof acctToken==='function'&&acctToken())||undefined}),redirect:'follow',signal:ctl.signal});
     clearTimeout(t);
-    const j=await res.json(); ok=!!(j&&j.ok&&j.no===o.no);
+    const j=await res.json(); ok=!!(j&&j.ok&&j.no===o.no); if(ok) o.creditUsed=+j.creditUse||0;
   }catch(_){ ok=false; }
   inboxSending=false; btn.disabled=false; btn.textContent='Send pre-order';
   if(ok){ finishOrder(); if(typeof acctRefresh==='function'&&ACCT.user){ ACCT.data=null; setTimeout(acctRefresh,800); } return; }
@@ -3014,7 +3123,8 @@ function finishOrder(){
   const o=pendingOrder; if(!o) return;
   lastOrder=o; pendingOrder=null; cart=[]; saveCart(); $('#orderForm').note.value='';
   $('#doneName').textContent=o.customer.name.split(' ')[0]; $('#doneNo').textContent=o.no; $('#doneShop').textContent=settings.name; $('#donePhone').textContent=o.customer.phone;
-  $('#doneSummary').innerHTML=o.items.map(i=>`<div class="srow"><span>${i.qty} × ${esc(i.name)}</span><b>${money(i.price*i.qty)}</b></div>`).join('')+`<div class="srow tot"><span>Total</span><b>${money(o.total)}</b></div>`;
+  $('#doneSummary').innerHTML=o.items.map(i=>`<div class="srow"><span>${i.qty} × ${esc(i.name)}</span><b>${money(i.price*i.qty)}</b></div>`).join('')+`<div class="srow tot"><span>Total</span><b>${money(o.total)}</b></div>`+(o.creditUsed?`<div class="srow"><span>💳 Store credit used</span><b>−${money(o.creditUsed)}</b></div><div class="srow tot"><span>Left to pay</span><b>${money(o.total-o.creditUsed)}</b></div>`:'');
+  if(o.creditUsed&&typeof acctRefresh==='function'){ ACCT.data=null; setTimeout(acctRefresh,600); }
   $('#cartSteps').style.display='none'; $('#cartBody').style.display='none'; $('#cartDone').style.display='';
   if(typeof ACCT!=='undefined'&&ACCT.user&&!ACCT.user.phone&&o.customer.phone){ ACCT.user.phone=o.customer.phone; try{ localStorage.setItem('ferosa-acct',JSON.stringify(ACCT.user)); }catch(_){} }
   try{ $('#orderForm').reset(); }catch(_){}   // clear the details so the next customer starts with an empty form
