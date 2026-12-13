@@ -1402,6 +1402,15 @@ body.fh-open{overflow:hidden}
 @media (max-width:760px){.fh-mbox{grid-template-columns:1fr;padding:16px}.fh-hero{padding:40px 16px 32px}.fh-grid{grid-template-columns:repeat(2,1fr);gap:10px}.fh-ct b{font-size:14px}.fh-lace{width:460px;height:460px}}
 .fh-mgal img#fhBig{aspect-ratio:1;object-fit:contain}
 @media (max-width:760px){.fh-tools select{flex:1;min-width:0}.fh-tools input{flex-basis:100%}}
+/* view counter: digits roll in downwards like an odometer */
+#vViews b.odo{display:inline-flex;vertical-align:bottom}
+#vViews .od{position:relative;display:inline-block;overflow:hidden;height:1.25em;line-height:1.25em}
+#vViews .od i{display:block;font-style:normal}
+#vViews .od.roll .in{animation:odoIn .6s cubic-bezier(.2,.85,.3,1.25) var(--d,0ms) both}
+#vViews .od.roll .out{position:absolute;left:0;top:0;animation:odoOut .45s ease-in var(--d,0ms) both}
+@keyframes odoIn{from{transform:translateY(-115%);opacity:0}to{transform:none;opacity:1}}
+@keyframes odoOut{to{transform:translateY(115%);opacity:0}}
+@media (prefers-reduced-motion:reduce){#vViews .od.roll .in,#vViews .od.roll .out{animation:none}#vViews .od.roll .out{display:none}}
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -1744,7 +1753,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797150306;
+const APP_VER=1797168094;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -2773,10 +2782,13 @@ function viewAllowed(k){ if(IS_ADMIN||navigator.webdriver||!viewHuman) return fa
 function viewRemember(k){ try{ document.cookie=viewCookie(k)+'=1; max-age=86400; path=/; SameSite=Lax'+(location.protocol==='https:'?'; Secure':''); }catch(_){} const log=viewLog(), now=Date.now(); log[k]=now; for(const x in log) if(now-log[x]>VIEW_EVERY) delete log[x]; try{ localStorage.setItem('ferosa-view-log',JSON.stringify(log)); }catch(_){} }
 async function viewFetch(kind,k){ const r=await fetch(`https://abacus.jasoncameron.dev/${kind}/${VIEWS_NS}/${encodeURIComponent(k)}`); const d=await r.json().catch(()=>({}));
   return r.ok&&typeof d.value==='number'?d.value:(r.status===404?0:null); }
-function viewPaint(box,n){ box.querySelector('b').textContent=n.toLocaleString(); box.querySelector('small').textContent=n===1?'view':'views'; box.classList.remove('vpulse'); void box.offsetWidth; box.classList.add('vpulse'); }
+function viewPaint(box,n){ const b=box.querySelector('b'), v=n.toLocaleString(), was=b.dataset.v||''; b.dataset.v=v; b.classList.add('odo');
+  if(was===v&&b.querySelector('.od')){ } else b.innerHTML=[...v].map((c,i)=>{ const prev=was.length===v.length?was[i]:null; if(prev===c) return `<span class="od">${c}</span>`;
+    const d=(was.length===v.length?0:i*80)+'ms'; return `<span class="od roll" style="--d:${d}">${prev!=null?`<i class="out">${prev}</i>`:''}<i class="in">${c}</i></span>`; }).join('');
+  b.setAttribute('aria-label',v); box.querySelector('small').textContent=n===1?'view':'views'; box.classList.remove('vpulse'); void box.offsetWidth; box.classList.add('vpulse'); }
 let viewTimer=null;
 async function showViews(i){ const box=document.getElementById('vViews'); if(!box) return; clearTimeout(viewTimer); const k=viewKey(i); if(!k){ box.hidden=true; return; }
-  box.hidden=false; box.querySelector('b').textContent='…';
+  box.hidden=false; { const b=box.querySelector('b'); b.textContent='…'; b.dataset.v=''; b.classList.remove('odo'); }
   try{ const n=await viewFetch('get',k); if(viewing!==i) return; if(n==null){ box.hidden=true; return; } viewPaint(box,n); }catch(_){ if(viewing===i) box.hidden=true; return; }
   // count it only after the customer has really looked at it for a few seconds
   const started=Date.now();
