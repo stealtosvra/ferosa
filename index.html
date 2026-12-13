@@ -991,6 +991,102 @@ html[data-theme="dark"] .top-actions .themebtn:hover,html[data-theme="dark"] .to
 .lbltbl td.lprod{min-width:240px}.lbltbl td.lprod small{display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
 #viewOv .modal>header{gap:10px}#viewOv .vlabel{margin-left:auto;white-space:nowrap}
 #viewOv .modal>footer{position:sticky;bottom:0;z-index:3;background-color:var(--panel)}
+/* ---------- Customer accounts, requests, next shipment ---------- */
+.acctbtn{gap:7px;padding-left:8px}
+.acctbtn .abg{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid var(--line);font-weight:800;font-size:13px;background-image:linear-gradient(90deg,#4285f4,#34a853 40%,#fbbc05 65%,#ea4335);-webkit-background-clip:text;background-clip:text;color:transparent}
+.acctbtn .abav,.acctbtn .ini{width:24px;height:24px;border-radius:50%;object-fit:cover;flex:none}
+.ini{display:inline-grid;place-items:center;background-color:var(--accent);color:#fff;font-weight:700;font-size:12px;border-radius:50%}
+.shipbar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:7px 14px;font-size:13.5px;text-align:center;color:var(--ink);background-image:linear-gradient(90deg,transparent,var(--accent-soft) 18%,var(--accent-soft) 82%,transparent);border-top:1px solid var(--line);animation:shipIn .6s cubic-bezier(.2,.8,.2,1) both}
+.shipbar[hidden]{display:none}
+.shipbar .shipic{font-size:17px;display:inline-block;animation:shipDrive 3.2s ease-in-out infinite}
+.shipbar em{font-style:normal;color:var(--accent);font-weight:600}.shipbar .shipnt{color:var(--muted)}
+.shipreq{border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:3px 11px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:background-color .25s,color .25s}
+.shipreq:hover{background-color:var(--accent);color:#fff}
+@keyframes shipIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes shipDrive{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.acctm{max-width:640px}
+.acct-h{display:flex;align-items:center;gap:12px}.acct-h h2{margin:0}.acct-h small{color:var(--muted)}
+.acct-av{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background-color:var(--accent-soft);font-size:22px;overflow:hidden;flex:none}
+.acct-av img,.acct-av .ini{width:42px;height:42px;border-radius:50%;object-fit:cover;font-size:18px}
+.acct-tabs{display:flex;gap:4px;padding:0 18px;border-bottom:1px solid var(--line);overflow-x:auto}
+.acct-tabs[hidden]{display:none}
+.acct-tabs button{border:0;background:none;padding:11px 12px;font:inherit;font-weight:600;color:var(--muted);border-bottom:2.5px solid transparent;cursor:pointer;white-space:nowrap;transition:color .25s,border-color .25s}
+.acct-tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
+.acct-body{min-height:300px}
+.acct-signin{text-align:center;padding:16px 8px 6px}.acct-signin[hidden]{display:none}
+.acct-signin h3{margin:6px 0}.acct-signin p{max-width:420px;margin:8px auto;color:var(--muted)}
+.acct-hero{font-size:44px;animation:shipIn .6s both}
+.gsi-slot{display:flex;justify-content:center;min-height:46px;margin:16px 0 6px}
+#acctPanes[hidden]{display:none}
+.acct-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.acct-list{display:flex;flex-direction:column;gap:10px}
+.acct-empty{padding:22px 14px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;font-size:14px}
+.acard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}
+.acard-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.acard-h small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.acard-items{margin:10px 0 6px;font-size:13.5px}.acard-items div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.acard-t{display:flex;justify-content:space-between;font-size:14px;padding-top:4px}
+.adet{margin:8px 0 0;font-size:13.5px;color:var(--muted);white-space:pre-wrap}
+.areply{margin-top:10px;padding:10px 12px;border-radius:10px;background-color:var(--accent-soft);font-size:13.5px}
+.areply p{margin:4px 0 0;white-space:pre-wrap}.areply small{color:var(--muted);font-size:11.5px}
+.stp{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;background-color:var(--accent-soft);color:var(--accent)}
+.stp.st-confirmed,.stp.st-looking,.stp.st-ordered{background-color:rgba(59,110,201,.13);color:#3b6ec9}
+.stp.st-ready,.stp.st-collected,.stp.st-arrived{background-color:rgba(46,140,87,.14);color:#2e8c57}
+.stp.st-cancelled,.stp.st-unavailable{background-color:rgba(150,150,150,.16);color:var(--muted)}
+.shipnote{padding:9px 12px;border-radius:10px;background-color:var(--accent-soft);font-size:13.5px;margin-bottom:12px}.shipnote[hidden]{display:none}
+.reqform .f,.profbox .f{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;font-size:13px;font-weight:600}
+.reqform input,.reqform textarea,.profbox input{padding:9px 11px;border:1px solid var(--line);border-radius:9px;font:inherit;font-weight:400;background:var(--panel);color:var(--ink)}
+.reqform input:focus,.reqform textarea:focus,.profbox input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.reqgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.reqbtns{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.profbox input:disabled{opacity:.75}
+/* admin */
+.mbadge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background-color:var(--bad);color:#fff;font-size:11px;font-weight:700;vertical-align:middle}.mbadge[hidden]{display:none}
+.cus-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.cus-bar input[type=search]{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--panel);color:var(--ink)}
+.cus-wrap{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;min-height:420px}
+.cus-list{display:flex;flex-direction:column;gap:4px;max-height:62vh;overflow:auto;padding-right:4px}
+.cus-item{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid transparent;background:none;border-radius:10px;padding:8px 10px;cursor:pointer;font:inherit;color:var(--ink);transition:background-color .2s,border-color .2s}
+.cus-item:hover{background-color:var(--accent-soft)}.cus-item.on{border-color:var(--accent);background-color:var(--accent-soft)}
+.cus-item>span:not(.cav){flex:1;min-width:0}.cus-item b,.cus-item small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cus-item small{color:var(--muted);font-size:12px}
+.cus-item em{font-style:normal;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.cav{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}.cav.ini{font-size:14px}.cav.big{width:56px;height:56px;font-size:22px}
+.cus-detail{border:1px solid var(--line);border-radius:14px;padding:16px;max-height:62vh;overflow:auto}
+.cd-h{display:flex;gap:14px;align-items:center}.cd-h h3{margin:0}.cd-h small{color:var(--muted)}
+.cd-contact{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.cd-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.cd-stats div{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}.cd-stats b{display:block;font-size:17px}.cd-stats small{color:var(--muted);font-size:11.5px}
+.cus-detail h4{margin:16px 0 8px}
+.cd-list{display:flex;flex-direction:column;gap:6px}
+.cd-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel);text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.cd-row:hover{border-color:var(--accent)}.cd-row>span:first-child{flex:1;min-width:0}.cd-row small{display:block;color:var(--muted);font-size:12px}
+.req-list{display:flex;flex-direction:column;gap:12px}
+.rcard{padding:14px 16px;border-left:4px solid var(--accent)}
+.rcard.st-looking,.rcard.st-ordered{border-left-color:#3b6ec9}.rcard.st-arrived{border-left-color:#2e8c57}.rcard.st-unavailable{border-left-color:var(--line);opacity:.85}
+.rc-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.rc-h small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.rc-item{font-size:15.5px}
+.rc-h select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+.rc-det{margin:8px 0 0;font-size:13.5px;white-space:pre-wrap;word-break:break-word}
+.rc-who{margin:10px 0;font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.rcard .f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}.rcard .f small{font-weight:400;color:var(--muted)}
+.rcard textarea{padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;font-weight:400;background:var(--panel);color:var(--ink)}
+.rc-f{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}.rc-f .hint{flex:1}
+.oacct{font-size:12px;color:var(--accent);margin-top:2px}
+.oreply{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin:10px 0 0;padding:10px 12px;border-radius:10px;background-color:var(--accent-soft)}
+.oreply .f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}.oreply .f small{font-weight:400;color:var(--muted)}
+.oreply textarea{padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;font-weight:400;background:var(--panel);color:var(--ink)}
+.oreply-b{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.shipprev{margin:12px 0;border:1px dashed var(--line);border-radius:12px;padding:8px}.shipprev small{color:var(--muted)}
+.shipprev .shipbar{border:0}
+.gst{padding:10px 12px;border-radius:10px;margin-bottom:12px;background-color:var(--accent-soft);font-size:14px}.gst.ok{background-color:rgba(46,140,87,.14)}.gst.warn{background-color:rgba(214,140,30,.16)}
+@media (max-width:860px){.cus-wrap{grid-template-columns:1fr}.cus-list{max-height:34vh}}
+@media (max-width:600px){
+  #reqBtn{padding:7px 9px;font-size:0}#reqBtn::before{content:'📝';font-size:16px}
+  .acctbtn .abl{display:none}.acctbtn{padding:6px 7px}
+  .shipbar{font-size:12px;padding:6px 10px;gap:6px}.shipbar .shipnt{display:none}
+  .reqgrid{grid-template-columns:1fr}
+  .acct-tabs{padding:0 8px}.acct-tabs button{padding:10px 8px;font-size:13px}
+}
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -1067,6 +1163,10 @@ html[data-theme="dark"] select option{background:var(--panel)}
 :where(html[data-theme="dark"]) .card.item:hover{background-color:color-mix(in srgb,#211923 96%,transparent)}
 :where(html[data-theme="dark"]) .admin-flag{background:linear-gradient(135deg,#a8741a 0%,#695a33 38%,#453c1a 52%,#7c6a42 66%,#9c6a12 100%)!important;color:#efe1c9!important}
 :where(html[data-theme="dark"]) .lblactual{background:var(--panel)}
+:where(html[data-theme="dark"]) .acctbtn .abg{background:var(--panel)}
+:where(html[data-theme="dark"]) .stp.st-confirmed,:where(html[data-theme="dark"]) .stp.st-looking,:where(html[data-theme="dark"]) .stp.st-ordered{color:#7598d7}
+:where(html[data-theme="dark"]) .stp.st-ready,:where(html[data-theme="dark"]) .stp.st-collected,:where(html[data-theme="dark"]) .stp.st-arrived{color:#97ddb6}
+:where(html[data-theme="dark"]) .rcard.st-looking,:where(html[data-theme="dark"]) .rcard.st-ordered{border-left-color:#53678b}
 html[data-theme="dark"]{color-scheme:dark;--bg:#16111a;--panel:#211a25;--ink:#efe7f0;--muted:#a99dad;--line:#3a2f3e;
   --accent:#a8487f;--accent-2:#d784b2;--accent-soft:#3a2234;--ok:#4fbf86;--warn:#e0a83a;--bad:#e56a5c;
   --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3)}
@@ -1100,9 +1200,10 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
       <input id="q" type="search" placeholder="Search beads by name, code, colour, shape…" autocomplete="off">
       <button type="submit">Search</button>
     </form>
-    <div class="top-actions"><button class="themebtn" id="themeBtn" type="button" aria-label="Switch light / dark mode" title="Light / dark mode"><span class="ti">🌙</span><span class="tl">Dark</span></button><button class="btn primary" id="cartBtn" aria-label="Open cart">🛒 Cart <span class="cbadge" id="cartCount" style="display:none">0</span></button></div>
+    <div class="top-actions"><button class="themebtn" id="themeBtn" type="button" aria-label="Switch light / dark mode" title="Light / dark mode"><span class="ti">🌙</span><span class="tl">Dark</span></button><button class="btn" id="reqBtn" type="button" hidden title="Ask for an item in an upcoming shipment">📝 Request</button><button class="btn acctbtn" id="acctBtn" type="button" hidden></button><button class="btn primary" id="cartBtn" aria-label="Open cart">🛒 Cart <span class="cbadge" id="cartCount" style="display:none">0</span></button></div>
   </div>
   <nav class="catbar"><div class="catbar-inner" id="catbar"></div></nav>
+  <div class="shipbar" id="shipBar" hidden></div>
 </header>
 <div class="wrap">
   <aside id="aside">
@@ -1197,13 +1298,58 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
     <div class="netbtns"><button class="btn" id="netCancel">Cancel</button><button class="btn primary" id="netRetry">Retry</button></div>
   </div>
 </div>
+<div class="overlay" id="acctOv"><div class="modal acctm">
+  <header><div class="acct-h"><span class="acct-av" id="acctAv"></span><div><h2 id="acctTitle">Your account</h2><small id="acctSub"></small></div></div><button class="x" data-close>×</button></header>
+  <div class="acct-tabs" id="acctTabs">
+    <button data-atab="orders" class="on">🧾 My pre-orders</button><button data-atab="request">📝 Request an item</button><button data-atab="profile">👤 Profile</button>
+  </div>
+  <div class="content acct-body">
+    <div id="acctSignin" class="acct-signin" hidden>
+      <div class="acct-hero">💎</div>
+      <h3>Sign in with your Google account</h3>
+      <p>Keep a record of your pre-orders, see when they're ready, and request items for the next shipment.</p>
+      <div id="gsiBtn" class="gsi-slot"></div>
+      <p class="hint" id="acctSigninNote">We only see your name, email and profile picture. Nothing is posted to your account.</p>
+    </div>
+    <div id="acctPanes">
+      <section data-apane="orders">
+        <div class="acct-row"><b>Your pre-orders</b><button class="linkbtn" id="acctReload">↻ Refresh</button></div>
+        <div id="acctOrders" class="acct-list"><div class="acct-empty">Loading…</div></div>
+      </section>
+      <section data-apane="request" hidden>
+        <div class="shipnote" id="reqShip" hidden></div>
+        <form id="reqForm" class="reqform" autocomplete="off">
+          <label class="f">What are you looking for? <input name="item" maxlength="200" required placeholder="e.g. 11/0 Miyuki Delica, matte black"></label>
+          <div class="reqgrid">
+            <label class="f">How many? <input name="qty" maxlength="40" placeholder="e.g. 2 tubes, 50 g"></label>
+            <label class="f">Phone (optional) <input name="phone" type="tel" maxlength="30" placeholder="So we can WhatsApp you"></label>
+          </div>
+          <label class="f">Link, photo link or product code (optional) <input name="link" maxlength="300" placeholder="Paste a link or code if you have one"></label>
+          <label class="f">Anything else? <textarea name="details" rows="3" maxlength="1000" placeholder="Colour, size, finish, when you need it…"></textarea></label>
+          <div class="reqbtns"><button class="btn primary" id="reqSend" type="submit">Send request</button><span class="hint" id="reqMsg"></span></div>
+        </form>
+        <div class="acct-row" style="margin-top:16px"><b>Your requests</b></div>
+        <div id="acctReqs" class="acct-list"></div>
+      </section>
+      <section data-apane="profile" hidden>
+        <div class="profbox">
+          <label class="f">Name <input id="profName" disabled></label>
+          <label class="f">Email <input id="profEmail" disabled></label>
+          <label class="f">Phone / WhatsApp <input id="profPhone" type="tel" maxlength="30" placeholder="Add your number so we can reach you"></label>
+          <div class="reqbtns"><button class="btn primary" id="profSave">Save</button><span class="hint" id="profMsg"></span></div>
+        </div>
+        <button class="btn" id="acctOut" style="margin-top:14px">Sign out</button>
+      </section>
+    </div>
+  </div>
+</div></div>
 
 <div class="toast" id="toast"></div>
 <script src="catalog-data.js"></script>
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797136413;
+const APP_VER=1797137993;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -2216,6 +2362,119 @@ async function showViews(i){ const box=document.getElementById('vViews'); if(!bo
   viewTimer=setTimeout(tryCount,VIEW_DWELL); }
 
 /* ============================================================
+   Customer accounts (Sign in with Google), my pre-orders,
+   item requests and the next-shipment banner.
+   Everything is stored in the shop's own Google order inbox.
+   ============================================================ */
+const ACCT={cfg:null,user:null,data:null,gis:false,gisLoading:null,tab:'orders',busy:false};
+const ORDER_ST={new:['Received','📥'],confirmed:['Confirmed','✅'],ready:['Ready for pickup','🛍️'],collected:['Collected','🎉'],cancelled:['Cancelled','✖️']};
+const REQ_ST={new:['Received','📥'],looking:['Looking for it','🔎'],ordered:['Ordered — coming in the next shipment','🚚'],arrived:['Arrived — ready for you','🎉'],unavailable:['Not available','✖️']};
+const acctUrl=()=>String(settings.orderScript||'').trim();
+const fmtDay=(d,o)=>{ const x=new Date(d); return isNaN(x)?'':x.toLocaleDateString(undefined,o||{day:'numeric',month:'short',year:'numeric'}); };
+function shipDate(s){ if(!s||!s.date) return null; const d=new Date(s.date+'T12:00:00'); return isNaN(d)?null:d; }
+function shipText(s){ const d=shipDate(s); if(!d) return ''; const days=Math.round((new Date(d.toDateString())-new Date(new Date().toDateString()))/864e5);
+  const when=d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}); const rel=days===0?'today':days===1?'tomorrow':days>1&&days<=14?`in ${days} days`:'';
+  return {when,rel,past:days<0}; }
+function renderShip(){ const s=ACCT.cfg&&ACCT.cfg.shipment, bar=$('#shipBar'); if(!bar) return; const t=s&&s.show?shipText(s):''; const canReq=acctOn();
+  if(!t||t.past){ bar.hidden=true; document.body.classList.remove('has-ship'); } else {
+    bar.innerHTML=`<span class="shipic">🚚</span><span>Next shipment arrives <b>${esc(t.when)}</b>${t.rel?` <em>(${t.rel})</em>`:''}${s.note?` <span class="shipnt">· ${esc(s.note)}</span>`:''}</span>${canReq?'<button type="button" class="shipreq" data-shipreq>📝 Request an item</button>':''}`;
+    bar.hidden=false; document.body.classList.add('has-ship'); }
+  const rs=$('#reqShip'); if(rs){ if(t&&!t.past){ rs.hidden=false; rs.innerHTML=`🚚 Next shipment: <b>${esc(t.when)}</b>${t.rel?` (${t.rel})`:''}. Requests sent before then have the best chance of coming in it.`; } else rs.hidden=true; } }
+async function acctLoadPublic(){
+  try{ const c=JSON.parse(localStorage.getItem('ferosa-public')||'null'); if(c){ ACCT.cfg=c; renderShip(); acctSetup(); } }catch(_){}
+  if(!acctUrl()||!navigator.onLine) return;
+  try{ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),15000);
+    const j=await (await fetch(acctUrl()+(acctUrl().includes('?')?'&':'?')+'action=public&_='+Date.now(),{redirect:'follow',signal:ctl.signal})).json(); clearTimeout(t);
+    if(j&&j.ok&&j.config){ ACCT.cfg=j.config; try{ localStorage.setItem('ferosa-public',JSON.stringify(j.config)); }catch(_){} renderShip(); acctSetup(); }
+  }catch(_){}
+}
+const acctOn=()=>!!(ACCT.cfg&&ACCT.cfg.clientId&&window.MODE==='public');
+function jwtPayload(t){ try{ const p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'); return JSON.parse(decodeURIComponent(escape(atob(p+'==='.slice((p.length+3)%4))))); }catch(_){ return null; } }
+function acctSaved(){ try{ return JSON.parse(localStorage.getItem('ferosa-acct')||'null'); }catch(_){ return null; } }
+function acctToken(){ const u=ACCT.user; return u&&u.token&&u.exp*1000>Date.now()+60000?u.token:''; }
+function loadGis(){ if(ACCT.gis) return Promise.resolve(); if(ACCT.gisLoading) return ACCT.gisLoading;
+  ACCT.gisLoading=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='https://accounts.google.com/gsi/client'; s.async=true; s.onload=()=>{ try{
+      google.accounts.id.initialize({client_id:ACCT.cfg.clientId,callback:onCredential,auto_select:true,cancel_on_tap_outside:true,itp_support:true,use_fedcm_for_prompt:true}); ACCT.gis=true; res(); }catch(e){ rej(e); } };
+    s.onerror=()=>{ ACCT.gisLoading=null; rej(new Error('gsi')); }; document.head.appendChild(s); });
+  return ACCT.gisLoading; }
+function onCredential(r){ const p=jwtPayload(r&&r.credential||''); if(!p) return;
+  ACCT.user={token:r.credential,exp:p.exp,sub:p.sub,email:p.email,name:p.name||p.email,given:p.given_name||'',picture:p.picture||''};
+  try{ localStorage.setItem('ferosa-acct',JSON.stringify(ACCT.user)); }catch(_){}
+  if(ACCT.waiter){ ACCT.waiter(); ACCT.waiter=null; }
+  renderAcctBtn(); if($('#acctOv').classList.contains('open')) renderAcct(); acctRefresh(); acctFill(); }
+/* get a fresh sign-in token (they last one hour); Google signs returning customers back in silently */
+async function acctFresh(){ if(acctToken()) return acctToken(); if(!ACCT.user) return '';
+  try{ await loadGis(); await new Promise(res=>{ ACCT.waiter=res; google.accounts.id.prompt(); setTimeout(res,9000); }); }catch(_){}
+  return acctToken(); }
+function acctSetup(){ const on=acctOn(); $('#acctBtn').hidden=!on; $('#reqBtn').hidden=!on;
+  if(!on) return; if(!ACCT.user){ const s=acctSaved(); if(s&&s.sub) ACCT.user=s; }
+  renderAcctBtn(); loadGis().then(()=>{ if(!ACCT.user) try{ google.accounts.id.prompt(); }catch(_){} }).catch(()=>{}); }
+function avatar(u,cls){ const ini=esc(((u&&(u.given||u.name))||'?').trim()[0]||'?').toUpperCase();
+  return u&&u.picture?`<img class="${cls||''}" src="${esc(u.picture)}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=&quot;${cls||''} ini&quot;>${ini}</span>'">`:`<span class="${cls||''} ini">${ini}</span>`; }
+function renderAcctBtn(){ const b=$('#acctBtn'); if(!b) return; const u=ACCT.user;
+  b.innerHTML=u?`${avatar(u,'abav')}<span class="abl">${esc((u.given||u.name||'').split(' ')[0])}</span>`:'<span class="abg">G</span><span class="abl">Sign in</span>';
+  b.classList.toggle('signed',!!u); b.title=u?`Signed in as ${u.email}`:'Sign in with Google'; }
+async function acctPost(action,extra){ const tok=await acctFresh(); if(!tok) throw new Error('signin');
+  const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),25000);
+  try{ const j=await (await fetch(acctUrl(),{method:'POST',body:JSON.stringify({action,idToken:tok,...extra}),redirect:'follow',signal:ctl.signal})).json();
+    if(j&&j.error==='signin'){ ACCT.user.exp=0; throw new Error('signin'); } return j; } finally{ clearTimeout(t); } }
+async function acctRefresh(){ if(!ACCT.user||ACCT.busy) return; ACCT.busy=true;
+  try{ const j=await acctPost('me',{}); if(j&&j.ok){ ACCT.data=j; ACCT.user.phone=j.customer&&j.customer.phone||''; if($('#acctOv').classList.contains('open')) renderAcct(); } }
+  catch(e){ if(e.message==='signin'&&$('#acctOv').classList.contains('open')) renderAcct(); }
+  finally{ ACCT.busy=false; } }
+function acctFill(){ const u=ACCT.user, f=$('#orderForm'); if(!u||!f) return;
+  if(!f.name.value) f.name.value=u.name||''; if(!f.email.value) f.email.value=u.email||''; if(!f.phone.value&&u.phone) f.phone.value=u.phone; }
+function openAcct(tab){ if(tab) ACCT.tab=tab; renderAcct(); openOv('#acctOv'); if(ACCT.user&&!ACCT.data) acctRefresh(); }
+function statusPill(k,map){ const s=map[k]||[k,'•']; return `<span class="stp st-${esc(k)}">${s[1]} ${esc(s[0])}</span>`; }
+function renderAcct(){ const u=ACCT.user, signed=!!u;
+  $('#acctSignin').hidden=signed; $('#acctPanes').hidden=!signed; $('#acctTabs').hidden=!signed;
+  $('#acctAv').innerHTML=signed?avatar(u,'aav'):'💎'; $('#acctTitle').textContent=signed?`Hi ${(u.given||u.name||'').split(' ')[0]}!`:'Your account'; $('#acctSub').textContent=signed?u.email:'';
+  if(!signed){ loadGis().then(()=>{ $('#gsiBtn').innerHTML=''; google.accounts.id.renderButton($('#gsiBtn'),{theme:document.documentElement.dataset.theme==='dark'?'filled_black':'outline',size:'large',shape:'pill',text:'continue_with',width:260}); })
+      .catch(()=>{ $('#gsiBtn').innerHTML='<p class="hint">Google sign-in could not load. Check your connection and try again.</p>'; }); return; }
+  document.querySelectorAll('#acctTabs [data-atab]').forEach(b=>b.classList.toggle('on',b.dataset.atab===ACCT.tab));
+  document.querySelectorAll('#acctPanes [data-apane]').forEach(p=>p.hidden=p.dataset.apane!==ACCT.tab);
+  const d=ACCT.data;
+  const wait='<div class="acct-empty">Loading…</div>';
+  $('#acctOrders').innerHTML=!d?wait:d.orders.length?d.orders.map(o=>`<div class="acard">
+      <div class="acard-h"><div><b>${esc(o.no)}</b><small>${fmtDay(o.created)}</small></div>${statusPill(o.status,ORDER_ST)}</div>
+      <div class="acard-items">${o.items.map(i=>`<div><span>${i.qty} × ${esc(i.name)}</span><b>${money(i.price*i.qty)}</b></div>`).join('')}</div>
+      <div class="acard-t"><span>Total</span><b>${money(o.total)}</b></div>
+      ${o.reply?`<div class="areply"><b>💬 Message from ${esc(settings.name||'the shop')}</b><p>${esc(o.reply)}</p>${o.updated?`<small>${fmtDay(o.updated)}</small>`:''}</div>`:''}
+    </div>`).join(''):'<div class="acct-empty">No pre-orders yet. Add items to your cart and tap <b>Send pre-order</b> while signed in — they\'ll show up here.</div>';
+  $('#acctReqs').innerHTML=!d?wait:d.requests.length?d.requests.map(r=>`<div class="acard">
+      <div class="acard-h"><div><b>${esc(r.item)}</b><small>${esc(r.no)} · ${fmtDay(r.created)}${r.qty?' · '+esc(r.qty):''}</small></div>${statusPill(r.status,REQ_ST)}</div>
+      ${r.details?`<p class="adet">${esc(r.details)}</p>`:''}
+      ${r.reply?`<div class="areply"><b>💬 Message from ${esc(settings.name||'the shop')}</b><p>${esc(r.reply)}</p>${r.updated?`<small>${fmtDay(r.updated)}</small>`:''}</div>`:''}
+    </div>`).join(''):'<div class="acct-empty">No requests yet.</div>';
+  $('#profName').value=u.name||''; $('#profEmail').value=u.email||''; if(document.activeElement!==$('#profPhone')) $('#profPhone').value=u.phone||'';
+  const rf=$('#reqForm'); if(rf&&!rf.phone.value&&u.phone) rf.phone.value=u.phone;
+  renderShip(); }
+async function sendRequest(e){ e.preventDefault(); const f=$('#reqForm'), msg=$('#reqMsg'), btn=$('#reqSend');
+  const r={item:f.item.value.trim(),qty:f.qty.value.trim(),phone:f.phone.value.trim(),link:f.link.value.trim(),details:f.details.value.trim()};
+  if(!r.item){ f.item.focus(); return; }
+  btn.disabled=true; btn.textContent='Sending…'; msg.textContent='';
+  try{ const j=await acctPost('request',{request:r});
+    if(j&&j.ok){ f.reset(); msg.textContent=`✓ Sent! Your request number is ${j.no}.`; toast('Request sent'); ACCT.data=null; renderAcct(); acctRefresh(); }
+    else msg.textContent='⚠️ Could not send — please try again.'; }
+  catch(err){ msg.textContent=err.message==='signin'?'⚠️ Please sign in again, then send.':'⚠️ Could not reach the shop. Check your connection and try again.'; if(err.message==='signin') renderAcct(); }
+  finally{ btn.disabled=false; btn.textContent='Send request'; } }
+async function saveProfile(){ const msg=$('#profMsg'); msg.textContent='Saving…';
+  try{ const j=await acctPost('profile',{phone:$('#profPhone').value.trim()}); if(j&&j.ok){ ACCT.user.phone=j.customer.phone; try{ localStorage.setItem('ferosa-acct',JSON.stringify(ACCT.user)); }catch(_){} msg.textContent='✓ Saved'; } else msg.textContent='⚠️ Not saved'; }
+  catch(_){ msg.textContent='⚠️ Could not reach the shop'; } }
+function acctSignOut(){ try{ google.accounts.id.disableAutoSelect(); }catch(_){} ACCT.user=null; ACCT.data=null; try{ localStorage.removeItem('ferosa-acct'); }catch(_){}
+  const f=$('#orderForm'); if(f){ f.name.value=''; f.email.value=''; f.phone.value=''; } renderAcctBtn(); renderAcct(); toast('Signed out'); }
+function wireAccount(){
+  $('#acctBtn').onclick=()=>openAcct(ACCT.user?'orders':null);
+  $('#reqBtn').onclick=()=>openAcct('request');
+  document.addEventListener('click',e=>{ if(e.target.closest('[data-shipreq]')) openAcct('request'); });
+  $('#acctTabs').addEventListener('click',e=>{ const b=e.target.closest('[data-atab]'); if(!b) return; ACCT.tab=b.dataset.atab; renderAcct(); });
+  $('#acctReload').onclick=()=>{ ACCT.data=null; renderAcct(); acctRefresh(); };
+  $('#reqForm').addEventListener('submit',sendRequest);
+  $('#profSave').onclick=saveProfile; $('#acctOut').onclick=acctSignOut;
+  acctLoadPublic();
+}
+
+/* ============================================================
    Public catalog — browsing, cart and pre-orders.
    Never writes to the shop database. Data source: this browser's
    catalog (same computer as the admin page) or catalog-data.js.
@@ -2348,14 +2607,15 @@ async function sendViaInbox(){
   try{ localStorage.removeItem('ferosa-customer'); }catch(_){}   // customer details are never kept on the device
   const btn=$('#sendInbox'); inboxSending=true; btn.disabled=true; btn.textContent='Sending…';
   let ok=false;
+  if(typeof acctFresh==='function'&&ACCT.user&&!acctToken()){ try{ await acctFresh(); }catch(_){} }
   try{
     const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),25000);
-    const res=await fetch(inboxUrl(),{method:'POST',body:JSON.stringify({order:o}),redirect:'follow',signal:ctl.signal});
+    const res=await fetch(inboxUrl(),{method:'POST',body:JSON.stringify({order:o,idToken:(typeof acctToken==='function'&&acctToken())||undefined}),redirect:'follow',signal:ctl.signal});
     clearTimeout(t);
     const j=await res.json(); ok=!!(j&&j.ok&&j.no===o.no);
   }catch(_){ ok=false; }
   inboxSending=false; btn.disabled=false; btn.textContent='Send pre-order';
-  if(ok){ finishOrder(); return; }
+  if(ok){ finishOrder(); if(typeof acctRefresh==='function'&&ACCT.user){ ACCT.data=null; setTimeout(acctRefresh,800); } return; }
   popRetry=sendViaInbox;
   const alt=(waNumber()||settings.orderEmail)?' You can also use the WhatsApp or email button below the Send button.':'';
   showPop({icon:'⚠️',title:'Your pre-order didn\'t send',msg:(navigator.onLine?'We couldn\'t reach the shop just now. Tap Retry to try again.':'You seem to be offline. Check your connection, then tap Retry.')+alt});
@@ -2369,7 +2629,7 @@ function finishOrder(){
   try{ $('#orderForm').reset(); }catch(_){}   // clear the details so the next customer starts with an empty form
 }
 function downloadCopy(){ if(lastOrder&&!downloadCsv(lastOrder)) toast('Download not available here'); }
-function fillCustomer(){ try{ localStorage.removeItem('ferosa-customer'); }catch(_){} }   // order details always start empty for every customer
+function fillCustomer(){ try{ localStorage.removeItem('ferosa-customer'); }catch(_){} if(typeof acctFill==='function') acctFill(); }   // order details always start empty for every customer
 function updateSendButtons(){ const inbox=!!inboxUrl(), wa=!!waNumber(), mail=!!settings.orderEmail;
   $('#sendInbox').style.display=inbox?'':'none';
   $('#sendWa').style.display=wa?'':'none'; $('#sendMail').style.display=mail?'':'none';
@@ -2441,6 +2701,7 @@ async function loadData(firstLoad){
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if($('#netPop').classList.contains('open')) $('#netCancel').click(); else closeCart(); } });
   // Save product photos in the visitor's browser after the first view (only works on a real website, not file://)
   try{ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(_){}
+  wireAccount();
   await loadData(true);
   await routeFromHash(); window.addEventListener('hashchange',routeFromHash);
   // Pick up changes made in the admin page (same computer) when you come back to this tab
