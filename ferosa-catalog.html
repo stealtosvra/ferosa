@@ -1087,6 +1087,42 @@ html[data-theme="dark"] .top-actions .themebtn:hover,html[data-theme="dark"] .to
   .reqgrid{grid-template-columns:1fr}
   .acct-tabs{padding:0 8px}.acct-tabs button{padding:10px 8px;font-size:13px}
 }
+/* in store vs order in */
+.secnote{margin:-2px 0 8px;font-size:12px;color:var(--muted);line-height:1.35}
+.side-sec h3 .sectag{margin-left:6px;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;background-color:rgba(59,110,201,.13);color:#3b6ec9;vertical-align:middle}
+.side-sec h3 .sectag.ok{background-color:rgba(46,140,87,.14);color:#2e8c57}
+.instore-sec{border-left:3px solid #2e8c57}.order-sec{border-left:3px solid #3b6ec9}
+.secempty{font-size:12.5px;color:var(--muted);padding:6px 4px;line-height:1.4;list-style:none}
+.availtag{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.availtag.instore{background-color:rgba(46,140,87,.14);color:#2e8c57}.availtag.orderin{background-color:rgba(59,110,201,.13);color:#3b6ec9}
+.card.item .thumb .availtag{position:absolute;left:8px;bottom:8px;backdrop-filter:blur(4px);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card.item .thumb .availtag.instore{background-color:rgba(232,246,238,.92)}.card.item .thumb .availtag.orderin{background-color:rgba(234,240,251,.92)}
+html[data-theme="dark"] .card.item .thumb .availtag.instore{background-color:rgba(20,60,38,.85);color:#7fd6a3}
+html[data-theme="dark"] .card.item .thumb .availtag.orderin{background-color:rgba(24,40,72,.85);color:#9dbdf2}
+.availnote{color:var(--muted)}
+/* request status colours */
+.stp.st-accepted{background-color:rgba(46,140,87,.14);color:#2e8c57}.stp.st-postponed{background-color:rgba(214,140,30,.16);color:#b8741a}.stp.st-rejected{background-color:rgba(150,150,150,.16);color:var(--muted)}
+.rcard.st-accepted{border-left-color:#2e8c57}.rcard.st-postponed{border-left-color:#d68c1e}.rcard.st-rejected{border-left-color:var(--line);opacity:.88}
+.rc-st{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.rc-st select[hidden]{display:none}
+.rc-quick{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.areq-note{margin:8px 0 0;font-size:13px;color:var(--muted)}.areq-note.st-accepted{color:#2e8c57}.areq-note.st-postponed{color:#b8741a}
+.ortabs{display:flex;align-items:center;gap:4px;padding:0 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ortabs button{border:0;background:none;padding:11px 12px;font:inherit;font-weight:600;color:var(--muted);border-bottom:2.5px solid transparent;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:color .25s,border-color .25s}
+.ortabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
+.ortabs-note{margin-left:auto;font-size:12px;color:var(--muted);padding:6px 0}
+@media (max-width:600px){.ortabs-note{display:none}.card.item .thumb .availtag{left:6px;bottom:6px;font-size:10px;padding:2px 6px}}
+.shipmore{font-size:12px;color:var(--muted)}
+.ship-sec{border-left:3px solid var(--accent)}.ship-sec[hidden]{display:none}
+.shiplist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.shiplist li{display:flex;gap:10px;align-items:center}
+.shiplist .sd{flex:none;width:42px;height:44px;border-radius:10px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;background:var(--panel)}
+.shiplist .sd b{font-size:17px}.shiplist .sd small{font-size:10px;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.shiplist li.next .sd{border-color:var(--accent);background-color:var(--accent-soft);color:var(--accent)}
+.shiplist .si{font-size:13px;min-width:0}.shiplist .si em{font-style:normal;color:var(--accent);font-weight:600;font-size:12px}.shiplist .si small{display:block;color:var(--muted);font-size:12px}
+.shiprows{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.shiprow{display:grid;grid-template-columns:160px 1fr auto;gap:8px}
+.shiprow input{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--panel);color:var(--ink);min-width:0}
+@media (max-width:600px){.shiprow{grid-template-columns:1fr auto}.shiprow [data-snote]{grid-column:1/-1;grid-row:2}}
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -1167,6 +1203,17 @@ html[data-theme="dark"] select option{background:var(--panel)}
 :where(html[data-theme="dark"]) .stp.st-confirmed,:where(html[data-theme="dark"]) .stp.st-looking,:where(html[data-theme="dark"]) .stp.st-ordered{color:#7598d7}
 :where(html[data-theme="dark"]) .stp.st-ready,:where(html[data-theme="dark"]) .stp.st-collected,:where(html[data-theme="dark"]) .stp.st-arrived{color:#97ddb6}
 :where(html[data-theme="dark"]) .rcard.st-looking,:where(html[data-theme="dark"]) .rcard.st-ordered{border-left-color:#53678b}
+:where(html[data-theme="dark"]) .side-sec h3 .sectag{color:#7598d7}
+:where(html[data-theme="dark"]) .side-sec h3 .sectag.ok{color:#97ddb6}
+:where(html[data-theme="dark"]) .order-sec{border-left:3px solid #53678b}
+:where(html[data-theme="dark"]) .availtag.instore{color:#97ddb6}
+:where(html[data-theme="dark"]) .availtag.orderin{color:#7598d7}
+:where(html[data-theme="dark"]) .card.item .thumb .availtag.instore{background-color:rgba(40,31,43,.92)}
+:where(html[data-theme="dark"]) .card.item .thumb .availtag.orderin{background-color:rgba(38,29,41,.92)}
+:where(html[data-theme="dark"]) .stp.st-accepted{color:#97ddb6}
+:where(html[data-theme="dark"]) .stp.st-postponed{color:#ddb98a}
+:where(html[data-theme="dark"]) .areq-note.st-accepted{color:#97ddb6}
+:where(html[data-theme="dark"]) .areq-note.st-postponed{color:#ddb98a}
 html[data-theme="dark"]{color-scheme:dark;--bg:#16111a;--panel:#211a25;--ink:#efe7f0;--muted:#a99dad;--line:#3a2f3e;
   --accent:#a8487f;--accent-2:#d784b2;--accent-soft:#3a2234;--ok:#4fbf86;--warn:#e0a83a;--bad:#e56a5c;
   --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3)}
@@ -1207,8 +1254,9 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 </header>
 <div class="wrap">
   <aside id="aside">
-    <div class="card side-sec"><h3>Categories </h3><ul class="tree" id="tree"></ul></div>
     
+    
+    <div class="card side-sec ship-sec" id="shipSec" hidden><h3>🚚 Inbound shipments</h3><p class="secnote">New stock on the way to the shop.</p><ul class="shiplist" id="shipList"></ul></div><div class="card side-sec instore-sec"><h3>🏬 In store <small class="sectag ok">Ready now</small></h3><p class="secnote" id="storeNote">Already in the shop — pick up straight away.</p><ul class="tree" id="myTree"></ul></div><div class="card side-sec order-sec"><h3>📦 Order in <small class="sectag">From suppliers</small></h3><p class="secnote" id="orderNote">We order these in for you — they arrive with our next shipment.</p><ul class="tree" id="tree"></ul></div>
     <div class="card side-sec"><h3>Specials <button class="link" data-clear="tags">Clear</button></h3><div class="chips" id="fTags"></div></div>
     <div class="card side-sec" id="typeSec"><h3>Type <button class="link" data-clear="types">Clear</button></h3><div class="chips scrollchips" id="fTypes"></div></div>
     
@@ -1301,7 +1349,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <div class="overlay" id="acctOv"><div class="modal acctm">
   <header><div class="acct-h"><span class="acct-av" id="acctAv"></span><div><h2 id="acctTitle">Your account</h2><small id="acctSub"></small></div></div><button class="x" data-close>×</button></header>
   <div class="acct-tabs" id="acctTabs">
-    <button data-atab="orders" class="on">🧾 My pre-orders</button><button data-atab="request">📝 Request an item</button><button data-atab="profile">👤 Profile</button>
+    <button data-atab="orders" class="on">🧾 Pre-orders</button><button data-atab="myreqs">📋 My requests</button><button data-atab="request">📝 New request</button><button data-atab="profile">👤 Profile</button>
   </div>
   <div class="content acct-body">
     <div id="acctSignin" class="acct-signin" hidden>
@@ -1328,7 +1376,9 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
           <label class="f">Anything else? <textarea name="details" rows="3" maxlength="1000" placeholder="Colour, size, finish, when you need it…"></textarea></label>
           <div class="reqbtns"><button class="btn primary" id="reqSend" type="submit">Send request</button><span class="hint" id="reqMsg"></span></div>
         </form>
-        <div class="acct-row" style="margin-top:16px"><b>Your requests</b></div>
+      </section>
+      <section data-apane="myreqs" hidden>
+        <div class="acct-row"><b>Your requests</b><button class="linkbtn" data-atab="request">＋ New request</button></div>
         <div id="acctReqs" class="acct-list"></div>
       </section>
       <section data-apane="profile" hidden>
@@ -1349,7 +1399,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797137993;
+const APP_VER=1797138939;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -1467,6 +1517,7 @@ const myRoot=()=>roots().find(c=>c.name===MY_ROOT);
 const supplierRoots=()=>roots().filter(c=>c.name!==MY_ROOT);
 // Customer page: show what's In store first; the supplier catalogue ("Order in") is one click away. No In store items → suppliers.
 let shopMode=null;
+function isInStore(i){ const r=myRoot(); return !!(i&&(i.mine||(r&&descendantIds(r.id).includes(i.catId)))); }
 const storeAvail=()=>{ const r=myRoot(); return !!r&&countIn(r.id)>0; };
 function shopView(){ if(IS_ADMIN) return 'all'; if(!storeAvail()) return 'supplier'; return shopMode||'store'; }
 function homeCat(){ return shopView()==='store'?myRoot().id:null; }
@@ -1598,10 +1649,19 @@ function renderTree(){
     return `<li class="${open?'open':''}"><div class="row ${state.cat===c.id?'active':''}" data-cat="${c.id}">
       <button class="tog" data-tog="${c.id}">${kids.length?(open?'▾':'▸'):''}</button>
       <span class="name">${esc(c.name)}</span><span class="count">${countIn(c.id)}</span></div>${kids.length?`<ul>${build(kids)}</ul>`:''}</li>`; }).join('');
-  $('#tree').innerHTML = `<li><div class="row ${!state.cat||(!IS_ADMIN&&state.cat===homeCat())?'active':''}" data-cat=""><span class="tog"></span><span class="name">${IS_ADMIN?'All products':allLabel()}</span><span class="count">${(shopView()==='store'?countIn(myRoot().id):allCount()).toLocaleString()}</span></div></li>`+build(IS_ADMIN?supplierRoots():viewRoots());
-  const mt=$('#myTree'); if(mt){ const r=myRoot();
-    mt.innerHTML=r?`<li><div class="row ${state.cat===r.id?'active':''}" data-cat="${r.id}"><span class="tog"></span><span class="name">All in-store stock</span><span class="count">${countIn(r.id)}</span></div></li>`+build(childrenOf(r.id))
-      :'<li class="hint" style="padding:4px 2px">Nothing in store yet. Use <b>Log an order</b> after you buy from a supplier.</li>'; }
+  if(IS_ADMIN){
+    $('#tree').innerHTML = `<li><div class="row ${!state.cat?'active':''}" data-cat=""><span class="tog"></span><span class="name">All products</span><span class="count">${allCount().toLocaleString()}</span></div></li>`+build(supplierRoots());
+    const mt=$('#myTree'); if(mt){ const r=myRoot();
+      mt.innerHTML=r?`<li><div class="row ${state.cat===r.id?'active':''}" data-cat="${r.id}"><span class="tog"></span><span class="name">All in-store stock</span><span class="count">${countIn(r.id)}</span></div></li>`+build(childrenOf(r.id))
+        :'<li class="hint" style="padding:4px 2px">Nothing in store yet. Use <b>Log an order</b> after you buy from a supplier.</li>'; }
+    return; }
+  /* shop: two clearly separate sections — what's in the shop now, and what we order in */
+  const r=myRoot(), inStore=storeAvail(), mine=r?new Set(descendantIds(r.id)):new Set(), inMine=state.cat&&mine.has(state.cat);
+  const supCount=Math.max(0,allCount()-(inStore?countIn(r.id):0));
+  $('#myTree').innerHTML=inStore?`<li><div class="row ${state.cat===r.id?'active':''}" data-cat="${r.id}"><span class="tog"></span><span class="name">All in-store items</span><span class="count">${countIn(r.id)}</span></div></li>`+build(childrenOf(r.id))
+    :`<li class="secempty">Nothing in store right now.${typeof nextShip==='function'&&nextShip()?` New stock arrives <b>${esc(shipText(nextShip()).when)}</b>.`:''} Order in from our suppliers below.</li>`;
+  $('#tree').innerHTML=`<li><div class="row ${!state.cat&&shopView()==='supplier'?'active':''}" data-mode="supplier"><span class="tog"></span><span class="name">All supplier products</span><span class="count">${supCount.toLocaleString()}</span></div></li>`+build(supplierRoots());
+  $('#aside').classList.toggle('in-store-view',!!inMine);
 }
 function renderFilters(){
   $('#fColors').innerHTML = allColors().map(([n,c])=>`<div class="sw ${state.colors.has(n)?'on':''}" data-color="${esc(n)}" title="${esc(n)}" style="background:${c}"></div>`).join('');
@@ -1679,7 +1739,7 @@ function renderMain(){
   if(state.view==='grid'){
     R.innerHTML=`<div class="grid">${shown.map(i=>{ const st=stockStatus(i);
       return `<div class="card item" data-id="${i.id}"><div class="thumb">${i.img?`<img src="${esc(thumbOf(i.img))}" ${noRef(i.img)} alt="" loading="lazy" decoding="async" data-alt="${esc(thumbOf(i.imgAlt||''))}" onerror="imgFail(this,'${esc(i.color||'')}')">`:beadSVG(i.color)}
-        ${tagList(i).length?`<span class="ptags">${tagBadges(i)}</span>`:''}${IS_ADMIN&&i.supplier?`<span class="srctag st-${esc(String(i.supplier).toLowerCase().replace(/[^a-z0-9]/g,''))}">${esc(i.supplier)}</span>`:''}${st!=='ok'?`<span class="badge ${st}">${STOCK_LABEL[st]}</span>`:''}${(()=>{ const sl=saleInfo(i); return sl?`<span class="badge salebadge" title="${esc(sl.ev.name)}">−${sl.off}%</span>`:''; })()}</div>
+        ${tagList(i).length?`<span class="ptags">${tagBadges(i)}</span>`:''}${IS_ADMIN&&i.supplier?`<span class="srctag st-${esc(String(i.supplier).toLowerCase().replace(/[^a-z0-9]/g,''))}">${esc(i.supplier)}</span>`:''}${st!=='ok'?`<span class="badge ${st}">${STOCK_LABEL[st]}</span>`:''}${(()=>{ const sl=saleInfo(i); return sl?`<span class="badge salebadge" title="${esc(sl.ev.name)}">−${sl.off}%</span>`:''; })()}${IS_ADMIN?'':(isInStore(i)?'<span class="availtag instore" title="In the shop now">🏬 In store</span>':'<span class="availtag orderin" title="We order this in for you">📦 Order in</span>')}</div>
         <div class="body"><div class="nm">${esc(i.name)}</div>
         <div class="meta">${[i.dims||(i.size?i.size+'mm':''),i.shape,i.color].filter(Boolean).map(esc).join(' · ')}</div>${IS_ADMIN&&i.brand?`<div class="meta brandline">${esc(i.brand)}</div>`:''}
         <div class="meta pid">${esc(i.pid||'')}${IS_ADMIN&&i.sku?' · '+esc(i.sku):''}</div>
@@ -1722,7 +1782,9 @@ function openView(id){
     ${i.description?`<p style="margin:12px 0 0;line-height:1.5">${esc(i.description).replace(/\n/g,'<br>')}</p>`:''}
     ${tagList(i).map(t=>`<div class="tagnote ${TAGS[t].cls}">${TAGS[t].note}</div>`).join('')}<div class="kv"><div class="kvfull vname">${esc(i.name)}</div>
       <div class="kvfull vprice">${priceHtml(i,false)} <small>per ${esc(unitLabel(i))}</small></div>
-      ${untracked(i)?'':`<div>Availability</div><div><span class="pill ${st}">${STOCK_LABEL[st]}</span></div>`}
+      ${IS_ADMIN?(untracked(i)?'':`<div>Availability</div><div><span class="pill ${st}">${STOCK_LABEL[st]}</span></div>`)
+        :isInStore(i)?`<div>Availability</div><div><span class="availtag instore">🏬 In store</span> ${untracked(i)?'':`<span class="pill ${st}">${STOCK_LABEL[st]}</span>`}</div>`
+        :`<div>Availability</div><div><span class="availtag orderin">📦 Order in</span> <small class="availnote">We order it from our supplier${typeof nextShip==='function'&&nextShip()?` — arrives with our next shipment, <b>${esc(shipText(nextShip()).when)}</b>`:' — it arrives with our next shipment'}</small></div>`}
       ${IS_ADMIN?row('Source store',srcHtml(i)):''}${row('Product ID','<code class="pidc">'+esc(i.pid||'')+'</code>')}${IS_ADMIN?row('SKU',esc(i.sku)):''}${row('Colour',esc(i.color))}${row('Shape',esc(i.shape))}${row('Type',esc(i.type))}${row('Brand',IS_ADMIN?esc(i.brand):'')}${row('Material',esc(i.material))}${row('Dimensions',esc(i.dims))}${row('Made in',esc(i.origin))}
       ${row('Size',i.size?esc(i.size)+' mm':'')}${row('Hole size',i.hole?esc(i.hole)+' mm':'')}${row('Finish',esc(i.finish))}
       ${row('Pack size',esc(packText(i)))}${+i.bundle>1?row('Sold in',`bundles of ${+i.bundle} — the price is for the whole bundle`):''}
@@ -1763,7 +1825,7 @@ function applySettings(){
 }
 
 // ---------- Shared browsing events ----------
-function setCat(id){ if(!id&&!IS_ADMIN) id=homeCat(); if((id||null)!==state.cat) state.types.clear(); state.cat=id||null; state.q=''; $('#q').value=''; if(id) catPath(id).forEach(c=>openTree.add(c.id)); renderAll(); window.scrollTo({top:0,behavior:'smooth'}); }
+function setCat(id){ if(!IS_ADMIN&&id){ const r=myRoot(); shopMode=r&&descendantIds(r.id).includes(id)?'store':'supplier'; } if(!id&&!IS_ADMIN) id=homeCat(); if((id||null)!==state.cat) state.types.clear(); state.cat=id||null; state.q=''; $('#q').value=''; if(id) catPath(id).forEach(c=>openTree.add(c.id)); renderAll(); window.scrollTo({top:0,behavior:'smooth'}); }
 function wireBrowsing(){
   document.body.addEventListener('click',e=>{
     if(e.target.closest('.overlay')) return;
@@ -2368,16 +2430,25 @@ async function showViews(i){ const box=document.getElementById('vViews'); if(!bo
    ============================================================ */
 const ACCT={cfg:null,user:null,data:null,gis:false,gisLoading:null,tab:'orders',busy:false};
 const ORDER_ST={new:['Received','📥'],confirmed:['Confirmed','✅'],ready:['Ready for pickup','🛍️'],collected:['Collected','🎉'],cancelled:['Cancelled','✖️']};
-const REQ_ST={new:['Received','📥'],looking:['Looking for it','🔎'],ordered:['Ordered — coming in the next shipment','🚚'],arrived:['Arrived — ready for you','🎉'],unavailable:['Not available','✖️']};
+const REQ_ST={new:['Under review','📥'],accepted:['Accepted','✅'],postponed:['Postponed','⏳'],rejected:['Declined','✖️']};
+const REQ_OLD={looking:'accepted',ordered:'accepted',arrived:'accepted',unavailable:'rejected'};
+const reqStatus=k=>REQ_OLD[k]||k;
+const REQ_NOTE={new:'We\'ve got your request and will look into it.',accepted:'Good news — we\'ll order it for you.',postponed:'We can\'t get it this time — we\'ll try for a later shipment.',rejected:'Sorry, we can\'t get this one.'};
+const REJECT_REASONS=[['shipping','High shipping cost','the shipping cost is too high'],['restricted','Restricted','this item is restricted and can\'t be shipped'],['duplicate','Duplicate','you already requested this item'],['spam','Spam','']];
 const acctUrl=()=>String(settings.orderScript||'').trim();
 const fmtDay=(d,o)=>{ const x=new Date(d); return isNaN(x)?'':x.toLocaleDateString(undefined,o||{day:'numeric',month:'short',year:'numeric'}); };
+function shipList(s){ if(!s) return []; const l=Array.isArray(s.list)?s.list:(s.date?[{date:s.date,note:s.note}]:[]); const today=new Date(new Date().toDateString());
+  return l.filter(x=>{ const d=shipDate(x); return d&&new Date(d.toDateString())>=today; }).sort((a,b)=>a.date<b.date?-1:1); }
+function nextShip(){ const s=ACCT.cfg&&ACCT.cfg.shipment; if(!s||!s.show) return null; return shipList(s)[0]||null; }
 function shipDate(s){ if(!s||!s.date) return null; const d=new Date(s.date+'T12:00:00'); return isNaN(d)?null:d; }
 function shipText(s){ const d=shipDate(s); if(!d) return ''; const days=Math.round((new Date(d.toDateString())-new Date(new Date().toDateString()))/864e5);
   const when=d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}); const rel=days===0?'today':days===1?'tomorrow':days>1&&days<=14?`in ${days} days`:'';
   return {when,rel,past:days<0}; }
-function renderShip(){ const s=ACCT.cfg&&ACCT.cfg.shipment, bar=$('#shipBar'); if(!bar) return; const t=s&&s.show?shipText(s):''; const canReq=acctOn();
+function renderShipSec(all){ const el=$('#shipSec'); if(!el) return; if(!all.length){ el.hidden=true; return; } el.hidden=false;
+  $('#shipList').innerHTML=all.map((x,k)=>{ const t=shipText(x); return `<li class="${k?'':'next'}"><span class="sd"><b>${esc(shipDate(x).toLocaleDateString(undefined,{day:'numeric'}))}</b><small>${esc(shipDate(x).toLocaleDateString(undefined,{month:'short'}))}</small></span><span class="si"><b>${esc(shipDate(x).toLocaleDateString(undefined,{weekday:'long'}))}</b>${t.rel?` <em>${esc(t.rel)}</em>`:''}${x.note?`<small>${esc(x.note)}</small>`:''}</span></li>`; }).join(''); }
+function renderShip(){ const all=ACCT.cfg&&ACCT.cfg.shipment&&ACCT.cfg.shipment.show?shipList(ACCT.cfg.shipment):[], s=all[0]||null, bar=$('#shipBar'); renderShipSec(all); if(!bar) return; const t=s?shipText(s):''; const canReq=acctOn();
   if(!t||t.past){ bar.hidden=true; document.body.classList.remove('has-ship'); } else {
-    bar.innerHTML=`<span class="shipic">🚚</span><span>Next shipment arrives <b>${esc(t.when)}</b>${t.rel?` <em>(${t.rel})</em>`:''}${s.note?` <span class="shipnt">· ${esc(s.note)}</span>`:''}</span>${canReq?'<button type="button" class="shipreq" data-shipreq>📝 Request an item</button>':''}`;
+    bar.innerHTML=`<span class="shipic">🚚</span><span>Next shipment arrives <b>${esc(t.when)}</b>${t.rel?` <em>(${t.rel})</em>`:''}${s.note?` <span class="shipnt">· ${esc(s.note)}</span>`:''}</span>${all.length>1?`<span class="shipmore">+${all.length-1} more on the way</span>`:''}${canReq?'<button type="button" class="shipreq" data-shipreq>📝 Request an item</button>':''}`;
     bar.hidden=false; document.body.classList.add('has-ship'); }
   const rs=$('#reqShip'); if(rs){ if(t&&!t.past){ rs.hidden=false; rs.innerHTML=`🚚 Next shipment: <b>${esc(t.when)}</b>${t.rel?` (${t.rel})`:''}. Requests sent before then have the best chance of coming in it.`; } else rs.hidden=true; } }
 async function acctLoadPublic(){
@@ -2442,10 +2513,11 @@ function renderAcct(){ const u=ACCT.user, signed=!!u;
       ${o.reply?`<div class="areply"><b>💬 Message from ${esc(settings.name||'the shop')}</b><p>${esc(o.reply)}</p>${o.updated?`<small>${fmtDay(o.updated)}</small>`:''}</div>`:''}
     </div>`).join(''):'<div class="acct-empty">No pre-orders yet. Add items to your cart and tap <b>Send pre-order</b> while signed in — they\'ll show up here.</div>';
   $('#acctReqs').innerHTML=!d?wait:d.requests.length?d.requests.map(r=>`<div class="acard">
-      <div class="acard-h"><div><b>${esc(r.item)}</b><small>${esc(r.no)} · ${fmtDay(r.created)}${r.qty?' · '+esc(r.qty):''}</small></div>${statusPill(r.status,REQ_ST)}</div>
+      <div class="acard-h"><div><b>${esc(r.item)}</b><small>${esc(r.no)} · ${fmtDay(r.created)}${r.qty?' · '+esc(r.qty):''}</small></div>${statusPill(reqStatus(r.status),REQ_ST)}</div>
       ${r.details?`<p class="adet">${esc(r.details)}</p>`:''}
+      <p class="areq-note st-${esc(reqStatus(r.status))}">${esc(REQ_NOTE[reqStatus(r.status)]||'')}${(()=>{ const x=REJECT_REASONS.find(q=>q[0]===r.reason); return reqStatus(r.status)==='rejected'&&x&&x[2]?' Reason: '+esc(x[2])+'.':''; })()}</p>
       ${r.reply?`<div class="areply"><b>💬 Message from ${esc(settings.name||'the shop')}</b><p>${esc(r.reply)}</p>${r.updated?`<small>${fmtDay(r.updated)}</small>`:''}</div>`:''}
-    </div>`).join(''):'<div class="acct-empty">No requests yet.</div>';
+    </div>`).join(''):'<div class="acct-empty">No requests yet. Tap <b>📝 New request</b> to ask for an item.</div>';
   $('#profName').value=u.name||''; $('#profEmail').value=u.email||''; if(document.activeElement!==$('#profPhone')) $('#profPhone').value=u.phone||'';
   const rf=$('#reqForm'); if(rf&&!rf.phone.value&&u.phone) rf.phone.value=u.phone;
   renderShip(); }
@@ -2454,7 +2526,7 @@ async function sendRequest(e){ e.preventDefault(); const f=$('#reqForm'), msg=$(
   if(!r.item){ f.item.focus(); return; }
   btn.disabled=true; btn.textContent='Sending…'; msg.textContent='';
   try{ const j=await acctPost('request',{request:r});
-    if(j&&j.ok){ f.reset(); msg.textContent=`✓ Sent! Your request number is ${j.no}.`; toast('Request sent'); ACCT.data=null; renderAcct(); acctRefresh(); }
+    if(j&&j.ok){ f.reset(); msg.textContent=''; toast(`Request sent — number ${j.no}`); ACCT.data=null; ACCT.tab='myreqs'; renderAcct(); acctRefresh(); }
     else msg.textContent='⚠️ Could not send — please try again.'; }
   catch(err){ msg.textContent=err.message==='signin'?'⚠️ Please sign in again, then send.':'⚠️ Could not reach the shop. Check your connection and try again.'; if(err.message==='signin') renderAcct(); }
   finally{ btn.disabled=false; btn.textContent='Send request'; } }
@@ -2467,7 +2539,7 @@ function wireAccount(){
   $('#acctBtn').onclick=()=>openAcct(ACCT.user?'orders':null);
   $('#reqBtn').onclick=()=>openAcct('request');
   document.addEventListener('click',e=>{ if(e.target.closest('[data-shipreq]')) openAcct('request'); });
-  $('#acctTabs').addEventListener('click',e=>{ const b=e.target.closest('[data-atab]'); if(!b) return; ACCT.tab=b.dataset.atab; renderAcct(); });
+  $('#acctOv').addEventListener('click',e=>{ const b=e.target.closest('[data-atab]'); if(!b) return; ACCT.tab=b.dataset.atab; renderAcct(); });
   $('#acctReload').onclick=()=>{ ACCT.data=null; renderAcct(); acctRefresh(); };
   $('#reqForm').addEventListener('submit',sendRequest);
   $('#profSave').onclick=saveProfile; $('#acctOut').onclick=acctSignOut;
