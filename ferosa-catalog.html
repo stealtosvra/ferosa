@@ -1149,6 +1149,21 @@ html.geo-locked,html.geo-locked body{overflow:hidden}
 .rc-items{width:100%;margin-top:8px;font-size:13.5px;border-collapse:collapse}.rc-items th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
 .rc-items td{padding:5px 6px;border-bottom:1px dashed var(--line);vertical-align:top}
 @media (max-width:600px){.rqline{grid-template-columns:1fr 1fr auto}.rqline [data-rqi]{grid-column:1/-1}}
+/* inbound shipments box above the products */
+.shipstrip{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;background:var(--panel);box-shadow:var(--shadow);animation:shipIn .5s cubic-bezier(.2,.8,.2,1) both}
+.shipstrip[hidden]{display:none}
+.ss-head{display:flex;align-items:center;gap:10px}.ss-head>div{flex:1;min-width:0}.ss-head b{display:block;font-size:15px}.ss-head small{color:var(--muted);font-size:12.5px}
+.ss-ic{font-size:22px;display:inline-block;animation:shipDrive 3.2s ease-in-out infinite}
+.ss-list{display:flex;gap:10px;margin-top:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.ss-item{flex:none;display:flex;gap:10px;align-items:center;padding:8px 12px 8px 8px;border:1px solid var(--line);border-radius:12px;min-width:190px;background-color:var(--bg)}
+.ss-item.next{border-color:var(--accent);background-color:var(--accent-soft)}
+.ss-item .sd{flex:none;width:44px;height:46px;border-radius:10px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;background:var(--panel)}
+.ss-item .sd b{font-size:18px}.ss-item .sd small{font-size:10px;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.ss-item.next .sd{border-color:var(--accent);color:var(--accent)}
+.ss-item .si{font-size:13px;min-width:0;display:flex;flex-direction:column}.ss-item .si em{font-style:normal;color:var(--accent);font-weight:600;font-size:12px}.ss-item .si small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.ss-next{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background-color:var(--accent);color:#fff;font-size:10px;font-weight:700;vertical-align:middle}
+@media (max-width:600px){.shipstrip{padding:10px;margin-bottom:10px}.ss-item{min-width:165px}}
+.btn[hidden],[hidden].btn{display:none!important}
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -1282,7 +1297,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
   <aside id="aside">
     
     
-    <div class="card side-sec ship-sec" id="shipSec" hidden><h3>🚚 Inbound shipments</h3><p class="secnote">New stock on the way to the shop.</p><ul class="shiplist" id="shipList"></ul></div><div class="card side-sec instore-sec"><h3>🏬 In store <small class="sectag ok">Ready now</small></h3><p class="secnote" id="storeNote">Already in the shop — pick up straight away.</p><ul class="tree" id="myTree"></ul></div><div class="card side-sec order-sec"><h3>📦 Order in <small class="sectag">From suppliers</small></h3><p class="secnote" id="orderNote">We order these in for you — they arrive with our next shipment.</p><ul class="tree" id="tree"></ul></div>
+    <div class="card side-sec instore-sec"><h3>🏬 In store <small class="sectag ok">Ready now</small></h3><p class="secnote" id="storeNote">Already in the shop — pick up straight away.</p><ul class="tree" id="myTree"></ul></div><div class="card side-sec order-sec"><h3>📦 Order in <small class="sectag">From suppliers</small></h3><p class="secnote" id="orderNote">We order these in for you — they arrive with our next shipment.</p><ul class="tree" id="tree"></ul></div>
     <div class="card side-sec"><h3>Specials <button class="link" data-clear="tags">Clear</button></h3><div class="chips" id="fTags"></div></div>
     <div class="card side-sec" id="typeSec"><h3>Type <button class="link" data-clear="types">Clear</button></h3><div class="chips scrollchips" id="fTypes"></div></div>
     
@@ -1296,6 +1311,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
     <div class="card side-sec"><h3>Availability</h3><div class="chips" id="fStock"></div></div>
   </aside>
   <main>
+    <section class="shipstrip" id="shipStrip" hidden></section>
     <div class="crumbs" id="crumbs"></div>
     <div class="title-row"><h1 id="pageTitle">All Beads</h1><span class="sub" id="pageSub"></span></div>
     
@@ -1450,7 +1466,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797139270;
+const APP_VER=1797142359;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -2490,14 +2506,17 @@ const acctUrl=()=>String(settings.orderScript||'').trim();
 const fmtDay=(d,o)=>{ const x=new Date(d); return isNaN(x)?'':x.toLocaleDateString(undefined,o||{day:'numeric',month:'short',year:'numeric'}); };
 function shipList(s){ if(!s) return []; const l=Array.isArray(s.list)?s.list:(s.date?[{date:s.date,note:s.note}]:[]); const today=new Date(new Date().toDateString());
   return l.filter(x=>{ const d=shipDate(x); return d&&new Date(d.toDateString())>=today; }).sort((a,b)=>a.date<b.date?-1:1); }
-function nextShip(){ const s=ACCT.cfg&&ACCT.cfg.shipment; if(!s||!s.show) return null; return shipList(s)[0]||null; }
+function nextShip(){ const s=shipCfg(); if(!s||s.show===false) return null; return shipList(s)[0]||null; }
 function shipDate(s){ if(!s||!s.date) return null; const d=new Date(s.date+'T12:00:00'); return isNaN(d)?null:d; }
 function shipText(s){ const d=shipDate(s); if(!d) return ''; const days=Math.round((new Date(d.toDateString())-new Date(new Date().toDateString()))/864e5);
   const when=d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}); const rel=days===0?'today':days===1?'tomorrow':days>1&&days<=14?`in ${days} days`:'';
   return {when,rel,past:days<0}; }
-function renderShipSec(all){ const el=$('#shipSec'); if(!el) return; if(!all.length){ el.hidden=true; return; } el.hidden=false;
-  $('#shipList').innerHTML=all.map((x,k)=>{ const t=shipText(x); return `<li class="${k?'':'next'}"><span class="sd"><b>${esc(shipDate(x).toLocaleDateString(undefined,{day:'numeric'}))}</b><small>${esc(shipDate(x).toLocaleDateString(undefined,{month:'short'}))}</small></span><span class="si"><b>${esc(shipDate(x).toLocaleDateString(undefined,{weekday:'long'}))}</b>${t.rel?` <em>${esc(t.rel)}</em>`:''}${x.note?`<small>${esc(x.note)}</small>`:''}</span></li>`; }).join(''); }
-function renderShip(){ const all=ACCT.cfg&&ACCT.cfg.shipment&&ACCT.cfg.shipment.show?shipList(ACCT.cfg.shipment):[], s=all[0]||null, bar=$('#shipBar'); renderShipSec(all); if(!bar) return; const t=s?shipText(s):''; const canReq=acctOn();
+function renderShipSec(all){ const el=$('#shipStrip'); if(!el) return; const admin=window.MODE==='admin';
+  if(!all.length&&!admin){ el.hidden=true; return; } el.hidden=false;
+  el.innerHTML=`<div class="ss-head"><span class="ss-ic">🚚</span><div><b>Inbound shipments</b><small>${all.length?(admin?'Shown to customers on your shop':'New stock on the way to the shop'):'No shipments added yet — customers don\'t see this box until you add a date.'}</small></div>${admin?'<button class="btn small" type="button" data-shipedit>✏️ Edit dates</button>':''}</div>
+    ${all.length?`<div class="ss-list">${all.map((x,k)=>{ const d=shipDate(x), t=shipText(x); return `<div class="ss-item${k?'':' next'}"><span class="sd"><b>${d.getDate()}</b><small>${esc(d.toLocaleDateString(undefined,{month:'short'}))}</small></span><span class="si"><b>${esc(d.toLocaleDateString(undefined,{weekday:'long'}))}${k?'':' <span class="ss-next">Next</span>'}</b>${t.rel?`<em>${esc(t.rel)}</em>`:''}${x.note?`<small>${esc(x.note)}</small>`:''}</span></div>`; }).join('')}</div>`:''}`; }
+function shipCfg(){ return (ACCT.cfg&&ACCT.cfg.shipment)||(typeof settings!=='undefined'&&settings.shipment)||null; }
+function renderShip(){ const sc=shipCfg(); const all=sc&&sc.show!==false?shipList(sc):[], s=all[0]||null, bar=$('#shipBar'); renderShipSec(all); if(!bar) return; const t=s?shipText(s):''; const canReq=acctOn();
   if(!t||t.past){ bar.hidden=true; document.body.classList.remove('has-ship'); } else {
     bar.innerHTML=`<span class="shipic">🚚</span><span>Next shipment arrives <b>${esc(t.when)}</b>${t.rel?` <em>(${t.rel})</em>`:''}${s.note?` <span class="shipnt">· ${esc(s.note)}</span>`:''}</span>${all.length>1?`<span class="shipmore">+${all.length-1} more on the way</span>`:''}${canReq?'<button type="button" class="shipreq" data-shipreq>📝 Request an item</button>':''}`;
     bar.hidden=false; document.body.classList.add('has-ship'); }
@@ -2883,7 +2902,7 @@ async function loadData(firstLoad){
   // Save product photos in the visitor's browser after the first view (only works on a real website, not file://)
   try{ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(_){}
   wireAccount();
-  await loadData(true);
+  await loadData(true); try{ renderShip(); }catch(_){}
   await routeFromHash(); window.addEventListener('hashchange',routeFromHash);
   // Pick up changes made in the admin page (same computer) when you come back to this tab
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) loadData(false); });
