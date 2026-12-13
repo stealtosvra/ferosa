@@ -1326,7 +1326,7 @@ h1 .cico{margin-right:8px}
 /* reCAPTCHA v3: badge hidden, disclosure text shown where customers send things */
 .grecaptcha-badge{visibility:hidden!important}
 .rc-note{font-size:10.5px;color:var(--muted);margin:6px 0 0;line-height:1.4}.rc-note a{color:inherit}
-#acctOv .modal>.rc-note,#rqOv .modal>.rc-note{padding:6px 18px 12px;margin:0;border-top:1px solid var(--line)}
+.footer-note .rc-note{margin-top:4px;font-size:10.5px;opacity:.8}
 .rc-box{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
 .rc-box input[type=text],.rc-box input[type=password],.rc-box select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:var(--panel);color:var(--ink);box-sizing:border-box}
 .rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.rc-grid label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600}
@@ -1452,6 +1452,17 @@ html[data-theme=dark] .pay-status.on{background:#16352a;color:#9fe0bf}
 .pay-steps{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:6px}
 .pay-steps li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px}.pay-steps li span{font-size:16px;line-height:1.2}
 .pay-steps li b{display:block;font-size:13.5px}.pay-steps li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.pay-steps li.done{opacity:.7}.pay-steps li.done b{text-decoration:line-through;text-decoration-color:var(--muted)}
+/* addresses */
+.addrbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px 8px;margin:12px 0 6px;min-width:0}.addrbox legend{font-weight:700;font-size:13.5px;padding:0 6px}
+.addrbox .f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin-bottom:8px}
+.addrbox input,.addrbox select{padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;font-weight:400;background:var(--panel);color:var(--ink);min-width:0}
+.addr2{display:grid;grid-template-columns:1.2fr 1.2fr .8fr;gap:8px}@media (max-width:560px){.addr2{grid-template-columns:1fr 1fr}}
+.billsame{display:flex;align-items:center;gap:8px;margin:6px 0 4px;font-size:13.5px;cursor:pointer}
+#billBox[hidden]{display:none}
+.profbox label.f small.hint{font-weight:400;font-size:11.5px}
+.oaddr{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0;padding:8px 12px;border-radius:10px;background:var(--accent-soft);font-size:13px}
+.cd-addr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.cd-addr div{padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px}.cd-addr b{display:block;margin-bottom:3px}
+@media (max-width:600px){.cd-addr{grid-template-columns:1fr}}
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -1649,8 +1660,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
       <h3>Pre-order details</h3>
       <div class="whoami" id="whoAmI" hidden></div>
       <label class="f">Your name <span class="req">*</span><input name="name" required autocomplete="off"></label>
-      <label class="f">Phone number <span class="req">*</span><input name="phone" type="tel" required autocomplete="off" placeholder="e.g. 868 555 1234"></label>
-      <label class="f">Email (optional)<input name="email" type="email" autocomplete="off"></label>
+      <label class="f">Email <span class="req">*</span><input name="email" type="email" autocomplete="off" placeholder="so we can confirm your order"></label>
       <label class="f">Note (optional)<textarea name="note" rows="2" placeholder="Colours, pickup day, anything else"></textarea></label>
       <label class="usecredit" id="useCreditBox" hidden><input type="checkbox" id="useCredit"> <span id="useCreditTxt">Use my store credit</span></label>
       <p class="hint" id="sendHint">Send your pre-order straight to the shop. Nothing is charged now.</p>
@@ -1676,7 +1686,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
     <div style="font-size:48px">✅</div>
     <h3>Thank you, <span id="doneName"></span>!</h3>
     <p>Your pre-order <b id="doneNo"></b> is on its way to <span id="doneShop"></span>.</p>
-    <p class="hint">We'll contact you on <b id="donePhone"></b> to confirm your order.</p>
+    <p class="hint">We'll contact you to confirm your order.</p>
     <div class="osum" id="doneSummary" style="text-align:left"></div>
     <div id="donePay" hidden></div>
     <p style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px">
@@ -1746,7 +1756,26 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
         <div class="profbox">
           <label class="f">Name <input id="profName" disabled></label>
           <label class="f">Email <input id="profEmail" disabled></label>
-          <label class="f">Phone / WhatsApp <input id="profPhone" type="tel" maxlength="30" placeholder="Add your number so we can reach you"></label>
+          <label class="f">Phone / WhatsApp <input id="profPhone" type="tel" maxlength="30" placeholder="So we can reach you about your orders"><small class="hint">🔒 Only the shop sees your number.</small></label>
+          <fieldset class="addrbox" id="shipFields"><legend>📦 Shipping address</legend>
+            <label class="f">Street address <input id="shipL1" data-req maxlength="120" autocomplete="shipping address-line1" placeholder="House no. and street"></label>
+            <label class="f">Apartment, building, landmark (optional) <input id="shipL2" maxlength="120" autocomplete="shipping address-line2"></label>
+            <div class="addr2"><label class="f">Town / City <input id="shipCity" data-req maxlength="60" autocomplete="shipping address-level2"></label>
+            <label class="f">Region <select id="shipRegion" data-req></select></label>
+            <label class="f">Postal code (optional) <input id="shipPost" maxlength="12" inputmode="numeric" autocomplete="shipping postal-code"></label></div>
+            <small class="hint">Trinidad and Tobago</small>
+          </fieldset>
+          <label class="chk billsame"><input type="checkbox" id="billSame" checked> Use my shipping address as my billing address</label>
+          <div id="billBox" hidden>
+          <fieldset class="addrbox" id="billFields"><legend>🧾 Billing address</legend>
+            <label class="f">Street address <input id="billL1" data-req maxlength="120" autocomplete="billing address-line1" placeholder="House no. and street"></label>
+            <label class="f">Apartment, building, landmark (optional) <input id="billL2" maxlength="120" autocomplete="billing address-line2"></label>
+            <div class="addr2"><label class="f">Town / City <input id="billCity" data-req maxlength="60" autocomplete="billing address-level2"></label>
+            <label class="f">Region <select id="billRegion" data-req></select></label>
+            <label class="f">Postal code (optional) <input id="billPost" maxlength="12" inputmode="numeric" autocomplete="billing postal-code"></label></div>
+            <small class="hint">Trinidad and Tobago</small>
+          </fieldset>
+          </div>
           <div class="reqbtns"><button class="btn primary" id="profSave">Save</button><span class="hint" id="profMsg"></span></div>
         </div>
         <div class="accbox" id="accBox" hidden>
@@ -1804,7 +1833,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797172526;
+const APP_VER=1797173168;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -2907,11 +2936,14 @@ function loadGis(){ if(ACCT.gis) return Promise.resolve(); if(ACCT.gisLoading) r
 function onCredential(r){ const p=jwtPayload(r&&r.credential||''); if(!p) return;
   ACCT.user={token:r.credential,exp:p.exp,sub:p.sub,email:p.email,name:p.name||p.email,given:p.given_name||'',picture:p.picture||''};
   try{ localStorage.setItem('ferosa-acct',JSON.stringify(ACCT.user)); }catch(_){}
-  if(ACCT.waiter){ ACCT.waiter(); ACCT.waiter=null; }
+  if(ACCT.waiter){ ACCT.waiter(); ACCT.waiter=null; } ACCT.needSign=false;
   renderAcctBtn(); if($('#acctOv').classList.contains('open')) renderAcct(); if($('#rqOv').classList.contains('open')){ if(ACCT.rtab==='sign') ACCT.rtab='list'; renderReq(); } acctRefresh(); acctFill(); rqBadge(); if(geoView()) accStatusCheck(); }
 /* get a fresh sign-in token (they last one hour); Google signs returning customers back in silently */
 async function acctFresh(){ if(acctToken()) return acctToken(); if(!ACCT.user) return '';
-  try{ await loadGis(); await new Promise(res=>{ ACCT.waiter=res; google.accounts.id.prompt(); setTimeout(res,9000); }); }catch(_){}
+  try{ await loadGis(); await new Promise(res=>{ ACCT.waiter=res;
+      // stop waiting as soon as Google says it can't sign them back in silently (One Tap blocked, cooled down or dismissed)
+      google.accounts.id.prompt(n=>{ try{ if(n.isNotDisplayed()||n.isSkippedMoment()||n.isDismissedMoment()) res(); }catch(_){} }); setTimeout(res,6000); }); }catch(_){}
+  if(!acctToken()) ACCT.needSign=true;
   return acctToken(); }
 function acctSetup(){ const on=acctOn(); $('#acctBtn').hidden=!on; rqBadge(); const ab=$('#asReqBox'); if(ab) ab.hidden=!on; { const rb=$('#reqBtn'); if(rb) rb.hidden=true; }
   if(!on) return; if(!ACCT.user){ const s=acctSaved(); if(s&&s.sub) ACCT.user=s; }
@@ -2933,12 +2965,12 @@ async function acctRefresh(){ if(!ACCT.user||ACCT.busy) return; ACCT.busy=true;
 /* signed-in customers don't retype their details: the form hides what we already know */
 function acctFill(){ const u=ACCT.user, f=$('#orderForm'); if(!f) return; const box=$('#whoAmI');
   const show=(el,on)=>{ const l=el&&el.closest('label'); if(l) l.hidden=!on; };
-  if(!u){ show(f.name,true); show(f.email,true); show(f.phone,true); if(box) box.hidden=true; return; }
-  f.name.value=u.name||''; f.email.value=u.email||''; if(!f.phone.value&&u.phone) f.phone.value=u.phone;
+  if(!u){ show(f.name,true); show(f.email,true); if(box) box.hidden=true; return; }
+  f.name.value=u.name||''; f.email.value=u.email||'';
   const hasPhone=!!(u.phone&&String(u.phone).replace(/\D/g,'').length>=7);
-  show(f.name,false); show(f.email,false); show(f.phone,!hasPhone);
-  if(box){ box.hidden=false; box.innerHTML=`${avatar(u,'wav')}<div><small>Ordering as</small><b>${esc(u.name||'')}</b><span>${esc(u.email||'')}${hasPhone?` · ${esc(u.phone)}`:''}</span>${hasPhone?'':'<em>Add your phone number below so we can reach you — it\'s saved to your account for next time.</em>'}</div><button type="button" class="linkbtn" data-whoout>Not you?</button>`; } }
-function openAcct(tab){ if(geoView()&&ACCT.user) tab='profile'; if(tab==='request'||tab==='myreqs'){ openReq(tab==='request'?'list':'mine'); return; } if(tab) ACCT.tab=tab; renderAcct(); openOv('#acctOv'); if(ACCT.user&&!ACCT.data) acctRefresh(); }
+  show(f.name,false); show(f.email,false);
+  if(box){ box.hidden=false; box.innerHTML=`${avatar(u,'wav')}<div><small>Ordering as</small><b>${esc(u.name||'')}</b><span>${esc(u.email||'')}</span>${hasPhone?'':'<em>Add your phone number in <a href="#" data-goprofile>👤 Account → Profile</a> so we can reach you.</em>'}</div><button type="button" class="linkbtn" data-whoout>Not you?</button>`; } }
+function openAcct(tab){ if(geoView()&&ACCT.user) tab='profile'; if(ACCT.user&&!ACCT.data&&!acctToken()) ACCT.needSign=false; if(tab==='request'||tab==='myreqs'){ openReq(tab==='request'?'list':'mine'); return; } if(tab) ACCT.tab=tab; renderAcct(); openOv('#acctOv'); if(ACCT.user&&!ACCT.data) acctRefresh(); }
 function openReq(tab){ if(geoView()){ geoNotice(); return; } if(tab) ACCT.rtab=tab; renderReq(); openOv('#rqOv'); if(ACCT.user&&!ACCT.data) acctRefresh(); }
 function renderReqSign(){ $('#rqSignin').hidden=false; $('#rqPanes').hidden=true; loadGis().then(()=>{ $('#gsiBtn2').innerHTML=''; google.accounts.id.renderButton($('#gsiBtn2'),{theme:document.documentElement.dataset.theme==='dark'?'filled_black':'outline',size:'large',shape:'pill',text:'continue_with',width:260}); }).catch(()=>{}); }
 function renderReq(){ const u=ACCT.user, d=ACCT.data, wait='<div class="acct-empty">Loading…</div>';
@@ -2966,7 +2998,7 @@ function renderAcct(){ const u=ACCT.user, signed=!!u;
   renderAccBox(); renderCredit(); { const ct=document.querySelector('#acctTabs [data-atab="credit"]'); if(ct) ct.hidden=geoView(); }
   document.querySelectorAll('#acctPanes [data-apane]').forEach(p=>p.hidden=p.dataset.apane!==ACCT.tab);
   const d=ACCT.data;
-  const wait='<div class="acct-empty">Loading…</div>';
+  const wait=ACCT.needSign&&!d?'<div class="acct-empty resign"><b>🔑 Please sign in again</b><p>For your security, Google signs you out of the shop after a while. Tap below to see your pre-orders.</p><div id="gsiBtn3"></div></div>':'<div class="acct-empty">Loading…</div>';
   $('#acctOrders').innerHTML=!d?wait:d.orders.length?d.orders.map(o=>`<div class="acard">
       <div class="acard-h"><div><b>${esc(o.no)}</b><small>${fmtDay(o.created)}</small></div>${statusPill(o.status,ORDER_ST)}</div>
       <div class="acard-items">${o.items.map(i=>`<div><span>${i.qty} × ${esc(i.name)}</span><b>${money(i.price*i.qty)}</b></div>`).join('')}</div>
@@ -2974,8 +3006,9 @@ function renderAcct(){ const u=ACCT.user, signed=!!u;
       ${payLineHtml(o)}
       ${o.reply?`<div class="areply"><b>💬 Message from ${esc(settings.name||'the shop')}</b><p>${esc(o.reply)}</p>${o.updated?`<small>${fmtDay(o.updated)}</small>`:''}</div>`:''}
     </div>`).join(''):'<div class="acct-empty">No pre-orders yet. Add items to your cart and tap <b>Send pre-order</b> while signed in — they\'ll show up here.</div>';
-  $('#profName').value=u.name||''; $('#profEmail').value=u.email||''; if(document.activeElement!==$('#profPhone')) $('#profPhone').value=u.phone||'';
-  renderShip(); }
+  $('#profName').value=u.name||''; $('#profEmail').value=u.email||''; if(document.activeElement!==$('#profPhone')) $('#profPhone').value=u.phone||''; renderAddr();
+  renderShip();
+  if(ACCT.needSign&&!d&&$('#gsiBtn3')) loadGis().then(()=>{ const el=$('#gsiBtn3'); if(!el) return; el.innerHTML=''; google.accounts.id.renderButton(el,{theme:document.documentElement.dataset.theme==='dark'?'filled_black':'outline',size:'large',shape:'pill',text:'continue_with',width:260}); }).catch(()=>{}); }
 /* request basket: several items, like an order */
 function rqLine(x){ x=x||{}; return `<div class="rqline"${x.pid?` data-pid="${esc(x.pid)}"`:''}><input data-rqi maxlength="200" placeholder="What are you looking for? e.g. 11/0 Miyuki Delica, matte black" value="${esc(x.item||'')}"><input data-rqq maxlength="40" placeholder="How many?" value="${esc(x.qty||'')}"><input data-rql maxlength="300" placeholder="Link or code (optional)" value="${esc(x.link||'')}"><button type="button" class="btn small" data-rqdel title="Remove">✕</button></div>`; }
 function rqLines(){ return [...document.querySelectorAll('#rqLines .rqline')].map(r=>({item:r.querySelector('[data-rqi]').value.trim(),qty:r.querySelector('[data-rqq]').value.trim(),link:r.querySelector('[data-rql]').value.trim(),pid:r.dataset.pid||''})).filter(x=>x.item); }
@@ -3000,11 +3033,21 @@ async function sendRequest(e){ e.preventDefault(); const f=$('#reqForm'), msg=$(
     else msg.textContent='⚠️ Could not send — please try again.'; }
   catch(err){ if(err.message==='signin'){ msg.textContent='Sign in with Google to send it — your list is saved.'; ACCT.rtab='sign'; renderReqSign(); } else msg.textContent='⚠️ Could not reach the shop. Check your connection and try again.'; }
   finally{ btn.disabled=false; btn.textContent='Send request'; } }
-async function saveProfile(){ const msg=$('#profMsg'); msg.textContent='Saving…';
-  try{ const j=await acctPost('profile',{phone:$('#profPhone').value.trim()}); if(j&&j.ok){ ACCT.user.phone=j.customer.phone; try{ localStorage.setItem('ferosa-acct',JSON.stringify(ACCT.user)); }catch(_){} acctFill(); msg.textContent='✓ Saved'; } else msg.textContent='⚠️ Not saved'; }
+const TT_REGIONS=['Port of Spain','San Fernando','Arima','Chaguanas','Point Fortin','Couva–Tabaquite–Talparo','Diego Martin','Mayaro–Rio Claro','Penal–Debe','Princes Town','San Juan–Laventille','Sangre Grande','Siparia','Tunapuna–Piarco','Tobago'];
+function addrGet(pre){ const v=k=>($('#'+pre+k)||{}).value||''; return {line1:v('L1').trim(),line2:v('L2').trim(),city:v('City').trim(),region:v('Region'),postal:v('Post').trim()}; }
+function addrSet(pre,a){ a=a||{}; [['L1','line1'],['L2','line2'],['City','city'],['Region','region'],['Post','postal']].forEach(([id,k])=>{ const el=$('#'+pre+id); if(el&&document.activeElement!==el) el.value=a[k]||''; }); }
+function billToggle(){ const same=$('#billSame').checked; $('#billBox').hidden=same; $('#billBox').querySelectorAll('[data-req]').forEach(i=>i.required=!same); }
+function renderAddr(){ if(!$('#shipL1')) return; const c=ACCT.data&&ACCT.data.customer; if(!c||ACCT.addrTouched) return;
+  addrSet('ship',c.shipping); const b=c.billing; $('#billSame').checked=!b||!!b.same; addrSet('bill',b&&!b.same?b:null); billToggle(); }
+async function saveProfile(){ const msg=$('#profMsg'); const ship=addrGet('ship'), same=$('#billSame').checked, bill=addrGet('bill');
+  if((ship.line1||ship.city)&&(!ship.line1||!ship.city||!ship.region)){ msg.textContent='⚠️ Fill in the street, town and region of your shipping address.'; return; }
+  if(!same&&(!bill.line1||!bill.city||!bill.region)){ msg.textContent='⚠️ Fill in the street, town and region of your billing address — or tick “same as shipping”.'; return; }
+  msg.textContent='Saving…';
+  try{ const j=await acctPost('profile',{phone:$('#profPhone').value.trim(),shipping:ship,billSame:same,billing:same?null:bill});
+    if(j&&j.ok){ ACCT.user.phone=j.customer.phone; try{ localStorage.setItem('ferosa-acct',JSON.stringify(ACCT.user)); }catch(_){} if(ACCT.data) ACCT.data.customer=j.customer; ACCT.addrTouched=false; acctFill(); msg.textContent='✓ Saved'; } else msg.textContent='⚠️ Not saved'; }
   catch(_){ msg.textContent='⚠️ Could not reach the shop'; } }
 function acctSignOut(){ ACCT.rtab='list'; if($('#rqOv').classList.contains('open')) closeOv('#rqOv'); try{ google.accounts.id.disableAutoSelect(); }catch(_){} ACCT.user=null; ACCT.data=null; try{ localStorage.removeItem('ferosa-acct'); }catch(_){}
-  const f=$('#orderForm'); if(f){ f.name.value=''; f.email.value=''; f.phone.value=''; } acctFill(); renderAcctBtn(); renderAcct(); rqBadge(); toast('Signed out'); }
+  const f=$('#orderForm'); if(f){ f.name.value=''; f.email.value=''; } acctFill(); renderAcctBtn(); renderAcct(); rqBadge(); toast('Signed out'); }
 function wireAccount(){
   $('#acctBtn').onclick=()=>openAcct(ACCT.user?'orders':null);
   document.addEventListener('click',e=>{ if(e.target.closest('[data-shipreq]')) openAcct('request'); });
@@ -3017,7 +3060,10 @@ function wireAccount(){
   $('#rqAdd').onclick=()=>{ $('#rqLines').insertAdjacentHTML('beforeend',rqLine()); $('#rqLines').lastElementChild.querySelector('input').focus(); };
   $('#rqLines').addEventListener('click',e=>{ const d=e.target.closest('[data-rqdel]'); if(!d) return; d.closest('.rqline').remove(); if(!$('#rqLines').children.length) rqSet([]); else rqSave(rqLines()); });
   $('#cartAsReq').onclick=()=>{ if(!ACCT.user){ ACCT.pendingCartReq=true; } cartToRequest(); };
-  $('#profSave').onclick=saveProfile; $('#acctOut').onclick=acctSignOut;
+  $('#profSave').onclick=saveProfile; $('#billSame').onchange=()=>{ ACCT.addrTouched=true; billToggle(); };
+  ['ship','bill'].forEach(pre=>['L1','L2','City','Region','Post'].forEach(id=>{ const el=$('#'+pre+id); if(el) el.addEventListener('input',()=>ACCT.addrTouched=true); }));
+  document.querySelectorAll('#shipRegion,#billRegion').forEach(sel=>{ sel.innerHTML='<option value="">Choose…</option>'+TT_REGIONS.map(r=>`<option>${r}</option>`).join(''); });
+  document.addEventListener('click',e=>{ if(e.target.closest('[data-goprofile]')){ e.preventDefault(); openAcct('profile'); } }); $('#acctOut').onclick=acctSignOut;
   document.addEventListener('click',e=>{ if(e.target.closest('[data-whoout]')) acctSignOut(); });
   wireGeo(); wireCredit(); acctLoadPublic();
 }
@@ -3128,8 +3174,8 @@ async function botFields(action,extra){ const o={}; if(window.MODE!=='public'&&s
   else if(BOT_ACTS[action]&&!(action==='me'&&!(extra&&extra.ref))){ const t=await botToken(action); if(t) o.captcha=t; } return o; }
 function botBlocked(){ const msg='Our spam filter couldn\'t confirm this was sent by a person. Please wait a minute and try again — or message us on WhatsApp and we\'ll sort it out.';
   if(typeof showPop==='function') showPop({title:'Please try again',msg}); else alert(msg); }
-function rcNotes(){ const t='<p class="rc-note">Protected by reCAPTCHA — Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a> apply.</p>';
-  [['#sendHint','afterend'],['#acctOv .modal','beforeend'],['#rqOv .modal','beforeend']].forEach(([sel,pos])=>{ const el=document.querySelector(sel); if(el&&!el.parentNode.querySelector(':scope > .rc-note')&&!(pos==='beforeend'&&el.querySelector(':scope > .rc-note'))) el.insertAdjacentHTML(pos,t); });
+function rcNotes(){ const foot=document.querySelector('.footer-note'); if(!foot||foot.querySelector('.rc-note')) return;
+  foot.insertAdjacentHTML('beforeend','<div class="rc-note">This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.</div>');
   document.documentElement.classList.add('rc-on'); }
 
 /* ---------- Payments: deposit by card (WiPay) or bank transfer ---------- */
@@ -3158,18 +3204,18 @@ async function payPost(body){ const ctl=new AbortController(); const t=setTimeou
     const j=await (await fetch(acctUrl(),{method:'POST',body:JSON.stringify({...body,idToken:tok||undefined,...bf}),redirect:'follow',signal:ctl.signal})).json();
     if(j&&j.error==='bot') botBlocked(); return j; } finally{ clearTimeout(t); } }
 function payDoneBox(o){ const el=$('#donePay'); if(!el) return; const p=o.payInfo; el.hidden=true; el.innerHTML='';
-  if(!p||!p.canPay||!payOn()) return; PAY.ctx={no:o.no,phone:o.customer&&o.customer.phone,banks:o.payBanks||[]};
+  if(!p||!p.canPay||!payOn()) return; PAY.ctx={no:o.no,email:o.customer&&o.customer.email,banks:o.payBanks||[]};
   el.innerHTML=payBoxHtml(o.no,p,o.payBanks); el.hidden=false; }
 function payOpen(no){ const o=ACCT.data&&ACCT.data.orders.find(x=>x.no===no); if(!o||!o.pay) return;
-  PAY.ctx={no,phone:ACCT.user&&ACCT.user.phone,banks:ACCT.data.payBanks||[]}; $('#payBody').innerHTML=payBoxHtml(no,o.pay,ACCT.data.payBanks); openOv('#payOv'); }
+  PAY.ctx={no,email:ACCT.user&&ACCT.user.email,banks:ACCT.data.payBanks||[]}; $('#payBody').innerHTML=payBoxHtml(no,o.pay,ACCT.data.payBanks); openOv('#payOv'); }
 async function payCard(box){ const no=box.dataset.payno, m=box.querySelector('[data-paymsg2]'); box.querySelectorAll('button').forEach(b=>b.disabled=true); m.textContent='Opening the secure card page…';
-  try{ const j=await payPost({action:'pay',no,method:'card',phone:PAY.ctx&&PAY.ctx.phone,returnUrl:location.href});
+  try{ const j=await payPost({action:'pay',no,method:'card',email:PAY.ctx&&PAY.ctx.email,returnUrl:location.href});
     if(j&&j.ok&&j.url){ try{ localStorage.setItem('ferosa-pay',JSON.stringify({no,payNo:j.payNo,t:Date.now()})); }catch(_){} location.href=j.url; return; }
     m.textContent='⚠️ '+({min:'This amount is too small for a card payment — please use bank transfer.',nothing:'There\'s nothing left to pay on this deposit.',owner:'We couldn\'t match this order to you — sign in with the account you ordered with.',testonly:'Card payments are being tested and aren\'t open yet — please use bank transfer.',gateway:'The card service didn\'t answer. Please try again in a minute.'}[j&&j.error]||'Could not start the payment.'); }
   catch(_){ m.textContent='⚠️ Could not reach the shop. Check your connection and try again.'; }
   box.querySelectorAll('button').forEach(b=>b.disabled=false); }
 async function payBank(form){ const box=form.closest('.paybox'), no=box.dataset.payno, m=form.querySelector('[data-paymsg]'), btn=form.querySelector('button[type=submit]'); btn.disabled=true; m.textContent='Sending…';
-  try{ const j=await payPost({action:'pay',no,method:'bank',ref:form.ref.value.trim(),phone:PAY.ctx&&PAY.ctx.phone});
+  try{ const j=await payPost({action:'pay',no,method:'bank',ref:form.ref.value.trim(),email:PAY.ctx&&PAY.ctx.email});
     if(j&&j.ok){ box.innerHTML=`<div class="pay-ok">🏦 <b>Thank you!</b><p>We'll confirm your transfer of ${money(j.pay.pending)} as soon as it reaches us${ACCT.user?' — you\'ll see it in 👤 Account → Pre-orders':''}.</p></div>`; if(ACCT.user){ ACCT.data=null; acctRefresh(); } return; }
     m.textContent='⚠️ '+({ref:'Enter the reference from your bank.',nothing:'There\'s nothing left to pay on this deposit.',owner:'We couldn\'t match this order to you.'}[j&&j.error]||'Could not send.'); }
   catch(_){ m.textContent='⚠️ Could not reach the shop.'; } btn.disabled=false; }
@@ -3238,14 +3284,14 @@ function orderNo(){ const d=new Date(); const p=n=>String(n).padStart(2,'0');
 function buildOrder(f){
   const lines=cartLines();
   return { format:'ferosa-order', v:1, no:orderNo(), created:new Date().toISOString(), shop:settings.name, currency:settings.currency,
-    customer:{ name:f.name.value.trim(), phone:f.phone.value.trim(), email:f.email.value.trim(), note:f.note.value.trim() },
+    customer:{ name:f.name.value.trim(), email:f.email.value.trim(), note:f.note.value.trim() },
     items:lines.map(({c,it})=>({ pid:it.pid||'', sku:it.sku||'', name:it.name, qty:c.qty, price:effPrice(it), unit:unitLabel(it), preorder:stockStatus(it)==='out', ...(saleInfo(it)?{was:+it.price||0,sale:saleInfo(it).ev.name}:{}) })),
     total:Math.round(cartTotal()*100)/100 };
 }
 const orderFileName=o=>`ferosa-order-${o.no}-${(o.customer.name.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'customer')}.csv`;
 const orderFile=o=>new File([ordersToCsv([o])],orderFileName(o),{type:'text/csv'});
 function orderSummaryText(o){
-  return `PRE-ORDER ${o.no} — ${o.shop}\nName: ${o.customer.name}\nPhone: ${o.customer.phone}${o.customer.email?'\nEmail: '+o.customer.email:''}${o.customer.note?'\nNote: '+o.customer.note:''}\n\n`+
+  return `PRE-ORDER ${o.no} — ${o.shop}\nName: ${o.customer.name}${o.customer.phone?'\nPhone: '+o.customer.phone:''}${o.customer.email?'\nEmail: '+o.customer.email:''}${o.customer.note?'\nNote: '+o.customer.note:''}\n\n`+
     o.items.map(i=>`• ${i.qty} × ${i.name} [${i.pid}] @ ${money(i.price)}${i.sale?` (${i.sale}, was ${money(i.was)})`:''} = ${money(i.price*i.qty)}${i.preorder?' (pre-order)':''}`).join('\n')+`\n\nTOTAL: ${money(o.total)}`;
 }
 // The ORDER CODE lets the shop's admin page load the order straight from the pasted message.
@@ -3275,12 +3321,13 @@ function validOrderForm(){
   const f=$('#orderForm');
   if(!cartLines().length) return false;
   if(!f.name.value.trim()){ toast('Please enter your name'); f.name.focus(); return false; }
-  if(f.phone.value.replace(/\D/g,'').length<7){ toast('Please enter a valid phone number'); f.phone.focus(); return false; }
+  const signed=typeof ACCT!=='undefined'&&ACCT.user;
+  if(!signed&&!f.email.value.trim()&&validOrderForm.method!=='whatsapp'){ toast('Please enter your email so we can confirm your order'); f.email.focus(); return false; }
   if(f.email.value.trim()&&!f.email.checkValidity()){ toast('That email address doesn\'t look right'); f.email.focus(); return false; }
   return true;
 }
 function startSend(method){
-  if(!validOrderForm()) return;
+  validOrderForm.method=method; if(!validOrderForm()) return;
   if(!navigator.onLine){ popRetry=()=>startSend(method); showPop({title:'No internet connection',msg:'Your pre-order can only be sent while you\'re online. Check your Wi-Fi or mobile data, then tap Retry.'}); return; }
   const f=$('#orderForm'); const o=pendingOrder||buildOrder(f); pendingOrder=o;
   { const want=typeof creditWanted==='function'?creditWanted():0; if(want>0) o.creditUse=Math.round(want*100)/100; else delete o.creditUse; } sendMethod=method;
@@ -3349,12 +3396,11 @@ async function sendViaInbox(){
 function finishOrder(){
   const o=pendingOrder; if(!o) return;
   lastOrder=o; pendingOrder=null; cart=[]; saveCart(); $('#orderForm').note.value='';
-  $('#doneName').textContent=o.customer.name.split(' ')[0]; $('#doneNo').textContent=o.no; $('#doneShop').textContent=settings.name; $('#donePhone').textContent=o.customer.phone;
+  $('#doneName').textContent=o.customer.name.split(' ')[0]; $('#doneNo').textContent=o.no; $('#doneShop').textContent=settings.name;
   $('#doneSummary').innerHTML=o.items.map(i=>`<div class="srow"><span>${i.qty} × ${esc(i.name)}</span><b>${money(i.price*i.qty)}</b></div>`).join('')+`<div class="srow tot"><span>Total</span><b>${money(o.total)}</b></div>`+(o.creditUsed?`<div class="srow"><span>💳 Store credit used</span><b>−${money(o.creditUsed)}</b></div><div class="srow tot"><span>Left to pay</span><b>${money(o.total-o.creditUsed)}</b></div>`:'');
   if(o.creditUsed&&typeof acctRefresh==='function'){ ACCT.data=null; setTimeout(acctRefresh,600); }
   if(typeof payDoneBox==='function') payDoneBox(o);
   $('#cartSteps').style.display='none'; $('#cartBody').style.display='none'; $('#cartDone').style.display='';
-  if(typeof ACCT!=='undefined'&&ACCT.user&&!ACCT.user.phone&&o.customer.phone){ ACCT.user.phone=o.customer.phone; try{ localStorage.setItem('ferosa-acct',JSON.stringify(ACCT.user)); }catch(_){} }
   try{ $('#orderForm').reset(); }catch(_){}   // clear the details so the next customer starts with an empty form
   if(typeof acctFill==='function') acctFill();
 }
@@ -3427,7 +3473,7 @@ async function loadData(firstLoad){
   function confirmLocal(){ showPop({icon:'📨',title:'Send your order first',msg:'Use the button above to send your pre-order to the shop, then tap “I\'ve sent it”.',retry:false}); popRetry=null; return false; }
   $('#netRetry').onclick=()=>{ hidePop(); if(popRetry) popRetry(); };
   $('#netCancel').onclick=()=>{ hidePop(); popRetry=null; };
-  ['name','phone','email','note'].forEach(k=>$('#orderForm')[k].addEventListener('input',()=>{ pendingOrder=null; }));
+  ['name','email','note'].forEach(k=>$('#orderForm')[k].addEventListener('input',()=>{ pendingOrder=null; }));
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if($('#netPop').classList.contains('open')) $('#netCancel').click(); else closeCart(); } });
   // Save product photos in the visitor's browser after the first view (only works on a real website, not file://)
   try{ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(_){}
