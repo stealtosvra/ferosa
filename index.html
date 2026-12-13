@@ -1555,6 +1555,101 @@ html:has(body.fh-open){overflow:hidden;scrollbar-gutter:auto}
 #feBio{font-family:Georgia,'Times New Roman',serif;line-height:1.6}
 @media (max-width:640px){.fe-slots{grid-template-columns:1fr 1fr}}
 .fe-slots{grid-template-columns:repeat(3,minmax(0,190px))}
+/* ===== Marketplace ===== */
+.catbar .mkbtn{flex:none;display:inline-flex;align-items:center;gap:6px;margin:4px 8px 4px 0;padding:6px 14px 6px 11px;border-radius:999px;border:1px solid var(--accent);background:var(--panel);color:var(--accent);font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.catbar .mkbtn:hover{background:var(--accent-soft)}.catbar .mkbtn[hidden]{display:none}
+@media (max-width:640px){.catbar .mkbtn{padding:5px 10px}.mkb-t{display:none}}
+.mkpage{z-index:302}
+.mk-hero{text-align:center;padding:34px 20px 10px;background-image:radial-gradient(ellipse at 50% 0%,var(--accent-soft),transparent 70%)}
+.mk-hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,6vw,44px);margin:0;color:var(--accent)}.mk-hero p{margin:6px 0 0;color:var(--muted)}
+.mk-body{max-width:1180px;margin:0 auto;padding:16px 20px 70px}
+.mk-empty{text-align:center;color:var(--muted);padding:50px 10px}
+.mk-how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.mk-how div{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13.5px}
+.mk-how b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px}
+.mk-tools{display:flex;gap:8px;margin-bottom:10px}.mk-tools input{flex:1;min-width:0}.mk-tools input,.mk-tools select{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit}
+.mk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.mk-chips button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}.mk-chips button span{color:var(--muted);font-size:12px}
+.mk-chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}.mk-chips button.on span{color:#fff;opacity:.8}
+.mk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.mk-card{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;overflow:hidden;padding:0;font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.mk-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(74,58,79,.15)}
+.mk-ph{position:relative;aspect-ratio:1;background:var(--accent-soft);display:block;overflow:hidden}.mk-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mk-noimg{display:grid;place-items:center;height:100%;font-size:40px}
+.mk-tag{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.92);color:#4a3a4f;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600}
+.mk-ct{display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px}.mk-ct b{font-size:14.5px;line-height:1.3}.mk-ct small{color:var(--muted);font-size:12px}
+.mk-price{font-weight:700;color:var(--accent);margin-top:4px}.mk-price small{font-weight:400}
+.mk-by{font-size:12px;color:var(--muted)}
+.mk-modal .mk-box{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:22px;background:var(--bg);color:var(--ink);border-radius:20px;max-width:1020px;width:100%;max-height:92vh;overflow:auto;padding:22px}
+.mk-gal .mk-big{aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--accent-soft)}.mk-gal .mk-big img{width:100%;height:100%;object-fit:cover}
+.mk-thumbs{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.mk-thumbs button{width:62px;height:62px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;background:none}.mk-thumbs button.on{border-color:var(--accent)}.mk-thumbs img{width:100%;height:100%;object-fit:cover}
+.mk-info h2{font-family:Georgia,'Times New Roman',serif;font-size:26px;margin:2px 0 6px}.mk-cat{color:var(--muted)}
+.mk-pr{font-size:22px;font-weight:700;color:var(--accent)}.mk-pr small{font-size:13px;font-weight:400;color:var(--muted)}
+.mk-desc{line-height:1.6;white-space:pre-line}
+.mk-dt{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}.mk-dt th{text-align:left;color:var(--muted);font-weight:500;width:38%;padding:5px 8px 5px 0;vertical-align:top}.mk-dt td{padding:5px 0}.mk-dt tr+tr{border-top:1px solid var(--line)}
+.mk-seller{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 14px;margin:12px 0}.mk-seller p{margin:6px 0 0;font-size:13.5px}
+.mk-sh{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mk-ver{display:inline-block;font-size:11.5px;font-weight:600;background:#e4f4ea;color:#1f6b3a;border-radius:999px;padding:2px 9px}.mk-ver.reg{background:#e6eefb;color:#1d4f91}
+html[data-theme=dark] .mk-ver{background:#1d3a28;color:#9fe0b4}html[data-theme=dark] .mk-ver.reg{background:#1c2c48;color:#a9c6f5}
+.mk-soc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mk-soc a{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--accent);text-decoration:none}
+.mk-buy{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}.mk-buy .hint{flex-basis:100%;margin:0}
+.mk-qty select{margin-left:6px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.mk-okbox{background:#e4f4ea;color:#1f4d2e;border-radius:12px;padding:12px 14px;line-height:1.5}html[data-theme=dark] .mk-okbox{background:#1d3a28;color:#cfeedd}
+.mk-safe{font-size:12.5px;color:var(--muted);margin-top:14px}.mk-safe .link{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+#mkRep{border-top:1px solid var(--line);padding-top:10px}#mkRep textarea{width:100%;box-sizing:border-box;margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font:inherit}
+.mk-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:16px}.mk-panel h2{margin:0 0 6px;font-size:20px}.mk-panel h3{margin:18px 0 8px;font-size:16px}
+.mk-center{text-align:center;max-width:620px;margin-left:auto;margin-right:auto}.mk-center #gsiBtnMk2{display:flex;justify-content:center;margin-top:10px}
+.mk-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.mk-warn{background:#fdf0e0;color:#7a4a12;border-radius:10px;padding:10px 12px;margin:8px 0}html[data-theme=dark] .mk-warn{background:#3d2c14;color:#f3d6a8}
+.mk-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin:8px 0}.mk-form label small{font-weight:400;color:var(--muted)}
+.mk-form input:not([type=checkbox]):not([type=radio]),.mk-form select,.mk-form textarea{padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;font-weight:400;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.mk-form fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0}.mk-form legend{font-weight:700;font-size:13.5px;padding:0 6px}.mk-form legend small{font-weight:400;color:var(--muted)}
+.mk-form fieldset>input{margin:4px 0}
+.mk-form label.chk{flex-direction:row;align-items:center;gap:8px;font-weight:500}
+.mk-g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.mk-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}
+.mk-up{margin:10px 0}.mk-up>small{display:block;color:var(--muted);font-size:12px}
+.mk-files{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mk-file{position:relative;width:86px;height:86px;border-radius:10px;overflow:hidden;border:1px solid var(--line);display:grid;place-items:center;background:var(--bg);font-size:12px}
+.mk-file img{width:100%;height:100%;object-fit:cover}.mk-file em{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.6);color:#fff;font-size:10.5px;font-style:normal;border-radius:6px;padding:1px 5px}
+.mk-file button{position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;line-height:1}
+.mk-add{width:86px;height:86px;border-radius:10px;border:1.5px dashed var(--line);display:grid!important;place-items:center;font-size:26px!important;color:var(--muted);cursor:pointer;margin:0!important}
+.mk-pick{display:flex;flex-wrap:wrap;gap:6px}.mk-pick label{margin:0!important;flex-direction:row!important}
+.mk-pick input{position:absolute;opacity:0;pointer-events:none}.mk-pick span{border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:500;cursor:pointer;background:var(--bg)}
+.mk-pick input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}.mk-pick input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.mk-pick label.off span{opacity:.45;cursor:not-allowed}
+.mk-checks{display:flex;flex-wrap:wrap;gap:4px 18px}.mk-days{width:80px!important;margin-left:4px}
+.mk-act{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.mk-rules{margin:10px 0;font-size:13.5px}.mk-rules div{padding:8px 0}
+.mk-mine{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.mk-ml,.mk-ord{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
+.mk-ml>div:nth-child(2),.mk-ord>div:first-child{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.mk-ml small,.mk-ord small{color:var(--muted);font-size:12.5px}
+.mk-mph{flex:none;width:58px;height:58px;border-radius:9px;overflow:hidden;background:var(--accent-soft)}.mk-mph img{width:100%;height:100%;object-fit:cover}
+.mk-mb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mk-st{font-size:12.5px;font-weight:600}.mk-st.live,.mk-st.completed,.mk-st.paid,.mk-st.dropped{color:#1f7a45}.mk-st.rejected,.mk-st.hidden,.mk-st.dispute{color:#b4462b}.mk-st.pending,.mk-st.held,.mk-st.requested,.mk-st.handed{color:#a06a12}
+.mk-note{color:#b4462b!important}
+.mk-payto{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.mk-wd{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--bg)}.mk-wd .mk-pick{flex-direction:column;margin:8px 0}
+.mk-wrow{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.mk-wrow label{display:flex;flex-direction:column;font-size:13px;font-weight:600;gap:4px}.mk-wrow input{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font:inherit;width:140px}
+.mk-wnet{font-size:13.5px;padding-bottom:8px}
+.mk-hist{margin-top:12px;font-size:13px}.mk-eh{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line)}.mk-eh b{color:#1f7a45}.mk-eh b.neg{color:var(--muted)}
+@media (max-width:760px){.mk-how{grid-template-columns:1fr}.mk-modal .mk-box{grid-template-columns:1fr;padding:16px;max-height:94vh}.mk-g2,.mk-g3{grid-template-columns:1fr}.mk-grid{grid-template-columns:repeat(2,1fr);gap:10px}.mk-ml,.mk-ord{flex-wrap:wrap}}
+/* marketplace admin */
+.mka-filt{display:flex;gap:6px;margin-bottom:10px}.mka-filt button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}.mka-filt button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.mka-card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--panel)}
+.mka-l{display:grid;grid-template-columns:200px 1fr;gap:14px}
+.mka-ph{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;align-content:start}.mka-ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:var(--accent-soft)}
+.mka-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.mka-h b{font-size:15.5px}.mka-h small{color:var(--muted);flex-basis:100%}
+.mka-st{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--bg);border:1px solid var(--line)}
+.mka-st.pending,.mka-st.held,.mka-st.requested{color:#a06a12}.mka-st.verified,.mka-st.live,.mka-st.completed,.mka-st.paid,.mka-st.dropped{color:#1f7a45}.mka-st.rejected,.mka-st.suspended,.mka-st.hidden,.mka-st.dispute{color:#b4462b}
+.mka-g,.mka-pay{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px 14px;margin:10px 0;font-size:13.5px}.mka-g small,.mka-pay small{display:block;color:var(--muted);font-size:11.5px}
+.mka-pay{background:var(--bg);border-radius:10px;padding:10px}
+.mka-about{font-size:13.5px;background:var(--bg);border-radius:10px;padding:8px 10px;white-space:pre-line}
+.mka-links{font-size:13px;display:flex;flex-wrap:wrap;gap:6px 10px}.mka-links a{color:var(--accent)}
+.mka-ev{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.mka-evf{display:flex;flex-direction:column;align-items:center;gap:3px;width:100px;text-decoration:none;color:var(--ink)}
+.mka-evf img,.mka-evf span{width:100px;height:100px;object-fit:cover;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;font-size:32px}.mka-evf small{font-size:11.5px}
+.mka-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.mka-note{flex:1;min-width:180px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
+.mk-badge{position:absolute;top:8px;right:10px;background:#c0392b;color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:1px 8px}.mtile{position:relative}
+@media (max-width:700px){.mka-l{grid-template-columns:1fr}}
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -1664,6 +1759,19 @@ html[data-theme="dark"] select option{background:var(--panel)}
 :where(html[data-theme="dark"]) .sp-url{color:#bdc0c4}
 :where(html[data-theme="dark"]) .sp-t{color:#9b95e0}
 :where(html[data-theme="dark"]) .sp-d{color:#bdc0c4}
+:where(html[data-theme="dark"]) .mk-tag{background:rgba(31,24,33,.92);color:#ccbfd0}
+:where(html[data-theme="dark"]) .mk-ver{background:#2a202d;color:#a9e6be}
+:where(html[data-theme="dark"]) .mk-ver.reg{background:#271e2a;color:#99b8e1}
+:where(html[data-theme="dark"]) .mk-okbox{background:#2a202d;color:#bbe4c8}
+:where(html[data-theme="dark"]) .mk-warn{background:#291f2b;color:#e6c9a8}
+:where(html[data-theme="dark"]) .mk-st.live,:where(html[data-theme="dark"]) .mk-st.completed,:where(html[data-theme="dark"]) .mk-st.paid,:where(html[data-theme="dark"]) .mk-st.dropped{color:#a2e4be}
+:where(html[data-theme="dark"]) .mk-st.rejected,:where(html[data-theme="dark"]) .mk-st.hidden,:where(html[data-theme="dark"]) .mk-st.dispute{color:#db9584}
+:where(html[data-theme="dark"]) .mk-st.pending,:where(html[data-theme="dark"]) .mk-st.held,:where(html[data-theme="dark"]) .mk-st.requested,:where(html[data-theme="dark"]) .mk-st.handed{color:#e1c597}
+:where(html[data-theme="dark"]) .mk-note{color:#db9584!important}
+:where(html[data-theme="dark"]) .mk-eh b{color:#a2e4be}
+:where(html[data-theme="dark"]) .mka-st.pending,:where(html[data-theme="dark"]) .mka-st.held,:where(html[data-theme="dark"]) .mka-st.requested{color:#e1c597}
+:where(html[data-theme="dark"]) .mka-st.verified,:where(html[data-theme="dark"]) .mka-st.live,:where(html[data-theme="dark"]) .mka-st.completed,:where(html[data-theme="dark"]) .mka-st.paid,:where(html[data-theme="dark"]) .mka-st.dropped{color:#a2e4be}
+:where(html[data-theme="dark"]) .mka-st.rejected,:where(html[data-theme="dark"]) .mka-st.suspended,:where(html[data-theme="dark"]) .mka-st.hidden,:where(html[data-theme="dark"]) .mka-st.dispute{color:#db9584}
 html[data-theme="dark"]{color-scheme:dark;--bg:#16111a;--panel:#211a25;--ink:#efe7f0;--muted:#a99dad;--line:#3a2f3e;
   --accent:#a8487f;--accent-2:#d784b2;--accent-soft:#3a2234;--ok:#4fbf86;--warn:#e0a83a;--bad:#e56a5c;
   --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3)}
@@ -1702,7 +1810,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
     </form>
     <div class="top-actions"><button class="themebtn" id="themeBtn" type="button" aria-label="Switch light / dark mode" title="Light / dark mode"><span class="ti">🌙</span><span class="tl">Dark</span></button><button class="btn" id="reqListBtn" type="button" hidden title="Items you want us to bring in"><span class="ri">📝</span><span class="rl">Request list</span><span class="cbadge">0</span></button><button class="btn acctbtn" id="acctBtn" type="button" hidden></button><button class="btn primary" id="cartBtn" aria-label="Open cart"><svg class="cicon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l-.9 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8L5.5 8Z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></svg><span class="ctxt">Cart</span><span class="cbadge" id="cartCount" style="display:none">0</span></button></div>
   </div>
-  <nav class="catbar"><div class="catbar-inner" id="catbar"></div><button class="fhbtn" id="fhBtn" type="button" title="Ferosa Harold — her crochet designs"><span class="fhb-i">🌷</span><span class="fhb-t">Ferosa Harold <em>Designs</em></span></button></nav>
+  <nav class="catbar"><div class="catbar-inner" id="catbar"></div><button class="mkbtn" id="mkBtn" type="button" title="Marketplace — handmade by local makers"><span>🛍️</span><span class="mkb-t">Marketplace</span></button><button class="fhbtn" id="fhBtn" type="button" title="Ferosa Harold — her crochet designs"><span class="fhb-i">🌷</span><span class="fhb-t">Ferosa Harold <em>Designs</em></span></button></nav>
 </header>
 <div class="wrap">
   <aside id="aside">
@@ -1929,13 +2037,13 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <div class="geobar" id="geoBar" hidden><span class="gb-ic">🇹🇹</span><span class="gb-t"><b>Browsing only.</b> <span id="geoBarWhere">Ordering, requests and accounts aren't available outside Trinidad &amp; Tobago.</span></span><button type="button" class="gb-btn" id="geoBarMore">Apply for access</button></div>
 
 <div class="fhpage" id="fhPage" hidden></div>
-<div class="fhpage infopage" id="infoPage" hidden></div>
+<div class="fhpage infopage" id="infoPage" hidden></div><div class="fhpage mkpage" id="mkPage" hidden></div>
 <div class="toast" id="toast"></div>
 <script src="catalog-data.js"></script>
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797178012;
+const APP_VER=1797182452;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -3039,7 +3147,7 @@ function onCredential(r){ const p=jwtPayload(r&&r.credential||''); if(!p) return
   ACCT.user={token:r.credential,exp:p.exp,sub:p.sub,email:p.email,name:p.name||p.email,given:p.given_name||'',picture:p.picture||''};
   try{ const k='ferosa-su-'+p.sub; if(!localStorage.getItem(k)){ localStorage.setItem(k,'1'); document.dispatchEvent(new CustomEvent('ferosa:signup')); } }catch(_){}
   try{ localStorage.setItem('ferosa-acct',JSON.stringify(ACCT.user)); }catch(_){}
-  if(ACCT.waiter){ ACCT.waiter(); ACCT.waiter=null; } ACCT.needSign=false;
+  if(ACCT.waiter){ ACCT.waiter(); ACCT.waiter=null; } ACCT.needSign=false; setTimeout(()=>document.dispatchEvent(new CustomEvent('ferosa:signin')),0);
   renderAcctBtn(); if($('#acctOv').classList.contains('open')) renderAcct(); if($('#rqOv').classList.contains('open')){ if(ACCT.rtab==='sign') ACCT.rtab='list'; renderReq(); } acctRefresh(); acctFill(); rqBadge(); if(geoView()) accStatusCheck(); }
 /* get a fresh sign-in token (they last one hour); Google signs returning customers back in silently */
 async function acctFresh(){ if(acctToken()) return acctToken(); if(!ACCT.user) return '';
@@ -3263,7 +3371,7 @@ function renderAds(){ const el=$('#adStrip'); if(!el) return; const ads=(ACCT.cf
 document.addEventListener('click',e=>{ const a=e.target.closest('[data-ad]'); if(a) try{ fetch(`https://abacus.jasoncameron.dev/hit/ferosa-beads-lady/ad-${encodeURIComponent(a.dataset.ad)}-c`).catch(()=>{}); }catch(_){} });
 
 /* ---------- Bot protection: invisible reCAPTCHA v3 (customers only; never on the admin page) ---------- */
-const BOT_ACTS={order:1,request:1,access:1,promo:1,gift:1,me:1,pay:1};
+const BOT_ACTS={order:1,request:1,access:1,promo:1,gift:1,me:1,pay:1,'market.apply':1,'market.list':1,'market.buy':1,'market.report':1,'market.sale':1,'market.payoutSet':1,'market.payout':1};
 let rcLoading=null;
 function rcKey(){ return window.MODE==='public'&&ACCT.cfg&&ACCT.cfg.captcha||''; }
 function rcLoad(){ const k=rcKey(); if(!k) return Promise.resolve(false); if(rcLoading) return rcLoading;
@@ -3819,7 +3927,7 @@ function wireFhPage(){ const el=$('#fhPage');
   const q=$('#fhQ'); if(q) q.oninput=()=>{ FH.q=q.value; const pos=q.selectionStart; fhRender(); const n=$('#fhQ'); if(n){ n.focus(); n.setSelectionRange(pos,pos); } };
   const c=$('#fhCat'); if(c) c.onchange=()=>{ FH.cat=c.value; fhRender(); };
   const so=$('#fhSort'); if(so) so.onchange=()=>{ FH.sort=so.value; fhRender(); }; }
-function fhOpen(push){ const el=$('#fhPage'); if(!el) return; if(typeof infoClose==='function') infoClose(false); fhRender(); el.hidden=false; document.body.classList.add('fh-open'); el.scrollTop=0; fhPetalsStart();
+function fhOpen(push){ const el=$('#fhPage'); if(!el) return; if(typeof infoClose==='function') infoClose(false); if(typeof mkClose==='function') mkClose(false); fhRender(); el.hidden=false; document.body.classList.add('fh-open'); el.scrollTop=0; fhPetalsStart();
   if(push!==false&&location.hash!=='#ferosa-harold') history.pushState({fh:1},'',location.pathname+location.search+'#ferosa-harold'); document.title='Ferosa Harold — Crochet Designs'; }
 function fhClose(push){ const el=$('#fhPage'); if(!el||el.hidden) return; fhCloseDetail(); fhPetalsStop(); el.hidden=true; document.body.classList.remove('fh-open');
   if(push!==false&&location.hash==='#ferosa-harold') history.pushState({},'',location.pathname+location.search); document.title=window.MODE==='admin'?'Ferosa the Beads Lady — Admin':(window.SHOP_TITLE||'Ferosa the Beads Lady'); }
@@ -3865,7 +3973,7 @@ document.addEventListener('visibilitychange',()=>{ const pg=document.getElementB
 
 document.addEventListener('ferosa:config',()=>{ const el=document.getElementById('fhPage'); if(el&&!el.hidden&&FH.sel===null) fhRender(); });
 
-const INFO_TEXT = {"terms": "<p>These terms explain how ordering from Ferosa the Beads Lady works. If anything is unclear, email <a href=\"mailto:stealtosvra@gmail.com\">stealtosvra@gmail.com<\/a> before you order.<\/p>\n<h2>Who can order<\/h2>\n<p>Online pre-orders and payments are for customers in Trinidad &amp; Tobago. Prices are in Trinidad &amp; Tobago dollars (TT$).<\/p>\n<h2>Pre-orders<\/h2>\n<p>Most items are ordered in from our suppliers and arrive with our next shipment. Sending a pre-order is a request \u2014 we contact you to confirm it. The shop shows the expected shipment dates; these are estimates and can change.<\/p>\n<h2>Deposits and paying<\/h2>\n<p>When deposits are switched on, you pay the deposit shown at checkout to secure your pre-order, and the rest when you collect. Card payments are taken on the payment company's own secure page; we never see your card number. Bank transfers and wallet payments are confirmed by us when they reach our account.<\/p>\n<h2>Collecting your order<\/h2>\n<p>We let you know when your order is ready. Please collect it, and pay any balance, as arranged with us.<\/p>\n<h2>If we can't supply an item<\/h2>\n<p>If an item can't be supplied, we tell you and refund what you paid for that item, or \u2014 if you prefer \u2014 add it to your store credit.<\/p>\n<h2>Changing or cancelling<\/h2>\n<p>Contact us as soon as possible if you need to change or cancel a pre-order. Once we have ordered an item from our supplier we may not be able to cancel it; we'll tell you your options before anything is decided.<\/p>\n<h2>Faulty or wrong items<\/h2>\n<p>Check your items when you collect them. If something is faulty or not what you ordered, tell us within 7 days and we'll replace it, refund it or give store credit.<\/p>\n<h2>Store credit<\/h2>\n<p>Store credit has no cash value, can't be exchanged for money and can be used on pre-orders or in store. We may change or end the credit programme at any time; credit already in your account stays usable.<\/p>\n<h2>Privacy<\/h2>\n<p>See our <a href=\"privacy.html\">privacy policy<\/a>.<\/p>\n", "privacy": "<p><small>Ferosa the Beads Lady \u00b7 Trinidad &amp; Tobago \u00b7 Last updated 13 December 2026<\/small><\/p>\n<p>This page explains what information our online bead shop (<a href=\"https://stealtosvra.github.io/ferosa/\">stealtosvra.github.io/ferosa<\/a>) collects and how we use it.<\/p>\n<h2>What we collect<\/h2>\n<ul><li><b>When you sign in with Google:<\/b> your name, email address and profile picture, as shared by Google. We never see your Google password.<\/li>\n<li><b>When you send a pre-order, item request or access request:<\/b> the details you type in, such as your name, email, the items you want and any notes.<\/li>\n<li><b>In your account profile:<\/b> your phone / WhatsApp number and your shipping and billing addresses, if you add them. Only the shop can see your phone number and addresses; they are attached to your pre-orders so we can contact you and deliver.<\/li>\n<li><b>When you pay:<\/b> the amount, the way you paid (for example bank transfer, a wallet such as Wam!, PayWise or Endcash, PayPal or card) and the payment's reference number. <b>Card details are entered only on the payment company's own secure page<\/b> (WiPay or PayPal) \u2014 we never see or store your card number.<\/li>\n<li><b>Store credit and referrals:<\/b> your credit balance and history, who invited you (if you joined with a friend's link), and links to posts you send us for credit.<\/li>\n<li><b>On your own device:<\/b> your cart, request list, light/dark setting and sign-in are kept in your browser so the shop remembers them.<\/li>\n<li><b>Location:<\/b> to check whether you are visiting from Trinidad &amp; Tobago we look up the country of your internet connection. We don't store your exact location.<\/li>\n<li><b>Spam protection:<\/b> when you send something (a pre-order, request, payment or gift) the shop uses Google reCAPTCHA to check it was sent by a person. reCAPTCHA is covered by Google's <a href=\"https://policies.google.com/privacy\">Privacy Policy<\/a> and <a href=\"https://policies.google.com/terms\">Terms of Service<\/a>.<\/li>\n<li><b>Simple counts:<\/b> how many times a product or sponsored ad is viewed or clicked. These counts are anonymous \u2014 they don't identify you.<\/li><\/ul>\n<h2>How we use it<\/h2>\n<p>Only to run the shop: to process your pre-orders, requests and payments, to show you your order and payment history, to keep track of your store credit, and to contact you about them. Your information is stored in the shop owner's own Google account (Google Sheets).<\/p>\n<h2>What we don't do<\/h2>\n<p>We do not sell or rent your information, and we never give your name, email, phone or address to advertisers. We only share what is needed to take a payment with the payment company you choose. We don't post anything to your Google account.<\/p>\n<h2>Cookies, Google Analytics and Google Ads<\/h2>\n<p>If we turn it on, the shop uses Google Analytics and Google Ads to see how people find us and whether our ads lead to pre-orders. Google may set cookies and receive things like the pages you view, the items you add to your cart, and that a pre-order or deposit was made (its number and TT$ value). It does not receive your name, email, phone number or address. A small notice lets you choose <b>OK<\/b> or <b>No thanks<\/b>; if you choose No thanks, ads and analytics cookies are not used. Visitors in Europe and the UK are only measured if they choose OK. You can also see how Google uses this information at <a href=\"https://policies.google.com/technologies/partner-sites\" rel=\"noopener\">policies.google.com/technologies/partner-sites<\/a>, and manage ad settings at <a href=\"https://adssettings.google.com\" rel=\"noopener\">adssettings.google.com<\/a>.<\/p>\n<h2>Your choices<\/h2>\n<p>You can sign out at any time from <b>Profile \u2192 Sign out<\/b>, and change your cookie choice by clearing this site's data in your browser. To have your information deleted, contact us at <a href=\"mailto:stealtosvra@gmail.com\">stealtosvra@gmail.com<\/a> and we will remove it.<\/p>\n<h2>Contact<\/h2><p>Ferosa the Beads Lady \u2014 <a href=\"mailto:stealtosvra@gmail.com\">stealtosvra@gmail.com<\/a><\/p>\n"};
+const INFO_TEXT = {"terms": "<p>These terms explain how ordering from Ferosa the Beads Lady works. If anything is unclear, email <a href=\"mailto:stealtosvra@gmail.com\">stealtosvra@gmail.com<\/a> before you order.<\/p>\n<h2>Who can order<\/h2>\n<p>Online pre-orders and payments are for customers in Trinidad &amp; Tobago. Prices are in Trinidad &amp; Tobago dollars (TT$).<\/p>\n<h2>Pre-orders<\/h2>\n<p>Most items are ordered in from our suppliers and arrive with our next shipment. Sending a pre-order is a request \u2014 we contact you to confirm it. The shop shows the expected shipment dates; these are estimates and can change.<\/p>\n<h2>Deposits and paying<\/h2>\n<p>When deposits are switched on, you pay the deposit shown at checkout to secure your pre-order, and the rest when you collect. Card payments are taken on the payment company's own secure page; we never see your card number. Bank transfers and wallet payments are confirmed by us when they reach our account.<\/p>\n<h2>Collecting your order<\/h2>\n<p>We let you know when your order is ready. Please collect it, and pay any balance, as arranged with us.<\/p>\n<h2>If we can't supply an item<\/h2>\n<p>If an item can't be supplied, we tell you and refund what you paid for that item, or \u2014 if you prefer \u2014 add it to your store credit.<\/p>\n<h2>Changing or cancelling<\/h2>\n<p>Contact us as soon as possible if you need to change or cancel a pre-order. Once we have ordered an item from our supplier we may not be able to cancel it; we'll tell you your options before anything is decided.<\/p>\n<h2>Faulty or wrong items<\/h2>\n<p>Check your items when you collect them. If something is faulty or not what you ordered, tell us within 7 days and we'll replace it, refund it or give store credit.<\/p>\n<h2>Marketplace<\/h2>\n<p>Our marketplace lets verified makers in Trinidad &amp; Tobago sell their own handmade jewellery and d\u00e9cor. Each piece is sold by the maker, not by Ferosa the Beads Lady; we check sellers and listings to keep things safe, but we don't make the pieces ourselves.<\/p>\n<p><b>Buying:<\/b> marketplace pieces are paid for only with store credit. Your credit is held by the shop until you collect your piece. If the seller cancels, or the shop can't complete the sale, your credit is returned in full. If something is wrong with a piece, tap <i>Problem<\/i> in <i>My marketplace<\/i> before you confirm you have it, and the shop will help sort it out.<\/p>\n<p><b>Selling:<\/b> sellers must be verified (business social pages plus photos of their workspace and products, or a business registration document), must make what they sell, and must follow the marketplace rules shown when they apply. The shop may keep a fee on each sale, shown in the seller area. Money from sales goes to the seller's <i>marketplace earnings<\/i>, which are separate from store credit. Earnings can be withdrawn by bank deposit or mobile wallet, moved to store credit at no charge, or collected in cash at the shop with a deduction and a monthly cash limit. The current fees and limits are shown before each withdrawal. The shop can hide listings, hold or reverse a sale, or pause a seller who breaks the rules.<\/p>\n<p><b>Never pay a seller directly.<\/b> Payments made outside the shop are not protected.<\/p>\n<h2>Store credit<\/h2>\n<p>Store credit has no cash value, can't be exchanged for money and can be used on pre-orders or in store. We may change or end the credit programme at any time; credit already in your account stays usable.<\/p>\n<h2>Privacy<\/h2>\n<p>See our <a href=\"privacy.html\">privacy policy<\/a>.<\/p>\n", "privacy": "<p><small>Ferosa the Beads Lady \u00b7 Trinidad &amp; Tobago \u00b7 Last updated 13 December 2026<\/small><\/p>\n<p>This page explains what information our online bead shop (<a href=\"https://stealtosvra.github.io/ferosa/\">stealtosvra.github.io/ferosa<\/a>) collects and how we use it.<\/p>\n<h2>What we collect<\/h2>\n<ul><li><b>When you sign in with Google:<\/b> your name, email address and profile picture, as shared by Google. We never see your Google password.<\/li>\n<li><b>When you send a pre-order, item request or access request:<\/b> the details you type in, such as your name, email, the items you want and any notes.<\/li>\n<li><b>In your account profile:<\/b> your phone / WhatsApp number and your shipping and billing addresses, if you add them. Only the shop can see your phone number and addresses; they are attached to your pre-orders so we can contact you and deliver.<\/li>\n<li><b>When you pay:<\/b> the amount, the way you paid (for example bank transfer, a wallet such as Wam!, PayWise or Endcash, PayPal or card) and the payment's reference number. <b>Card details are entered only on the payment company's own secure page<\/b> (WiPay or PayPal) \u2014 we never see or store your card number.<\/li>\n<li><b>Store credit and referrals:<\/b> your credit balance and history, who invited you (if you joined with a friend's link), and links to posts you send us for credit.<\/li>\n<li><b>On your own device:<\/b> your cart, request list, light/dark setting and sign-in are kept in your browser so the shop remembers them.<\/li>\n<li><b>Location:<\/b> to check whether you are visiting from Trinidad &amp; Tobago we look up the country of your internet connection. We don't store your exact location.<\/li>\n<li><b>Spam protection:<\/b> when you send something (a pre-order, request, payment or gift) the shop uses Google reCAPTCHA to check it was sent by a person. reCAPTCHA is covered by Google's <a href=\"https://policies.google.com/privacy\">Privacy Policy<\/a> and <a href=\"https://policies.google.com/terms\">Terms of Service<\/a>.<\/li>\n<li><b>Simple counts:<\/b> how many times a product or sponsored ad is viewed or clicked. These counts are anonymous \u2014 they don't identify you.<\/li><\/ul>\n<h2>Marketplace sellers and buyers<\/h2>\n<p>If you apply to sell on our marketplace, we collect your business name, what you make, your town and region, your phone number, links to your business social pages, and the photos or registration document you upload. These documents are stored privately in the shop's Google Drive and are only seen by the shop. Your business name, town, description and social page links are shown to shoppers with your listings; your phone number, email, documents and payout details are not. If you add a bank account or mobile wallet for payouts, only the shop sees it, and we email you whenever it changes. Photos of your listings are shown publicly while they are on sale.<\/p>\n<p>When you buy on the marketplace, the seller sees only your first name and what you bought. Purchases, sales, earnings and withdrawals are recorded so the shop can settle them.<\/p>\n<h2>How we use it<\/h2>\n<p>Only to run the shop: to process your pre-orders, requests and payments, to show you your order and payment history, to keep track of your store credit, and to contact you about them. Your information is stored in the shop owner's own Google account (Google Sheets).<\/p>\n<h2>What we don't do<\/h2>\n<p>We do not sell or rent your information, and we never give your name, email, phone or address to advertisers. We only share what is needed to take a payment with the payment company you choose. We don't post anything to your Google account.<\/p>\n<h2>Cookies, Google Analytics and Google Ads<\/h2>\n<p>If we turn it on, the shop uses Google Analytics and Google Ads to see how people find us and whether our ads lead to pre-orders. Google may set cookies and receive things like the pages you view, the items you add to your cart, and that a pre-order or deposit was made (its number and TT$ value). It does not receive your name, email, phone number or address. A small notice lets you choose <b>OK<\/b> or <b>No thanks<\/b>; if you choose No thanks, ads and analytics cookies are not used. Visitors in Europe and the UK are only measured if they choose OK. You can also see how Google uses this information at <a href=\"https://policies.google.com/technologies/partner-sites\" rel=\"noopener\">policies.google.com/technologies/partner-sites<\/a>, and manage ad settings at <a href=\"https://adssettings.google.com\" rel=\"noopener\">adssettings.google.com<\/a>.<\/p>\n<h2>Your choices<\/h2>\n<p>You can sign out at any time from <b>Profile \u2192 Sign out<\/b>, and change your cookie choice by clearing this site's data in your browser. To have your information deleted, contact us at <a href=\"mailto:stealtosvra@gmail.com\">stealtosvra@gmail.com<\/a> and we will remove it.<\/p>\n<h2>Contact<\/h2><p>Ferosa the Beads Lady \u2014 <a href=\"mailto:stealtosvra@gmail.com\">stealtosvra@gmail.com<\/a><\/p>\n"};
 /* ---------- In-shop pages: All departments, Terms & refunds, Privacy (also published as separate pages for Google) ---------- */
 const INFO_KINDS={departments:'All departments',terms:'Terms & refunds',privacy:'Privacy policy'};
 const INFO={kind:null};
@@ -3889,7 +3997,7 @@ function infoRender(){ const el=$('#infoPage'); if(!el||!INFO.kind) return; cons
     <article class="ip-body ${k==='departments'?'wide':''}"><h1>${INFO_KINDS[k]}</h1>${k==='departments'?'<p class="ip-lead">Everything we stock and order in. Tap a department to browse it.</p>':''}${body}</article>`;
   el.scrollTop=0; }
 function infoOpen(kind,push){ if(!INFO_KINDS[kind]) return; const el=$('#infoPage'); if(!el) return;
-  if(typeof fhClose==='function') fhClose(false);
+  if(typeof fhClose==='function') fhClose(false); if(typeof mkClose==='function') mkClose(false);
   INFO.kind=kind; infoRender(); el.hidden=false; document.body.classList.add('fh-open');
   if(push!==false&&location.hash!=='#'+kind) history.pushState({info:kind},'',location.pathname+location.search+'#'+kind);
   document.title=INFO_KINDS[kind]+' | Ferosa the Beads Lady'; }
@@ -3905,7 +4013,7 @@ function infoClose(push){ const el=$('#infoPage'); if(!el||el.hidden) return; el
         try{ if(typeof PARTS!=='undefined'&&PARTS) await loadParts(partsFor(id).map(x=>x.file)); }catch(_){}
         setCat(id); } });
     // footer + any link to these pages opens them inside the shop
-    document.addEventListener('click',e=>{ const a=e.target.closest('a[href]'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button) return; if(a.closest('#infoPage')&&!a.closest('[data-info]')) return;
+    document.addEventListener('click',e=>{ const a=e.target.closest('a[href]'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button||a.target==='_blank') return; if(a.closest('#infoPage')&&!a.closest('[data-info]')) return;
       const h=a.getAttribute('href'); const kind=/^(\.\/)?shop\/?$/.test(h)?'departments':/^(\.\/)?terms\.html$/.test(h)?'terms':/^(\.\/)?privacy\.html$/.test(h)?'privacy':/^(\.\/)?ferosa-harold\.html$/.test(h)?'fh':'';
       if(!kind) return; e.preventDefault(); if(kind==='fh'){ infoClose(false); if(typeof fhOpen==='function') fhOpen(); } else infoOpen(kind); },true);
     document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('#infoPage').hidden){ infoClose(); e.stopPropagation(); } },true);
@@ -3914,6 +4022,250 @@ function infoClose(push){ const el=$('#infoPage'); if(!el||el.hidden) return; el
     const k=location.hash.slice(1); if(INFO_KINDS[k]) setTimeout(()=>infoOpen(k,false),k==='departments'?600:0); };
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
+
+/* ---------- Marketplace: handmade pieces by verified local makers, paid with store credit ---------- */
+const MK={tab:'browse',pub:null,mine:null,q:'',cat:'',sort:'new',sel:null,img:0,loading:false,draft:null,app:null,busy:false};
+const MK_TYPES=['Jewellery maker','Home décor','Crochet & textiles','Mixed crafts','Other'];
+const MK_COLOURS=['Black','White','Red','Pink','Orange','Yellow','Gold','Silver','Green','Blue','Teal','Purple','Brown','Clear','Multicolour'];
+const MK_JEWEL=['Necklaces','Bracelets','Earrings','Rings','Anklets','Brooches & pins','Hair accessories','Jewellery sets','Keychains & bag charms'];
+const MK_REASONS=[['scam','Looks like a scam'],['not-handmade','Not handmade / resold'],['stolen-photos','Photos look copied'],['prohibited','Not allowed / unsafe'],['offensive','Offensive'],['wrong-price','Wrong price or details'],['other','Something else']];
+const MK_SALE={held:'Paid — waiting for the seller',dropped:'Ready to collect at the shop',handed:'Handed over — please confirm',dispute:'Problem reported — the shop is checking',completed:'Completed',refunded:'Cancelled — credit returned'};
+const mkMoney=n=>'TT$'+(Number(n)||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const mkImg=(id,w)=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+(w||600);
+const mkImgTag=(id,w,alt,cls)=>`<img${cls?` class="${cls}"`:''} src="${esc(mkImg(id,w))}" alt="${esc(alt||'')}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/${esc(id)}=w${w||600}'">`;
+const mkSocialName=u=>{ const h=(u.match(/^https:\/\/(?:www\.|m\.|web\.)?([^\/]+)/i)||[])[1]||''; return ({'facebook.com':'Facebook','fb.com':'Facebook','instagram.com':'Instagram','tiktok.com':'TikTok','x.com':'X','twitter.com':'X','pinterest.com':'Pinterest','etsy.com':'Etsy','youtube.com':'YouTube','linktr.ee':'Linktree','wa.me':'WhatsApp','threads.net':'Threads','snapchat.com':'Snapchat'})[h.toLowerCase()]||h; };
+const MK_ERR={signin:'Please sign in again.',slow:'You\'ve done that a lot in a short time. Please try again later.',off:'The marketplace is closed right now.',social:'Add at least one link to your business page on Facebook, Instagram, TikTok, Etsy, Pinterest or similar.',evidence:'Add photos of your workspace and of your products, or your business registration document.',phone:'Enter a Trinidad & Tobago phone number (868…).',fields:'Please fill in all the required fields.',filetype:'One of the files isn\'t a photo (JPG, PNG or WebP) or PDF we can accept.',filesize:'One of the files is too big. Try a smaller photo.',exists:'You already applied — we\'re checking your details.',suspended:'Your seller account is paused. Contact the shop.',tries:'You\'ve applied too many times. Please contact the shop.',notverified:'Only verified sellers can post.',links:'Please remove website links, email addresses and phone numbers from the text — buyers pay through the shop.',max:'You\'ve reached the most pieces you can have on sale at once.',photos:'Add 1 to 5 photos.',hidden:'This piece was hidden by the shop and can\'t be changed. Contact the shop.',gone:'Sorry — this piece is no longer available.',own:'That\'s your own piece.',stock:'Not that many left.',balance:'You don\'t have enough store credit for this.',open:'This piece has an order in progress — finish or cancel it first.',step:'That can\'t be done right now.',notfound:'Not found.',payfields:'Please fill in the payout account details.',amount:'Enter an amount.',min:'The smallest withdrawal is shown below.',nopayto:'Set up your payout account first.',nocash:'Cash withdrawals are not available right now.',earnings:'You don\'t have that much in earnings.',cashmax:'That\'s more than your cash limit.',method:'Choose how to be paid.',bot:'Our spam filter couldn\'t confirm this was you. Wait a minute and try again.'};
+const mkErr=j=>MK_ERR[j&&j.error]||'Something went wrong. Please try again.';
+function mkOn(){ return !(typeof ACCT!=='undefined'&&ACCT.cfg&&ACCT.cfg.market===false); }
+async function mkLoad(force){ if(MK.loading||(MK.pub&&!force)) return; MK.loading=true;
+  try{ const r=await fetch(acctUrl()+'?action=market',{redirect:'follow'}); MK.pub=await r.json(); }catch(_){ MK.pub={error:1}; } MK.loading=false; mkRender(); }
+async function mkLoadMine(){ if(!ACCT.user) return; try{ const j=await acctPost('market.mine',{}); if(j&&j.ok){ MK.mine=j; if(ACCT.data&&ACCT.data.credit) ACCT.data.credit.balance=j.balance; } else MK.mine={error:mkErr(j)}; }catch(e){ MK.mine={error:String(e.message)==='signin'?'signin':'Could not load — check your connection.'}; } mkRender(); }
+function mkBalance(){ return MK.mine&&MK.mine.ok?MK.mine.balance:(ACCT.data&&ACCT.data.credit?ACCT.data.credit.balance:null); }
+function mkList(){ const L=(MK.pub&&MK.pub.listings)||[]; const q=MK.q.trim().toLowerCase();
+  let r=L.filter(l=>(!MK.cat||l.cat===MK.cat)&&(!q||[l.title,l.cat,l.seller&&l.seller.business,(l.details.materials||[]).join(' '),(l.details.colours||[]).join(' '),l.details.desc].join(' ').toLowerCase().includes(q)));
+  if(MK.sort==='low') r=r.slice().sort((a,b)=>a.price-b.price); else if(MK.sort==='high') r=r.slice().sort((a,b)=>b.price-a.price); return r; }
+function mkCard(l){ return `<button type="button" class="mk-card" data-mkitem="${esc(l.no)}"><span class="mk-ph">${l.photos[0]?mkImgTag(l.photos[0],500,l.title):'<span class="mk-noimg">💎</span>'}${l.details.madeToOrder?'<span class="mk-tag">Made to order</span>':''}</span>
+  <span class="mk-ct"><b>${esc(l.title)}</b><small>${esc(l.cat)}</small><span class="mk-price">${mkMoney(l.price)} <small>credit</small></span><span class="mk-by">✓ ${esc(l.seller?l.seller.business:'')}${l.seller&&l.seller.town?' · '+esc(l.seller.town):''}</span></span></button>`; }
+function mkBrowseHtml(){ if(!MK.pub) return '<div class="mk-empty">Loading the marketplace…</div>'; if(MK.pub.error) return '<div class="mk-empty">⚠️ Couldn\'t load the marketplace. Check your connection and try again. <button type="button" class="btn small" data-mkreload>Retry</button></div>';
+  if(MK.pub.on===false) return '<div class="mk-empty">The marketplace is closed right now. Please check back soon.</div>';
+  const cats=(MK.pub.cfg&&MK.pub.cfg.cats)||[], all=MK.pub.listings||[], list=mkList(), used=new Set(all.map(l=>l.cat));
+  return `<div class="mk-how"><div><b>1</b><span>Pick a handmade piece from a verified local maker</span></div><div><b>2</b><span>Pay with your store credit — it's held safely by the shop</span></div><div><b>3</b><span>${MK.pub.cfg&&MK.pub.cfg.handover==='both'?'Collect it at the shop or from the maker':'Collect it at the shop'} — then the maker gets paid</span></div></div>
+  <div class="mk-tools"><input type="search" id="mkQ" placeholder="Search handmade pieces…" value="${esc(MK.q)}"><select id="mkSort"><option value="new">Newest</option><option value="low" ${MK.sort==='low'?'selected':''}>Price: low to high</option><option value="high" ${MK.sort==='high'?'selected':''}>Price: high to low</option></select></div>
+  <div class="mk-chips"><button type="button" data-mkcat="" class="${!MK.cat?'on':''}">All <span>${all.length}</span></button>${cats.filter(c=>used.has(c)).map(c=>`<button type="button" data-mkcat="${esc(c)}" class="${MK.cat===c?'on':''}">${esc(c)} <span>${all.filter(l=>l.cat===c).length}</span></button>`).join('')}</div>
+  ${list.length?`<div class="mk-grid">${list.map(mkCard).join('')}</div>`:`<div class="mk-empty">${all.length?'Nothing matches that search.':'No pieces on the marketplace yet. Are you a maker? <button type="button" class="btn small primary" data-mktab="sell">Sell your work</button>'}</div>`}`; }
+function mkDetailHtml(l){ const d=l.details||{}, s=l.seller||{}, bal=mkBalance(), max=Math.min(l.qty,20);
+  const rows=[['Category',l.cat],['Materials',(d.materials||[]).join(', ')],['Colours',(d.colours||[]).join(', ')],['Size / length',d.size],['Closure',d.closure&&d.closure!=='Not applicable'?d.closure:''],['Weight',d.weight],['Made to order',d.madeToOrder?(d.days?'Yes — about '+d.days+' days':'Yes'):''],['Can be customised',d.custom?'Yes — ask the shop':''],['Nickel-free',d.nickelFree?'Yes':''],['Care',d.care],['Available',l.qty+' left']].filter(r=>r[1]);
+  return `<div class="mk-box"><button type="button" class="fh-x" data-mkclose aria-label="Close">×</button>
+  <div class="mk-gal"><div class="mk-big">${l.photos[MK.img]?mkImgTag(l.photos[MK.img],1200,l.title):'<span class="mk-noimg">💎</span>'}</div>${l.photos.length>1?`<div class="mk-thumbs">${l.photos.map((p,i)=>`<button type="button" data-mkimg="${i}" class="${i===MK.img?'on':''}">${mkImgTag(p,160,'')}</button>`).join('')}</div>`:''}</div>
+  <div class="mk-info"><small class="mk-cat">${esc(l.cat)}</small><h2>${esc(l.title)}</h2><div class="mk-pr">${mkMoney(l.price)} <small>in store credit</small></div>
+    ${d.desc?`<p class="mk-desc">${esc(d.desc)}</p>`:''}
+    <table class="mk-dt"><tbody>${rows.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
+    <div class="mk-seller"><div class="mk-sh"><b>${esc(s.business||'')}</b><span class="mk-ver">✓ Verified seller</span>${s.registered?'<span class="mk-ver reg">Registered business</span>':''}</div>
+      <small>${esc([s.type,s.town,s.region!==s.town?s.region:''].filter(Boolean).join(' · '))}</small>${s.about?`<p>${esc(s.about)}</p>`:''}
+      ${(s.social||[]).length?`<div class="mk-soc">${s.social.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow ugc">${esc(mkSocialName(u))} ↗</a>`).join('')}</div>`:''}</div>
+    <div class="mk-buy" id="mkBuy">${!ACCT.user?`<p class="hint">Sign in to buy with your store credit.</p><div id="gsiBtnMk"></div>`
+      :`<label class="mk-qty">Quantity <select id="mkQty">${Array.from({length:max},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label>
+      <button type="button" class="btn primary" id="mkBuyBtn">Buy with store credit</button>
+      <p class="hint">${bal==null?'':'Your store credit: <b>'+mkMoney(bal)+'</b>. '}Your credit is held by the shop and only goes to the maker once you have your piece. <a href="#" data-mkcredit>How to get store credit</a></p>`}</div>
+    <p class="mk-safe">🔒 Pay only through the shop. Never send money to a seller directly. <button type="button" class="link" data-mkreport>Report this listing</button></p>
+    <div id="mkRep" hidden></div></div></div>`; }
+function mkOpenItem(no,push){ const l=((MK.pub&&MK.pub.listings)||[]).find(x=>x.no===no); if(!l){ if(MK.pub&&!MK.pub.error) toast('Sorry — that piece is no longer available'); return; }
+  MK.sel=no; MK.img=0; const m=$('#mkModal'); m.innerHTML=mkDetailHtml(l); m.hidden=false; document.body.classList.add('fh-modal-open');
+  if(push!==false&&location.hash!=='#marketplace/'+no) history.replaceState({mk:1},'','#marketplace/'+no);
+  if(!ACCT.user) mkGsi('#gsiBtnMk'); else if(!MK.mine) mkLoadMine().then(()=>{ if(MK.sel===no){ const h=$('#mkBuy .hint'); if(h&&mkBalance()!=null) h.innerHTML=h.innerHTML.replace(/^(Your store credit: <b>[^<]*<\/b>\. )?/,'Your store credit: <b>'+mkMoney(mkBalance())+'</b>. '); } }); }
+function mkCloseItem(){ const m=$('#mkModal'); if(m){ m.hidden=true; m.innerHTML=''; } MK.sel=null; document.body.classList.remove('fh-modal-open'); if(/^#marketplace\//.test(location.hash)) history.replaceState({mk:1},'','#marketplace'); }
+function mkGsi(sel){ if(typeof loadGis!=='function') return; loadGis().then(()=>{ const el=$(sel); if(!el) return; el.innerHTML=''; google.accounts.id.renderButton(el,{theme:document.documentElement.dataset.theme==='dark'?'filled_black':'outline',size:'large',shape:'pill',text:'signin_with'}); }).catch(()=>{}); }
+/* ---- sell ---- */
+function mkSellHtml(){ if(!ACCT.user) return `<div class="mk-panel mk-center"><h2>Sell your handmade pieces</h2><p>Local jewellery and décor makers can sell on our marketplace. Buyers pay with store credit and collect at the shop, and you receive store credit when they do.</p><p>Sign in with Google to apply.</p><div id="gsiBtnMk2"></div></div>`;
+  if(typeof geoView==='function'&&geoView()) return '<div class="mk-panel mk-center"><h2>Selling is for makers in Trinidad &amp; Tobago</h2><p>You can browse the marketplace from anywhere.</p></div>';
+  if(!MK.mine) return '<div class="mk-empty">Loading your seller account…</div>'; if(MK.mine.error) return `<div class="mk-empty">⚠️ ${esc(MK.mine.error==='signin'?'Please sign in again.':MK.mine.error)}</div>`;
+  const s=MK.mine.seller;
+  if(!s||s.status==='rejected') return mkApplyHtml(s);
+  if(s.status==='pending') return `<div class="mk-panel mk-center"><h2>⏳ We're checking your business</h2><p>Thanks, ${esc(ACCT.user.given||ACCT.user.name)}! The shop is looking at your social pages and photos. You'll get an email when you're verified — usually within a few days.</p></div>`;
+  if(s.status==='suspended') return `<div class="mk-panel mk-center"><h2>Your seller account is paused</h2><p>${esc(s.note||'Please contact the shop.')}</p></div>`;
+  if(MK.draft) return mkListFormHtml();
+  const L=MK.mine.listings||[], ST={live:'🟢 On sale',pending:'⏳ Waiting for approval',rejected:'⚠️ Needs changes',hidden:'⛔ Hidden by the shop',sold:'✅ Sold out'};
+  return `<div class="mk-panel"><div class="mk-row"><div><h2>${esc(s.business)} <span class="mk-ver">✓ Verified seller</span></h2><small>${L.filter(l=>l.status==='live').length} on sale · ${L.length} pieces</small></div><button type="button" class="btn primary" data-mknew>+ Post a piece</button></div>
+    ${L.length?`<div class="mk-mine">${L.map(l=>`<div class="mk-ml"><span class="mk-mph">${l.photos[0]?mkImgTag(l.photos[0],200,''):''}</span><div><b>${esc(l.title)}</b><small>${mkMoney(l.price)} · ${l.qty} left · ${esc(l.cat)}</small><span class="mk-st ${esc(l.status)}">${ST[l.status]||esc(l.status)}</span>${l.note?`<small class="mk-note">${esc(l.note)}</small>`:''}</div>
+      <div class="mk-mb">${l.status!=='hidden'?`<button type="button" class="btn small" data-mkedit="${esc(l.no)}">Edit</button>`:''}<button type="button" class="btn small" data-mkunlist="${esc(l.no)}">Remove</button></div></div>`).join('')}</div>`:'<p class="hint">You haven\'t posted anything yet.</p>'}
+    <p class="hint">${MK.mine.cfg.approve?'The shop checks each piece before it goes on sale. ':''}${MK.mine.cfg.fee?'The shop keeps '+MK.mine.cfg.fee+'% of each sale. ':''}You get store credit when the buyer collects.</p></div>`; }
+function mkApplyHtml(s){ const A=MK.app||(MK.app={files:{location:[],products:[],registration:[]}}); const f=(s||{});
+  const up=(kind,label,hint,max,pdf)=>`<div class="mk-up"><b>${label}</b><small>${hint}</small><div class="mk-files">${A.files[kind].map((x,i)=>`<span class="mk-file">${x.pdf?'📄 PDF':`<img src="${x.data}" alt="">`}<button type="button" data-mkrmfile="${kind}:${i}" aria-label="Remove">×</button></span>`).join('')}${A.files[kind].length<max?`<label class="mk-add">＋<input type="file" accept="image/*${pdf?',application/pdf':''}" data-mkfile="${kind}" hidden ${max>1?'multiple':''}></label>`:''}</div></div>`;
+  return `<div class="mk-panel"><h2>Apply to sell</h2>${s&&s.status==='rejected'?`<div class="mk-warn">Your last application wasn't approved${s.note?': '+esc(s.note):'.'} Please update it and try again.</div>`:''}
+  <p class="hint">To keep buyers safe, every seller is checked by the shop. Your phone number and documents are only seen by the shop.</p>
+  <form id="mkApply" class="mk-form" novalidate>
+    <div class="mk-g2"><label>Business name *<input name="business" maxlength="80" required value="${esc(f.business||'')}"></label>
+      <label>What you make *<select name="type">${MK_TYPES.map(t=>`<option ${f.type===t?'selected':''}>${t}</option>`).join('')}</select></label></div>
+    <label>About your business<textarea name="about" maxlength="600" rows="3" placeholder="What you make and how long you've been making it">${esc(f.about||'')}</textarea></label>
+    <div class="mk-g3"><label>Town *<input name="town" maxlength="60" required value="${esc(f.town||'')}"></label>
+      <label>Region *<select name="region"><option value="">Choose…</option>${TT_REGIONS.map(r=>`<option ${f.region===r?'selected':''}>${r}</option>`).join('')}</select></label>
+      <label>Phone / WhatsApp * <small>only the shop sees it</small><input name="phone" inputmode="tel" maxlength="25" placeholder="868 …" value="${esc(f.phone||'')}"></label></div>
+    <fieldset><legend>Your business pages * <small>at least one</small></legend>${[0,1,2].map(i=>`<input name="social" type="url" maxlength="200" placeholder="${['https://www.instagram.com/yourbusiness','https://www.facebook.com/yourbusiness','https://www.tiktok.com/@yourbusiness'][i]}" value="${esc((f.social||[])[i]||'')}">`).join('')}
+      <small class="hint">Facebook, Instagram, TikTok, Etsy, Pinterest, YouTube, X, Threads, Linktree or WhatsApp links.</small></fieldset>
+    <fieldset><legend>Proof of your business *</legend><p class="hint">Add <b>photos of your workspace or shop and of your products</b>, <b>or</b> your <b>business registration document</b>.</p>
+      ${up('location','📍 Your workspace or shop','up to 3 photos',3)}${up('products','💎 Your products','up to 3 photos',3)}${up('registration','📄 Business registration (optional if you add photos)','photo or PDF',1,true)}
+      <label>Registration number (if registered)<input name="regNo" maxlength="40" value="${esc(f.regNo||'')}"></label></fieldset>
+    ${MK.mine.cfg.rules?`<details class="mk-rules"><summary>Marketplace rules</summary><div>${esc(MK.mine.cfg.rules).replace(/\n/g,'<br>')}</div></details>`:''}
+    <label class="chk"><input type="checkbox" name="agree"> I make what I sell myself (or with my team), and I agree to the <a href="terms.html" target="_blank" rel="noopener">terms</a> and marketplace rules.</label>
+    <div class="mk-act"><button type="submit" class="btn primary">Send application</button><span class="hint" id="mkAppMsg"></span></div></form></div>`; }
+function mkListFormHtml(){ const D=MK.draft, d=D.details||{}, cfg=MK.mine.cfg, jewel=!D.cat||MK_JEWEL.includes(D.cat);
+  const ph=[...(D.keep||[]).map(id=>({id})),...(D.adds||[]).map(data=>({data}))];
+  return `<div class="mk-panel"><div class="mk-row"><h2>${D.no?'Edit your piece':'Post a piece'}</h2><button type="button" class="btn" data-mkcancel>Cancel</button></div>
+  <form id="mkListF" class="mk-form" novalidate>
+    <fieldset><legend>Photos * <small>1 to 5 — the first is the cover. Use your own photos.</small></legend><div class="mk-files">${ph.map((p,i)=>`<span class="mk-file">${p.id?mkImgTag(p.id,200,''):`<img src="${p.data}" alt="">`}${i===0?'<em>Cover</em>':''}<button type="button" data-mkrmph="${i}" aria-label="Remove">×</button></span>`).join('')}${ph.length<5?'<label class="mk-add">＋<input type="file" accept="image/*" id="mkPhotoIn" hidden multiple></label>':''}</div></fieldset>
+    <label>Title *<input name="title" maxlength="80" required value="${esc(D.title||'')}" placeholder="e.g. Ocean blue beaded necklace"></label>
+    <div class="mk-g3"><label>Category *<select name="cat"><option value="">Choose…</option>${cfg.cats.map(c=>`<option ${D.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+      <label>Price (TT$ store credit) *<input name="price" type="number" min="1" max="${cfg.maxPrice}" step="0.01" value="${D.price||''}"></label>
+      <label>How many *<input name="qty" type="number" min="1" max="99" step="1" value="${D.qty||1}"></label></div>
+    <label>Description<textarea name="desc" maxlength="1500" rows="4" placeholder="What makes it special, the style, the occasion…">${esc(d.desc||'')}</textarea></label>
+    <fieldset><legend>Materials</legend><div class="mk-pick">${cfg.materials.map(m=>`<label><input type="checkbox" name="materials" value="${esc(m)}" ${(d.materials||[]).includes(m)?'checked':''}><span>${esc(m)}</span></label>`).join('')}</div></fieldset>
+    <fieldset><legend>Colours</legend><div class="mk-pick">${MK_COLOURS.map(c=>`<label><input type="checkbox" name="colours" value="${c}" ${(d.colours||[]).includes(c)?'checked':''}><span>${c}</span></label>`).join('')}</div></fieldset>
+    <div class="mk-g3"><label>${jewel?'Length / size':'Size'}<input name="size" maxlength="80" value="${esc(d.size||'')}" placeholder="${jewel?'e.g. 18 in, adjustable':'e.g. 30 × 20 cm'}"></label>
+      ${jewel?`<label>Closure<select name="closure"><option value="">—</option>${cfg.closures.map(c=>`<option ${d.closure===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>`:''}
+      <label>Weight (optional)<input name="weight" maxlength="30" value="${esc(d.weight||'')}" placeholder="e.g. 25 g"></label></div>
+    <label>Care instructions<input name="care" maxlength="200" value="${esc(d.care||'')}" placeholder="e.g. Keep dry, store flat"></label>
+    <div class="mk-checks"><label class="chk"><input type="checkbox" name="madeToOrder" ${d.madeToOrder?'checked':''}> Made to order <input name="days" type="number" min="0" max="60" value="${d.days||''}" placeholder="days" class="mk-days"></label>
+      <label class="chk"><input type="checkbox" name="custom" ${d.custom?'checked':''}> Can be customised</label>
+      ${jewel?`<label class="chk"><input type="checkbox" name="nickelFree" ${d.nickelFree?'checked':''}> Nickel-free / hypoallergenic</label>`:''}</div>
+    <label class="chk"><input type="checkbox" name="handmade" ${d.handmade?'checked':''}> I made this myself and the photos are my own *</label>
+    <p class="hint">Don't put website links, emails or phone numbers in the text — buyers pay and collect through the shop.</p>
+    <div class="mk-act"><button type="submit" class="btn primary">${cfg.approve?'Send for approval':'Put it on sale'}</button><span class="hint" id="mkListMsg"></span></div></form></div>`; }
+/* ---- my marketplace ---- */
+function mkOrdersHtml(){ if(!ACCT.user) return `<div class="mk-panel mk-center"><h2>Your marketplace orders</h2><p>Sign in to see what you've bought and sold.</p><div id="gsiBtnMk2"></div></div>`;
+  if(!MK.mine) return '<div class="mk-empty">Loading…</div>'; if(MK.mine.error) return `<div class="mk-empty">⚠️ ${esc(MK.mine.error)}</div>`;
+  const P=MK.mine.purchases||[], S=MK.mine.sales||[];
+  const pRow=x=>`<div class="mk-ord"><div><b>${esc(x.title)}</b>${x.qty>1?' × '+x.qty:''}<small>${esc(x.business)} · ${mkMoney(x.total)} · ${new Date(x.date).toLocaleDateString()}</small><span class="mk-st ${esc(x.status)}">${MK_SALE[x.status]||esc(x.status)}</span></div>
+    <div class="mk-mb">${x.status==='held'?`<button type="button" class="btn small" data-mksale="${esc(x.no)}:cancel">Cancel</button>`:''}${['dropped','handed'].includes(x.status)?`<button type="button" class="btn small primary" data-mksale="${esc(x.no)}:received">I have it</button>`:''}${['held','dropped','handed'].includes(x.status)?`<button type="button" class="btn small" data-mksale="${esc(x.no)}:problem">Problem</button>`:''}</div></div>`;
+  const sRow=x=>`<div class="mk-ord"><div><b>${esc(x.title)}</b>${x.qty>1?' × '+x.qty:''}<small>Bought by ${esc(x.buyer)} · ${mkMoney(x.total)}${x.fee?' (you get '+mkMoney(x.total-x.fee)+')':''} · ${new Date(x.date).toLocaleDateString()}</small><span class="mk-st ${esc(x.status)}">${x.status==='held'?(x.handover==='meet'?'Paid — hand it to the buyer or drop it at the shop':'Paid — please drop it off at the shop'):x.status==='dropped'?'At the shop — waiting for the buyer':MK_SALE[x.status]||esc(x.status)}</span></div>
+    <div class="mk-mb">${x.status==='held'?`<button type="button" class="btn small primary" data-mksale="${esc(x.no)}:dropped">${x.handover==='meet'?'Handed over / dropped off':'I dropped it off'}</button><button type="button" class="btn small" data-mksale="${esc(x.no)}:cancel">Can't sell it</button>`:''}</div></div>`;
+  return `<div class="mk-panel"><div class="mk-row"><h2>Your store credit: ${mkMoney(MK.mine.balance)}</h2><a href="#" class="btn small" data-mkcredit>Credit history</a></div>
+    <h3>🛍️ What you bought</h3>${P.length?P.map(pRow).join(''):'<p class="hint">Nothing yet.</p>'}
+    ${MK.mine.seller&&MK.mine.seller.status!=='pending'?`<h3>💎 What you sold</h3>${S.length?S.map(sRow).join(''):'<p class="hint">No sales yet.</p>'}`:''}</div>
+    ${MK.mine.earnings?mkEarnHtml():''}`; }
+function mkEarnHtml(){ const E=MK.mine.earnings, c=MK.mine.cfg, po=MK.mine.seller.payout, f=MK.payForm, pct=m=>m==='cash'?c.cashFee:m==='credit'?0:c.bankFee;
+  const PS={requested:'⏳ Waiting for the shop to pay',paid:'✅ Paid',cancelled:'Cancelled — returned to your earnings'}, PM={bank:'Bank deposit',wallet:'Wallet',cash:'Cash at the shop'};
+  const meth=MK.payMethod||(po?po.method:'credit'), amt=+MK.payAmt||0, fee=Math.round(amt*pct(meth))/100;
+  return `<div class="mk-panel mk-earn"><div class="mk-row"><div><h2>💰 Marketplace earnings: ${mkMoney(E.balance)}</h2><small>Money from your sales — kept separate from your store credit.</small></div></div>
+    <div class="mk-payto"><b>Payout account:</b> ${po?`${esc(po.label)} <small>(${esc(po.name)})</small>`:'<span class="hint">not set up yet</span>'} <button type="button" class="btn small" data-mkpayform>${po?'Change':'Set up'}</button></div>
+    ${f?`<form id="mkPayF" class="mk-form mk-payf" novalidate><div class="mk-pick one"><label><input type="radio" name="pm" value="bank" ${f.m!=='wallet'?'checked':''}><span>🏦 Bank account</span></label><label><input type="radio" name="pm" value="wallet" ${f.m==='wallet'?'checked':''}><span>📱 Mobile wallet</span></label></div>
+      ${f.m!=='wallet'?`<div class="mk-g2"><label>Bank *<select name="bank"><option value="">Choose…</option>${c.banks.map(b=>`<option>${esc(b)}</option>`).join('')}</select></label><label>Branch<input name="branch" maxlength="60"></label>
+        <label>Account holder name *<input name="name" maxlength="80" autocomplete="name"></label><label>Account number *<input name="number" maxlength="30" inputmode="numeric" autocomplete="off"></label>
+        <label>Account type<select name="type"><option>Savings</option><option>Chequing</option></select></label></div>`
+      :`<div class="mk-g2"><label>Wallet *<select name="wallet"><option value="">Choose…</option>${c.wallets.map(w=>`<option>${esc(w)}</option>`).join('')}</select></label><label>Wallet phone number or ID *<input name="id" maxlength="40" autocomplete="off"></label><label>Name on the wallet *<input name="name" maxlength="80"></label></div>`}
+      <p class="hint">🔒 Only the shop sees these details. We'll email you whenever they change.</p><div class="mk-act"><button type="submit" class="btn primary">Save payout account</button><button type="button" class="btn" data-mkpaycancel>Cancel</button><span class="hint" id="mkPayMsg"></span></div></form>`:''}
+    ${E.balance>0?`<div class="mk-wd"><b>Withdraw</b><div class="mk-pick one">
+      ${['bank','wallet'].map(m=>`<label class="${po&&po.method===m?'':'off'}"><input type="radio" name="wm" value="${m}" ${meth===m?'checked':''} ${po&&po.method===m?'':'disabled'}><span>${m==='bank'?'🏦 Bank deposit':'📱 To my wallet'}${c.bankFee?' · '+c.bankFee+'% fee':''}</span></label>`).join('')}
+      ${c.cashOn?`<label class="${E.cashLeft>0?'':'off'}"><input type="radio" name="wm" value="cash" ${meth==='cash'?'checked':''} ${E.cashLeft>0?'':'disabled'}><span>💵 Cash at the shop · ${c.cashFee}% deducted · up to ${mkMoney(E.cashLeft)} left this month</span></label>`:''}
+      <label><input type="radio" name="wm" value="credit" ${meth==='credit'?'checked':''}><span>🎁 Move to my store credit · no fee</span></label></div>
+      <div class="mk-wrow"><label>Amount (TT$)<input id="mkWAmt" type="number" min="1" step="0.01" max="${E.balance}" value="${esc(MK.payAmt||'')}" placeholder="${E.balance.toFixed(2)}"></label><button type="button" class="btn small" data-mkwall>All</button>
+        <span class="mk-wnet" id="mkWNet">${amt>0?`You get <b>${mkMoney(amt-fee)}</b>${fee?' ('+mkMoney(fee)+' fee)':''}`:''}</span></div>
+      <p class="hint">${meth==='credit'?'Goes straight into your store credit.':'Smallest withdrawal: '+mkMoney(c.payoutMin)+'. The shop pays withdrawals by hand — you\'ll get an email when it\'s done.'}${c.cashOn?' Cash is limited to '+mkMoney(c.cashMax)+' every 30 days as we move away from cash.':''}</p>
+      <div class="mk-act"><button type="button" class="btn primary" id="mkWGo">Withdraw</button><span class="hint" id="mkWMsg"></span></div></div>`:''}
+    ${E.payouts.length?`<h3>Withdrawals</h3>${E.payouts.map(p=>`<div class="mk-ord"><div><b>${p.method==='credit'?'To store credit':PM[p.method]||esc(p.method)} · ${mkMoney(p.amount)}</b><small>${new Date(p.date).toLocaleDateString()}${p.fee?' · fee '+mkMoney(p.fee)+' · you get '+mkMoney(p.net):''}${p.ref?' · ref '+esc(p.ref):''}</small><span class="mk-st ${esc(p.status)}">${PS[p.status]||esc(p.status)}</span></div></div>`).join('')}`:''}
+    ${E.entries.length?`<details class="mk-hist"><summary>Earnings history</summary>${E.entries.map(e=>`<div class="mk-eh"><span>${new Date(e.date).toLocaleDateString()} · ${esc(e.note)}</span><b class="${e.amount<0?'neg':''}">${e.amount<0?'−':'+'}${mkMoney(Math.abs(e.amount))}</b></div>`).join('')}</details>`:''}</div>`; }
+/* ---- page ---- */
+function mkRender(){ const el=$('#mkPage'); if(!el||el.hidden) return; const t=MK.tab;
+  const body=t==='sell'?mkSellHtml():t==='mine'?mkOrdersHtml():mkBrowseHtml();
+  el.querySelector('#mkBody').innerHTML=body; el.querySelectorAll('[data-mktab]').forEach(b=>b.classList.toggle('on',b.dataset.mktab===t&&!!b.closest('.ip-tabs')));
+  if(!ACCT.user&&t!=='browse') mkGsi('#gsiBtnMk2'); }
+function mkOpen(push,tab){ const el=$('#mkPage'); if(!el) return; if(typeof fhClose==='function') fhClose(false); if(typeof infoClose==='function') infoClose(false);
+  if(tab) MK.tab=tab; el.hidden=false; document.body.classList.add('fh-open'); el.scrollTop=0;
+  el.innerHTML=`<header class="ip-top"><button type="button" class="btn" id="mkBack">← Back to the shop</button><nav class="ip-tabs"><button type="button" data-mktab="browse">🛍️ Browse</button><button type="button" data-mktab="sell">💎 Sell</button><button type="button" data-mktab="mine">📦 My marketplace</button></nav></header>
+    <section class="mk-hero"><h1>Marketplace</h1><p>Handmade jewellery &amp; décor by verified makers in Trinidad &amp; Tobago</p></section><div class="mk-body" id="mkBody"></div><div class="fh-modal mk-modal" id="mkModal" hidden></div>`;
+  mkRender(); mkLoad(); if(ACCT.user&&!MK.mine) mkLoadMine();
+  if(push!==false&&!/^#marketplace/.test(location.hash)) history.pushState({mk:1},'',location.pathname+location.search+'#marketplace'); document.title='Marketplace | Ferosa the Beads Lady'; }
+function mkClose(push){ const el=$('#mkPage'); if(!el||el.hidden) return; mkCloseItem(); el.hidden=true; document.body.classList.remove('fh-open');
+  if(push!==false&&/^#marketplace/.test(location.hash)) history.pushState({},'',location.pathname+location.search); document.title=window.SHOP_TITLE||'Ferosa the Beads Lady'; }
+function mkPhoto(file,max){ return new Promise((res,rej)=>{ if(file.type==='application/pdf'){ if(file.size>4.5e6) return rej(new Error('filesize')); const r=new FileReader(); r.onload=()=>res({data:r.result,pdf:true}); r.onerror=()=>rej(new Error('filetype')); r.readAsDataURL(file); return; }
+  if(!/^image\//.test(file.type)) return rej(new Error('filetype')); const url=URL.createObjectURL(file), im=new Image();
+  im.onload=()=>{ const k=Math.min(1,(max||1600)/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(url); res({data:c.toDataURL('image/jpeg',.85)}); };
+  im.onerror=()=>{ URL.revokeObjectURL(url); rej(new Error('filetype')); }; im.src=url; }); }
+function mkDraftRead(){ const f=$('#mkListF'); if(!f||!MK.draft) return; const v=n=>(f.elements[n]?f.elements[n].value:'').trim(), all=n=>[...f.querySelectorAll(`[name="${n}"]:checked`)].map(x=>x.value), on=n=>!!(f.elements[n]&&f.elements[n].checked);
+  Object.assign(MK.draft,{title:v('title'),cat:v('cat'),price:v('price'),qty:v('qty'),details:{desc:v('desc'),materials:all('materials'),colours:all('colours'),size:v('size'),closure:v('closure'),weight:v('weight'),care:v('care'),madeToOrder:on('madeToOrder'),days:v('days'),custom:on('custom'),nickelFree:on('nickelFree'),handmade:on('handmade')}}); }
+function mkAppRead(){ const f=$('#mkApply'); if(!f) return null; const v=n=>(f.elements[n]?f.elements[n].value:'').trim();
+  return {business:v('business'),type:v('type'),about:v('about'),town:v('town'),region:v('region'),phone:v('phone'),regNo:v('regNo'),social:[...f.querySelectorAll('[name=social]')].map(x=>x.value.trim()).filter(Boolean)}; }
+(function wireMk(){
+  const go=()=>{ const el=$('#mkPage'); if(!el) return;
+    const btn=$('#mkBtn'); if(btn) btn.addEventListener('click',()=>mkOpen());
+    el.addEventListener('click',async e=>{ const t=e.target;
+      if(t.closest('#mkBack')){ mkClose(); return; }
+      const tb=t.closest('[data-mktab]'); if(tb){ if(MK.sel) mkCloseItem(); MK.tab=tb.dataset.mktab; if(MK.tab!=='browse'&&ACCT.user&&!MK.mine) mkLoadMine(); mkRender(); el.scrollTop=0; return; }
+      if(t.closest('[data-mkreload]')){ mkLoad(true); return; }
+      const c=t.closest('[data-mkcat]'); if(c){ MK.cat=c.dataset.mkcat; mkRender(); return; }
+      const it=t.closest('[data-mkitem]'); if(it){ mkOpenItem(it.dataset.mkitem); return; }
+      if(t.closest('[data-mkclose]')||t.id==='mkModal'){ mkCloseItem(); return; }
+      const im=t.closest('[data-mkimg]'); if(im){ MK.img=+im.dataset.mkimg; const l=MK.pub.listings.find(x=>x.no===MK.sel); $('#mkModal .mk-big').innerHTML=mkImgTag(l.photos[MK.img],1200,l.title); el.querySelectorAll('[data-mkimg]').forEach(b=>b.classList.toggle('on',b===im)); return; }
+      if(t.closest('[data-mkcredit]')){ e.preventDefault(); mkClose(); if(typeof openAcct==='function') openAcct('credit'); return; }
+      if(t.closest('[data-mkreport]')){ const r=$('#mkRep'); r.hidden=!r.hidden; r.innerHTML=ACCT.user?`<b>What's wrong?</b><div class="mk-pick one">${MK_REASONS.map(([k,v],i)=>`<label><input type="radio" name="mkr" value="${k}" ${i===0?'checked':''}><span>${v}</span></label>`).join('')}</div><textarea id="mkRepTxt" maxlength="500" rows="2" placeholder="Tell us more (optional)"></textarea><button type="button" class="btn small" id="mkRepSend">Send report</button>`:'<p class="hint">Sign in to report a listing.</p>'; return; }
+      if(t.id==='mkRepSend'){ t.disabled=true; try{ const j=await acctPost('market.report',{no:MK.sel,reason:(el.querySelector('[name=mkr]:checked')||{}).value,details:$('#mkRepTxt').value}); if(j&&j.ok){ $('#mkRep').innerHTML='<p class="hint">✓ Thanks — the shop will look at it.</p>'; } else { toast(mkErr(j)); t.disabled=false; } }catch(err){ toast(mkErr({error:err.message})); t.disabled=false; } return; }
+      if(t.id==='mkBuyBtn'){ const l=MK.pub.listings.find(x=>x.no===MK.sel), q=+$('#mkQty').value||1, total=l.price*q, bal=mkBalance();
+        if(bal!=null&&bal<total){ $('#mkBuy .hint').innerHTML=`You need ${mkMoney(total)} in store credit and you have ${mkMoney(bal)}. <a href="#" data-mkcredit>How to get store credit</a>`; return; }
+        if(!t.dataset.sure){ t.dataset.sure='1'; t.textContent='Confirm — pay '+mkMoney(total)+' in credit'; return; }
+        t.disabled=true; t.textContent='Buying…';
+        try{ const j=await acctPost('market.buy',{no:MK.sel,qty:q}); if(j&&j.ok){ $('#mkBuy').innerHTML=`<div class="mk-okbox">✅ <b>It's yours!</b> ${mkMoney(total)} in credit is held by the shop. We've emailed the maker — you'll get an email when it's ready to collect.<br><button type="button" class="btn small" data-mktab="mine">See my orders</button></div>`; MK.mine=null; mkLoadMine(); mkLoad(true); }
+          else { toast(mkErr(j)); t.disabled=false; delete t.dataset.sure; t.textContent='Buy with store credit'; if(j&&j.error==='gone') mkLoad(true); } }
+        catch(err){ toast(mkErr({error:err.message})); t.disabled=false; delete t.dataset.sure; t.textContent='Buy with store credit'; } return; }
+      const rf=t.closest('[data-mkrmfile]'); if(rf){ const [k,i]=rf.dataset.mkrmfile.split(':'); const keep=mkAppRead(); MK.app.files[k].splice(+i,1); MK.mine.seller={...(MK.mine.seller||{}),...keep,status:MK.mine.seller?MK.mine.seller.status:''}; if(!MK.mine.seller.status) MK.mine.seller=null, MK.app.form=keep; mkRender(); mkAppRefill(keep); return; }
+      if(t.closest('[data-mknew]')){ MK.draft={qty:1,keep:[],adds:[],details:{}}; mkRender(); el.scrollTop=0; return; }
+      const ed=t.closest('[data-mkedit]'); if(ed){ const l=MK.mine.listings.find(x=>x.no===ed.dataset.mkedit); MK.draft={no:l.no,title:l.title,cat:l.cat,price:l.price,qty:l.qty,details:{...l.details},keep:[...l.photos],adds:[]}; mkRender(); el.scrollTop=0; return; }
+      if(t.closest('[data-mkcancel]')){ MK.draft=null; mkRender(); return; }
+      const rp=t.closest('[data-mkrmph]'); if(rp){ mkDraftRead(); const i=+rp.dataset.mkrmph, nk=MK.draft.keep.length; if(i<nk) MK.draft.keep.splice(i,1); else MK.draft.adds.splice(i-nk,1); mkRender(); return; }
+      const un=t.closest('[data-mkunlist]'); if(un){ if(!un.dataset.sure){ un.dataset.sure='1'; un.textContent='Sure?'; return; } un.disabled=true; try{ const j=await acctPost('market.unlist',{no:un.dataset.mkunlist}); if(j&&j.ok){ toast('Removed'); mkLoadMine(); mkLoad(true); } else { toast(mkErr(j)); un.disabled=false; } }catch(err){ toast(mkErr({error:err.message})); un.disabled=false; } return; }
+      if(t.closest('[data-mkpayform]')){ MK.payForm={m:(MK.mine.seller.payout||{}).method||'bank'}; mkRender(); return; }
+      if(t.closest('[data-mkpaycancel]')){ MK.payForm=null; mkRender(); return; }
+      if(t.closest('[data-mkwall]')){ MK.payAmt=String(MK.mine.earnings.balance); mkRender(); return; }
+      if(t.id==='mkWGo'){ const m=MK.payMethod||((MK.mine.seller.payout||{}).method)||'credit', a=+MK.payAmt||0, msg=$('#mkWMsg');
+        if(!(a>0)){ msg.textContent='⚠️ '+MK_ERR.amount; return; } if(!t.dataset.sure){ t.dataset.sure='1'; t.textContent='Confirm withdrawal'; return; }
+        t.disabled=true; try{ const j=await acctPost('market.payout',{method:m,amount:a}); if(j&&j.ok){ MK.payAmt=''; toast(m==='credit'?'Moved to your store credit':'Withdrawal requested — the shop will pay it soon'); mkLoadMine(); }
+          else { msg.textContent='⚠️ '+mkErr(j)+(j&&j.error==='min'?' ('+mkMoney(j.min)+')':j&&j.error==='cashmax'?' You can take '+mkMoney(j.left)+' more in cash this month.':''); t.disabled=false; delete t.dataset.sure; t.textContent='Withdraw'; } }
+        catch(err){ msg.textContent='⚠️ '+mkErr({error:err.message}); t.disabled=false; delete t.dataset.sure; t.textContent='Withdraw'; } return; }
+      const sa=t.closest('[data-mksale]'); if(sa){ const [no,step]=sa.dataset.mksale.split(':'); let note='';
+        if(step==='problem'){ note=prompt('What\'s the problem? The shop will help sort it out.')||''; if(!note.trim()) return; }
+        else if(!sa.dataset.sure){ sa.dataset.sure='1'; sa.textContent={cancel:'Sure? Cancel',received:'Confirm — I have it',dropped:'Confirm'}[step]||'Sure?'; return; }
+        sa.disabled=true; try{ const j=await acctPost('market.sale',{no,step,note}); if(j&&j.ok){ toast({cancel:'Cancelled — credit returned to the buyer',received:'Thanks! The maker has been paid.',dropped:'Thanks — we\'ve let the buyer know',problem:'Sent to the shop'}[step]); mkLoadMine(); if(step==='cancel') mkLoad(true); } else { toast(mkErr(j)); sa.disabled=false; } }catch(err){ toast(mkErr({error:err.message})); sa.disabled=false; } return; } });
+    el.addEventListener('input',e=>{ if(e.target.id==='mkWAmt'){ MK.payAmt=e.target.value; const c=MK.mine.cfg, m=MK.payMethod||((MK.mine.seller.payout||{}).method)||'credit', a=+MK.payAmt||0, fee=Math.round(a*(m==='cash'?c.cashFee:m==='credit'?0:c.bankFee))/100; $('#mkWNet').innerHTML=a>0?`You get <b>${mkMoney(a-fee)}</b>${fee?' ('+mkMoney(fee)+' fee)':''}`:''; return; }
+      if(e.target.id==='mkQ'){ MK.q=e.target.value; clearTimeout(MK.qt); MK.qt=setTimeout(()=>{ const pos=e.target.selectionStart; mkRender(); const q=$('#mkQ'); if(q){ q.focus(); q.setSelectionRange(pos,pos); } },250); } });
+    el.addEventListener('change',async e=>{ const t=e.target;
+      if(t.name==='pm'&&t.closest('#mkPayF')){ MK.payForm={m:t.value}; mkRender(); return; }
+      if(t.name==='wm'){ MK.payMethod=t.value; mkRender(); return; }
+      if(t.id==='mkSort'){ MK.sort=t.value; mkRender(); return; }
+      if(t.name==='cat'&&t.closest('#mkListF')){ mkDraftRead(); mkRender(); return; }
+      if(t.dataset.mkfile){ const k=t.dataset.mkfile, keep=mkAppRead(); const max=k==='registration'?1:3;
+        try{ for(const f of [...t.files].slice(0,max-MK.app.files[k].length)) MK.app.files[k].push(await mkPhoto(f,1600)); }catch(err){ toast(MK_ERR[err.message]||'That file can\'t be used.'); }
+        mkRender(); mkAppRefill(keep); return; }
+      if(t.id==='mkPhotoIn'){ mkDraftRead(); try{ for(const f of [...t.files]){ if(MK.draft.keep.length+MK.draft.adds.length>=5) break; MK.draft.adds.push((await mkPhoto(f,1600)).data); } }catch(err){ toast(MK_ERR[err.message]||'That file can\'t be used.'); } mkRender(); return; } });
+    el.addEventListener('submit',async e=>{ e.preventDefault(); if(MK.busy) return; const f=e.target;
+      if(f.id==='mkApply'){ const msg=$('#mkAppMsg'), d=mkAppRead(), A=MK.app.files;
+        if(!d.business||!d.town||!d.region||!d.phone){ msg.textContent='⚠️ '+MK_ERR.fields; return; }
+        if(!d.social.length){ msg.textContent='⚠️ '+MK_ERR.social; return; }
+        if(!A.registration.length&&!(A.location.length&&A.products.length)){ msg.textContent='⚠️ '+MK_ERR.evidence; return; }
+        if(!f.elements.agree.checked){ msg.textContent='⚠️ Please tick the box to agree.'; return; }
+        MK.busy=true; msg.textContent='Sending… (uploading your photos)';
+        try{ const j=await acctPost('market.apply',{seller:{...d,evidence:[...A.location.map(x=>({kind:'location',data:x.data})),...A.products.map(x=>({kind:'products',data:x.data})),...A.registration.map(x=>({kind:'registration',data:x.data}))]}});
+          if(j&&j.ok){ MK.app=null; toast('Application sent!'); await mkLoadMine(); } else msg.textContent='⚠️ '+mkErr(j); }
+        catch(err){ msg.textContent='⚠️ '+mkErr({error:err.message}); } finally{ MK.busy=false; } return; }
+      if(f.id==='mkPayF'){ const v=n=>(f.elements[n]?f.elements[n].value:'').trim(), m=MK.payForm.m==='wallet'?'wallet':'bank', msg=$('#mkPayMsg');
+        const d=m==='bank'?{method:m,bank:v('bank'),branch:v('branch'),name:v('name'),number:v('number'),type:v('type')}:{method:m,wallet:v('wallet'),id:v('id'),name:v('name')};
+        if(m==='bank'?(!d.bank||!d.name||!d.number):(!d.wallet||!d.id||!d.name)){ msg.textContent='⚠️ '+MK_ERR.payfields; return; }
+        MK.busy=true; msg.textContent='Saving…'; try{ const j=await acctPost('market.payoutSet',{payout:d}); if(j&&j.ok){ MK.payForm=null; MK.payMethod=m; toast('Payout account saved'); await mkLoadMine(); } else msg.textContent='⚠️ '+mkErr(j); }
+        catch(err){ msg.textContent='⚠️ '+mkErr({error:err.message}); } finally{ MK.busy=false; } return; }
+      if(f.id==='mkListF'){ mkDraftRead(); const D=MK.draft, msg=$('#mkListMsg'), maxP=MK.mine.cfg.maxPrice;
+        if(!D.keep.length&&!D.adds.length){ msg.textContent='⚠️ '+MK_ERR.photos; return; }
+        if(!D.title||!D.cat||!(+D.price>=1)||!(+D.qty>=1)){ msg.textContent='⚠️ '+MK_ERR.fields; return; }
+        if(+D.price>maxP){ msg.textContent='⚠️ The most you can ask is '+mkMoney(maxP)+'.'; return; }
+        if(!D.details.handmade){ msg.textContent='⚠️ Please confirm you made it and the photos are yours.'; return; }
+        MK.busy=true; msg.textContent='Saving… (uploading photos)';
+        try{ const j=await acctPost('market.list',{listing:{no:D.no||'',title:D.title,cat:D.cat,price:+D.price,qty:+D.qty,details:D.details,keep:D.keep,photos:D.adds}});
+          if(j&&j.ok){ MK.draft=null; toast(j.status==='live'?'Your piece is on sale!':'Sent — the shop will check it soon'); await mkLoadMine(); mkLoad(true); } else msg.textContent='⚠️ '+mkErr(j)+(j&&j.error==='max'?' ('+j.max+')':''); }
+        catch(err){ msg.textContent='⚠️ '+mkErr({error:err.message}); } finally{ MK.busy=false; } } });
+    document.addEventListener('keydown',e=>{ if(e.key!=='Escape'||$('#mkPage').hidden) return; if(MK.sel) mkCloseItem(); else mkClose(); e.stopPropagation(); },true);
+    window.addEventListener('popstate',()=>{ if(/^#marketplace/.test(location.hash)){ if($('#mkPage').hidden) mkOpen(false); } else mkClose(false); });
+    document.addEventListener('ferosa:signin',()=>{ MK.mine=null; if(!$('#mkPage').hidden){ mkLoadMine(); mkRender(); if(MK.sel) mkOpenItem(MK.sel,false); } });
+    document.addEventListener('ferosa:config',()=>{ const b=$('#mkBtn'); if(b) b.hidden=!mkOn(); });
+    const h=location.hash.match(/^#marketplace(?:\/([\w-]+))?$/); if(h){ mkOpen(false); if(h[1]){ const w=setInterval(()=>{ if(MK.pub){ clearInterval(w); mkOpenItem(h[1],false); } },200); setTimeout(()=>clearInterval(w),15000); } } };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+})();
+function mkAppRefill(d){ const f=$('#mkApply'); if(!f||!d) return; ['business','type','about','town','region','phone','regNo'].forEach(n=>{ if(f.elements[n]&&d[n]!=null) f.elements[n].value=d[n]; }); const s=f.querySelectorAll('[name=social]'); (d.social||[]).forEach((u,i)=>{ if(s[i]) s[i].value=u; }); }
 
 /* ---------- SEO settings from the admin page + Google Ads / Analytics measurement (customer shop only) ---------- */
 window.SHOP_TITLE=window.SHOP_TITLE||document.title;
