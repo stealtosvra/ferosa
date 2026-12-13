@@ -1423,6 +1423,30 @@ html[data-theme=dark] .fh-lace{opacity:.17;filter:none}
 .fh-hero .fh-mem{color:#4a3a4f;font-weight:600}
 html[data-theme=dark] .fh-hero .fh-mem{color:#dccbe0;font-weight:600}
 .fh-bio{position:relative;z-index:5}
+/* ---------- payments ---------- */
+#donePay{margin-top:14px;text-align:left}
+.paybox{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}
+.pay-amt{text-align:center;margin-bottom:12px}.pay-amt small{display:block;color:var(--muted);font-size:12px}.pay-amt b{display:block;font-size:28px;color:var(--accent);margin:2px 0}.pay-amt span{font-size:12.5px;color:var(--muted)}
+.pay-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.pay-opt{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,background-color .2s}
+.pay-opt span{grid-row:1/3;font-size:24px}.pay-opt b{font-size:14.5px}.pay-opt small{color:var(--muted);font-size:11.5px}
+.pay-opt:hover,.pay-opt.on{border-color:var(--accent);background-color:var(--accent-soft)}.pay-opt:disabled{opacity:.6;cursor:wait}
+.pay-test{margin:10px 0 0;padding:7px 10px;border-radius:8px;background:#fff6e0;color:#7a5600;font-size:12.5px}
+html[data-theme=dark] .pay-test{background:#3a2e12;color:#f3d48a}
+.pay-bank{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:13.5px}.pay-bank[hidden]{display:none}.pay-bank p{margin:0 0 8px}
+.pay-acct{display:flex;flex-direction:column;padding:8px 10px;border-radius:10px;background:var(--accent-soft);margin-bottom:6px}.pay-acct code{font-size:14px;font-weight:700;letter-spacing:.03em}
+.pay-bank .f{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px;margin:8px 0}.pay-bank input{padding:9px 11px;border:1px solid var(--line);border-radius:9px;font:inherit;background:var(--panel);color:var(--ink)}
+.pay-ok{text-align:center;padding:8px}.pay-ok p{margin:6px 0 0;font-size:13.5px}
+.apay{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;padding:8px 10px;border-radius:10px;font-size:13px;background:var(--accent-soft)}
+.apay.st-paid,.apay.st-deposit{background:#e7f6ee;color:#1f6b45}.apay.st-unpaid{background:#fff3df;color:#7a5600}
+html[data-theme=dark] .apay.st-paid,html[data-theme=dark] .apay.st-deposit{background:#16352a;color:#9fe0bf}html[data-theme=dark] .apay.st-unpaid{background:#3a2e12;color:#f3d48a}
+.opay{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px}
+.opay-p{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.opay-add{width:100%}.opay-add summary{cursor:pointer;color:var(--accent);font-size:12.5px}
+.opay-f{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.opay-f select,.opay-f input{padding:6px 8px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:var(--panel);color:var(--ink)}.opay-f input[type=number]{width:110px}.opay-f input[data-payr]{flex:1;min-width:160px}
+.pay-brow{display:grid;grid-template-columns:1.2fr 1.2fr 1fr .8fr 1fr;gap:6px;margin:8px 0}.pay-brow input{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:var(--panel);color:var(--ink);min-width:0}
+.cr-cfg select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--panel);color:var(--ink)}
+@media (max-width:700px){.pay-brow{grid-template-columns:1fr 1fr}}
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -1522,6 +1546,9 @@ html[data-theme="dark"] select option{background:var(--panel)}
 :where(html[data-theme="dark"]) .cr-row em.pos,:where(html[data-theme="dark"]) .cr-led .pos{color:#97ddb6}
 :where(html[data-theme="dark"]) .cr-row em.neg,:where(html[data-theme="dark"]) .cr-led .neg{color:#da887f}
 :where(html[data-theme="dark"]) .fh-hero .fh-mem{color:#ccbfd0}
+:where(html[data-theme="dark"]) .pay-test{background:#281f2a;color:#e8d7af}
+:where(html[data-theme="dark"]) .apay.st-paid,:where(html[data-theme="dark"]) .apay.st-deposit{background:#291f2b;color:#a9e6c7}
+:where(html[data-theme="dark"]) .apay.st-unpaid{background:#281f2b;color:#e8d7af}
 html[data-theme="dark"]{color-scheme:dark;--bg:#16111a;--panel:#211a25;--ink:#efe7f0;--muted:#a99dad;--line:#3a2f3e;
   --accent:#a8487f;--accent-2:#d784b2;--accent-soft:#3a2234;--ok:#4fbf86;--warn:#e0a83a;--bad:#e56a5c;
   --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3)}
@@ -1645,6 +1672,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
     <p>Your pre-order <b id="doneNo"></b> is on its way to <span id="doneShop"></span>.</p>
     <p class="hint">We'll contact you on <b id="donePhone"></b> to confirm your order.</p>
     <div class="osum" id="doneSummary" style="text-align:left"></div>
+    <div id="donePay" hidden></div>
     <p style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px">
       <button class="btn" id="doneCopy">Download a copy (CSV)</button><button class="btn primary" id="doneClose">Continue shopping</button></p>
   </div>
@@ -1658,6 +1686,10 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
     <div class="netbtns"><button class="btn" id="netCancel">Cancel</button><button class="btn primary" id="netRetry">Retry</button></div>
   </div>
 </div>
+<div class="overlay" id="payOv"><div class="modal" style="max-width:520px">
+  <header><h2>💳 Pay your deposit</h2><button class="x" data-close>×</button></header>
+  <div class="content" id="payBody"></div>
+</div></div>
 <div class="overlay" id="acctOv"><div class="modal acctm">
   <header><div class="acct-h"><span class="acct-av" id="acctAv"></span><div><h2 id="acctTitle">Your account</h2><small id="acctSub"></small></div></div><button class="x" data-close>×</button></header>
   <div class="acct-tabs" id="acctTabs">
@@ -1766,7 +1798,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797169952;
+const APP_VER=1797171836;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -2933,6 +2965,7 @@ function renderAcct(){ const u=ACCT.user, signed=!!u;
       <div class="acard-h"><div><b>${esc(o.no)}</b><small>${fmtDay(o.created)}</small></div>${statusPill(o.status,ORDER_ST)}</div>
       <div class="acard-items">${o.items.map(i=>`<div><span>${i.qty} × ${esc(i.name)}</span><b>${money(i.price*i.qty)}</b></div>`).join('')}</div>
       <div class="acard-t"><span>Total</span><b>${money(o.total)}</b></div>
+      ${payLineHtml(o)}
       ${o.reply?`<div class="areply"><b>💬 Message from ${esc(settings.name||'the shop')}</b><p>${esc(o.reply)}</p>${o.updated?`<small>${fmtDay(o.updated)}</small>`:''}</div>`:''}
     </div>`).join(''):'<div class="acct-empty">No pre-orders yet. Add items to your cart and tap <b>Send pre-order</b> while signed in — they\'ll show up here.</div>';
   $('#profName').value=u.name||''; $('#profEmail').value=u.email||''; if(document.activeElement!==$('#profPhone')) $('#profPhone').value=u.phone||'';
@@ -3075,7 +3108,7 @@ function renderAds(){ const el=$('#adStrip'); if(!el) return; const ads=(ACCT.cf
 document.addEventListener('click',e=>{ const a=e.target.closest('[data-ad]'); if(a) try{ fetch(`https://abacus.jasoncameron.dev/hit/ferosa-beads-lady/ad-${encodeURIComponent(a.dataset.ad)}-c`).catch(()=>{}); }catch(_){} });
 
 /* ---------- Bot protection: invisible reCAPTCHA v3 (customers only; never on the admin page) ---------- */
-const BOT_ACTS={order:1,request:1,access:1,promo:1,gift:1,me:1};
+const BOT_ACTS={order:1,request:1,access:1,promo:1,gift:1,me:1,pay:1};
 let rcLoading=null;
 function rcKey(){ return window.MODE==='public'&&ACCT.cfg&&ACCT.cfg.captcha||''; }
 function rcLoad(){ const k=rcKey(); if(!k) return Promise.resolve(false); if(rcLoading) return rcLoading;
@@ -3092,6 +3125,67 @@ function botBlocked(){ const msg='Our spam filter couldn\'t confirm this was sen
 function rcNotes(){ const t='<p class="rc-note">Protected by reCAPTCHA — Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a> apply.</p>';
   [['#sendHint','afterend'],['#acctOv .modal','beforeend'],['#rqOv .modal','beforeend']].forEach(([sel,pos])=>{ const el=document.querySelector(sel); if(el&&!el.parentNode.querySelector(':scope > .rc-note')&&!(pos==='beforeend'&&el.querySelector(':scope > .rc-note'))) el.insertAdjacentHTML(pos,t); });
   document.documentElement.classList.add('rc-on'); }
+
+/* ---------- Payments: deposit by card (WiPay) or bank transfer ---------- */
+const PAY={ctx:null};
+function payOn(){ return !!(ACCT.cfg&&ACCT.cfg.pay&&ACCT.cfg.pay.on)&&!geoView(); }
+function payLineHtml(o){ const p=o.pay; if(!p||p.state==='none') return '';
+  const txt={paid:['✅','Fully paid'],deposit:['💳',`Deposit paid · ${money(p.balance)} to pay at pickup`],pending:['🏦',`Bank transfer of ${money(p.pending)} waiting for confirmation`],unpaid:['⏳',`Deposit of ${money(p.depositLeft)} not paid yet`]}[p.state]||['',''];
+  return `<div class="apay st-${p.state}"><span>${txt[0]} ${txt[1]}</span>${p.canPay&&payOn()?`<button class="btn small primary" type="button" data-payorder="${esc(o.no)}">Pay deposit</button>`:''}</div>`; }
+function payBoxHtml(no,p,banks){ const cfg=ACCT.cfg.pay; const cardOk=cfg.card&&p.depositLeft>=(p.cardMin||7);
+  return `<div class="paybox" data-payno="${esc(no)}">
+    <div class="pay-amt"><small>Deposit to secure pre-order ${esc(no)} (${p.depositPct}%)</small><b>${money(p.depositLeft)}</b><span>${p.balance-p.depositLeft>0?`The rest, ${money(Math.max(0,p.balance-p.depositLeft))}, is paid when you collect.`:'That covers the full amount.'}</span></div>
+    <div class="pay-opts">${cardOk?`<button type="button" class="pay-opt" data-paycard><span>💳</span><b>Pay by card</b><small>Visa or Mastercard · secure WiPay page</small></button>`:''}${cfg.bank&&banks&&banks.length?`<button type="button" class="pay-opt" data-paybanktoggle><span>🏦</span><b>Bank transfer</b><small>Pay from your online banking</small></button>`:''}</div>
+    ${cfg.test?'<p class="pay-test">🧪 Test mode — no real money is taken. Use card 4111 1111 1111 1111.</p>':''}
+    <form class="pay-bank" hidden data-paybankform autocomplete="off">
+      <p>Send <b>${money(p.depositLeft)}</b> to:</p>
+      ${(banks||[]).map(b=>`<div class="pay-acct"><b>${esc(b.bank)}</b><span>${esc(b.name)}</span><span>${esc(b.type||'Account')} <code>${esc(b.number)}</code>${b.branch?' · '+esc(b.branch):''}</span></div>`).join('')}
+      <p class="hint">Put <b>${esc(no)}</b> as the description / reference of your transfer.</p>
+      <label class="f">Your transfer's confirmation or reference number <input name="ref" required maxlength="80" placeholder="e.g. 0045213"></label>
+      <div class="reqbtns"><button class="btn primary" type="submit">I've sent it</button><span class="hint" data-paymsg></span></div>
+    </form>
+    <p class="hint" data-paymsg2></p>
+  </div>`; }
+async function payPost(body){ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),30000);
+  try{ const tok=typeof acctToken==='function'?acctToken():''; const bf=await botFields(body.action||'pay',body);
+    const j=await (await fetch(acctUrl(),{method:'POST',body:JSON.stringify({...body,idToken:tok||undefined,...bf}),redirect:'follow',signal:ctl.signal})).json();
+    if(j&&j.error==='bot') botBlocked(); return j; } finally{ clearTimeout(t); } }
+function payDoneBox(o){ const el=$('#donePay'); if(!el) return; const p=o.payInfo; el.hidden=true; el.innerHTML='';
+  if(!p||!p.canPay||!payOn()) return; PAY.ctx={no:o.no,phone:o.customer&&o.customer.phone,banks:o.payBanks||[]};
+  el.innerHTML=payBoxHtml(o.no,p,o.payBanks); el.hidden=false; }
+function payOpen(no){ const o=ACCT.data&&ACCT.data.orders.find(x=>x.no===no); if(!o||!o.pay) return;
+  PAY.ctx={no,phone:ACCT.user&&ACCT.user.phone,banks:ACCT.data.payBanks||[]}; $('#payBody').innerHTML=payBoxHtml(no,o.pay,ACCT.data.payBanks); openOv('#payOv'); }
+async function payCard(box){ const no=box.dataset.payno, m=box.querySelector('[data-paymsg2]'); box.querySelectorAll('button').forEach(b=>b.disabled=true); m.textContent='Opening the secure card page…';
+  try{ const j=await payPost({action:'pay',no,method:'card',phone:PAY.ctx&&PAY.ctx.phone,returnUrl:location.href});
+    if(j&&j.ok&&j.url){ try{ localStorage.setItem('ferosa-pay',JSON.stringify({no,payNo:j.payNo,t:Date.now()})); }catch(_){} location.href=j.url; return; }
+    m.textContent='⚠️ '+({min:'This amount is too small for a card payment — please use bank transfer.',nothing:'There\'s nothing left to pay on this deposit.',owner:'We couldn\'t match this order to you — sign in with the account you ordered with.',gateway:'The card service didn\'t answer. Please try again in a minute.'}[j&&j.error]||'Could not start the payment.'); }
+  catch(_){ m.textContent='⚠️ Could not reach the shop. Check your connection and try again.'; }
+  box.querySelectorAll('button').forEach(b=>b.disabled=false); }
+async function payBank(form){ const box=form.closest('.paybox'), no=box.dataset.payno, m=form.querySelector('[data-paymsg]'), btn=form.querySelector('button[type=submit]'); btn.disabled=true; m.textContent='Sending…';
+  try{ const j=await payPost({action:'pay',no,method:'bank',ref:form.ref.value.trim(),phone:PAY.ctx&&PAY.ctx.phone});
+    if(j&&j.ok){ box.innerHTML=`<div class="pay-ok">🏦 <b>Thank you!</b><p>We'll confirm your transfer of ${money(j.pay.pending)} as soon as it reaches us${ACCT.user?' — you\'ll see it in 👤 Account → Pre-orders':''}.</p></div>`; if(ACCT.user){ ACCT.data=null; acctRefresh(); } return; }
+    m.textContent='⚠️ '+({ref:'Enter the reference from your bank.',nothing:'There\'s nothing left to pay on this deposit.',owner:'We couldn\'t match this order to you.'}[j&&j.error]||'Could not send.'); }
+  catch(_){ m.textContent='⚠️ Could not reach the shop.'; } btn.disabled=false; }
+document.addEventListener('click',e=>{ const po=e.target.closest('[data-payorder]'); if(po){ payOpen(po.dataset.payorder); return; }
+  const c=e.target.closest('[data-paycard]'); if(c){ payCard(c.closest('.paybox')); return; }
+  const bt=e.target.closest('[data-paybanktoggle]'); if(bt){ const f=bt.closest('.paybox').querySelector('[data-paybankform]'); f.hidden=!f.hidden; bt.classList.toggle('on',!f.hidden); if(!f.hidden) f.ref.focus(); } });
+document.addEventListener('submit',e=>{ const f=e.target.closest('[data-paybankform]'); if(f){ e.preventDefault(); payBank(f); } });
+/* back from WiPay: the shop checks WiPay's signature on the server before marking anything paid */
+(async function payReturnCheck(){ if(window.MODE!=='public') return; const q=new URLSearchParams(location.search.replace(/\?/g,'&')); if(!q.get('transaction_id')&&!q.get('wipay')) return;
+  const params={}; ['status','transaction_id','order_id','total','hash','message','card','date','currency'].forEach(k=>{ if(q.get(k)!=null) params[k]=q.get(k); });
+  history.replaceState(null,'',location.pathname+location.hash);
+  if(!params.order_id) return;
+  const show=(icon,title,msg)=>{ if(typeof showPop==='function') showPop({icon,title,msg,retry:false}); else alert(title+'\n'+msg); };
+  const wait=()=>new Promise(r=>{ const go=()=>acctUrl()?r():setTimeout(go,300); go(); });
+  await wait();
+  try{ const ctl=new AbortController(); setTimeout(()=>ctl.abort(),30000);
+    const j=await (await fetch(acctUrl(),{method:'POST',body:JSON.stringify({action:'payReturn',params}),redirect:'follow',signal:ctl.signal})).json();
+    try{ localStorage.removeItem('ferosa-pay'); }catch(_){}
+    if(j&&j.ok&&j.status==='success') show('✅','Payment received',`Thank you! ${money(j.amount)} was paid on pre-order ${j.orderNo}.${j.pay&&j.pay.balance>0?` The rest, ${money(j.pay.balance)}, is paid when you collect.`:''} A receipt is on its way to your email.`);
+    else if(j&&j.ok) show('⚠️','Payment not completed',`Your card wasn't charged for pre-order ${j.orderNo}. ${j.message?'('+j.message+') ':''}You can try again from 👤 Account → Pre-orders.`);
+    else show('⚠️','We couldn\'t confirm the payment','If money left your account, don\'t worry — we\'ll check it with WiPay and update your order. Please contact us if you have questions.');
+    if(ACCT.user){ ACCT.data=null; acctRefresh(); } }
+  catch(_){ show('📡','Checking your payment…','We couldn\'t reach the shop to confirm your payment. Please refresh in a minute — your payment is safe.'); } })();
 
 /* ============================================================
    Public catalog — browsing, cart and pre-orders.
@@ -3236,7 +3330,7 @@ async function sendViaInbox(){
     const bf=typeof botFields==='function'?await botFields('order'):{};
     const res=await fetch(inboxUrl(),{method:'POST',body:JSON.stringify({order:o,idToken:(typeof acctToken==='function'&&acctToken())||undefined,...bf}),redirect:'follow',signal:ctl.signal});
     clearTimeout(t);
-    const j=await res.json(); ok=!!(j&&j.ok&&j.no===o.no); if(ok) o.creditUsed=+j.creditUse||0; if(j&&j.error==='bot') blocked=true;
+    const j=await res.json(); ok=!!(j&&j.ok&&j.no===o.no); if(ok){ o.creditUsed=+j.creditUse||0; o.payInfo=j.pay||null; o.payBanks=j.banks||[]; } if(j&&j.error==='bot') blocked=true;
   }catch(_){ ok=false; }
   inboxSending=false; btn.disabled=false; btn.textContent='Send pre-order';
   if(ok){ finishOrder(); if(typeof acctRefresh==='function'&&ACCT.user){ ACCT.data=null; setTimeout(acctRefresh,800); } return; }
@@ -3251,6 +3345,7 @@ function finishOrder(){
   $('#doneName').textContent=o.customer.name.split(' ')[0]; $('#doneNo').textContent=o.no; $('#doneShop').textContent=settings.name; $('#donePhone').textContent=o.customer.phone;
   $('#doneSummary').innerHTML=o.items.map(i=>`<div class="srow"><span>${i.qty} × ${esc(i.name)}</span><b>${money(i.price*i.qty)}</b></div>`).join('')+`<div class="srow tot"><span>Total</span><b>${money(o.total)}</b></div>`+(o.creditUsed?`<div class="srow"><span>💳 Store credit used</span><b>−${money(o.creditUsed)}</b></div><div class="srow tot"><span>Left to pay</span><b>${money(o.total-o.creditUsed)}</b></div>`:'');
   if(o.creditUsed&&typeof acctRefresh==='function'){ ACCT.data=null; setTimeout(acctRefresh,600); }
+  if(typeof payDoneBox==='function') payDoneBox(o);
   $('#cartSteps').style.display='none'; $('#cartBody').style.display='none'; $('#cartDone').style.display='';
   if(typeof ACCT!=='undefined'&&ACCT.user&&!ACCT.user.phone&&o.customer.phone){ ACCT.user.phone=o.customer.phone; try{ localStorage.setItem('ferosa-acct',JSON.stringify(ACCT.user)); }catch(_){} }
   try{ $('#orderForm').reset(); }catch(_){}   // clear the details so the next customer starts with an empty form
