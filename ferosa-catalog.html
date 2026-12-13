@@ -1722,6 +1722,15 @@ html[data-theme=dark] .dlv-line.out{background:#3a2f14}
 @media (max-width:900px){.dla-wrap{grid-template-columns:1fr}.dla-mapbox{position:static}.dla-map{height:50vh}}
 .dla-pin{background:none!important;border:0!important}.dla-pin>span{display:grid;place-items:center;width:28px;height:28px;box-sizing:border-box;background:#fff;border:2px solid #8a3b6b;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.35)}.dla-pin>span b{transform:rotate(45deg);font-size:12px;color:#8a3b6b}
 .dla-pin.sel>span{background:#8a3b6b}.dla-pin.sel>span b{color:#fff}.dla-pin.fail>span{border-color:#c0392b}.dla-pin.shop>span{border-radius:50%;transform:none;font-size:16px;border-color:#2e7d4f;width:30px;height:30px}
+/* Ferosa Harold page — opening sequence */
+#fhPage.fh-intro .fh-in{animation:fhIn .75s cubic-bezier(.22,.8,.24,1) both;animation-delay:var(--d,0s)}
+#fhPage.fh-intro .fh-in.up{--fy:-30px}#fhPage.fh-intro .fh-in.down{--fy:34px}
+#fhPage.fh-intro .fh-in.fade{animation:fhFade 1.4s ease both;animation-delay:var(--d,0s)}
+@keyframes fhIn{from{opacity:0;transform:translateY(var(--fy,0))}}
+@keyframes fhFade{from{opacity:0}}
+.fh-petals{animation:fhFade 1.6s ease both}
+@media (prefers-reduced-motion:reduce){#fhPage.fh-intro .fh-in{animation:none}}
+#fhPage.fh-intro .fh-lace.fh-in.fade{animation:fhFade 1.6s ease var(--d,0s) both,fhspin 140s linear infinite}
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -2127,7 +2136,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797187949;
+const APP_VER=1797189587;
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -4012,9 +4021,17 @@ function wireFhPage(){ const el=$('#fhPage');
   const q=$('#fhQ'); if(q) q.oninput=()=>{ FH.q=q.value; const pos=q.selectionStart; fhRender(); const n=$('#fhQ'); if(n){ n.focus(); n.setSelectionRange(pos,pos); } };
   const c=$('#fhCat'); if(c) c.onchange=()=>{ FH.cat=c.value; fhRender(); };
   const so=$('#fhSort'); if(so) so.onchange=()=>{ FH.sort=so.value; fhRender(); }; }
-function fhOpen(push){ const el=$('#fhPage'); if(!el) return; if(typeof infoClose==='function') infoClose(false); if(typeof mkClose==='function') mkClose(false); fhRender(); el.hidden=false; document.body.classList.add('fh-open'); el.scrollTop=0; fhPetalsStart();
+/* opening: page parts fade in one after another, sliding from above or below, then the petals start */
+function fhIntro(el){ clearTimeout(FH.introT);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ fhPetalsStart(); return; }
+  const seq=[['.fh-top','up'],['.fh-lace','fade'],['.fh-mem','up'],['.fh-hero h1','down'],['.fh-role','down'],...[...el.querySelectorAll('.fh-stats>div')].map(d=>[d,'down',.09]),
+    ['.fh-techs','down'],['.fh-photos','down'],['.fh-bio h2','down'],['.fh-quote','down'],['.fh-tabs','down'],['.fh-tools','down'],...[...el.querySelectorAll('#fhDesigns .fh-card,#fhDesigns .fh-book')].slice(0,8).map(d=>[d,'down',.07])];
+  let t=.15; el.classList.remove('fh-intro'); void el.offsetWidth; el.classList.add('fh-intro');
+  seq.forEach(([sel,dir,gap])=>{ const n=typeof sel==='string'?el.querySelector(sel):sel; if(!n) return; n.classList.add('fh-in',dir); n.style.setProperty('--d',t.toFixed(2)+'s'); t+=gap||.18; });
+  FH.introT=setTimeout(()=>{ fhPetalsStart(); FH.introT=setTimeout(()=>{ el.classList.remove('fh-intro'); el.querySelectorAll('.fh-in').forEach(n=>{ n.classList.remove('fh-in','up','down','fade'); n.style.removeProperty('--d'); }); },1200); },(t+.6)*1000); }
+function fhOpen(push){ const el=$('#fhPage'); if(!el) return; if(typeof infoClose==='function') infoClose(false); if(typeof mkClose==='function') mkClose(false); fhRender(); el.hidden=false; document.body.classList.add('fh-open'); el.scrollTop=0; fhIntro(el);
   if(push!==false&&location.hash!=='#ferosa-harold') history.pushState({fh:1},'',location.pathname+location.search+'#ferosa-harold'); document.title='Ferosa Harold — Crochet Designs'; }
-function fhClose(push){ const el=$('#fhPage'); if(!el||el.hidden) return; fhCloseDetail(); fhPetalsStop(); el.hidden=true; document.body.classList.remove('fh-open');
+function fhClose(push){ const el=$('#fhPage'); if(!el||el.hidden) return; clearTimeout(FH.introT); el.classList.remove('fh-intro'); fhCloseDetail(); fhPetalsStop(); el.hidden=true; document.body.classList.remove('fh-open');
   if(push!==false&&location.hash==='#ferosa-harold') history.pushState({},'',location.pathname+location.search); document.title=window.MODE==='admin'?'Ferosa the Beads Lady — Admin':(window.SHOP_TITLE||'Ferosa the Beads Lady'); }
 (function wireFh(){
   const go=()=>{ const b=document.getElementById('fhBtn'); if(!b) return; b.addEventListener('click',()=>fhOpen());
