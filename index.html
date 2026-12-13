@@ -1484,18 +1484,6 @@ html[data-theme=dark] .pay-status.on{background:#16352a;color:#9fe0bf}
 .bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}@media (max-width:600px){.bk-grid{grid-template-columns:1fr}}
 .bk-card{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:13.5px}.bk-card small{color:var(--muted);font-size:12.5px;line-height:1.4}.bk-card .btn{align-self:flex-start}
 .bk-setup{margin:10px 0;padding:10px 12px;border:1px dashed var(--accent);border-radius:12px}
-/* SEO admin */
-.seo-prev{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:12px;font-family:arial,sans-serif;color:#202124}
-.seo-prev small{display:block;color:#70757a;font-size:12px;margin-bottom:6px}.sp-url{font-size:12.5px;color:#4d5156}.sp-t{font-size:19px;color:#1a0dab;line-height:1.3;margin:2px 0}.sp-d{font-size:13.5px;color:#4d5156;line-height:1.5}
-html[data-theme=dark] .seo-prev{background:#202124;color:#e8eaed}html[data-theme=dark] .sp-t{color:#8ab4f8}html[data-theme=dark] .sp-url,html[data-theme=dark] .sp-d{color:#bdc1c6}
-.geo-set .f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin:8px 0}.geo-set .f input,.geo-set .f textarea{padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;font-weight:400;background:var(--panel);color:var(--ink)}
-.geo-set textarea#sTerms{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:var(--panel);color:var(--ink);box-sizing:border-box}
-.cnt{font-weight:400;color:var(--muted)}.seo-done{margin:6px 0 0;padding-left:4px;list-style:none;font-size:13.5px;line-height:1.8}
-.seo-t{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.seo-t td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top}.seo-t td:first-child{font-weight:700;width:130px;white-space:nowrap}
-.kw{display:inline-block;background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin:2px 3px 2px 0;font-size:12.5px}
-/* cookie notice (shop) */
-.ck-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:250;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;max-width:720px;margin:0 auto;padding:10px 14px;border-radius:14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:13.5px}
-.ck-b{display:flex;gap:6px}
 .seo-t{table-layout:fixed}.seo-t td{overflow-wrap:anywhere}.seo-t code{word-break:break-all}
 #seoOv .modal{max-width:min(980px,96vw)}#seoOv .content{overflow-x:hidden}
 /* in-shop info pages */
@@ -1731,6 +1719,27 @@ html[data-theme=dark] .dlv-line.out{background:#3a2f14}
 .fh-petals{animation:fhFade 1.6s ease both}
 @media (prefers-reduced-motion:reduce){#fhPage.fh-intro .fh-in{animation:none}}
 #fhPage.fh-intro .fh-lace.fh-in.fade{animation:fhFade 1.6s ease var(--d,0s) both,fhspin 140s linear infinite}
+/* plugins page */
+.pl-list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.pl-card{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}.pl-card.off{opacity:.75}
+.pl-card>div{flex:1;min-width:0}.pl-card p{margin:3px 0 0;font-size:13px;color:var(--muted)}.pl-card small{color:var(--muted)}.pl-ic{font-size:26px}
+.pl-sw{position:relative;flex:none;width:46px;height:26px;cursor:pointer}.pl-sw input{position:absolute;opacity:0}.pl-sw span{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:.2s}
+.pl-sw span::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.2s}
+.pl-sw input:checked+span{background:var(--accent)}.pl-sw input:checked+span::after{left:23px}.pl-sw input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ===== plugin: seo-google — style.css ===== */
+/* SEO admin */
+.seo-prev{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:12px;font-family:arial,sans-serif;color:#202124}
+.seo-prev small{display:block;color:#70757a;font-size:12px;margin-bottom:6px}.sp-url{font-size:12.5px;color:#4d5156}.sp-t{font-size:19px;color:#1a0dab;line-height:1.3;margin:2px 0}.sp-d{font-size:13.5px;color:#4d5156;line-height:1.5}
+html[data-theme=dark] .seo-prev{background:#202124;color:#e8eaed}html[data-theme=dark] .sp-t{color:#8ab4f8}html[data-theme=dark] .sp-url,html[data-theme=dark] .sp-d{color:#bdc1c6}
+.geo-set .f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin:8px 0}.geo-set .f input,.geo-set .f textarea{padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;font-weight:400;background:var(--panel);color:var(--ink)}
+.geo-set textarea#sTerms{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:var(--panel);color:var(--ink);box-sizing:border-box}
+.cnt{font-weight:400;color:var(--muted)}.seo-done{margin:6px 0 0;padding-left:4px;list-style:none;font-size:13.5px;line-height:1.8}
+.seo-t{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.seo-t td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top}.seo-t td:first-child{font-weight:700;width:130px;white-space:nowrap}
+.kw{display:inline-block;background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin:2px 3px 2px 0;font-size:12.5px}
+/* cookie notice (shop) */
+.ck-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:250;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;max-width:720px;margin:0 auto;padding:10px 14px;border-radius:14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:13.5px}
+.ck-b{display:flex;gap:6px}
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -1835,11 +1844,6 @@ html[data-theme="dark"] select option{background:var(--panel)}
 :where(html[data-theme="dark"]) .apay.st-unpaid{background:#281f2b;color:#e8d7af}
 :where(html[data-theme="dark"]) .pay-status.on{background:#291f2b;color:#a9e6c7}
 :where(html[data-theme="dark"]) .pay-qr{background:var(--panel)}
-:where(html[data-theme="dark"]) .seo-prev{background:var(--panel);color:#d8d9dd}
-:where(html[data-theme="dark"]) .seo-prev small{color:#a9adb0}
-:where(html[data-theme="dark"]) .sp-url{color:#bdc0c4}
-:where(html[data-theme="dark"]) .sp-t{color:#9b95e0}
-:where(html[data-theme="dark"]) .sp-d{color:#bdc0c4}
 :where(html[data-theme="dark"]) .mk-tag{background:rgba(31,24,33,.92);color:#ccbfd0}
 :where(html[data-theme="dark"]) .mk-ver{background:#2a202d;color:#a9e6be}
 :where(html[data-theme="dark"]) .mk-ver.reg{background:#271e2a;color:#99b8e1}
@@ -1865,6 +1869,12 @@ html[data-theme="dark"] select option{background:var(--panel)}
 :where(html[data-theme="dark"]) .dla-qr{background:var(--panel)}
 :where(html[data-theme="dark"]) .dla-pin>span{background:var(--panel)}
 :where(html[data-theme="dark"]) .dla-pin>span b{color:#d49abd}
+:where(html[data-theme="dark"]) .pl-sw span::after{background:var(--panel)}
+:where(html[data-theme="dark"]) .seo-prev{background:var(--panel);color:#d8d9dd}
+:where(html[data-theme="dark"]) .seo-prev small{color:#a9adb0}
+:where(html[data-theme="dark"]) .sp-url{color:#bdc0c4}
+:where(html[data-theme="dark"]) .sp-t{color:#9b95e0}
+:where(html[data-theme="dark"]) .sp-d{color:#bdc0c4}
 html[data-theme="dark"]{color-scheme:dark;--bg:#16111a;--panel:#211a25;--ink:#efe7f0;--muted:#a99dad;--line:#3a2f3e;
   --accent:#a8487f;--accent-2:#d784b2;--accent-soft:#3a2234;--ok:#4fbf86;--warn:#e0a83a;--bad:#e56a5c;
   --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3)}
@@ -2136,7 +2146,11 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797189587;
+const APP_VER=1797191495;
+const FEROSA_STORE={"id": "beadstore", "name": "Ferosa the Beads Lady", "type": "Bead & jewellery supply store"};
+const FEROSA_PLUGINS=[{"id": "seo-google", "name": "SEO & Google Ads", "icon": "\ud83d\udd0e", "version": "1.0.0", "description": "Edit how the shop shows up on Google (title, description, business details, terms), connect Search Console, and measure Google Ads / Analytics with a cookie notice.", "tile": {"go": "seo", "label": "SEO &amp; Google Ads", "sub": "How you show up on Google, and ad tracking", "open": "seoOpen"}, "wire": "wireSeo"}];
+const FEROSA_LIBRARY=[];
+const Ferosa={ plugins:FEROSA_PLUGINS, has(id){ return FEROSA_PLUGINS.some(p=>p.id===id); }, on(id){ if(!this.has(id)) return false; const st=(typeof ACCT!=='undefined'&&ACCT.cfg&&ACCT.cfg.plugins)||null; return !st||st[id]!==false; } };
 /* ============================================================
    Ferosa the Beads Lady — shared catalog code
    ============================================================ */
@@ -3220,11 +3234,11 @@ function renderShip(){ const sc=shipCfg(); const all=sc&&sc.show!==false?shipLis
   const bar=$('#shipBar'); if(bar){ bar.hidden=true; }
   const rs=$('#reqShip'); if(rs){ const n=nextShip(), t=n&&shipText(n); if(t){ rs.hidden=false; rs.innerHTML=`🚚 Next shipment: <b>${esc(t.when)}</b>${t.rel?` (${t.rel})`:''}. Requests sent before then have the best chance of coming in it.`; } else if(all.length){ rs.hidden=false; rs.innerHTML='🚚 A shipment is on the way — awaiting confirmation of the arrival date.'; } else rs.hidden=true; } }
 async function acctLoadPublic(){
-  try{ const c=JSON.parse(localStorage.getItem('ferosa-public')||'null'); if(c){ ACCT.cfg=c; renderShip(); acctSetup(); geoGate(); renderAds(); rcLoad(); document.dispatchEvent(new CustomEvent('ferosa:config',{detail:c})); } }catch(_){}
+  try{ const c=JSON.parse(localStorage.getItem('ferosa-public')||'null'); if(c){ ACCT.cfg=c; ACCT.cfgFresh=false; renderShip(); acctSetup(); geoGate(); renderAds(); rcLoad(); document.dispatchEvent(new CustomEvent('ferosa:config',{detail:c})); } }catch(_){}
   if(!acctUrl()||!navigator.onLine) return;
   try{ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),15000);
     const j=await (await fetch(acctUrl()+(acctUrl().includes('?')?'&':'?')+'action=public&_='+Date.now(),{redirect:'follow',signal:ctl.signal})).json(); clearTimeout(t);
-    if(j&&j.ok&&j.config){ ACCT.cfg=j.config; try{ localStorage.setItem('ferosa-public',JSON.stringify(j.config)); }catch(_){} renderShip(); acctSetup(); geoGate(); renderAds(); rcLoad(); document.dispatchEvent(new CustomEvent('ferosa:config',{detail:ACCT.cfg})); }
+    if(j&&j.ok&&j.config){ ACCT.cfg=j.config; ACCT.cfgFresh=true; try{ localStorage.setItem('ferosa-public',JSON.stringify(j.config)); }catch(_){} renderShip(); acctSetup(); geoGate(); renderAds(); rcLoad(); document.dispatchEvent(new CustomEvent('ferosa:config',{detail:ACCT.cfg})); }
   }catch(_){}
 }
 const acctOn=()=>!!(ACCT.cfg&&ACCT.cfg.clientId&&window.MODE==='public');
@@ -4548,6 +4562,8 @@ async function cmProfPane(){ const b=$('#cmProfIn'); if(!b) return; if(!ACCT.use
     ${p.muted?'<p class="hint" style="color:var(--bad)">Posting is paused on your account. Contact the shop.</p>':''}
     <div class="reqbtns"><button type="button" class="btn" id="cmProfSave">Save community profile</button><button type="button" class="btn" id="cmProfView">View my profile</button><span class="hint" id="cmProfMsg"></span></div>`; }
 
+
+/* ===== plugin: seo-google — public.js ===== */
 /* ---------- SEO settings from the admin page + Google Ads / Analytics measurement (customer shop only) ---------- */
 window.SHOP_TITLE=window.SHOP_TITLE||document.title;
 function seoMeta(sel,attr,val){ if(!val) return; let m=document.head.querySelector(sel); if(!m){ m=document.createElement('meta'); const [k,v]=sel.replace(/^meta\[|\]$/g,'').split('='); m.setAttribute(k,v.replace(/"/g,'')); document.head.appendChild(m); } m.setAttribute(attr,val); }
@@ -4595,8 +4611,8 @@ function trkItem(it,qty){ return {item_id:it.pid||it.id,item_name:it.name,item_b
   const q=document.getElementById('q'); if(q&&q.form) q.form.addEventListener('submit',()=>{ if(q.value.trim()) track('search',{search_term:q.value.trim()}); });
 })();
 /* settings arrive with the shop's public config (see account.js) */
-document.addEventListener('ferosa:config',e=>{ const c=e.detail||{}; seoApply(c.seo); trkStart(c.track); });
-if(typeof ACCT!=='undefined'&&ACCT.cfg){ seoApply(ACCT.cfg.seo); trkStart(ACCT.cfg.track); }
+document.addEventListener('ferosa:config',e=>{ if(!Ferosa.on('seo-google')) return; const c=e.detail||{}; seoApply(c.seo); if(ACCT.cfgFresh) trkStart(c.track); });   // measurement waits for the shop's current settings
+if(typeof ACCT!=='undefined'&&ACCT.cfg&&Ferosa.on('seo-google')){ seoApply(ACCT.cfg.seo); if(ACCT.cfgFresh) trkStart(ACCT.cfg.track); }
 
 </script>
 </body>
