@@ -20,7 +20,7 @@
    "icon": "🎨",
    "version": "1.0",
    "description": "The standard shop layout and look: header with search, departments bar, In store / Order in sidebar with filters, product grid and list, product details, cart drawer, account and checkout pop-ups. Neutral greys. Other skins build on it.",
-   "hash": "7ff0a0457c11",
+   "hash": "fea591d30e00",
    "files": [
     "skin.json"
    ]
@@ -64,7 +64,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "444b7876d107",
+   "hash": "c1e3e8262682",
    "files": [
     "admin.json",
     "public.json"
@@ -85,7 +85,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "435f36fccda0",
+   "hash": "2e860017b6ad",
    "files": [
     "admin.json",
     "public.json"
@@ -106,7 +106,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "16a7be87855b",
+   "hash": "b75fd36eeafe",
    "files": [
     "admin.json",
     "public.json"
@@ -132,7 +132,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "3fcb789c5ab0",
+   "hash": "c25b031a5a1b",
    "files": [
     "admin.json",
     "public.json"
@@ -153,7 +153,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "b5dce5bdca87",
+   "hash": "b3a61316f4d9",
    "files": [
     "admin.json",
     "public.json"
@@ -187,7 +187,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "14b7028f653d",
+   "hash": "f41beb1fe705",
    "files": [
     "admin.json",
     "public.json"
@@ -212,7 +212,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "eb4d0adb97f7",
+   "hash": "a09f404fa151",
    "files": [
     "admin.json",
     "public.json"
@@ -233,7 +233,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "84b6c96818a7",
+   "hash": "cf8101b8820e",
    "files": [
     "admin.json",
     "public.json"
@@ -259,7 +259,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "419fdf745680",
+   "hash": "6e0996ee83af",
    "files": [
     "admin.json",
     "public.json"
@@ -271,12 +271,27 @@
    "name": "Storefront",
    "icon": "🛍️",
    "version": "1.0.0",
-   "description": "The storefront: catalogue, In store / Order in, filters, product details, cart, pre-orders, accounts, requests, the shop admin and order inbox. Brings its storefront features (supplier catalogues, deliveries, in-store stock, price labels, size picker), each switched on per website.",
+   "description": "The storefront: catalogue, In store / Order in, filters, product details, cart, pre-orders, accounts, requests, the shop admin and order inbox — with supplier catalogues, in-store stock, price labels, the size picker and deliveries built in.",
    "sites": [
     "beadstore",
     "district2"
    ],
    "features": [
+    {
+     "id": "supplier-import",
+     "name": "Supplier catalogues",
+     "icon": "🛒",
+     "version": "1.0.0",
+     "description": "Bring in supplier products (PandaHall, BeadSmith) with the grab button, list or clear each supplier's items, and find and merge duplicate products.",
+     "wire": [
+      "wireFGrab",
+      "wireStores",
+      "wireDups"
+     ],
+     "partOf": "storefront",
+     "type": "plugin",
+     "server": false
+    },
     {
      "id": "deliveries",
      "name": "Deliveries",
@@ -290,6 +305,7 @@
       "open": "dlvOpen"
      },
      "wire": "wireDla",
+     "partOf": "storefront",
      "type": "plugin",
      "server": true
     },
@@ -302,6 +318,7 @@
      "wire": [
       "wireMyOrders"
      ],
+     "partOf": "storefront",
      "type": "plugin",
      "server": false
     },
@@ -319,6 +336,7 @@
      "wire": [
       "wireLabels"
      ],
+     "partOf": "storefront",
      "type": "plugin",
      "server": false
     },
@@ -328,25 +346,12 @@
      "icon": "📏",
      "version": "1.0.0",
      "description": "Customers choose a size (S, M, L…) before a product goes in the cart; the size shows on the cart, the order and your order emails. Needs a storefront with clothing-style sizes.",
-     "type": "plugin",
-     "server": false
-    },
-    {
-     "id": "supplier-import",
-     "name": "Supplier catalogues",
-     "icon": "🛒",
-     "version": "1.0.0",
-     "description": "Bring in supplier products (PandaHall, BeadSmith) with the grab button, list or clear each supplier's items, and find and merge duplicate products.",
-     "wire": [
-      "wireFGrab",
-      "wireStores",
-      "wireDups"
-     ],
+     "partOf": "storefront",
      "type": "plugin",
      "server": false
     }
    ],
-   "hash": "dfc4c670a954",
+   "hash": "35f167305def",
    "files": [
     "feature-deliveries.admin.json",
     "feature-deliveries.public.json",

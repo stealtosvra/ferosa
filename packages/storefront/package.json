@@ -4,12 +4,27 @@
   "name": "Storefront",
   "icon": "🛍️",
   "version": "1.0.0",
-  "description": "The storefront: catalogue, In store / Order in, filters, product details, cart, pre-orders, accounts, requests, the shop admin and order inbox. Brings its storefront features (supplier catalogues, deliveries, in-store stock, price labels, size picker), each switched on per website.",
+  "description": "The storefront: catalogue, In store / Order in, filters, product details, cart, pre-orders, accounts, requests, the shop admin and order inbox — with supplier catalogues, in-store stock, price labels, the size picker and deliveries built in.",
   "sites": [
     "beadstore",
     "district2"
   ],
   "features": [
+    {
+      "id": "supplier-import",
+      "name": "Supplier catalogues",
+      "icon": "🛒",
+      "version": "1.0.0",
+      "description": "Bring in supplier products (PandaHall, BeadSmith) with the grab button, list or clear each supplier's items, and find and merge duplicate products.",
+      "wire": [
+        "wireFGrab",
+        "wireStores",
+        "wireDups"
+      ],
+      "partOf": "storefront",
+      "type": "plugin",
+      "server": false
+    },
     {
       "id": "deliveries",
       "name": "Deliveries",
@@ -23,6 +38,7 @@
         "open": "dlvOpen"
       },
       "wire": "wireDla",
+      "partOf": "storefront",
       "type": "plugin",
       "server": true
     },
@@ -35,6 +51,7 @@
       "wire": [
         "wireMyOrders"
       ],
+      "partOf": "storefront",
       "type": "plugin",
       "server": false
     },
@@ -52,6 +69,7 @@
       "wire": [
         "wireLabels"
       ],
+      "partOf": "storefront",
       "type": "plugin",
       "server": false
     },
@@ -61,20 +79,7 @@
       "icon": "📏",
       "version": "1.0.0",
       "description": "Customers choose a size (S, M, L…) before a product goes in the cart; the size shows on the cart, the order and your order emails. Needs a storefront with clothing-style sizes.",
-      "type": "plugin",
-      "server": false
-    },
-    {
-      "id": "supplier-import",
-      "name": "Supplier catalogues",
-      "icon": "🛒",
-      "version": "1.0.0",
-      "description": "Bring in supplier products (PandaHall, BeadSmith) with the grab button, list or clear each supplier's items, and find and merge duplicate products.",
-      "wire": [
-        "wireFGrab",
-        "wireStores",
-        "wireDups"
-      ],
+      "partOf": "storefront",
       "type": "plugin",
       "server": false
     }
