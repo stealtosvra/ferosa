@@ -1,0 +1,12 @@
+{
+  "id": "in-store-stock",
+  "name": "In-store stock",
+  "icon": "🏬",
+  "version": "1.0.0",
+  "description": "Log the orders you place with suppliers so those products become your own in-store stock with counts; order history and the order grab button.",
+  "wire": [
+    "wireMyOrders"
+  ],
+  "type": "plugin",
+  "server": false
+}

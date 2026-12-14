@@ -1,0 +1,8 @@
+{
+  "id": "classic",
+  "type": "skin",
+  "name": "Classic",
+  "icon": "🎨",
+  "version": "1.0",
+  "description": "The standard shop layout and look: header with search, departments bar, In store / Order in sidebar with filters, product grid and list, product details, cart drawer, account and checkout pop-ups. Neutral greys. Other skins build on it."
+}

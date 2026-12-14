@@ -1,0 +1,8 @@
+{
+  "id": "none",
+  "type": "skin",
+  "name": "No skin",
+  "icon": "🎨",
+  "version": "1.0",
+  "description": "Nothing to look at: the bare core, plain HTML. For testing what the core does on its own."
+}

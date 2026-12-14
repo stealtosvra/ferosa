@@ -1,0 +1,14 @@
+{
+  "id": "supplier-import",
+  "name": "Supplier catalogues",
+  "icon": "🛒",
+  "version": "1.0.0",
+  "description": "Bring in supplier products (PandaHall, BeadSmith) with the grab button, list or clear each supplier's items, and find and merge duplicate products.",
+  "wire": [
+    "wireFGrab",
+    "wireStores",
+    "wireDups"
+  ],
+  "type": "plugin",
+  "server": false
+}

@@ -1,0 +1,21 @@
+{
+  "id": "store-credit",
+  "name": "Store credit",
+  "icon": "🎁",
+  "version": "1.0.0",
+  "description": "Customer store credit: referral links, promotion rewards, gifts between customers, and credit used at checkout (refunded if an order is cancelled).",
+  "tile": {
+    "go": "credit",
+    "label": "Store credit",
+    "sub": "Referrals, promotions and gifts",
+    "open": "crOpen",
+    "badge": "crBadge"
+  },
+  "wire": "wireCreditAdmin",
+  "bot": [
+    "promo",
+    "gift"
+  ],
+  "type": "plugin",
+  "server": true
+}

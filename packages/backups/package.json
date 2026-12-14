@@ -1,0 +1,15 @@
+{
+  "id": "backups",
+  "name": "Backups",
+  "icon": "☁️",
+  "version": "1.0.0",
+  "description": "Weekly copies of the order sheet and the catalog in your Google Drive (keeps the last 12 and 8).",
+  "tile": {
+    "go": "backups",
+    "label": "Backups",
+    "sub": "Weekly copies in your Google Drive",
+    "open": "bkOpen"
+  },
+  "type": "plugin",
+  "server": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "marketplace",
+  "name": "Marketplace",
+  "icon": "🛍️",
+  "version": "1.0.0",
+  "description": "Verified local makers sell handmade pieces for store credit, held until collection; separate seller earnings with bank, wallet, cash or credit payouts.",
+  "tile": {
+    "go": "market",
+    "label": "Marketplace",
+    "sub": "Verify sellers, approve pieces, sales &amp; payouts",
+    "open": "mkaOpen",
+    "badge": "mkaBadge"
+  },
+  "wire": "wireMka",
+  "bot": [
+    "market.apply",
+    "market.list",
+    "market.buy",
+    "market.report",
+    "market.sale",
+    "market.payoutSet",
+    "market.payout"
+  ],
+  "requires": [
+    "store-credit"
+  ],
+  "type": "plugin",
+  "server": true
+}

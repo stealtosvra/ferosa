@@ -1,0 +1,9 @@
+{
+  "id": "district2",
+  "type": "skin",
+  "name": "District2",
+  "icon": "🎨",
+  "version": "1.0",
+  "description": "The DISTRICT2 look on the classic layout: a modern marketplace style (rounded cards, pill buttons, DM Sans + Urbanist fonts, round icon buttons, dark band footer) in DISTRICT2's dark green, black and white. Light only.",
+  "base": "classic"
+}

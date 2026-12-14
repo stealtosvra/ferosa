@@ -1,0 +1,16 @@
+{
+  "id": "business-ads",
+  "name": "Business ads",
+  "icon": "📢",
+  "version": "1.0.0",
+  "description": "A Sponsored strip of other local businesses' ads above your products, with view and click counts. You arrange payment with each business yourself.",
+  "tile": {
+    "go": "ads",
+    "label": "Business ads",
+    "sub": "Sponsored strip on your shop: add, pause, see views & clicks",
+    "open": "adsOpen"
+  },
+  "wire": "wireAdsAdmin",
+  "type": "plugin",
+  "server": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "payments",
+  "name": "Payments",
+  "icon": "💳",
+  "version": "1.0.0",
+  "description": "Deposits and balances online: WiPay card, bank transfer, PayPal and local wallets/payment links, with admin checking and in-store payments.",
+  "tile": {
+    "go": "payments",
+    "label": "Payments",
+    "sub": "Deposits by card (WiPay) and bank transfer",
+    "open": "payAdmOpen",
+    "badge": "payBadge"
+  },
+  "wire": "wirePayAdmin",
+  "bot": [
+    "pay"
+  ],
+  "type": "plugin",
+  "server": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "deliveries",
+  "name": "Deliveries",
+  "icon": "🚚",
+  "version": "1.0.0",
+  "description": "Delivery at checkout with fees by area, delivery status in customers' profiles, and an admin map that plans the best road route with Google Maps links and QR codes.",
+  "tile": {
+    "go": "deliveries",
+    "label": "Deliveries",
+    "sub": "Map, best route, Google Maps link &amp; fees by area",
+    "open": "dlvOpen"
+  },
+  "wire": "wireDla",
+  "type": "plugin",
+  "server": true
+}

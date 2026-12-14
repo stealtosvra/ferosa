@@ -1,0 +1,9 @@
+{
+  "id": "beads",
+  "type": "skin",
+  "name": "Ferosa beads",
+  "icon": "🎨",
+  "version": "1.0",
+  "description": "Ferosa's look: Playfair/Dancing Script logo with a strand of beads that falls onto the name, a bead preloader, pink & plum colours. Uses the classic catalogue layout (departments, filters, product grid, cart drawer).",
+  "base": "classic"
+}

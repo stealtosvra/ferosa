@@ -1,0 +1,381 @@
+{
+ "packages": {
+  "beads": {
+   "id": "beads",
+   "type": "skin",
+   "name": "Ferosa beads",
+   "icon": "🎨",
+   "version": "1.0",
+   "description": "Ferosa's look: Playfair/Dancing Script logo with a strand of beads that falls onto the name, a bead preloader, pink & plum colours. Uses the classic catalogue layout (departments, filters, product grid, cart drawer).",
+   "base": "classic",
+   "hash": "3a09fbafa862",
+   "files": [
+    "skin.json"
+   ]
+  },
+  "classic": {
+   "id": "classic",
+   "type": "skin",
+   "name": "Classic",
+   "icon": "🎨",
+   "version": "1.0",
+   "description": "The standard shop layout and look: header with search, departments bar, In store / Order in sidebar with filters, product grid and list, product details, cart drawer, account and checkout pop-ups. Neutral greys. Other skins build on it.",
+   "hash": "7ff0a0457c11",
+   "files": [
+    "skin.json"
+   ]
+  },
+  "district2": {
+   "id": "district2",
+   "type": "skin",
+   "name": "District2",
+   "icon": "🎨",
+   "version": "1.0",
+   "description": "The DISTRICT2 look on the classic layout: a modern marketplace style (rounded cards, pill buttons, DM Sans + Urbanist fonts, round icon buttons, dark band footer) in DISTRICT2's dark green, black and white. Light only.",
+   "base": "classic",
+   "hash": "518f7352e8bc",
+   "files": [
+    "skin.json"
+   ]
+  },
+  "none": {
+   "id": "none",
+   "type": "skin",
+   "name": "No skin",
+   "icon": "🎨",
+   "version": "1.0",
+   "description": "Nothing to look at: the bare core, plain HTML. For testing what the core does on its own.",
+   "hash": "89c586c46687",
+   "files": [
+    "skin.json"
+   ]
+  },
+  "backups": {
+   "id": "backups",
+   "name": "Backups",
+   "icon": "☁️",
+   "version": "1.0.0",
+   "description": "Weekly copies of the order sheet and the catalog in your Google Drive (keeps the last 12 and 8).",
+   "tile": {
+    "go": "backups",
+    "label": "Backups",
+    "sub": "Weekly copies in your Google Drive",
+    "open": "bkOpen"
+   },
+   "type": "plugin",
+   "server": true,
+   "hash": "e018c45e99b7",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "bot-protection": {
+   "id": "bot-protection",
+   "name": "Bot protection",
+   "icon": "🤖",
+   "version": "1.0.0",
+   "description": "Invisible Google reCAPTCHA v3 on customers' pre-orders, requests, sign-ups, payments and marketplace actions. The shop owner is never checked.",
+   "tile": {
+    "go": "bots",
+    "label": "Bot protection",
+    "sub": "Invisible reCAPTCHA on the customer shop",
+    "open": "rcOpen"
+   },
+   "wire": "wireBots",
+   "type": "plugin",
+   "server": true,
+   "hash": "b0027ba88851",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "business-ads": {
+   "id": "business-ads",
+   "name": "Business ads",
+   "icon": "📢",
+   "version": "1.0.0",
+   "description": "A Sponsored strip of other local businesses' ads above your products, with view and click counts. You arrange payment with each business yourself.",
+   "tile": {
+    "go": "ads",
+    "label": "Business ads",
+    "sub": "Sponsored strip on your shop: add, pause, see views & clicks",
+    "open": "adsOpen"
+   },
+   "wire": "wireAdsAdmin",
+   "type": "plugin",
+   "server": true,
+   "hash": "e5aed5fc61bc",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "community": {
+   "id": "community",
+   "name": "Community",
+   "icon": "💬",
+   "version": "1.0.0",
+   "description": "Reviews and comments on products, marketplace pieces and designs, public member profiles, reports and shop replies.",
+   "tile": {
+    "go": "community",
+    "label": "Community",
+    "sub": "Reviews, comments &amp; reports",
+    "open": "cmaOpen"
+   },
+   "wire": "wireCma",
+   "bot": [
+    "community.post",
+    "community.report",
+    "community.profile"
+   ],
+   "type": "plugin",
+   "server": true,
+   "hash": "a86997ae77c6",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "deliveries": {
+   "id": "deliveries",
+   "name": "Deliveries",
+   "icon": "🚚",
+   "version": "1.0.0",
+   "description": "Delivery at checkout with fees by area, delivery status in customers' profiles, and an admin map that plans the best road route with Google Maps links and QR codes.",
+   "tile": {
+    "go": "deliveries",
+    "label": "Deliveries",
+    "sub": "Map, best route, Google Maps link &amp; fees by area",
+    "open": "dlvOpen"
+   },
+   "wire": "wireDla",
+   "type": "plugin",
+   "server": true,
+   "hash": "c6330e216112",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "ferosa-harold": {
+   "id": "ferosa-harold",
+   "name": "Ferosa Harold page",
+   "icon": "🕊️",
+   "version": "1.0.0",
+   "description": "A memorial page for Ferosa Harold: her bio, 110 crochet designs, photos, the spinning doily and falling petals, with an editor for her photos and words.",
+   "tile": {
+    "go": "fhedit",
+    "label": "Ferosa Harold page",
+    "sub": "Her photos, words and title on her page",
+    "open": "fhEdOpen"
+   },
+   "wire": "wireFhEdit",
+   "type": "plugin",
+   "server": true,
+   "hash": "c739e4693c26",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "in-store-stock": {
+   "id": "in-store-stock",
+   "name": "In-store stock",
+   "icon": "🏬",
+   "version": "1.0.0",
+   "description": "Log the orders you place with suppliers so those products become your own in-store stock with counts; order history and the order grab button.",
+   "wire": [
+    "wireMyOrders"
+   ],
+   "type": "plugin",
+   "server": false,
+   "hash": "007c9bee49d5",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "labels": {
+   "id": "labels",
+   "name": "Price labels",
+   "icon": "🏷️",
+   "version": "1.0.0",
+   "description": "Print product labels (name, ID, price, colour and QR code) on 1″×½″ label sheets.",
+   "tile": {
+    "go": "labels",
+    "label": "Print labels",
+    "sub": "Name, ID, price, colour &amp; QR on 1″×½″ sheets"
+   },
+   "wire": [
+    "wireLabels"
+   ],
+   "type": "plugin",
+   "server": false,
+   "hash": "1ae282f3faf8",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "marketplace": {
+   "id": "marketplace",
+   "name": "Marketplace",
+   "icon": "🛍️",
+   "version": "1.0.0",
+   "description": "Verified local makers sell handmade pieces for store credit, held until collection; separate seller earnings with bank, wallet, cash or credit payouts.",
+   "tile": {
+    "go": "market",
+    "label": "Marketplace",
+    "sub": "Verify sellers, approve pieces, sales &amp; payouts",
+    "open": "mkaOpen",
+    "badge": "mkaBadge"
+   },
+   "wire": "wireMka",
+   "bot": [
+    "market.apply",
+    "market.list",
+    "market.buy",
+    "market.report",
+    "market.sale",
+    "market.payoutSet",
+    "market.payout"
+   ],
+   "requires": [
+    "store-credit"
+   ],
+   "type": "plugin",
+   "server": true,
+   "hash": "b9b6c03db9f0",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "payments": {
+   "id": "payments",
+   "name": "Payments",
+   "icon": "💳",
+   "version": "1.0.0",
+   "description": "Deposits and balances online: WiPay card, bank transfer, PayPal and local wallets/payment links, with admin checking and in-store payments.",
+   "tile": {
+    "go": "payments",
+    "label": "Payments",
+    "sub": "Deposits by card (WiPay) and bank transfer",
+    "open": "payAdmOpen",
+    "badge": "payBadge"
+   },
+   "wire": "wirePayAdmin",
+   "bot": [
+    "pay"
+   ],
+   "type": "plugin",
+   "server": true,
+   "hash": "1ecc9c979b2c",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "seo-google": {
+   "id": "seo-google",
+   "name": "SEO & Google Ads",
+   "icon": "🔎",
+   "version": "1.0.0",
+   "description": "Edit how the shop shows up on Google (title, description, business details, terms), connect Search Console, and measure Google Ads / Analytics with a cookie notice.",
+   "tile": {
+    "go": "seo",
+    "label": "SEO &amp; Google Ads",
+    "sub": "How you show up on Google, and ad tracking",
+    "open": "seoOpen"
+   },
+   "wire": "wireSeo",
+   "type": "plugin",
+   "server": true,
+   "hash": "daf24c0f3142",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "size-picker": {
+   "id": "size-picker",
+   "name": "Size picker",
+   "icon": "📏",
+   "version": "1.0.0",
+   "description": "Customers choose a size (S, M, L…) before a product goes in the cart; the size shows on the cart, the order and your order emails. Needs a storefront with clothing-style sizes.",
+   "type": "plugin",
+   "server": false,
+   "hash": "020e616c0b69",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "store-credit": {
+   "id": "store-credit",
+   "name": "Store credit",
+   "icon": "🎁",
+   "version": "1.0.0",
+   "description": "Customer store credit: referral links, promotion rewards, gifts between customers, and credit used at checkout (refunded if an order is cancelled).",
+   "tile": {
+    "go": "credit",
+    "label": "Store credit",
+    "sub": "Referrals, promotions and gifts",
+    "open": "crOpen",
+    "badge": "crBadge"
+   },
+   "wire": "wireCreditAdmin",
+   "bot": [
+    "promo",
+    "gift"
+   ],
+   "type": "plugin",
+   "server": true,
+   "hash": "e289ebcba5a4",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "supplier-import": {
+   "id": "supplier-import",
+   "name": "Supplier catalogues",
+   "icon": "🛒",
+   "version": "1.0.0",
+   "description": "Bring in supplier products (PandaHall, BeadSmith) with the grab button, list or clear each supplier's items, and find and merge duplicate products.",
+   "wire": [
+    "wireFGrab",
+    "wireStores",
+    "wireDups"
+   ],
+   "type": "plugin",
+   "server": false,
+   "hash": "23248644811d",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "shop": {
+   "id": "shop",
+   "type": "site",
+   "name": "Shop",
+   "icon": "🛍️",
+   "version": "1.0.0",
+   "description": "Makes the site a shop: product catalogue with departments, In store / Order in, filters, search, product details, cart, pre-orders, customer accounts and item requests, plus the shop admin and order inbox. Fills the skin's placements (header, sidebar, main, footer, pop-ups). A preset gives the product wording (beads, clothing…).",
+   "sites": [
+    "beadstore",
+    "district2"
+   ],
+   "hash": "ba3aaef52596",
+   "files": [
+    "site-beadstore.admin.json",
+    "site-beadstore.json",
+    "site-district2.admin.json",
+    "site-district2.json"
+   ]
+  }
+ }
+}

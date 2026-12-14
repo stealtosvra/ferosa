@@ -1,0 +1,21 @@
+{
+  "id": "community",
+  "name": "Community",
+  "icon": "💬",
+  "version": "1.0.0",
+  "description": "Reviews and comments on products, marketplace pieces and designs, public member profiles, reports and shop replies.",
+  "tile": {
+    "go": "community",
+    "label": "Community",
+    "sub": "Reviews, comments &amp; reports",
+    "open": "cmaOpen"
+  },
+  "wire": "wireCma",
+  "bot": [
+    "community.post",
+    "community.report",
+    "community.profile"
+  ],
+  "type": "plugin",
+  "server": true
+}
