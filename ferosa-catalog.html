@@ -18,6 +18,7 @@
 <script type="application/ld+json" id="ldStore">{"@context": "https://schema.org", "@type": "Store", "@id": "https://stealtosvra.github.io/ferosa/#store", "name": "Ferosa the Beads Lady", "url": "https://stealtosvra.github.io/ferosa/", "image": "https://stealtosvra.github.io/ferosa/og-image.png", "logo": "https://stealtosvra.github.io/ferosa/icon-512.png", "description": "Beads and jewellery-making supplies in Trinidad & Tobago: Miyuki seed beads, crystals, findings, wire, tools and looms. Pre-order online and collect locally.", "email": "stealtosvra@gmail.com", "currenciesAccepted": "TTD", "areaServed": {"@type": "Country", "name": "Trinidad and Tobago"}, "address": {"@type": "PostalAddress", "addressCountry": "TT"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Ferosa the Beads Lady", "url": "https://stealtosvra.github.io/ferosa/", "inLanguage": "en-TT", "potentialAction": {"@type": "SearchAction", "target": "https://stealtosvra.github.io/ferosa/#q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
 <script>try{var s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',v=localStorage.getItem('ferosa-theme'),t=s;if(v){if(v==='dark'||v==='light'){localStorage.removeItem('ferosa-theme')}else{var o=JSON.parse(v);if(o&&o.sys===s)t=o.t;else localStorage.removeItem('ferosa-theme')}}document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{
@@ -510,22 +511,12 @@ main{overflow:hidden}
 .toast{transition:transform .45s var(--fx-ease),opacity .3s var(--fx-ease)}
 @media (prefers-reduced-motion:reduce){.overlay,.overlay>.modal,.cdrawer,.cscrim{transition:none!important}.catmenu,aside.show,.fx-rise.fx-in{animation:none!important}.fx-rise{opacity:1;transform:none}}
 
-/* ---------- Preloader ---------- */
-#preload{position:fixed;inset:0;z-index:100000;background:var(--bg);display:grid;place-items:center;transition:opacity .6s var(--fx-ease),visibility 0s linear .6s}
-#preload.done{opacity:0;visibility:hidden}
-#preload.done .pl-in{transform:scale(.94);transition:transform .6s var(--fx-ease)}
-.pl-in{text-align:center;animation:fxRise .8s var(--fx-ease) both}
+/* loading dots (used while a department loads) */
 .pl-beads{display:flex;gap:10px;justify-content:center;height:46px;align-items:flex-end;margin-bottom:18px}
 .pl-beads i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 14%,var(--accent-2) 15% 62%,var(--accent) 63%);box-shadow:0 3px 6px rgba(60,20,50,.25);animation:plHop 1.1s cubic-bezier(.45,0,.2,1) infinite}
 .pl-beads i:nth-child(2){animation-delay:.1s}.pl-beads i:nth-child(3){animation-delay:.2s}.pl-beads i:nth-child(4){animation-delay:.3s}.pl-beads i:nth-child(5){animation-delay:.4s}
 @keyframes plHop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-24px)}}
 .pl-beads.small{height:32px;margin:6px 0 12px}.pl-beads.small i{width:13px;height:13px}
-.pl-name{font-size:22px;color:var(--ink)}.pl-name b{font-weight:800}.pl-name span{font-family:Georgia,serif;font-style:italic;color:var(--accent-2)}
-.pl-msg{color:var(--muted);font-size:13px;margin-top:6px}
-.pl-bar{width:180px;height:4px;border-radius:9px;background:var(--line);margin:16px auto 0;overflow:hidden}
-.pl-bar i{display:block;height:100%;width:40%;border-radius:9px;background:linear-gradient(90deg,var(--accent),var(--accent-2));animation:plBar 1.3s cubic-bezier(.45,0,.2,1) infinite}
-@keyframes plBar{from{transform:translateX(-110%)}to{transform:translateX(280%)}}
-@media (prefers-reduced-motion:reduce){.pl-beads i,.pl-bar i{animation-duration:3s}}
 
 /* customer page: In store / Order in switch */
 .modesw{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--panel);gap:2px;flex:none}
@@ -686,32 +677,6 @@ html[data-theme="dark"] .card.item:hover .price{text-shadow:0 0 10px rgba(215,13
 html[data-theme="dark"] .card.item:hover{background-color:#2c2232}
 html[data-theme="dark"] .card.item:hover .thumb{background-color:#33273a}
 
-/* ---------- Animated logo: new fonts, gradient colours, a strand of beads that falls into place ---------- */
-.brand{position:relative;gap:0!important;align-items:center}
-.brand .bn{display:flex;flex-direction:column;line-height:1;padding:2px 2px 0}
-.brand .bn b{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:27px;letter-spacing:.015em;margin-bottom:16px;
-  background-image:linear-gradient(100deg,#5e1f47 0%,#a8487f 35%,#d0607f 55%,#c9893f 75%,#5e1f47 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:logoShimmer 9s ease-in-out infinite;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
-.brand .bn i{font-family:"Dancing Script",Georgia,cursive;font-style:normal;font-weight:700;font-size:16px;color:#b0577f;margin-top:-1px;letter-spacing:.01em}
-html[data-theme="dark"] .brand .bn b{-webkit-background-clip:text;background-clip:text;color:transparent;background-image:linear-gradient(100deg,#f3b9d6 0%,#ffffff 30%,#f0a9cc 50%,#ffd59a 72%,#f3b9d6 100%);filter:drop-shadow(0 0 8px rgba(215,132,178,.35))}
-html[data-theme="dark"] .brand .bn i{color:#f0b8d4}
-@keyframes logoShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.logo-beads{position:absolute;left:0;top:0;width:0;height:16px;pointer-events:none}
-.logo-beads svg{position:absolute;left:0;top:0;overflow:visible;opacity:0;transition:opacity .8s ease .2s}
-.logo-beads.ready svg{opacity:1}
-.logo-beads .bd{position:absolute;border-radius:50%;pointer-events:auto;cursor:pointer;transform:translateY(var(--fall,-200px));opacity:0;
-  background:radial-gradient(circle at 32% 28%,#fff 0 12%,var(--c1) 22%,var(--c2) 78%,var(--c3) 100%);box-shadow:0 1px 2px rgba(40,10,30,.35),inset 0 -1px 2px rgba(0,0,0,.18)}
-.logo-beads.ready .bd{animation:beadFall 1.15s cubic-bezier(.5,0,.75,0) var(--d) both}
-@keyframes beadFall{0%{transform:translateY(var(--fall));opacity:1}62%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.6,.35,1)}
-  76%{transform:translateY(-7px)}88%{transform:translateY(0)}94%{transform:translateY(-2px)}100%{transform:translateY(0);opacity:1}}
-.logo-beads .bd.jump{animation:beadJump .75s cubic-bezier(.3,.7,.4,1) both!important;opacity:1}
-@keyframes beadJump{0%{transform:translateY(0)}30%{transform:translateY(-15px) scale(1.12)}55%{transform:translateY(0) scale(.95,1.05)}
-  64%{transform:translate(-2px,0) rotate(-9deg)}72%{transform:translate(2px,0) rotate(8deg)}80%{transform:translate(-1.5px,0) rotate(-5deg)}88%{transform:translate(1px,0) rotate(3deg)}100%{transform:none}}
-.logo-beads .bd.jiggle{animation:beadJiggle .55s ease-out both!important;opacity:1}
-@keyframes beadJiggle{0%,100%{transform:none}30%{transform:translateY(-3px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
-.logo-beads.done .bd{animation:none;transform:none;opacity:1}
-@media (max-width:560px){.brand .bn b{font-size:22px;margin-bottom:14px}.brand .bn i{font-size:14px}}
-@media (prefers-reduced-motion:reduce){.logo-beads .bd{animation:none!important;transform:none!important;opacity:1!important}.brand .bn b{animation:none}}
 
 /* ---------- Phones: a little smaller overall, and centred where it reads better ---------- */
 @media (max-width:600px){
@@ -1762,6 +1727,45 @@ html[data-theme=dark] .seo-prev{background:#202124;color:#e8eaed}html[data-theme
 .ad-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(60,20,50,.12)}
 .ad-card img,.ad-ph{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;background-color:var(--accent-soft);display:grid;place-items:center;font-size:26px}
 .ad-t{display:flex;flex-direction:column;min-width:0;font-size:13px}.ad-t b{font-size:14px}.ad-t span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.ad-t small{color:var(--accent);font-size:11.5px;margin-top:2px}
+/* ---------- Preloader ---------- */
+#preload{position:fixed;inset:0;z-index:100000;background:var(--bg);display:grid;place-items:center;transition:opacity .6s var(--fx-ease),visibility 0s linear .6s}
+#preload.done{opacity:0;visibility:hidden}
+#preload.done .pl-in{transform:scale(.94);transition:transform .6s var(--fx-ease)}
+.pl-in{text-align:center;animation:fxRise .8s var(--fx-ease) both}
+.pl-name{font-size:22px;color:var(--ink)}.pl-name b{font-weight:800}.pl-name span{font-family:Georgia,serif;font-style:italic;color:var(--accent-2)}
+.pl-msg{color:var(--muted);font-size:13px;margin-top:6px}
+.pl-bar{width:180px;height:4px;border-radius:9px;background:var(--line);margin:16px auto 0;overflow:hidden}
+.pl-bar i{display:block;height:100%;width:40%;border-radius:9px;background:linear-gradient(90deg,var(--accent),var(--accent-2));animation:plBar 1.3s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes plBar{from{transform:translateX(-110%)}to{transform:translateX(280%)}}
+@media (prefers-reduced-motion:reduce){.pl-beads i,.pl-bar i{animation-duration:3s}}
+
+/* ---------- Animated logo: new fonts, gradient colours, a strand of beads that falls into place ---------- */
+.brand{position:relative;gap:0!important;align-items:center}
+.brand .bn{display:flex;flex-direction:column;line-height:1;padding:2px 2px 0}
+.brand .bn b{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:27px;letter-spacing:.015em;margin-bottom:16px;
+  background-image:linear-gradient(100deg,#5e1f47 0%,#a8487f 35%,#d0607f 55%,#c9893f 75%,#5e1f47 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:logoShimmer 9s ease-in-out infinite;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
+.brand .bn i{font-family:"Dancing Script",Georgia,cursive;font-style:normal;font-weight:700;font-size:16px;color:#b0577f;margin-top:-1px;letter-spacing:.01em}
+html[data-theme="dark"] .brand .bn b{-webkit-background-clip:text;background-clip:text;color:transparent;background-image:linear-gradient(100deg,#f3b9d6 0%,#ffffff 30%,#f0a9cc 50%,#ffd59a 72%,#f3b9d6 100%);filter:drop-shadow(0 0 8px rgba(215,132,178,.35))}
+html[data-theme="dark"] .brand .bn i{color:#f0b8d4}
+@keyframes logoShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.logo-beads{position:absolute;left:0;top:0;width:0;height:16px;pointer-events:none}
+.logo-beads svg{position:absolute;left:0;top:0;overflow:visible;opacity:0;transition:opacity .8s ease .2s}
+.logo-beads.ready svg{opacity:1}
+.logo-beads .bd{position:absolute;border-radius:50%;pointer-events:auto;cursor:pointer;transform:translateY(var(--fall,-200px));opacity:0;
+  background:radial-gradient(circle at 32% 28%,#fff 0 12%,var(--c1) 22%,var(--c2) 78%,var(--c3) 100%);box-shadow:0 1px 2px rgba(40,10,30,.35),inset 0 -1px 2px rgba(0,0,0,.18)}
+.logo-beads.ready .bd{animation:beadFall 1.15s cubic-bezier(.5,0,.75,0) var(--d) both}
+@keyframes beadFall{0%{transform:translateY(var(--fall));opacity:1}62%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.6,.35,1)}
+  76%{transform:translateY(-7px)}88%{transform:translateY(0)}94%{transform:translateY(-2px)}100%{transform:translateY(0);opacity:1}}
+.logo-beads .bd.jump{animation:beadJump .75s cubic-bezier(.3,.7,.4,1) both!important;opacity:1}
+@keyframes beadJump{0%{transform:translateY(0)}30%{transform:translateY(-15px) scale(1.12)}55%{transform:translateY(0) scale(.95,1.05)}
+  64%{transform:translate(-2px,0) rotate(-9deg)}72%{transform:translate(2px,0) rotate(8deg)}80%{transform:translate(-1.5px,0) rotate(-5deg)}88%{transform:translate(1px,0) rotate(3deg)}100%{transform:none}}
+.logo-beads .bd.jiggle{animation:beadJiggle .55s ease-out both!important;opacity:1}
+@keyframes beadJiggle{0%,100%{transform:none}30%{transform:translateY(-3px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
+.logo-beads.done .bd{animation:none;transform:none;opacity:1}
+@media (max-width:560px){.brand .bn b{font-size:22px;margin-bottom:14px}.brand .bn i{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.logo-beads .bd{animation:none!important;transform:none!important;opacity:1!important}.brand .bn b{animation:none}}
+
 :where(html[data-theme="dark"]) .search input{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn{background:var(--panel)}
 :where(html[data-theme="dark"]) .btn.danger{border-color:#553632}
@@ -1834,7 +1838,6 @@ html[data-theme="dark"] select option{background:var(--panel)}
 :where(html[data-theme="dark"]) .seg button::after{background:linear-gradient(100deg,transparent,rgba(31,24,33,.3),transparent)}
 :where(html[data-theme="dark"]) .card.item:hover{background-color:#211923}
 :where(html[data-theme="dark"]) .card.item:hover .thumb{background-color:#251c27}
-:where(html[data-theme="dark"]) .brand .bn i{color:#c584a2}
 :where(html[data-theme="dark"]) .card.item:hover{background-color:color-mix(in srgb,#211923 96%,transparent)}
 :where(html[data-theme="dark"]) .admin-flag{background:linear-gradient(135deg,#a8741a 0%,#695a33 38%,#453c1a 52%,#7c6a42 66%,#9c6a12 100%)!important;color:#efe1c9!important}
 :where(html[data-theme="dark"]) .lblactual{background:var(--panel)}
@@ -1897,6 +1900,7 @@ html[data-theme="dark"] select option{background:var(--panel)}
 :where(html[data-theme="dark"]) .sp-url{color:#bdc0c4}
 :where(html[data-theme="dark"]) .sp-t{color:#9b95e0}
 :where(html[data-theme="dark"]) .sp-d{color:#bdc0c4}
+:where(html[data-theme="dark"]) .brand .bn i{color:#c584a2}
 html[data-theme="dark"]{color-scheme:dark;--bg:#16111a;--panel:#211a25;--ink:#efe7f0;--muted:#a99dad;--line:#3a2f3e;
   --accent:#a8487f;--accent-2:#d784b2;--accent-soft:#3a2234;--ok:#4fbf86;--warn:#e0a83a;--bad:#e56a5c;
   --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3)}
@@ -1923,6 +1927,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 </head>
 <body>
 <div id="preload" role="status" aria-label="Loading"><div class="pl-in"><div class="pl-beads"><i></i><i></i><i></i><i></i><i></i></div><div class="pl-name"><b>Ferosa</b> <span>the Beads Lady</span></div><div class="pl-msg">Stringing the beads together…</div><div class="pl-bar"><i></i></div></div></div>
+
 <noscript><div style="max-width:760px;margin:20px auto;padding:0 18px;font-family:system-ui"><h1>Ferosa the Beads Lady — beads &amp; jewellery supplies in Trinidad &amp; Tobago</h1>
 <p>Seed beads, crystal beads, Czech glass, findings, beading wire, cord, tools, looms and more. Pre-order online and collect in Trinidad &amp; Tobago. This shop needs JavaScript — or browse our <a href="shop/">departments</a>.</p>
 <p><a href="ferosa-harold.html">Ferosa Harold crochet designs</a> · <a href="terms.html">Terms &amp; refunds</a> · <a href="privacy.html">Privacy</a></p></div></noscript>
@@ -2170,10 +2175,12 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
 <script>window.MODE='public';</script>
 <script>
 const CONSOLIDATE={"Beads": [["Seed Beads", "seed|bugle|delica|rocaille"], ["Crystal Beads", "crystal|swarovski|preciosa|personal elements|rhinestone|encrusted|pave"], ["Czech & Glass Beads", "czech|glass|lampwork|millefiori"], ["Charms & Stampings", "charm|stamping|tags|embel|alphabet|letter|blank"], ["Metal Beads", "metal|gold-filled|gold filled|sterling|silver|copper|stainless|vermeil|vintaj|tierra|bali|brass|hematite|bead-thru|alloy|spacer"], ["Bezels & Cabochons", "bezel|setting|cabachon|cabochon|tile"], ["Pearls & Gemstones", "pearl|gem|stone|turquoise|turquiose|lava|dentalium|shell|coral"], ["Specialty Beads", ""]], "Findings": [["Clasps & Closures", "clasp|closure|toggle|magnetic|snap"], ["Earring Findings", "earring"], ["Jump Rings & Split Rings", "jump ring|split|key ring"], ["Pins, Crimps & Protectors", "head pin|eye pin|crimp|protector|pinchable"], ["Caps, Cones & Ends", "\\bends?\\b|ending|cap|cone"], ["Bails & Pendant Parts", "bail|enhancer|pendant"], ["Bezels & Settings", "bezel|setting|stone & set|epoxy|resin"], ["Links & Connectors", "link|connector|spacer|cymbal|substitute"], ["Jewellery Components", ""]], "Stringing & Chain": [["Chain", "chain"], ["Beading Wire", "wire|memory|french|illusion"], ["Stretch Cord", "stretch|elastic|elastoma|fablastic|opelon"], ["Leather & Suede", "leather|suede|micro-fiber|suede lace|\\blace\\b|snake|sinew"], ["Silk & Nylon Bead Cord", "griffin|silk|beadstring|bead cord"], ["Beading Thread", "thread|nymo|fireline|wildfire|ko |nyline|power pro|nozue|dura-line|supplemax|bobbin|crochet"], ["Ribbons, Lanyards & Trims", "ribbon|lanyard|rope|soutache|banding|knit|tubing|rubber|necklace"], ["Cords & Twine", ""]], "Tools": [["Stamping & Metalwork", "stamp|hammer|mallet|anvil|bench|dapping|dome|disc|punch|bangle|mandrel|ring bending|bracelet|rivet|snapsetter|draw plate|saw|file|reamer|drill|patera|wack|channel|stone setting"], ["Pliers & Cutters", "nose|plier|cutter|crimping|half round|concave|round/hollow|hollow round|round flat|duck|cylinder|rosary|dimple|clastic|bending|jump ring|split ring|opener"], ["Wire Tools", "wig|wire|loop|coil|bail making|ez bender"], ["Measuring & Magnifying", "gauge|ruler|magnif|light|counting"], ["Heat, Glue & Finishing", "glue|torch|solder|hot fix|zap|brush|melt|wax|clay|modelling"], ["Tool Sets", "^set$|kit|multi"], ["Beading Tools", ""]], "Wire": [["Copper Wire", "copper"], ["Aluminium Wire", "alumin"], ["Precious Metal Wire", "precious|silver|gold"], ["Steel & German Wire", ""]], "Supplies": [["Needles", "needle|sharps|crewel|tapestry|quilting|between|chenille|straw|glover|darner|big eye|collapsible|beading$|ballpoint|embroidery|twisted wire|speedle|tambour|threading|saddler|book binder|hypo"], ["Glues & Adhesives", "e6000|glue|cement|epoxy|tac|loctite|zap|beadfix|bond|gum arabic|glaze|stiff|solvent"], ["Resin & Craft", "resin|craft|nunn"], ["Paints & Patinas", "gilder|swellegant|etch|silver black|colourful|patina|dye|paint"], ["Cleaning & Polishing", "clean|polish|household|repair|tarnish"], ["Collage & Transfer", "collage|transfer"], ["Beading Supplies", ""]], "Storage & Display": [["Displays", "display|point of sale|hang tab"], ["Bags, Tubes & Jars", "zip|resealable|tube|bottle|jar"], ["Bead Boards & Mats", "board|mat|tray|sorting"], ["Organisers & Stands", ""]], "Looms": [["Kumihimo", "kumihimo"], ["Looms & Knotting", ""]], "Kits & Sets": [], "Books & Videos": []};
-const APP_VER=1797204295;
+const APP_VER=1797206446;
 const FEROSA_STORE={"id": "beadstore", "name": "Ferosa the Beads Lady", "type": "Bead & jewellery supply store", "settings": {"multiplier": 17, "priceMode": "graduated", "showSource": true, "currency": "TT$", "orderScript": "https://script.google.com/macros/s/AKfycbyDF7xMm04FXFf2plYisnUM0gCXYdYCPl_9q1sBfIQuljAYj95S3bhIWwIpmu0tibU2hQ/exec"}, "rootCategory": "Ferosa the Beads Lady"};
 const FEROSA_PLUGINS=[{"id": "store-credit", "name": "Store credit", "icon": "\ud83c\udf81", "version": "1.0.0", "description": "Customer store credit: referral links, promotion rewards, gifts between customers, and credit used at checkout (refunded if an order is cancelled).", "tile": {"go": "credit", "label": "Store credit", "sub": "Referrals, promotions and gifts", "open": "crOpen", "badge": "crBadge"}, "wire": "wireCreditAdmin", "bot": ["promo", "gift"], "requires": null}, {"id": "payments", "name": "Payments", "icon": "\ud83d\udcb3", "version": "1.0.0", "description": "Deposits and balances online: WiPay card, bank transfer, PayPal and local wallets/payment links, with admin checking and in-store payments.", "tile": {"go": "payments", "label": "Payments", "sub": "Deposits by card (WiPay) and bank transfer", "open": "payAdmOpen", "badge": "payBadge"}, "wire": "wirePayAdmin", "bot": ["pay"], "requires": null}, {"id": "bot-protection", "name": "Bot protection", "icon": "\ud83e\udd16", "version": "1.0.0", "description": "Invisible Google reCAPTCHA v3 on customers' pre-orders, requests, sign-ups, payments and marketplace actions. The shop owner is never checked.", "tile": {"go": "bots", "label": "Bot protection", "sub": "Invisible reCAPTCHA on the customer shop", "open": "rcOpen"}, "wire": "wireBots", "bot": null, "requires": null}, {"id": "backups", "name": "Backups", "icon": "\u2601\ufe0f", "version": "1.0.0", "description": "Weekly copies of the order sheet and the catalog in your Google Drive (keeps the last 12 and 8).", "tile": {"go": "backups", "label": "Backups", "sub": "Weekly copies in your Google Drive", "open": "bkOpen"}, "wire": null, "bot": null, "requires": null}, {"id": "marketplace", "name": "Marketplace", "icon": "\ud83d\udecd\ufe0f", "version": "1.0.0", "description": "Verified local makers sell handmade pieces for store credit, held until collection; separate seller earnings with bank, wallet, cash or credit payouts.", "tile": {"go": "market", "label": "Marketplace", "sub": "Verify sellers, approve pieces, sales &amp; payouts", "open": "mkaOpen", "badge": "mkaBadge"}, "wire": "wireMka", "bot": ["market.apply", "market.list", "market.buy", "market.report", "market.sale", "market.payoutSet", "market.payout"], "requires": ["store-credit"]}, {"id": "ferosa-harold", "name": "Ferosa Harold page", "icon": "\ud83d\udd4a\ufe0f", "version": "1.0.0", "description": "A memorial page for Ferosa Harold: her bio, 110 crochet designs, photos, the spinning doily and falling petals, with an editor for her photos and words.", "tile": {"go": "fhedit", "label": "Ferosa Harold page", "sub": "Her photos, words and title on her page", "open": "fhEdOpen"}, "wire": "wireFhEdit", "bot": null, "requires": null}, {"id": "deliveries", "name": "Deliveries", "icon": "\ud83d\ude9a", "version": "1.0.0", "description": "Delivery at checkout with fees by area, delivery status in customers' profiles, and an admin map that plans the best road route with Google Maps links and QR codes.", "tile": {"go": "deliveries", "label": "Deliveries", "sub": "Map, best route, Google Maps link &amp; fees by area", "open": "dlvOpen"}, "wire": "wireDla", "bot": null, "requires": null}, {"id": "community", "name": "Community", "icon": "\ud83d\udcac", "version": "1.0.0", "description": "Reviews and comments on products, marketplace pieces and designs, public member profiles, reports and shop replies.", "tile": {"go": "community", "label": "Community", "sub": "Reviews, comments &amp; reports", "open": "cmaOpen"}, "wire": "wireCma", "bot": ["community.post", "community.report", "community.profile"], "requires": null}, {"id": "seo-google", "name": "SEO & Google Ads", "icon": "\ud83d\udd0e", "version": "1.0.0", "description": "Edit how the shop shows up on Google (title, description, business details, terms), connect Search Console, and measure Google Ads / Analytics with a cookie notice.", "tile": {"go": "seo", "label": "SEO &amp; Google Ads", "sub": "How you show up on Google, and ad tracking", "open": "seoOpen"}, "wire": "wireSeo", "bot": null, "requires": null}, {"id": "business-ads", "name": "Business ads", "icon": "\ud83d\udce2", "version": "1.0.0", "description": "A Sponsored strip of other local businesses' ads above your products, with view and click counts. You arrange payment with each business yourself.", "tile": {"go": "ads", "label": "Business ads", "sub": "Sponsored strip on your shop: add, pause, see views & clicks", "open": "adsOpen"}, "wire": "wireAdsAdmin", "bot": null, "requires": null}, {"id": "supplier-import", "name": "Supplier catalogues", "icon": "\ud83d\uded2", "version": "1.0.0", "description": "Bring in supplier products (PandaHall, BeadSmith) with the grab button, list or clear each supplier's items, and find and merge duplicate products.", "tile": null, "wire": ["wireFGrab", "wireStores", "wireDups"], "bot": null, "requires": null}, {"id": "in-store-stock", "name": "In-store stock", "icon": "\ud83c\udfec", "version": "1.0.0", "description": "Log the orders you place with suppliers so those products become your own in-store stock with counts; order history and the order grab button.", "tile": null, "wire": ["wireMyOrders"], "bot": null, "requires": null}, {"id": "labels", "name": "Price labels", "icon": "\ud83c\udff7\ufe0f", "version": "1.0.0", "description": "Print product labels (name, ID, price, colour and QR code) on 1\u2033\u00d7\u00bd\u2033 label sheets.", "tile": {"go": "labels", "label": "Print labels", "sub": "Name, ID, price, colour &amp; QR on 1\u2033\u00d7\u00bd\u2033 sheets"}, "wire": ["wireLabels"], "bot": null, "requires": null}];
 const FEROSA_LIBRARY=[{"id": "size-picker", "name": "Size picker", "icon": "\ud83d\udccf", "version": "1.0.0", "description": "Customers choose a size (S, M, L\u2026) before a product goes in the cart; the size shows on the cart, the order and your order emails. Needs a storefront with clothing-style sizes.", "tile": null, "wire": null, "bot": null, "requires": null}];
+const FEROSA_SITES=[{"id": "beadstore", "name": "Ferosa the Beads Lady", "page": "index.html", "root": "Ferosa the Beads Lady", "suppliers": "*", "catalog": {}}, {"id": "district2", "name": "DISTRICT2", "page": "district2.html", "root": "DISTRICT2", "suppliers": [], "catalog": {"cats": [["cl-women", "Women", null], ["cl-women-dresses", "Dresses", "cl-women"], ["cl-women-tops", "Tops & Blouses", "cl-women"], ["cl-women-bottoms", "Pants, Jeans & Skirts", "cl-women"], ["cl-women-sets", "Sets & Jumpsuits", "cl-women"], ["cl-men", "Men", null], ["cl-men-shirts", "Shirts & T-shirts", "cl-men"], ["cl-men-bottoms", "Pants, Jeans & Shorts", "cl-men"], ["cl-kids", "Kids", null], ["cl-kids-girls", "Girls", "cl-kids"], ["cl-kids-boys", "Boys", "cl-kids"], ["cl-shoes", "Shoes", null], ["cl-accessories", "Accessories", null], ["cl-accessories-bags", "Bags", "cl-accessories"], ["cl-accessories-jewellery", "Jewellery", "cl-accessories"], ["cl-other", "Other", null]], "catIcons": {"cl-women": "\ud83d\udc57", "cl-men": "\ud83d\udc54", "cl-kids": "\ud83e\uddf8", "cl-shoes": "\ud83d\udc5f", "cl-accessories": "\ud83d\udc5c", "cl-other": "\ud83c\udff7\ufe0f"}, "shapes": ["Fitted", "Slim", "Regular", "Relaxed", "Oversized", "Bodycon", "A-line", "Wrap", "Straight leg", "Wide leg", "Skinny", "Cropped"], "finishes": ["Solid", "Striped", "Floral", "Plaid", "Polka dot", "Animal print", "Graphic print", "Tie-dye", "Denim wash", "Lace", "Sequin", "Embroidered"], "units": ["piece", "pair", "set", "pack"], "sizes": ["XS", "S", "M", "L", "XL", "2XL", "3XL"], "words": {"shape": "Fit / style", "finish": "Pattern"}, "finishHint": "e.g. Solid, Striped, Floral", "noHole": true, "placeholder": "garment", "catsInStore": true}}];
+const SKIN_SETTINGS={};
 const Ferosa={ plugins:FEROSA_PLUGINS, has(id){ return FEROSA_PLUGINS.some(p=>p.id===id); }, on(id){ if(!this.has(id)) return false; const st=(typeof ACCT!=='undefined'&&ACCT.cfg&&ACCT.cfg.plugins)||null; return !st||st[id]!==false; } };
 const STOREFRONT={"id": "beadstore", "name": "Bead store", "wire": [], "shareText": "Shop beads at", "catalog": null};
 /* ============================================================
@@ -2200,7 +2207,7 @@ const SHAPES = SFC.shapes || ['Round','Faceted Round','Rondelle','Bicone','Cube'
 const UNITS = SFC.units || ['strand','pack','piece','gram','tube','bag'];
 const SIZE_LABELS = !!SFC.sizes;   // clothing-style sizes (S, M, L…) instead of millimetre ranges
 const sizeList = i => String(i.size||'').split(/\s*[,/|]\s*/).filter(Boolean);
-const sizeText = i => !i.size ? '' : SIZE_LABELS ? sizeList(i).join(', ') : i.size+' mm';
+const sizeText = i => !i.size ? '' : (SIZE_LABELS||/[a-z]/i.test(i.size)) ? sizeList(i).join(', ') : i.size+' mm';
 const WORD = Object.assign({shape:'Shape', finish:'Finish'}, SFC.words||{});
 const SIZE_BUCKETS = SIZE_LABELS ? SFC.sizes.map(s=>[s]) : [
   ['Under 3mm',0,3],['3–4mm',3,4.01],['5–6mm',4.01,6.01],['7–8mm',6.01,8.01],['9–10mm',8.01,10.01],
@@ -2400,7 +2407,7 @@ function countIn(catId){
 }
 
 // ---------- Rendering ----------
-function renderAll(){ invalidate(); if(!IS_ADMIN&&!state.cat&&!state.q&&homeCat()) state.cat=homeCat(); renderCatbar(); renderTree(); renderFilters(); renderMain(); }
+function renderAll(){ if(!IS_ADMIN&&typeof SKIN_RENDER==='function'){ invalidate(); return SKIN_RENDER(); } invalidate(); if(!IS_ADMIN&&!state.cat&&!state.q&&homeCat()) state.cat=homeCat(); renderCatbar(); renderTree(); renderFilters(); renderMain(); }
 let cmRoot=null;
 function renderCatbar(){
   const path=state.cat?catPath(state.cat):[];
@@ -2613,8 +2620,9 @@ function wireModals(){
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.overlay.open').forEach(o=>o.classList.remove('open')); });
 }
 function applySettings(){
+  if(!IS_ADMIN&&FEROSA_SITES.length>1) settings.name=FEROSA_STORE.name;   // shared database: each site keeps its own name
   const n=settings.name||DEFAULT_SETTINGS.name; const m=n.match(/^(.*?)\s+(the\s+.*)$/i);
-  $('#shopName').innerHTML = m?`<b>${esc(m[1])}</b><i>${esc(m[2])}</i>`:`<b>${esc(n)}</b>`;
+  if($('#shopName')) $('#shopName').innerHTML = m?`<b>${esc(m[1])}</b><i>${esc(m[2])}</i>`:`<b>${esc(n)}</b>`;
   if(typeof logoBeadsLayout==='function'&&document.getElementById('logoBeads')?.firstChild) setTimeout(()=>logoBeadsLayout(false),0);
   document.title = IS_ADMIN ? n + ' — Admin' : (window.SHOP_TITLE || document.title || n);
   document.querySelectorAll('.cur').forEach(e=>e.textContent=settings.currency);
@@ -3007,6 +3015,14 @@ function shopPriceFor(i,rule){ if(typeof rule==='number') rule={mode:'flat',mult
 // products are in data/<department>.js and load only when someone opens that department (or searches) ----------
 let PARTS=null; const partLoaded=new Set(), partLoading=new Map();
 function initParts(d){ PARTS=(d&&Array.isArray(d.parts)&&d.parts.length)?{parts:d.parts,counts:d.counts||{},total:d.total||0,saleCounts:d.saleCounts||{},tagCounts:d.tagCounts||{}}:null; }
+// Shared database: several sites (e.g. a bead shop and a clothing shop) use one catalogue. On the customer site,
+// drop the departments (and their products) that belong to the other sites.
+function siteFilter(){ if(IS_ADMIN||FEROSA_SITES.length<2) return;
+  const me=FEROSA_SITES.find(s=>s.id===FEROSA_STORE.id)||{}, others=FEROSA_SITES.filter(s=>s.id!==FEROSA_STORE.id);
+  const claimed=new Set(others.flatMap(s=>[s.root].concat(Array.isArray(s.suppliers)?s.suppliers:[])).map(x=>String(x).toLowerCase()));
+  const keepRoot=r=>{ const n=String(r.name).toLowerCase(); if(n===String(me.root||'').toLowerCase()) return true; if(Array.isArray(me.suppliers)) return me.suppliers.some(x=>String(x).toLowerCase()===n); return !claimed.has(n); };
+  const drop=new Set(); for(const r of cats.filter(c=>!c.parent)) if(!keepRoot(r)) descendantIds(r.id).forEach(id=>drop.add(id));
+  if(!drop.size) return; cats=cats.filter(c=>!drop.has(c.id)); items=items.filter(i=>!drop.has(i.catId)); invalidate(); }
 function rootOf(catId){ const p=catPath(catId); return p.length?p[0].id:null; }
 function partsFor(catId){ if(!PARTS) return []; if(!catId) return PARTS.parts; const up=new Set(catPath(catId).map(c=>c.id)), down=new Set(descendantIds(catId)); return PARTS.parts.filter(p=>up.has(p.root)||down.has(p.root)); }
 function partFor(rootId){ return PARTS&&PARTS.parts.find(p=>p.root===rootId); }
@@ -3021,7 +3037,7 @@ function neededParts(){ if(!PARTS) return []; if(anyFilter()) return PARTS.parts
 function partsReady(){ return neededParts().every(f=>partLoaded.has(f)); }
 function loadPartScript(file){ if(partLoaded.has(file)) return Promise.resolve(); if(partLoading.has(file)) return partLoading.get(file);
   const pr=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=file; s.async=true; s.onload=()=>res(); s.onerror=()=>rej(new Error('Could not load '+file)); document.head.appendChild(s); })
-    .then(()=>{ const got=expandPart((window.CATALOG_PARTS||{})[file]); const have=new Set(items.map(i=>i.id)); for(const it of got) if(!have.has(it.id)) items.push(it); partLoaded.add(file); delete (window.CATALOG_PARTS||{})[file]; })
+    .then(()=>{ const got=expandPart((window.CATALOG_PARTS||{})[file]); const have=new Set(items.map(i=>i.id)); for(const it of got) if(!have.has(it.id)) items.push(it); siteFilter(); partLoaded.add(file); delete (window.CATALOG_PARTS||{})[file]; })
     .finally(()=>partLoading.delete(file));
   partLoading.set(file,pr); return pr; }
 async function loadParts(files){ files=files.filter(f=>!partLoaded.has(f)); if(!files.length) return;
@@ -3123,29 +3139,6 @@ setTimeout(preloadDone,15000); // never leave it up if something goes wrong
     document.documentElement.addEventListener('pointerleave',off); addEventListener('blur',off); document.addEventListener('visibilitychange',off); };
   document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go(); })();
 
-// ---------- Animated logo: beads fall from the top of the page onto a thread under the name ----------
-const LOGO_BEADS=[['#f6c9da','#d784b2','#8a3b6b',12],['#e8c27a','#c9893f','#7a4a18',9],['#ffffff','#e9dfe6','#a99aa6',11],['#d9a6e0','#9b59a8','#4e2257',9],['#f6c9da','#c25e8f','#6d2a57',13],
-  ['#d9a6e0','#9b59a8','#4e2257',9],['#ffffff','#e9dfe6','#a99aa6',11],['#e8c27a','#c9893f','#7a4a18',9],['#f6c9da','#d784b2','#8a3b6b',12]];
-function logoBeadsLayout(first){ const box=document.getElementById('logoBeads'), b=document.querySelector('#shopName b'); if(!box||!b) return;
-  const W=Math.max(60,b.offsetWidth-4), top=b.offsetTop+b.offsetHeight+1, left=b.offsetLeft+2, sag=5, n=LOGO_BEADS.length;
-  box.style.left=left+'px'; box.style.top=top+'px'; box.style.width=W+'px';
-  if(first||!box.firstChild){ box.innerHTML=`<svg width="${W}" height="16"><path d="M-3 0 Q${W/2} ${sag*2.2} ${W+3} 0" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/></svg>`+
-      LOGO_BEADS.map((c,k)=>`<i class="bd" data-k="${k}" style="--c1:${c[0]};--c2:${c[1]};--c3:${c[2]};width:${c[3]}px;height:${c[3]}px;--d:${(.15+k*.12).toFixed(2)}s"></i>`).join(''); }
-  else box.querySelector('svg').outerHTML=`<svg width="${W}" height="16"><path d="M-3 0 Q${W/2} ${sag*2.2} ${W+3} 0" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/></svg>`;
-  box.style.color=getComputedStyle(document.querySelector('#shopName i')||b).color;
-  const r=box.getBoundingClientRect();
-  box.querySelectorAll('.bd').forEach((el,k)=>{ const t=n>1?k/(n-1):.5, sz=LOGO_BEADS[k][3], x=t*W, y=sag*1.1*(1-(2*t-1)**2);   // sits on the curved thread
-    el.style.left=(x-sz/2)+'px'; el.style.top=(y-sz/2+1)+'px'; el.style.setProperty('--fall',-(r.top+y+60)+'px'); }); }
-(function(){ const start=()=>{ const box=document.getElementById('logoBeads'); if(!box) return;
-    const go=()=>{ logoBeadsLayout(true); requestAnimationFrame(()=>box.classList.add('ready'));
-      setTimeout(()=>box.classList.add('done'),(0.15+LOGO_BEADS.length*0.12+1.2)*1000); };
-    (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(go,250));
-    addEventListener('resize',()=>{ if(box.classList.contains('done')) logoBeadsLayout(false); });
-    box.addEventListener('click',e=>{ const d=e.target.closest('.bd'); if(!d) return; e.stopPropagation(); e.preventDefault();
-      const all=[...box.querySelectorAll('.bd')], k=all.indexOf(d);
-      const kick=(el,cls)=>{ if(!el) return; el.classList.remove('jump','jiggle'); void el.offsetWidth; el.classList.add(cls); setTimeout(()=>el.classList.remove(cls),800); };
-      kick(d,'jump'); setTimeout(()=>{ kick(all[k-1],'jiggle'); kick(all[k+1],'jiggle'); },180); }); };
-  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start(); })();
 
 // ---------- Keep the page still while the cart or a pop-up is open (no double scrolling) ----------
 // The page is not frozen (so it never jumps); wheel / touch scrolling is simply only allowed inside the open cart or pop-up.
@@ -3226,6 +3219,32 @@ async function showViews(i){ const box=document.getElementById('vViews'); if(!bo
     if(!viewAllowed(k)) return; viewRemember(k);
     try{ const n=await viewFetch('hit',k); if(n!=null&&viewing===i) viewPaint(box,n); }catch(_){} };
   viewTimer=setTimeout(tryCount,VIEW_DWELL); }
+
+/* ===== skin: beads — logo.js ===== */
+// ---------- Animated logo: beads fall from the top of the page onto a thread under the name ----------
+const LOGO_BEADS=[['#f6c9da','#d784b2','#8a3b6b',12],['#e8c27a','#c9893f','#7a4a18',9],['#ffffff','#e9dfe6','#a99aa6',11],['#d9a6e0','#9b59a8','#4e2257',9],['#f6c9da','#c25e8f','#6d2a57',13],
+  ['#d9a6e0','#9b59a8','#4e2257',9],['#ffffff','#e9dfe6','#a99aa6',11],['#e8c27a','#c9893f','#7a4a18',9],['#f6c9da','#d784b2','#8a3b6b',12]];
+function logoBeadsLayout(first){ const box=document.getElementById('logoBeads'), b=document.querySelector('#shopName b'); if(!box||!b) return;
+  const W=Math.max(60,b.offsetWidth-4), top=b.offsetTop+b.offsetHeight+1, left=b.offsetLeft+2, sag=5, n=LOGO_BEADS.length;
+  box.style.left=left+'px'; box.style.top=top+'px'; box.style.width=W+'px';
+  if(first||!box.firstChild){ box.innerHTML=`<svg width="${W}" height="16"><path d="M-3 0 Q${W/2} ${sag*2.2} ${W+3} 0" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/></svg>`+
+      LOGO_BEADS.map((c,k)=>`<i class="bd" data-k="${k}" style="--c1:${c[0]};--c2:${c[1]};--c3:${c[2]};width:${c[3]}px;height:${c[3]}px;--d:${(.15+k*.12).toFixed(2)}s"></i>`).join(''); }
+  else box.querySelector('svg').outerHTML=`<svg width="${W}" height="16"><path d="M-3 0 Q${W/2} ${sag*2.2} ${W+3} 0" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/></svg>`;
+  box.style.color=getComputedStyle(document.querySelector('#shopName i')||b).color;
+  const r=box.getBoundingClientRect();
+  box.querySelectorAll('.bd').forEach((el,k)=>{ const t=n>1?k/(n-1):.5, sz=LOGO_BEADS[k][3], x=t*W, y=sag*1.1*(1-(2*t-1)**2);   // sits on the curved thread
+    el.style.left=(x-sz/2)+'px'; el.style.top=(y-sz/2+1)+'px'; el.style.setProperty('--fall',-(r.top+y+60)+'px'); }); }
+(function(){ const start=()=>{ const box=document.getElementById('logoBeads'); if(!box) return;
+    const go=()=>{ logoBeadsLayout(true); requestAnimationFrame(()=>box.classList.add('ready'));
+      setTimeout(()=>box.classList.add('done'),(0.15+LOGO_BEADS.length*0.12+1.2)*1000); };
+    (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(go,250));
+    addEventListener('resize',()=>{ if(box.classList.contains('done')) logoBeadsLayout(false); });
+    box.addEventListener('click',e=>{ const d=e.target.closest('.bd'); if(!d) return; e.stopPropagation(); e.preventDefault();
+      const all=[...box.querySelectorAll('.bd')], k=all.indexOf(d);
+      const kick=(el,cls)=>{ if(!el) return; el.classList.remove('jump','jiggle'); void el.offsetWidth; el.classList.add(cls); setTimeout(()=>el.classList.remove(cls),800); };
+      kick(d,'jump'); setTimeout(()=>{ kick(all[k-1],'jiggle'); kick(all[k+1],'jiggle'); },180); }); };
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start(); })();
+
 
 /* ============================================================
    Customer accounts (Sign in with Google), my pre-orders,
@@ -3660,7 +3679,7 @@ async function loadBase(){
   } else if(window.CATALOG_DATA){
     const d=window.CATALOG_DATA; items=(d.items||[]).slice(); cats=d.categories||DEFAULT_CATS; settings={...DEFAULT_SETTINGS,...(d.settings||{})}; events=d.events||[]; initParts(d);
   } else { items=[]; cats=DEFAULT_CATS; }
-  cats=cats.map(c=>({...c}));
+  cats=cats.map(c=>({...c})); siteFilter();
   if(settings.name==='My Bead Shop') settings.name=DEFAULT_SETTINGS.name;
   invalidate(); if(!PARTS){ rehomeOrphans(); repairCatalog(); } invalidate();
   ensurePids(items);  // shows the same ID the admin page will save
@@ -3697,7 +3716,7 @@ async function loadData(firstLoad){
   finishLoad();
 }
 (async function init(){
-  loadCart(); wireBrowsing();
+  loadCart(); if(typeof SKIN_RENDER!=='function') wireBrowsing();
   $('#cartBtn').onclick=openCart; $('#cartClose').onclick=closeCart; $('#cartScrim').onclick=closeCart;
   $('#orderForm').onsubmit=e=>e.preventDefault(); $('#doneCopy').onclick=downloadCopy;
   $('#sendInbox').onclick=sendViaInbox; $('#sendWa').onclick=()=>startSend('wa'); $('#sendMail').onclick=()=>startSend('mail');
@@ -3713,7 +3732,7 @@ async function loadData(firstLoad){
   try{ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(_){}
   wireAccount();
   await loadData(true); try{ renderShip(); }catch(_){}
-  await routeFromHash(); window.addEventListener('hashchange',routeFromHash);
+  if(typeof SKIN_RENDER!=='function'){ await routeFromHash(); window.addEventListener('hashchange',routeFromHash); }
   // Pick up changes made in the admin page (same computer) when you come back to this tab
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) loadData(false); });
 })();
