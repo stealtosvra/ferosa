@@ -1,9 +1,0 @@
-{
-  "id": "size-picker",
-  "name": "Size picker",
-  "icon": "📏",
-  "version": "1.0.0",
-  "description": "Customers choose a size (S, M, L…) before a product goes in the cart; the size shows on the cart, the order and your order emails. Needs a storefront with clothing-style sizes.",
-  "type": "plugin",
-  "server": false
-}

@@ -64,7 +64,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "e018c45e99b7",
+   "hash": "444b7876d107",
    "files": [
     "admin.json",
     "public.json"
@@ -85,7 +85,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "b0027ba88851",
+   "hash": "435f36fccda0",
    "files": [
     "admin.json",
     "public.json"
@@ -106,7 +106,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "e5aed5fc61bc",
+   "hash": "16a7be87855b",
    "files": [
     "admin.json",
     "public.json"
@@ -132,28 +132,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "a86997ae77c6",
-   "files": [
-    "admin.json",
-    "public.json"
-   ]
-  },
-  "deliveries": {
-   "id": "deliveries",
-   "name": "Deliveries",
-   "icon": "🚚",
-   "version": "1.0.0",
-   "description": "Delivery at checkout with fees by area, delivery status in customers' profiles, and an admin map that plans the best road route with Google Maps links and QR codes.",
-   "tile": {
-    "go": "deliveries",
-    "label": "Deliveries",
-    "sub": "Map, best route, Google Maps link &amp; fees by area",
-    "open": "dlvOpen"
-   },
-   "wire": "wireDla",
-   "type": "plugin",
-   "server": true,
-   "hash": "c6330e216112",
+   "hash": "3fcb789c5ab0",
    "files": [
     "admin.json",
     "public.json"
@@ -174,46 +153,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "c739e4693c26",
-   "files": [
-    "admin.json",
-    "public.json"
-   ]
-  },
-  "in-store-stock": {
-   "id": "in-store-stock",
-   "name": "In-store stock",
-   "icon": "🏬",
-   "version": "1.0.0",
-   "description": "Log the orders you place with suppliers so those products become your own in-store stock with counts; order history and the order grab button.",
-   "wire": [
-    "wireMyOrders"
-   ],
-   "type": "plugin",
-   "server": false,
-   "hash": "007c9bee49d5",
-   "files": [
-    "admin.json",
-    "public.json"
-   ]
-  },
-  "labels": {
-   "id": "labels",
-   "name": "Price labels",
-   "icon": "🏷️",
-   "version": "1.0.0",
-   "description": "Print product labels (name, ID, price, colour and QR code) on 1″×½″ label sheets.",
-   "tile": {
-    "go": "labels",
-    "label": "Print labels",
-    "sub": "Name, ID, price, colour &amp; QR on 1″×½″ sheets"
-   },
-   "wire": [
-    "wireLabels"
-   ],
-   "type": "plugin",
-   "server": false,
-   "hash": "1ae282f3faf8",
+   "hash": "b5dce5bdca87",
    "files": [
     "admin.json",
     "public.json"
@@ -247,7 +187,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "b9b6c03db9f0",
+   "hash": "14b7028f653d",
    "files": [
     "admin.json",
     "public.json"
@@ -272,7 +212,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "1ecc9c979b2c",
+   "hash": "eb4d0adb97f7",
    "files": [
     "admin.json",
     "public.json"
@@ -293,21 +233,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "daf24c0f3142",
-   "files": [
-    "admin.json",
-    "public.json"
-   ]
-  },
-  "size-picker": {
-   "id": "size-picker",
-   "name": "Size picker",
-   "icon": "📏",
-   "version": "1.0.0",
-   "description": "Customers choose a size (S, M, L…) before a product goes in the cart; the size shows on the cart, the order and your order emails. Needs a storefront with clothing-style sizes.",
-   "type": "plugin",
-   "server": false,
-   "hash": "020e616c0b69",
+   "hash": "84b6c96818a7",
    "files": [
     "admin.json",
     "public.json"
@@ -333,44 +259,105 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "e289ebcba5a4",
+   "hash": "419fdf745680",
    "files": [
     "admin.json",
     "public.json"
    ]
   },
-  "supplier-import": {
-   "id": "supplier-import",
-   "name": "Supplier catalogues",
-   "icon": "🛒",
-   "version": "1.0.0",
-   "description": "Bring in supplier products (PandaHall, BeadSmith) with the grab button, list or clear each supplier's items, and find and merge duplicate products.",
-   "wire": [
-    "wireFGrab",
-    "wireStores",
-    "wireDups"
-   ],
-   "type": "plugin",
-   "server": false,
-   "hash": "23248644811d",
-   "files": [
-    "admin.json",
-    "public.json"
-   ]
-  },
-  "shop": {
-   "id": "shop",
+  "storefront": {
+   "id": "storefront",
    "type": "site",
-   "name": "Shop",
+   "name": "Storefront",
    "icon": "🛍️",
    "version": "1.0.0",
-   "description": "Makes the site a shop: product catalogue with departments, In store / Order in, filters, search, product details, cart, pre-orders, customer accounts and item requests, plus the shop admin and order inbox. Fills the skin's placements (header, sidebar, main, footer, pop-ups). A preset gives the product wording (beads, clothing…).",
+   "description": "The storefront: catalogue, In store / Order in, filters, product details, cart, pre-orders, accounts, requests, the shop admin and order inbox. Brings its storefront features (supplier catalogues, deliveries, in-store stock, price labels, size picker), each switched on per website.",
    "sites": [
     "beadstore",
     "district2"
    ],
-   "hash": "ba3aaef52596",
+   "features": [
+    {
+     "id": "deliveries",
+     "name": "Deliveries",
+     "icon": "🚚",
+     "version": "1.0.0",
+     "description": "Delivery at checkout with fees by area, delivery status in customers' profiles, and an admin map that plans the best road route with Google Maps links and QR codes.",
+     "tile": {
+      "go": "deliveries",
+      "label": "Deliveries",
+      "sub": "Map, best route, Google Maps link &amp; fees by area",
+      "open": "dlvOpen"
+     },
+     "wire": "wireDla",
+     "type": "plugin",
+     "server": true
+    },
+    {
+     "id": "in-store-stock",
+     "name": "In-store stock",
+     "icon": "🏬",
+     "version": "1.0.0",
+     "description": "Log the orders you place with suppliers so those products become your own in-store stock with counts; order history and the order grab button.",
+     "wire": [
+      "wireMyOrders"
+     ],
+     "type": "plugin",
+     "server": false
+    },
+    {
+     "id": "labels",
+     "name": "Price labels",
+     "icon": "🏷️",
+     "version": "1.0.0",
+     "description": "Print product labels (name, ID, price, colour and QR code) on 1″×½″ label sheets.",
+     "tile": {
+      "go": "labels",
+      "label": "Print labels",
+      "sub": "Name, ID, price, colour &amp; QR on 1″×½″ sheets"
+     },
+     "wire": [
+      "wireLabels"
+     ],
+     "type": "plugin",
+     "server": false
+    },
+    {
+     "id": "size-picker",
+     "name": "Size picker",
+     "icon": "📏",
+     "version": "1.0.0",
+     "description": "Customers choose a size (S, M, L…) before a product goes in the cart; the size shows on the cart, the order and your order emails. Needs a storefront with clothing-style sizes.",
+     "type": "plugin",
+     "server": false
+    },
+    {
+     "id": "supplier-import",
+     "name": "Supplier catalogues",
+     "icon": "🛒",
+     "version": "1.0.0",
+     "description": "Bring in supplier products (PandaHall, BeadSmith) with the grab button, list or clear each supplier's items, and find and merge duplicate products.",
+     "wire": [
+      "wireFGrab",
+      "wireStores",
+      "wireDups"
+     ],
+     "type": "plugin",
+     "server": false
+    }
+   ],
+   "hash": "dfc4c670a954",
    "files": [
+    "feature-deliveries.admin.json",
+    "feature-deliveries.public.json",
+    "feature-in-store-stock.admin.json",
+    "feature-in-store-stock.public.json",
+    "feature-labels.admin.json",
+    "feature-labels.public.json",
+    "feature-size-picker.admin.json",
+    "feature-size-picker.public.json",
+    "feature-supplier-import.admin.json",
+    "feature-supplier-import.public.json",
     "site-beadstore.admin.json",
     "site-beadstore.json",
     "site-district2.admin.json",

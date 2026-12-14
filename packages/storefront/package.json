@@ -1,0 +1,82 @@
+{
+  "id": "storefront",
+  "type": "site",
+  "name": "Storefront",
+  "icon": "🛍️",
+  "version": "1.0.0",
+  "description": "The storefront: catalogue, In store / Order in, filters, product details, cart, pre-orders, accounts, requests, the shop admin and order inbox. Brings its storefront features (supplier catalogues, deliveries, in-store stock, price labels, size picker), each switched on per website.",
+  "sites": [
+    "beadstore",
+    "district2"
+  ],
+  "features": [
+    {
+      "id": "deliveries",
+      "name": "Deliveries",
+      "icon": "🚚",
+      "version": "1.0.0",
+      "description": "Delivery at checkout with fees by area, delivery status in customers' profiles, and an admin map that plans the best road route with Google Maps links and QR codes.",
+      "tile": {
+        "go": "deliveries",
+        "label": "Deliveries",
+        "sub": "Map, best route, Google Maps link &amp; fees by area",
+        "open": "dlvOpen"
+      },
+      "wire": "wireDla",
+      "type": "plugin",
+      "server": true
+    },
+    {
+      "id": "in-store-stock",
+      "name": "In-store stock",
+      "icon": "🏬",
+      "version": "1.0.0",
+      "description": "Log the orders you place with suppliers so those products become your own in-store stock with counts; order history and the order grab button.",
+      "wire": [
+        "wireMyOrders"
+      ],
+      "type": "plugin",
+      "server": false
+    },
+    {
+      "id": "labels",
+      "name": "Price labels",
+      "icon": "🏷️",
+      "version": "1.0.0",
+      "description": "Print product labels (name, ID, price, colour and QR code) on 1″×½″ label sheets.",
+      "tile": {
+        "go": "labels",
+        "label": "Print labels",
+        "sub": "Name, ID, price, colour &amp; QR on 1″×½″ sheets"
+      },
+      "wire": [
+        "wireLabels"
+      ],
+      "type": "plugin",
+      "server": false
+    },
+    {
+      "id": "size-picker",
+      "name": "Size picker",
+      "icon": "📏",
+      "version": "1.0.0",
+      "description": "Customers choose a size (S, M, L…) before a product goes in the cart; the size shows on the cart, the order and your order emails. Needs a storefront with clothing-style sizes.",
+      "type": "plugin",
+      "server": false
+    },
+    {
+      "id": "supplier-import",
+      "name": "Supplier catalogues",
+      "icon": "🛒",
+      "version": "1.0.0",
+      "description": "Bring in supplier products (PandaHall, BeadSmith) with the grab button, list or clear each supplier's items, and find and merge duplicate products.",
+      "wire": [
+        "wireFGrab",
+        "wireStores",
+        "wireDups"
+      ],
+      "type": "plugin",
+      "server": false
+    }
+  ]
+}
