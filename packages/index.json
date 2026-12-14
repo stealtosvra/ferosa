@@ -64,7 +64,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "ec250cd3c396",
+   "hash": "c28edf92789d",
    "files": [
     "admin.json",
     "public.json"
@@ -85,7 +85,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "fe7a9303ac91",
+   "hash": "57c45fb6f28d",
    "files": [
     "admin.json",
     "public.json"
@@ -106,7 +106,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "8ccf79a63fed",
+   "hash": "f758bc0a4f93",
    "files": [
     "admin.json",
     "public.json"
@@ -132,7 +132,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "baf8a18f9fd1",
+   "hash": "85ddcb8552c1",
    "files": [
     "admin.json",
     "public.json"
@@ -153,7 +153,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "cee7f941abd3",
+   "hash": "aec982ee4f11",
    "files": [
     "admin.json",
     "public.json"
@@ -187,7 +187,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "5f5b26e72137",
+   "hash": "5a66783646aa",
    "files": [
     "admin.json",
     "public.json"
@@ -212,7 +212,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "7023234d389b",
+   "hash": "2ea30f240688",
    "files": [
     "admin.json",
     "public.json"
@@ -233,7 +233,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "53ba79bf9b76",
+   "hash": "62c0f2d165d9",
    "files": [
     "admin.json",
     "public.json"
@@ -259,7 +259,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "5ad2e2a5f172",
+   "hash": "f5f21ff97252",
    "files": [
     "admin.json",
     "public.json"
@@ -351,7 +351,7 @@
      "server": false
     }
    ],
-   "hash": "e6fd579a0cec",
+   "hash": "7796127da82b",
    "files": [
     "feature-deliveries.admin.json",
     "feature-deliveries.public.json",
