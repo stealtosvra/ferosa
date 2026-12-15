@@ -20,7 +20,7 @@
    "icon": "🎨",
    "version": "1.0",
    "description": "The standard shop layout and look: header with search, departments bar, In store / Order in sidebar with filters, product grid and list, product details, cart drawer, account and checkout pop-ups. Neutral greys. Other skins build on it.",
-   "hash": "3befe6922b2c",
+   "hash": "2470eaf8fa5e",
    "files": [
     "skin.json"
    ]
@@ -64,7 +64,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "d8d195c3e7f1",
+   "hash": "501a217d63fc",
    "files": [
     "admin.json",
     "public.json"
@@ -85,7 +85,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "64ccbb52ad06",
+   "hash": "7b739111c506",
    "files": [
     "admin.json",
     "public.json"
@@ -106,7 +106,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "245b4f6f060c",
+   "hash": "659a896bb0c4",
    "files": [
     "admin.json",
     "public.json"
@@ -132,7 +132,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "ba98a2c938a4",
+   "hash": "2f35d422a457",
    "files": [
     "admin.json",
     "public.json"
@@ -153,7 +153,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "0b9468377ccb",
+   "hash": "b1443f1f21d6",
    "files": [
     "admin.json",
     "public.json"
@@ -187,7 +187,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "c76fafb81dd9",
+   "hash": "7739f8b1df7c",
    "files": [
     "admin.json",
     "public.json"
@@ -212,7 +212,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "ca63d93f2d3a",
+   "hash": "842eab02cc06",
    "files": [
     "admin.json",
     "public.json"
@@ -233,7 +233,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "95dfec9d0b5a",
+   "hash": "a492ad9f7877",
    "files": [
     "admin.json",
     "public.json"
@@ -259,7 +259,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "b71d9e0bcee8",
+   "hash": "975ca92329f1",
    "files": [
     "admin.json",
     "public.json"
@@ -351,7 +351,7 @@
      "server": false
     }
    ],
-   "hash": "3333779eae46",
+   "hash": "ba8693da1861",
    "files": [
     "feature-deliveries.admin.json",
     "feature-deliveries.public.json",
