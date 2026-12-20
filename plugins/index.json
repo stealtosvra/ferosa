@@ -64,7 +64,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "87db9f7b9093",
+   "hash": "ae7f14cc02d3",
    "files": [
     "admin.json",
     "public.json"
@@ -85,7 +85,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "6b90063fb1f3",
+   "hash": "162aa1c6d831",
    "files": [
     "admin.json",
     "public.json"
@@ -106,7 +106,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "760df17261a9",
+   "hash": "6a28598def17",
    "files": [
     "admin.json",
     "public.json"
@@ -132,7 +132,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "8efcadd57a66",
+   "hash": "fd4181ed46b2",
    "files": [
     "admin.json",
     "public.json"
@@ -153,7 +153,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "3199dc9e7db1",
+   "hash": "4d47deb39722",
    "files": [
     "admin.json",
     "public.json"
@@ -187,7 +187,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "1a4a1ac3200e",
+   "hash": "53af19d37421",
    "files": [
     "admin.json",
     "public.json"
@@ -208,7 +208,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "a7adbe0d051f",
+   "hash": "4783b5c3d52d",
    "files": [
     "admin.json",
     "public.json"
@@ -233,7 +233,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "cdcee483f060",
+   "hash": "479d459d6a30",
    "files": [
     "admin.json",
     "public.json"
@@ -258,7 +258,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "d7115c1ed7af",
+   "hash": "8d6d887231a0",
    "files": [
     "admin.json",
     "public.json"
@@ -279,7 +279,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "f041f5645dbb",
+   "hash": "687f78ce80cf",
    "files": [
     "admin.json",
     "public.json"
@@ -305,7 +305,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "57ac4f218cd1",
+   "hash": "82fcddb21ff0",
    "files": [
     "admin.json",
     "public.json"
@@ -420,9 +420,19 @@
      "partOf": "storefront",
      "type": "plugin",
      "server": true
+    },
+    {
+     "id": "seasonal-logo",
+     "name": "Seasonal logo",
+     "icon": "🎄",
+     "version": "1.0.0",
+     "description": "Decorates the logo for holidays from a week before: snow at Christmas, fireworks at New Year, hearts at Valentine's, eggs at Easter, ghosts at Halloween, and small touches for Carnival, Divali, Independence and other Trinidad & Tobago holidays.",
+     "partOf": "storefront",
+     "type": "plugin",
+     "server": false
     }
    ],
-   "hash": "45885b0f8d3f",
+   "hash": "1c7e15d92daa",
    "files": [
     "feature-deliveries.admin.json",
     "feature-deliveries.public.json",
@@ -432,6 +442,8 @@
     "feature-in-store-stock.public.json",
     "feature-labels.admin.json",
     "feature-labels.public.json",
+    "feature-seasonal-logo.admin.json",
+    "feature-seasonal-logo.public.json",
     "feature-site-visits.admin.json",
     "feature-site-visits.public.json",
     "feature-size-picker.admin.json",

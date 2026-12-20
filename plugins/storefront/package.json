@@ -107,6 +107,16 @@
       "partOf": "storefront",
       "type": "plugin",
       "server": true
+    },
+    {
+      "id": "seasonal-logo",
+      "name": "Seasonal logo",
+      "icon": "🎄",
+      "version": "1.0.0",
+      "description": "Decorates the logo for holidays from a week before: snow at Christmas, fireworks at New Year, hearts at Valentine's, eggs at Easter, ghosts at Halloween, and small touches for Carnival, Divali, Independence and other Trinidad & Tobago holidays.",
+      "partOf": "storefront",
+      "type": "plugin",
+      "server": false
     }
   ]
 }
