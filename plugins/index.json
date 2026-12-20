@@ -64,7 +64,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "b5548472d97f",
+   "hash": "7de3a519a2f7",
    "files": [
     "admin.json",
     "public.json"
@@ -85,7 +85,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "4d3ff85b68f6",
+   "hash": "ff7a9c6817ca",
    "files": [
     "admin.json",
     "public.json"
@@ -106,7 +106,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "d8ee410f85fd",
+   "hash": "45321c67bc2d",
    "files": [
     "admin.json",
     "public.json"
@@ -132,7 +132,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "7aa06eb945c3",
+   "hash": "3da9ba779d0f",
    "files": [
     "admin.json",
     "public.json"
@@ -153,7 +153,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "b4113127ee7f",
+   "hash": "576000439a51",
    "files": [
     "admin.json",
     "public.json"
@@ -187,7 +187,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "f56600e936df",
+   "hash": "05cc46bd22e2",
    "files": [
     "admin.json",
     "public.json"
@@ -208,7 +208,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "1ebaac9a02c8",
+   "hash": "d032338f068a",
    "files": [
     "admin.json",
     "public.json"
@@ -233,7 +233,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "f9be00a40069",
+   "hash": "b25be68ef86f",
    "files": [
     "admin.json",
     "public.json"
@@ -258,7 +258,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "91866720b248",
+   "hash": "70d247324220",
    "files": [
     "admin.json",
     "public.json"
@@ -279,7 +279,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "9ad4198032b1",
+   "hash": "18597d5d68dd",
    "files": [
     "admin.json",
     "public.json"
@@ -305,7 +305,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "d7382a8cffa3",
+   "hash": "a4e3f1c06a7a",
    "files": [
     "admin.json",
     "public.json"
@@ -445,9 +445,24 @@
      "partOf": "storefront",
      "type": "plugin",
      "server": false
+    },
+    {
+     "id": "store-map",
+     "name": "Store map",
+     "icon": "🗺",
+     "version": "0.1.0",
+     "description": "Stage 1 of the store finder: walk the shop with your phone; steps and compass draw a floor plan while you mark aisles and bays (with a photo each). Saved to your order system for the 3D store finder.",
+     "tile": {
+      "go": "storemap",
+      "label": "Store map",
+      "sub": "Walk the shop with your phone to map aisles &amp; bays"
+     },
+     "partOf": "storefront",
+     "type": "plugin",
+     "server": true
     }
    ],
-   "hash": "1cfb2256a9a9",
+   "hash": "6a313e93d7fb",
    "files": [
     "feature-counter.admin.json",
     "feature-counter.public.json",
@@ -465,6 +480,8 @@
     "feature-site-visits.public.json",
     "feature-size-picker.admin.json",
     "feature-size-picker.public.json",
+    "feature-store-map.admin.json",
+    "feature-store-map.public.json",
     "feature-supplier-import.admin.json",
     "feature-supplier-import.public.json",
     "site-beadstore.admin.json",
