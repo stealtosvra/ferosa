@@ -64,7 +64,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "0aea6f4b59e4",
+   "hash": "b5548472d97f",
    "files": [
     "admin.json",
     "public.json"
@@ -85,7 +85,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "4bf55a2d1434",
+   "hash": "4d3ff85b68f6",
    "files": [
     "admin.json",
     "public.json"
@@ -106,7 +106,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "a74182f0db83",
+   "hash": "d8ee410f85fd",
    "files": [
     "admin.json",
     "public.json"
@@ -132,7 +132,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "c47e4b6bcac4",
+   "hash": "7aa06eb945c3",
    "files": [
     "admin.json",
     "public.json"
@@ -153,7 +153,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "2267233f0c9c",
+   "hash": "b4113127ee7f",
    "files": [
     "admin.json",
     "public.json"
@@ -187,7 +187,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "266b9c1e8f46",
+   "hash": "f56600e936df",
    "files": [
     "admin.json",
     "public.json"
@@ -208,7 +208,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "7e610c40f93e",
+   "hash": "1ebaac9a02c8",
    "files": [
     "admin.json",
     "public.json"
@@ -233,7 +233,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "40a120dc8ea4",
+   "hash": "f9be00a40069",
    "files": [
     "admin.json",
     "public.json"
@@ -258,7 +258,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "1d3d789ec575",
+   "hash": "91866720b248",
    "files": [
     "admin.json",
     "public.json"
@@ -279,7 +279,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "da9dd091d1b9",
+   "hash": "9ad4198032b1",
    "files": [
     "admin.json",
     "public.json"
@@ -305,7 +305,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "1c1e4a25648f",
+   "hash": "d7382a8cffa3",
    "files": [
     "admin.json",
     "public.json"
@@ -447,7 +447,7 @@
      "server": false
     }
    ],
-   "hash": "7b40f9077457",
+   "hash": "1cfb2256a9a9",
    "files": [
     "feature-counter.admin.json",
     "feature-counter.public.json",
