@@ -1,0 +1,16 @@
+{
+  "id": "palette",
+  "name": "Colours",
+  "icon": "🎨",
+  "version": "1.0.0",
+  "description": "Shift a skin's colours round the colour wheel. Every colour keeps its brightness, so contrast stays the same. Live preview and reset.",
+  "tile": {
+    "go": "palette",
+    "label": "Colours",
+    "sub": "Shift your skin's colour palette",
+    "open": "paleOpen"
+  },
+  "wire": "wirePale",
+  "type": "plugin",
+  "server": false
+}

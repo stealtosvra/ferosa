@@ -64,7 +64,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "6899f3ab1d78",
+   "hash": "9518ded338af",
    "files": [
     "admin.json",
     "public.json"
@@ -85,7 +85,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "55b3b0b83a52",
+   "hash": "d4c80450424d",
    "files": [
     "admin.json",
     "public.json"
@@ -106,7 +106,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "ae48e8b90dc1",
+   "hash": "80a8bfc0a61b",
    "files": [
     "admin.json",
     "public.json"
@@ -132,7 +132,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "b2fdd12b438b",
+   "hash": "de98f446ecc1",
    "files": [
     "admin.json",
     "public.json"
@@ -153,7 +153,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "888bde42af4a",
+   "hash": "8d7bd5ebaba9",
    "files": [
     "admin.json",
     "public.json"
@@ -187,7 +187,28 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "b7458718132e",
+   "hash": "f2c2ad3cbe22",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "palette": {
+   "id": "palette",
+   "name": "Colours",
+   "icon": "🎨",
+   "version": "1.0.0",
+   "description": "Shift a skin's colours round the colour wheel. Every colour keeps its brightness, so contrast stays the same. Live preview and reset.",
+   "tile": {
+    "go": "palette",
+    "label": "Colours",
+    "sub": "Shift your skin's colour palette",
+    "open": "paleOpen"
+   },
+   "wire": "wirePale",
+   "type": "plugin",
+   "server": false,
+   "hash": "1e072aaf7ac8",
    "files": [
     "admin.json",
     "public.json"
@@ -212,7 +233,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "ec05ff0deb6c",
+   "hash": "00bc6bd2b404",
    "files": [
     "admin.json",
     "public.json"
@@ -237,7 +258,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "02ddd56b175c",
+   "hash": "be58407676c5",
    "files": [
     "admin.json",
     "public.json"
@@ -258,7 +279,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "6ef46f39cb2b",
+   "hash": "0bf912f2cee4",
    "files": [
     "admin.json",
     "public.json"
@@ -284,7 +305,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "1f70f78ecbc0",
+   "hash": "69a0129fb77a",
    "files": [
     "admin.json",
     "public.json"
@@ -376,7 +397,7 @@
      "server": false
     }
    ],
-   "hash": "b1099e03a2d7",
+   "hash": "2954df4a7033",
    "files": [
     "feature-deliveries.admin.json",
     "feature-deliveries.public.json",
