@@ -1,0 +1,1740 @@
+/**
+ * Ferosa the Beads Lady — Order inbox (Google Apps Script)
+ * ---------------------------------------------------------
+ * Receives pre-orders from the website, saves each one as a row in this
+ * Google Sheet, and emails you the order with the CSV file attached.
+ * Your admin page uses the ADMIN_KEY below to load the orders.
+ *
+ * Setup: see the "Order inbox" window in your admin page (More menu).
+ * After changing this code: Deploy > Manage deployments > Edit > Version: New version > Deploy.
+ */
+const SHOP_EMAIL = '{{EMAIL}}';      // where order emails go (blank = the Google account that owns this script)
+const ADMIN_KEY  = '{{KEY}}';        // secret: only your admin page knows it
+const SHOP_NAME  = '{{SHOP}}';
+const SHEET_NAME = 'Orders';
+const VERSION = 2;
+
+const HEADERS  = ['Received', 'Order no', 'Customer', 'Phone', 'Email', 'Note', 'Items', 'Total', 'Order data (do not edit)', 'Google account', 'Status', 'Message to customer', 'Updated'];
+const REQ_HEADERS = ['Received', 'Request no', 'Customer', 'Email', 'Phone', 'Item wanted', 'Qty', 'Details', 'Link / product', 'Status', 'Message to customer', 'Updated', 'Account id', 'Reason', 'Items (data, do not edit)'];
+const MSG_HEADERS = ['Received', 'Message no', 'Name', 'Email', 'Phone', 'Subject', 'Message', 'Status', 'Updated'];
+const ACC_HEADERS = ['Received', 'Request no', 'Name', 'Email', 'Phone', 'Country (they said)', 'Country (detected)', 'Reason', 'Status', 'Access code', 'Updated'];
+const CUS_HEADERS = ['Account id', 'Email', 'Name', 'Phone', 'Picture', 'First seen', 'Last seen', 'Referral code', 'Referred by', 'Shipping address', 'Billing address', 'Social profiles'];
+const CSV_COLS = ['order_no','date','status','customer_name','phone','email','customer_note','product_id','sku','item','qty','unit','price','line_total','order_total','your_notes'];
+
+// ---- Website sends things here ----
+/* ================= Plugins: features installed for this store (see PLUGINS.md) =================
+   A plugin's server code calls plug('id', { config, adminConfig, admin, get, post }) and the core calls it when the plugin is switched on. */
+function jsonProp(k) { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty(k) || 'null'); } catch (err) { return null; } }
+const SHOP_URL = 'https://stealtosvra.github.io/ferosa/';
+const PLUG = { list: {}, admin: {}, get: {}, adminGet: {}, post: {}, prefix: {} };
+function plug(id, def) { def = def || {}; PLUG.list[id] = def;
+  ['admin', 'get', 'adminGet', 'post', 'prefix'].forEach(function (k) { Object.keys(def[k] || {}).forEach(function (a) { PLUG[k][a] = { id: id, fn: def[k][a] }; }); });
+  (def.bot || []).forEach(function (a) { BOT_CHECK[a] = 1; }); }
+function plugStates() { const s = jsonProp('PLUGINS') || {}, o = {}; Object.keys(PLUG.list).forEach(function (id) { o[id] = s[id] !== false; });
+  Object.keys(PLUG.list).forEach(function (id) { (PLUG.list[id].requires || []).forEach(function (r) { if (!o[r]) o[id] = false; }); }); return o; }
+function plugOn(id) { return !!PLUG.list[id] && plugStates()[id]; }
+function plugRun(hook) { const args = Array.prototype.slice.call(arguments, 1), res = []; const st = plugStates();
+  Object.keys(PLUG.list).forEach(function (id) { const f = PLUG.list[id][hook]; if (typeof f === 'function' && st[id]) { try { res.push(f.apply(null, args)); } catch (err) { console.error('plugin ' + id + ' ' + hook + ': ' + err); } } }); return res; }
+function plugBotCheck(token, act) { let r = { ok: true }; Object.keys(PLUG.list).forEach(function (id) { const f = PLUG.list[id].botCheck; if (r.ok && typeof f === 'function' && plugOn(id)) { try { r = f(token, act) || { ok: true }; } catch (err) { r = { ok: true }; } } }); return r; }
+function plugPublic() { const o = { plugins: plugStates() }; plugRun('config').forEach(function (x) { if (x && typeof x === 'object') Object.assign(o, x); }); return o; }
+function plugRoute(kind, act, arg) { const r = PLUG[kind][act]; if (!r) return null; if (!plugOn(r.id)) return out({ ok: false, error: 'plugin-off' }); return out(r.fn(arg)); }
+function doPost(e) {
+  let body;
+  try { body = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) { return out({ ok: false, error: 'bad request' }); }
+  const act = String(body.action || 'order');
+  try {
+    if (BOT_CHECK[act] && !(act === 'me' && !body.ref) && !isOwner(body)) { const bc = plugBotCheck(body.captcha, act); if (!bc.ok) return out({ ok: false, error: 'bot', score: bc.score }); }
+    if ((act === 'order' || act === 'request') && !isOwner(body) && !geoAllows(body)) return out({ ok: false, error: 'country' });
+    if (act === 'order') return postOrder(body);
+    if (act === 'me') return postMe(body);
+    if (act === 'profile') return postProfile(body);
+    if (act === 'request') return postRequest(body);
+    if (act === 'contact') return postContact(body);
+    if (act === 'access') return postAccess(body);
+    if (act === 'accessCheck') return postAccessCheck(body);
+    if (act === 'accessStatus') return postAccessStatus(body);
+    if (PLUG.post[act]) { const r = PLUG.post[act]; if (!plugOn(r.id)) return out({ ok: false, error: 'plugin-off' }); return r.fn(body); }
+    { const pre = Object.keys(PLUG.prefix).filter(function (p) { return act.indexOf(p) === 0; })[0]; if (pre) { const r = PLUG.prefix[pre]; if (!plugOn(r.id)) return out({ ok: false, error: 'plugin-off' }); return r.fn(act, body); } }
+    if (act.indexOf('admin.') === 0) { if (body.key !== ADMIN_KEY) return out({ ok: false, error: 'key' }); return postAdmin(act, body); }
+  } catch (err) { console.error(err); return out({ ok: false, error: 'server' }); }
+  return out({ ok: false, error: 'unknown action' });
+}
+/* ---------- Bot protection (reCAPTCHA v3, invisible; customers only — admin actions use the key) ---------- */
+const BOT_CHECK = { order: 1, request: 1, access: 1, me: 1, contact: 1 };
+function isOwner(b) {   // the shop owner is never checked: admin key, or signed in with the shop's own Google account
+  if (b.key && b.key === ADMIN_KEY) return true;
+  try { const a = b.idToken ? verifyToken(b.idToken) : null; return !!(a && a.email && a.email.toLowerCase() === String(shopEmail()).toLowerCase()); } catch (err) { return false; }
+}
+function postOrder(body) {
+  const order = cleanOrder(body.order);
+  if (!order) return out({ ok: false, error: 'invalid order' });
+  const acct = verifyToken(body.idToken);
+  if (acct) order.account = { sub: acct.sub, email: acct.email, name: acct.name };
+  if (!acct && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(order.customer.email || '') && String(order.customer.phone || '').replace(/\D/g, '').length < 7) return out({ ok: false, error: 'contact' });
+  if (acct) { try { const me = customerRows().filter(function (x) { return x.sub === acct.sub; })[0];
+    order.customer.email = acct.email; if (me && me.phone) order.customer.phone = me.phone;
+    if (me && me.shipping) { order.customer.shipping = me.shipping; order.customer.billing = me.billing && !me.billing.same ? me.billing : { same: true }; } } catch (err) { console.error(err); } }
+  { const perr = plugRun('orderPrepare', order, body.order || {}, acct).filter(Boolean); if (perr.length) return out({ ok: false, error: perr[0] }); }   // plugins may add to the order (e.g. a delivery fee)
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = getSheet();
+    const last = sh.getLastRow();
+    const nos = last > 1 ? sh.getRange(2, 2, last - 1, 1).getValues().map(function (r) { return String(r[0]); }) : [];
+    if (nos.indexOf(order.no) >= 0) return out({ ok: true, no: order.no, duplicate: true });
+    plugRun('orderLocked', order, acct, body.order || {});   // inside the lock (e.g. store credit taken off)
+    sh.appendRow([new Date(), order.no, safe(order.customer.name), safe(order.customer.phone), safe(order.customer.email),
+      safe(order.customer.note), safe(order.items.map(function (i) { return i.qty + ' x ' + i.name + ' [' + i.pid + ']'; }).join('\n')),
+      order.total, JSON.stringify(order), acct ? acct.email : '', 'new', '', new Date()]);
+    plugRun('orderSaved', order, acct);
+  } finally { lock.releaseLock(); }
+  if (acct) { try { upsertCustomer(acct, order.customer.phone); } catch (err) { console.error(err); } }
+  try { sendOrderEmail(order); } catch (err) { console.error('Email not sent (daily limit?): ' + err); }   // order is already saved in the sheet
+  const reply = { ok: true, no: order.no, creditUse: order.creditUse || 0 }; plugRun('orderReply', order, reply, body);
+  return out(reply);
+}
+// signed-in customer: their profile, pre-orders and requests
+function postMe(body) {
+  const acct = verifyToken(body.idToken); if (!acct) return out({ ok: false, error: 'signin' });
+  const cus = upsertCustomer(acct, '', false, str(body.ref, 12));
+  const reply = { ok: true, customer: cus, orders: ordersFor(acct), requests: requestsFor(acct), owner: isOwner(body) }; plugRun('meReply', acct, reply, body);
+  return out(reply);
+}
+function postProfile(body) {
+  const acct = verifyToken(body.idToken); if (!acct) return out({ ok: false, error: 'signin' });
+  const phone = str(body.phone, 30);
+  const cus = upsertCustomer(acct, phone, true);
+  if (body.shipping !== undefined) {
+    const ship = addrClean(body.shipping), bill = body.billSame === false ? addrClean(body.billing) : null;
+    const lock = LockService.getScriptLock(); lock.waitLock(20000);
+    try { const sh = cusSheet(); namedSheet('Customers', CUS_HEADERS); const row = findRow(sh, 1, acct.sub);
+      if (row) sh.getRange(row, 10, 1, 2).setValues([[ship ? JSON.stringify(ship) : '', JSON.stringify(bill ? bill : { same: true })]]); } finally { lock.releaseLock(); }
+    cus.shipping = ship; cus.billing = bill || { same: true };
+  }
+  if (body.social !== undefined) {
+    const so = socialClean(body.social);
+    const lock = LockService.getScriptLock(); lock.waitLock(20000);
+    try { const sh = cusSheet(); namedSheet('Customers', CUS_HEADERS); const row = findRow(sh, 1, acct.sub);
+      if (row) sh.getRange(row, 12).setValue(Object.keys(so).length ? JSON.stringify(so) : ''); } finally { lock.releaseLock(); }
+    cus.social = so;
+  }
+  return out({ ok: true, customer: cus });
+}
+function postRequest(body) {
+  const acct = verifyToken(body.idToken); if (!acct) return out({ ok: false, error: 'signin' });
+  const r = body.request || {};
+  let lines = Array.isArray(r.items) ? r.items : [{ item: r.item, qty: r.qty, link: r.link }];
+  lines = lines.map(function (x) { x = x || {}; return { item: str(x.item, 200), qty: str(x.qty, 40), link: str(x.link, 300), pid: str(x.pid, 20) }; }).filter(function (x) { return x.item; }).slice(0, 50);
+  if (!lines.length) return out({ ok: false, error: 'invalid request' });
+  const details = str(r.details, 1000), phone = str(r.phone, 30);
+  const cus = upsertCustomer(acct, phone);
+  const no = 'RQ-' + Utilities.formatDate(new Date(), 'GMT', 'yyMMdd') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+  const itemText = lines.map(function (x) { return (x.qty ? x.qty + ' × ' : '') + x.item + (x.pid ? ' [' + x.pid + ']' : ''); }).join('\n');
+  const links = lines.map(function (x) { return x.link; }).filter(String).join('\n');
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try { reqSheet().appendRow([new Date(), no, safe(acct.name), acct.email, safe(cus.phone), safe(itemText), lines.length + (lines.length === 1 ? ' item' : ' items'), safe(details), safe(links), 'new', '', new Date(), acct.sub, '', JSON.stringify(lines)]); }
+  finally { lock.releaseLock(); }
+  try {
+    MailApp.sendEmail(shopEmail(), 'Item request ' + no + ' — ' + acct.name + ' (' + lines.length + (lines.length === 1 ? ' item)' : ' items)'), 'New item request ' + no + '\n\nFrom: ' + acct.name + ' <' + acct.email + '>' + (cus.phone ? '\nPhone: ' + cus.phone : '') +
+      '\n\n' + lines.map(function (x) { return '• ' + (x.qty ? x.qty + ' × ' : '') + x.item + (x.pid ? ' [' + x.pid + ']' : '') + (x.link ? '  ' + x.link : ''); }).join('\n') + (details ? '\n\nDetails: ' + details : '') + '\n\nReply from your admin page: Menu → Requests.',
+      { name: SHOP_NAME + ' website', replyTo: acct.email });
+  } catch (err) { console.error(err); }
+  return out({ ok: true, no: no });
+}
+function postAdmin(act, b) {
+  const props = PropertiesService.getScriptProperties();
+  if (act === 'admin.plugins') { const cur = jsonProp('PLUGINS') || {}; Object.keys(b.set || {}).forEach(function (id) { if (PLUG.list[id]) cur[id] = !!b.set[id]; }); props.setProperty('PLUGINS', JSON.stringify(cur)); return out({ ok: true, plugins: plugStates() }); }
+  { const r = plugRoute('admin', act, b); if (r) return r; }
+  if (act === 'admin.shipments') return out({ ok: true, shipments: shipAll(true), show: shipShowFlag() });
+  if (act === 'admin.shipSave') return out(shipSave(b.shipment || {}));
+  if (act === 'admin.shipDelete') return out(shipDelete(str(b.id, 40)));
+  if (act === 'admin.shipReceive') return out(shipReceive(str(b.id, 40), str(b.receipt, 40)));
+  if (act === 'admin.shipShow') { shipPublish(b.show !== false); return out({ ok: true, config: publicConfig() }); }
+  if (act === 'admin.config') {
+    if (b.geo) props.setProperty('GEO', JSON.stringify({ on: !!b.geo.on, countries: (Array.isArray(b.geo.countries) ? b.geo.countries : ['TT']).map(function (c) { return str(c, 2).toUpperCase(); }).filter(function (c) { return /^[A-Z]{2}$/.test(c); }).slice(0, 20) }));
+    if (typeof b.clientId === 'string') props.setProperty('CLIENT_ID', str(b.clientId, 200));
+    if (b.texts && typeof b.texts === 'object') {   // shop wording changed in the admin: original text → new text ('' = removed, null = back to the original)
+      const t = textsGet();
+      Object.keys(b.texts).slice(0, 200).forEach(function (k) { const key = str(k, 300); if (!key) return; const v = b.texts[k];
+        if (v === null) delete t[key]; else t[key] = str(v, 2000); });
+      textsSet(t);
+    }
+    plugRun('adminConfig', b, props);
+    if (b.shipment && shipRows().length) shipPublish(b.shipment.show !== false);   // shipments with manifests are managed by admin.ship* — never overwritten by a dates-only list
+    else if (b.shipment) {
+      const list = (Array.isArray(b.shipment.list) ? b.shipment.list : [{ date: b.shipment.date, note: b.shipment.note }])
+        .map(function (x) { const d = str(x && x.date, 10); const ok = /^\d{4}-\d{2}-\d{2}$/.test(d); return { date: ok ? d : '', note: str(x && x.note, 200), tbc: !ok && !!(x && x.tbc) }; })
+        .filter(function (x) { return x.date || x.tbc; })
+        .sort(function (x, y) { return (x.date || '9999') < (y.date || '9999') ? -1 : 1; }).slice(0, 10);
+      props.setProperty('SHIPMENT', JSON.stringify({ list: list, date: list.length ? list[0].date : '', note: list.length ? list[0].note : '', show: b.shipment.show !== false, pending: !!b.shipment.pending && !list.some(function (x) { return x.tbc; }), pendingNote: str(b.shipment.pendingNote, 200) }));
+    }
+    return out({ ok: true, config: publicConfig() });
+  }
+  if (act === 'admin.orderUpdate') {
+    const sh = getSheet(); const row = findRow(sh, 2, String(b.no)); if (!row) return out({ ok: false, error: 'not found' });
+    const status = str(b.status, 30) || 'new', reply = str(b.reply, 2000);
+    sh.getRange(row, 11, 1, 3).setValues([[status, safe(reply), new Date()]]);
+    try { plugRun('orderStatus', JSON.parse(sh.getRange(row, 9).getValue() || '{}'), status); } catch (err) { console.error(err); }
+    let mailed = false;
+    if (b.notify) { const o = JSON.parse(sh.getRange(row, 9).getValue() || '{}'); const to = (o.account && o.account.email) || (o.customer && o.customer.email);
+      if (to) { mailed = notifyCustomer(to, (o.customer && o.customer.name) || '', 'Your pre-order ' + b.no, statusLabel(status, ORDER_LABELS), reply); } }
+    return out({ ok: true, mailed: mailed });
+  }
+  if (act === 'admin.orderDelete') {   // remove a pre-order for good: its row leaves the Orders sheet, so no device or customer account sees it again
+    const no = String(b.no || ''); if (!no) return out({ ok: false, error: 'no order' });
+    const lock = LockService.getScriptLock(); lock.waitLock(20000);
+    try {
+      const sh = getSheet(); const row = findRow(sh, 2, no); if (!row) return out({ ok: true, gone: true });   // already gone: deleting again is fine
+      let o = {}; try { o = JSON.parse(sh.getRange(row, 9).getValue() || '{}'); } catch (err) {}
+      const st = String(sh.getRange(row, 11).getValue() || 'new');
+      if (st !== 'cancelled' && st !== 'collected') { try { plugRun('orderStatus', o, 'cancelled'); } catch (err) { console.error(err); } }   // same as cancelling (e.g. store credit used on it is given back)
+      sh.deleteRow(row); return out({ ok: true, deleted: no });
+    } finally { lock.releaseLock(); }
+  }
+  if (act === 'admin.requestUpdate') {
+    const sh = reqSheet(); const row = findRow(sh, 2, String(b.no)); if (!row) return out({ ok: false, error: 'not found' });
+    const status = str(b.status, 30) || 'new', reply = str(b.reply, 2000), reason = status === 'rejected' ? str(b.reason, 30) : '';
+    sh.getRange(row, 10, 1, 3).setValues([[status, safe(reply), new Date()]]); sh.getRange(row, 14).setValue(reason);
+    let mailed = false;
+    if (b.notify && reason !== 'spam') { const v = sh.getRange(row, 1, 1, REQ_HEADERS.length).getValues()[0];
+      if (v[3]) mailed = notifyCustomer(String(v[3]), String(v[2]), 'Your item request ' + b.no + ' (' + String(v[5]).split('\n')[0] + (String(v[5]).indexOf('\n') > 0 ? ' and more' : '') + ')', statusLabel(status, REQ_LABELS) + (REASON_LABELS[reason] ? ' — ' + REASON_LABELS[reason] : ''), reply); }
+    return out({ ok: true, mailed: mailed });
+  }
+  if (act === 'admin.accessUpdate') {
+    const sh = accSheet(); const row = findRow(sh, 2, String(b.no)); if (!row) return out({ ok: false, error: 'not found' });
+    const v = sh.getRange(row, 1, 1, ACC_HEADERS.length).getValues()[0];
+    const status = ['approved', 'denied', 'revoked', 'new'].indexOf(b.status) >= 0 ? b.status : 'new';
+    sh.getRange(row, 9, 1, 3).setValues([[status, '', new Date()]]);
+    let mailed = false;
+    if (status === 'approved' && b.notify !== false && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v[3]))) {
+      const link = str(b.site, 300).replace(/#.*$/, '');
+      try { MailApp.sendEmail(String(v[3]), 'You can now order from ' + SHOP_NAME, 'Hi ' + String(v[2]).split(' ')[0] + ',\n\nYour request was approved. Sign in with this Google account on our shop and ordering will be switched on for you.' + (link ? '\n\n' + link : '') + '\n\nThank you!',
+        { name: SHOP_NAME, replyTo: shopEmail(), htmlBody: '<div style="font-family:Arial,sans-serif;font-size:14px;color:#2b2230"><p>Hi ' + esc(String(v[2]).split(' ')[0]) + ',</p><p>Your request to order from <b>' + esc(SHOP_NAME) + '</b> was approved. 🎉</p><p>Sign in with this Google account on our shop and ordering will be switched on for you.</p>' + (link ? '<p><a href="' + esc(link) + '" style="background:#8a3b6b;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none">Open the shop</a></p>' : '') + '</div>' }); mailed = true; } catch (err) { console.error(err); }
+    }
+    return out({ ok: true, mailed: mailed });
+  }
+  if (act === 'admin.messageUpdate') {
+    const sh = msgSheet(); const row = findRow(sh, 2, String(b.no)); if (!row) return out({ ok: false, error: 'not found' });
+    sh.getRange(row, 8, 1, 2).setValues([[b.status === 'done' ? 'done' : 'new', new Date()]]); return out({ ok: true });
+  }
+  if (act === 'admin.messageDelete') { const sh = msgSheet(); const row = findRow(sh, 2, String(b.no)); if (row) sh.deleteRow(row); return out({ ok: true }); }
+  if (act === 'admin.accessDelete') { const sh = accSheet(); const row = findRow(sh, 2, String(b.no)); if (row) sh.deleteRow(row); return out({ ok: true }); }
+  if (act === 'admin.requestDelete') {
+    const sh = reqSheet(); const row = findRow(sh, 2, String(b.no)); if (row) sh.deleteRow(row); return out({ ok: true });
+  }
+  return out({ ok: false, error: 'unknown action' });
+}
+
+// ---- Website and admin read things here ----
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  { const r = plugRoute('get', p.action, p); if (r) return r; }
+  if (p.action === 'public') return out({ ok: true, v: VERSION, config: publicConfig() });
+  if (p.key !== ADMIN_KEY) return out({ ok: true, service: 'ferosa-orders', v: VERSION });
+  { const r = plugRoute('adminGet', p.action, p); if (r) return r; }
+  const sh = getSheet();
+  if (p.action === 'ping') return out({ ok: true, v: VERSION, shop: SHOP_NAME, sheet: sh.getParent().getName(), email: shopEmail(), orders: Math.max(0, sh.getLastRow() - 1), config: publicConfig() });
+  if (p.action === 'orders') return out({ ok: true, v: VERSION, orders: allOrders(500) });
+  if (p.action === 'requests') return out({ ok: true, requests: allRequests() });
+  if (p.action === 'messages') return out({ ok: true, messages: allMessages() });
+  if (p.action === 'access') {
+    const sh = accSheet(), last = sh.getLastRow(); if (last < 2) return out({ ok: true, access: [] });
+    return out({ ok: true, access: sh.getRange(2, 1, last - 1, ACC_HEADERS.length).getValues().map(function (v) { const u = function (x) { return String(x == null ? '' : x).replace(/^'/, ''); };
+      return { created: v[0] ? new Date(v[0]).toISOString() : '', no: u(v[1]), name: u(v[2]), email: u(v[3]), phone: u(v[4]), country: u(v[5]), detected: u(v[6]), reason: u(v[7]), status: u(v[8]) || 'new', code: u(v[9]), updated: v[10] ? new Date(v[10]).toISOString() : '' }; }).reverse() });
+  }
+  if (p.action === 'customers') {
+    const orders = allOrders(5000), reqs = allRequests();
+    const list = customerRows().map(function (c) {
+      const mine = orders.filter(function (o) { return (o.account && o.account.sub === c.sub) || (o.customer && String(o.customer.email).toLowerCase() === c.email); });
+      return { sub: c.sub, email: c.email, name: c.name, phone: c.phone, picture: c.picture, first: c.first, last: c.last, social: c.social || {},
+        orders: mine.map(function (o) { return o.no; }), spent: Math.round(mine.reduce(function (a, o) { return a + (o.status === 'cancelled' ? 0 : Number(o.total) || 0); }, 0) * 100) / 100,
+        requests: reqs.filter(function (r) { return r.sub === c.sub; }).length, credit: plugOn('store-credit') ? creditBalance(c.sub) : 0, code: c.code, referredBy: c.referredBy,
+        referrals: customerRows().filter(function (x) { return x.referredBy === c.sub; }).length, shipping: c.shipping, billing: c.billing };
+    });
+    return out({ ok: true, customers: list });
+  }
+  return out({ ok: true });
+}
+
+// ---- Accounts (Sign in with Google) ----
+function publicConfig() {
+  const props = PropertiesService.getScriptProperties();
+  let ship = null; try { ship = JSON.parse(props.getProperty('SHIPMENT') || 'null'); } catch (err) {}
+  let geo = null; try { geo = JSON.parse(props.getProperty('GEO') || 'null'); } catch (err) {}
+  const today = Utilities.formatDate(new Date(), 'GMT', 'yyyy-MM-dd');
+  return { clientId: props.getProperty('CLIENT_ID') || '', shipment: ship, geo: geo, texts: textsGet(), ...plugPublic() };
+}
+function verifyToken(t) {
+  t = String(t || ''); if (!t || t.length > 4000) return null;
+  const cid = PropertiesService.getScriptProperties().getProperty('CLIENT_ID'); if (!cid) return null;
+  const cache = CacheService.getScriptCache(), ck = 'tok_' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, t)).slice(0, 40);
+  const hit = cache.get(ck); if (hit) return JSON.parse(hit);
+  const res = UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(t), { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) return null;
+  const j = JSON.parse(res.getContentText());
+  if (j.aud !== cid || String(j.email_verified) !== 'true' || ['accounts.google.com', 'https://accounts.google.com'].indexOf(j.iss) < 0) return null;
+  const left = Number(j.exp) - Date.now() / 1000; if (!(left > 0)) return null;
+  const acct = { sub: String(j.sub), email: String(j.email || '').toLowerCase(), name: str(j.name || j.email, 100), picture: str(j.picture, 400) };
+  cache.put(ck, JSON.stringify(acct), Math.max(1, Math.min(3000, Math.floor(left))));
+  return acct;
+}
+// ---- Visitors outside the allowed countries ask for access ----
+function accSheet() { return namedSheet('Access requests', ACC_HEADERS); }
+function postAccess(body) {
+  const acct = verifyToken(body.idToken); if (!acct) return out({ ok: false, error: 'signin' });
+  const r = body.request || {};
+  const name = acct.name, email = acct.email, reason = str(r.reason, 1000), phone = str(r.phone, 30);
+  const sh = accSheet(), last = sh.getLastRow();
+  if (last > 1) { const em = sh.getRange(2, 4, last - 1, 6).getValues(); for (let k = em.length - 1; k >= 0; k--) if (String(em[k][0]).toLowerCase() === email && ['new', 'approved'].indexOf(String(em[k][5])) >= 0) return out({ ok: true, no: String(sh.getRange(k + 2, 2).getValue()), status: String(em[k][5]), duplicate: true }); }
+  const no = 'AC-' + Utilities.formatDate(new Date(), 'GMT', 'yyMMdd') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try { sh.appendRow([new Date(), no, safe(name), email, safe(phone), safe(str(r.country, 60)), str(r.detected, 8), safe(reason), 'new', '', new Date()]); } finally { lock.releaseLock(); }
+  if (phone) { try { upsertCustomer(acct, phone); } catch (err) {} }
+  try { MailApp.sendEmail(shopEmail(), 'Access request ' + no + ' — ' + name, name + ' <' + email + '> asked to order from your shop.\nCountry: ' + str(r.country, 60) + ' (detected: ' + str(r.detected, 8) + ')\nReason: ' + reason + '\n\nApprove or deny it in your admin page: Menu → Who can visit.', { name: SHOP_NAME + ' website', replyTo: email }); } catch (err) {}
+  return out({ ok: true, no: no, status: 'new' });
+}
+/* Country restrictions (Admin → Who can order). Off: every visitor may order and send requests.
+   On: a visitor whose detected country isn't allowed needs an approved access application. A country that
+   couldn't be worked out is let through, the same as on the shop page. */
+function geoAllows(body) {
+  let g = null; try { g = JSON.parse(PropertiesService.getScriptProperties().getProperty('GEO') || 'null'); } catch (err) {}
+  if (!g || !g.on) return true;
+  const cc = str(body.cc, 2).toUpperCase(); if (!/^[A-Z]{2}$/.test(cc)) return true;
+  if ((g.countries || ['TT']).indexOf(cc) >= 0) return true;
+  const acct = verifyToken(body.idToken); if (!acct) return false;
+  const sh = accSheet(), last = sh.getLastRow(); if (last < 2) return false;
+  const v = sh.getRange(2, 4, last - 1, 6).getValues();
+  for (let k = v.length - 1; k >= 0; k--) if (String(v[k][0]).toLowerCase() === acct.email) return String(v[k][5]) === 'approved';
+  return false;
+}
+/* signed-in visitor: has their access been approved? */
+function postAccessStatus(body) {
+  const acct = verifyToken(body.idToken); if (!acct) return out({ ok: false, error: 'signin' });
+  const sh = accSheet(), last = sh.getLastRow(); if (last < 2) return out({ ok: true, status: '' });
+  const v = sh.getRange(2, 1, last - 1, ACC_HEADERS.length).getValues();
+  for (let k = v.length - 1; k >= 0; k--) if (String(v[k][3]).toLowerCase() === acct.email) return out({ ok: true, status: String(v[k][8] || 'new'), no: String(v[k][1]), created: v[k][0] ? new Date(v[k][0]).toISOString() : '' });
+  return out({ ok: true, status: '' });
+}
+function postAccessCheck(body) {
+  const code = str(body.code, 20).toUpperCase().replace(/[^A-Z0-9]/g, ''); if (code.length < 8) return out({ ok: false });
+  const sh = accSheet(), last = sh.getLastRow(); if (last < 2) return out({ ok: false });
+  const vals = sh.getRange(2, 9, last - 1, 2).getValues();
+  for (let k = 0; k < vals.length; k++) if (String(vals[k][1]) === code) return out({ ok: String(vals[k][0]) === 'approved' });
+  return out({ ok: false });
+}
+function cusSheet() { return namedSheet('Customers', CUS_HEADERS); }
+function reqSheet() { return namedSheet('Requests', REQ_HEADERS); }
+/* Shop wording edited in the admin (double-click a text). Kept in script properties, split into pieces of 8000 characters. */
+function textsGet() { const props = PropertiesService.getScriptProperties(); const n = +props.getProperty('TEXTS_N') || 0; let j = '';
+  for (let k = 0; k < n; k++) j += props.getProperty('TEXTS_' + k) || ''; try { return j ? JSON.parse(j) : {}; } catch (err) { return {}; } }
+function textsSet(t) { const props = PropertiesService.getScriptProperties(), j = JSON.stringify(t || {}), old = +props.getProperty('TEXTS_N') || 0, parts = [];
+  for (let k = 0; k < j.length; k += 8000) parts.push(j.slice(k, k + 8000));
+  if (parts.length > 40) throw new Error('too much text');
+  parts.forEach(function (x, k) { props.setProperty('TEXTS_' + k, x); }); props.setProperty('TEXTS_N', String(parts.length));
+  for (let k = parts.length; k < old; k++) props.deleteProperty('TEXTS_' + k); }
+/* Contact page messages */
+/* ---------- Inbound shipments: each one carries its imported order/manifest lines; receiving commits them to stock once ----------
+   The sheet is the record; the SHIPMENT script property stays the small public summary the shop reads (dates, notes, a few item names). */
+const SHIP_HEADERS = ['Shipment id', 'Created', 'Arrival date', 'Date to be confirmed', 'Note', 'Status', 'Manifest', 'Lines', 'Receipt', 'Received', 'Updated'];
+function shipSheet() { return namedSheet('Inbound shipments', SHIP_HEADERS); }
+function shipU(x) { return String(x == null ? '' : x).replace(/^'/, ''); }
+function shipRows() { const sh = shipSheet(), last = sh.getLastRow(); if (last < 2) return [];
+  return sh.getRange(2, 1, last - 1, SHIP_HEADERS.length).getValues().map(function (v, i) { let lines = []; try { lines = JSON.parse(shipU(v[7]) || '[]'); } catch (err) {}
+    const d = v[2] instanceof Date ? Utilities.formatDate(v[2], 'GMT', 'yyyy-MM-dd') : shipU(v[2]);
+    return { row: i + 2, id: shipU(v[0]), created: v[1] ? new Date(v[1]).toISOString() : '', date: /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : '', tbc: v[3] === true || v[3] === 'TRUE', note: shipU(v[4]),
+      status: shipU(v[5]) || 'scheduled', manifest: shipU(v[6]), lines: Array.isArray(lines) ? lines : [], receipt: shipU(v[8]), received: v[9] ? new Date(v[9]).toISOString() : '', updated: v[10] ? new Date(v[10]).toISOString() : '' }; })
+    .filter(function (x) { return x.id && x.status !== 'deleted'; }); }
+function shipShowFlag() { try { const s = JSON.parse(PropertiesService.getScriptProperties().getProperty('SHIPMENT') || 'null'); return !s || s.show !== false; } catch (err) { return true; } }
+function shipMigrate() {   // first use: dates entered before manifests existed become shipments without lines (they need a manifest before they can be received)
+  if (shipRows().length) return; let s = null; try { s = JSON.parse(PropertiesService.getScriptProperties().getProperty('SHIPMENT') || 'null'); } catch (err) {}
+  const list = s && Array.isArray(s.list) ? s.list : []; if (!list.length) return;
+  const sh = shipSheet(); list.forEach(function (x) { if (x.id) return; sh.appendRow(['SH-' + Utilities.getUuid().replace(/-/g, '').slice(0, 8).toUpperCase(), new Date(), x.date ? "'" + x.date : '', !!x.tbc, safe(x.note || ''), 'scheduled', '', '[]', '', '', new Date()]); });
+}
+function shipAll(migrate) { if (migrate) shipMigrate(); return shipRows().map(function (x) { const o = Object.assign({}, x); delete o.row; return o; }).sort(function (a, b) { return (a.status === 'received') - (b.status === 'received') || ((a.date || '9999') < (b.date || '9999') ? -1 : 1); }); }
+function shipLines(list) {   // a clean copy of the imported lines: who they are in the catalog (id/pid/sku), what they're called, how many
+  if (!Array.isArray(list)) return null; const out = [];
+  for (let k = 0; k < list.length && out.length < 1000; k++) { const l = list[k] || {}; const qty = Math.floor(Number(l.qty) || 0);
+    if (!(qty >= 1 && qty <= 100000)) continue; const name = str(l.name, 120); if (!name && !l.sku && !l.pid) continue;
+    out.push({ name: name, sku: str(l.sku, 40), pid: str(l.pid, 40), itemId: str(l.itemId, 40), qty: qty, cat: str(l.cat, 40), create: !!l.create && !l.itemId }); }
+  return out; }
+function shipSave(q) {
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const id = str(q.id, 40), all = shipRows(), cur = id ? all.filter(function (x) { return x.id === id; })[0] : null;
+    if (id && !cur) return { ok: false, error: 'notfound' };
+    if (cur && cur.status === 'received') return { ok: false, error: 'received' };   // what was received is history: it can't change
+    const d = str(q.date, 10), date = /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : '', tbc = !date && !!q.tbc, note = str(q.note, 200);
+    if (!date && !tbc) return { ok: false, error: 'date' };
+    let lines = cur ? cur.lines : [], manifest = cur ? cur.manifest : '';
+    if (q.lines !== undefined) { lines = shipLines(q.lines); if (!lines) return { ok: false, error: 'lines' }; manifest = str(q.manifest, 120); }
+    if (!lines.length) return { ok: false, error: 'manifest' };   // a shipment needs its order/manifest imported
+    const json = JSON.stringify(lines); if (json.length > 48000) return { ok: false, error: 'toolong' };
+    const row = [date ? "'" + date : '', tbc, safe(note), 'scheduled', safe(manifest), json];
+    let sid = id;
+    if (cur) shipSheet().getRange(cur.row, 3, 1, 6).setValues([row]), shipSheet().getRange(cur.row, 11).setValue(new Date());
+    else { if (all.filter(function (x) { return x.status === 'scheduled'; }).length >= 10) return { ok: false, error: 'many' };
+      sid = 'SH-' + Utilities.getUuid().replace(/-/g, '').slice(0, 8).toUpperCase(); shipSheet().appendRow([sid, new Date()].concat(row).concat(['', '', new Date()])); }
+    shipPublish(); return { ok: true, id: sid, shipments: shipAll(), config: publicConfig() };
+  } finally { lock.releaseLock(); }
+}
+function shipDelete(id) { const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try { const x = shipRows().filter(function (s) { return s.id === id; })[0]; if (!x) return { ok: false, error: 'notfound' }; if (x.status === 'received') return { ok: false, error: 'received' };
+    shipSheet().getRange(x.row, 6).setValue('deleted'); shipSheet().getRange(x.row, 11).setValue(new Date()); shipPublish(); return { ok: true, shipments: shipAll(), config: publicConfig() }; }
+  finally { lock.releaseLock(); } }
+function shipReceive(id, receipt) {   // the one-time claim: the first receipt wins; asking again returns the same receipt, so stock is never added twice
+  if (!/^RC-[\w-]{4,36}$/.test(receipt)) return { ok: false, error: 'receipt' };
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try { const x = shipRows().filter(function (s) { return s.id === id; })[0]; if (!x) return { ok: false, error: 'notfound' };
+    if (x.status === 'received') return { ok: true, already: true, receipt: x.receipt, shipment: shipAll().filter(function (s) { return s.id === id; })[0] };
+    if (!x.lines.length) return { ok: false, error: 'manifest' };
+    shipSheet().getRange(x.row, 6).setValue('received'); shipSheet().getRange(x.row, 9, 1, 3).setValues([[receipt, new Date(), new Date()]]);
+    shipPublish(); return { ok: true, already: false, receipt: receipt, shipment: shipAll().filter(function (s) { return s.id === id; })[0], config: publicConfig() }; }
+  finally { lock.releaseLock(); } }
+function shipPublish(show) {   // rebuild the shop's summary from the sheet: scheduled shipments only, with a peek at what's in them (no costs)
+  const props = PropertiesService.getScriptProperties(); let old = null; try { old = JSON.parse(props.getProperty('SHIPMENT') || 'null'); } catch (err) {}
+  const list = shipRows().filter(function (x) { return x.status === 'scheduled'; }).sort(function (a, b) { return (a.date || '9999') < (b.date || '9999') ? -1 : 1; }).slice(0, 10)
+    .map(function (x) { return { id: x.id, date: x.date, tbc: x.tbc, note: x.note, count: x.lines.length, units: x.lines.reduce(function (n, l) { return n + l.qty; }, 0),
+      items: x.lines.slice(0, 8).map(function (l) { return { n: String(l.name || l.sku).slice(0, 50), q: l.qty }; }) }; });
+  props.setProperty('SHIPMENT', JSON.stringify({ list: list, date: list.length ? list[0].date : '', note: list.length ? list[0].note : '', show: show === undefined ? !old || old.show !== false : !!show, pending: false, pendingNote: '' }));
+}
+function msgSheet() { return namedSheet('Messages', MSG_HEADERS); }
+function postContact(body) {
+  const m = body.message || {}; const acct = body.idToken ? verifyToken(body.idToken) : null;
+  const name = str(m.name || (acct && acct.name), 100), email = str(m.email || (acct && acct.email), 120).toLowerCase(), phone = str(m.phone, 30), subject = str(m.subject, 120), text = str(m.text, 3000);
+  if (!name || text.length < 2) return out({ ok: false, error: 'missing' });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && phone.replace(/\D/g, '').length < 7) return out({ ok: false, error: 'contact' });
+  const no = 'MS-' + Utilities.formatDate(new Date(), 'GMT', 'yyMMdd') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try { msgSheet().appendRow([new Date(), no, safe(name), email, safe(phone), safe(subject), safe(text), 'new', new Date()]); } finally { lock.releaseLock(); }
+  try { MailApp.sendEmail(shopEmail(), 'Message ' + no + (subject ? ' — ' + subject : '') + ' (' + name + ')', name + (email ? ' <' + email + '>' : '') + (phone ? '\nPhone: ' + phone : '') + '\n\n' + text,
+    { name: SHOP_NAME, replyTo: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : shopEmail() }); } catch (err) { console.error('Email not sent: ' + err); }
+  return out({ ok: true, no: no });
+}
+function allMessages() {
+  const sh = msgSheet(), last = sh.getLastRow(); if (last < 2) return [];
+  return sh.getRange(2, 1, last - 1, MSG_HEADERS.length).getValues().map(function (v) { const u = function (x) { return String(x == null ? '' : x).replace(/^'/, ''); };
+    return { created: v[0] ? new Date(v[0]).toISOString() : '', no: u(v[1]), name: u(v[2]), email: u(v[3]), phone: u(v[4]), subject: u(v[5]), text: u(v[6]), status: u(v[7]) || 'new' }; }).reverse();
+}
+function namedSheet(name, headers) {
+  const ss = getSheet().getParent(); let sh = ss.getSheetByName(name);
+  if (!sh) sh = ss.insertSheet(name);
+  if (sh.getLastRow() === 0) { sh.appendRow(headers); sh.setFrozenRows(1); sh.getRange(1, 1, 1, headers.length).setFontWeight('bold'); }
+  else if (sh.getLastColumn() < headers.length) sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
+  return sh;
+}
+function customerRows() {
+  const sh = cusSheet(), last = sh.getLastRow(); if (last < 2) return [];
+  return sh.getRange(2, 1, last - 1, CUS_HEADERS.length).getValues().map(function (v) {
+    return { sub: String(v[0]), email: String(v[1]).toLowerCase(), name: String(v[2]), phone: String(v[3]).replace(/^'/, ''), picture: String(v[4]), first: v[5] ? new Date(v[5]).toISOString() : '', last: v[6] ? new Date(v[6]).toISOString() : '', code: String(v[7] || ''), referredBy: String(v[8] || ''), shipping: addrRead(v[9]), billing: addrRead(v[10]), social: addrRead(v[11]) || {} };
+  });
+}
+function refCode(sub) { const d = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(sub) + '|' + ADMIN_KEY); let n = ''; const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; for (let k = 0; k < 7; k++) n += A[(d[k] + 256) % A.length]; return n; }
+const TT_REGIONS = ['Port of Spain', 'San Fernando', 'Arima', 'Chaguanas', 'Point Fortin', 'Couva–Tabaquite–Talparo', 'Diego Martin', 'Mayaro–Rio Claro', 'Penal–Debe', 'Princes Town', 'San Juan–Laventille', 'Sangre Grande', 'Siparia', 'Tunapuna–Piarco', 'Tobago'];
+function addrClean(a) { if (!a || typeof a !== 'object') return null;
+  const o = { line1: str(a.line1, 120), line2: str(a.line2, 120), city: str(a.city, 60), region: TT_REGIONS.indexOf(a.region) >= 0 ? a.region : '', postal: str(a.postal, 12).replace(/[^0-9A-Za-z ]/g, ''), country: 'Trinidad and Tobago' };
+  return o.line1 || o.city ? o : null; }
+/* Social profiles a customer adds to their profile (only the shop sees them). Kept as handles; the website as a full link. */
+const SOCIAL_RX = { instagram: /^[A-Za-z0-9._]{1,30}$/, facebook: /^(?:[A-Za-z0-9.]{5,50}|profile\.php\?id=\d{5,20})$/, tiktok: /^[A-Za-z0-9._]{2,24}$/,
+  x: /^[A-Za-z0-9_]{1,15}$/, youtube: /^(?:@[A-Za-z0-9._-]{3,30}|channel\/UC[A-Za-z0-9_-]{22})$/, pinterest: /^[A-Za-z0-9_]{3,30}$/ };
+function socialClean(o) { const out = {}; if (!o || typeof o !== 'object') return out;
+  Object.keys(SOCIAL_RX).forEach(function (k) { const v = str(o[k], 80).replace(/^@(?!.*\/)/, k === 'youtube' ? '@' : ''); if (v && SOCIAL_RX[k].test(v)) out[k] = v; });
+  const w = str(o.website, 200); if (/^https?:\/\/[^\s/$.?#][^\s]*\.[^\s]{2,}$/i.test(w)) out.website = w;
+  const pub = Array.isArray(o.public) ? o.public.map(function (k) { return str(k, 20); }).filter(function (k, i, a) { return out[k] && a.indexOf(k) === i; }) : [];
+  if (pub.length) out.public = pub;   // the links the customer chose to show on their public profile; everything else stays shop-only
+  return out; }
+const SOCIAL_URL = { instagram: 'https://instagram.com/', facebook: 'https://facebook.com/', tiktok: 'https://tiktok.com/@', x: 'https://x.com/', youtube: 'https://youtube.com/', pinterest: 'https://pinterest.com/' };
+function socialPublicLinks(so) {   // only links ticked "Public", rebuilt from the checked handles (never stored URLs typed by the customer, except a checked website)
+  so = so || {}; const pub = Array.isArray(so.public) ? so.public : [];
+  return pub.filter(function (k) { return so[k]; }).map(function (k) { return { k: k, url: k === 'website' ? so.website : SOCIAL_URL[k] + so[k] }; })
+    .filter(function (l) { return l.url && /^https:\/\//i.test(l.url) || (l.k === 'website' && /^https?:\/\//i.test(l.url)); }); }
+function addrRead(v) { try { const o = JSON.parse(String(v || '').replace(/^'/, '') || 'null'); return o && typeof o === 'object' ? o : null; } catch (err) { return null; } }
+function addrText(a) { return a && !a.same ? [a.line1, a.line2, a.city, a.region, a.postal].filter(Boolean).join(', ') : ''; }
+function upsertCustomer(acct, phone, setPhone, ref) {
+  const lock = LockService.getScriptLock(); lock.waitLock(20000); let reward = null;
+  try {
+    const sh = cusSheet(); const row = findRow(sh, 1, acct.sub); const now = new Date(); const code = refCode(acct.sub);
+    if (!row) {
+      let by = '';
+      if (ref && ref !== code) { const all = customerRows(); const r = all.filter(function (x) { return x.code === ref; })[0]; if (r && r.sub !== acct.sub) { by = r.sub; reward = r; } }
+      sh.appendRow([acct.sub, acct.email, safe(acct.name), safe(phone || ''), acct.picture, now, now, code, by]);
+      if (reward) plugRun('referralSignup', reward, acct);
+      return { name: acct.name, email: acct.email, phone: phone || '', picture: acct.picture, shipping: null, billing: null, social: {} };
+    }
+    const v = sh.getRange(row, 1, 1, CUS_HEADERS.length).getValues()[0];
+    const ph = (setPhone || (phone && !v[3])) ? (phone || '') : String(v[3]).replace(/^'/, '');
+    sh.getRange(row, 2, 1, 7).setValues([[acct.email, safe(acct.name), safe(ph), acct.picture, v[5] || now, now, v[7] || code]]);
+    return { name: acct.name, email: acct.email, phone: ph, picture: acct.picture, shipping: addrRead(v[9]), billing: addrRead(v[10]), social: addrRead(v[11]) || {} };
+  } finally { lock.releaseLock(); }
+}
+function findRow(sh, col, value) {
+  const last = sh.getLastRow(); if (last < 2) return 0;
+  const vals = sh.getRange(2, col, last - 1, 1).getValues();
+  for (let k = vals.length - 1; k >= 0; k--) if (String(vals[k][0]) === value) return k + 2;
+  return 0;
+}
+function allOrders(max) {
+  const sh = getSheet(), last = sh.getLastRow(); if (last < 2) return [];
+  const start = Math.max(2, last - max + 1), w = Math.max(9, Math.min(13, sh.getLastColumn()));
+  const rows = sh.getRange(start, 9, last - start + 1, w - 8).getValues(), list = [];
+  rows.forEach(function (r) { try { const o = JSON.parse(r[0]); o.status = String(r[2] || 'new'); o.reply = String(r[3] || '').replace(/^'/, ''); o.updated = r[4] ? new Date(r[4]).toISOString() : ''; list.push(o); } catch (err) {} });
+  return list;
+}
+function allRequests() {
+  const sh = reqSheet(), last = sh.getLastRow(); if (last < 2) return [];
+  return sh.getRange(2, 1, last - 1, REQ_HEADERS.length).getValues().map(function (v) {
+    const u = function (x) { return String(x == null ? '' : x).replace(/^'/, ''); };
+    return { created: v[0] ? new Date(v[0]).toISOString() : '', no: u(v[1]), name: u(v[2]), email: u(v[3]), phone: u(v[4]), item: u(v[5]), qty: u(v[6]), details: u(v[7]), link: u(v[8]),
+      status: u(v[9]) || 'new', reply: u(v[10]), updated: v[11] ? new Date(v[11]).toISOString() : '', sub: u(v[12]), reason: u(v[13]), items: reqItems(v) };
+  }).reverse();
+}
+function reqItems(v) { try { const l = JSON.parse(v[14] || ''); if (Array.isArray(l) && l.length) return l; } catch (err) {}
+  return [{ item: String(v[5] || '').replace(/^'/, ''), qty: String(v[6] || '').replace(/^'/, ''), link: String(v[8] || '').replace(/^'/, '') }]; }
+function ordersFor(acct) {
+  const ctx = {};
+  return allOrders(5000).filter(function (o) { return (o.account && o.account.sub === acct.sub) || (o.customer && String(o.customer.email).toLowerCase() === acct.email); })
+    .map(function (o) { const v = { no: o.no, created: o.created, items: o.items, total: o.total, creditUse: o.creditUse || 0, currency: o.currency, status: o.status, reply: o.reply, updated: o.updated }; plugRun('orderView', o, v, ctx); return v; }).reverse();
+}
+function requestsFor(acct) {
+  return allRequests().filter(function (r) { return r.sub === acct.sub; }).map(function (r) { return { no: r.no, created: r.created, item: r.item, qty: r.qty, items: r.items, details: r.details, link: r.link, status: r.status, reason: r.reason === 'spam' ? '' : r.reason, reply: r.reply, updated: r.updated }; });
+}
+const ORDER_LABELS = { new: 'Received', confirmed: 'Confirmed', ready: 'Ready for pickup', collected: 'Collected', cancelled: 'Cancelled' };
+const REQ_LABELS = { new: 'Received — under review', accepted: 'Accepted — we will order it', postponed: 'Postponed — maybe a later shipment', rejected: 'Declined' };
+const REASON_LABELS = { shipping: 'the shipping cost is too high', restricted: 'this item is restricted and can\'t be shipped', duplicate: 'you already requested this item' };
+function statusLabel(k, map) { return map[k] || k; }
+function notifyCustomer(to, name, subject, status, reply) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return false;
+  const first = String(name || '').split(' ')[0];
+  const text = 'Hi ' + (first || 'there') + ',\n\n' + subject + '\nStatus: ' + status + (reply ? '\n\n' + reply : '') + '\n\nThank you,\n' + SHOP_NAME;
+  const html = '<div style="font-family:Arial,sans-serif;font-size:14px;color:#2b2230"><p>Hi ' + esc(first || 'there') + ',</p><p><b>' + esc(subject) + '</b><br>Status: <b style="color:#8a3b6b">' + esc(status) + '</b></p>' +
+    (reply ? '<p style="background:#fbf3f7;padding:10px 12px;border-radius:8px;white-space:pre-wrap">' + esc(reply) + '</p>' : '') + '<p>Thank you,<br>' + esc(SHOP_NAME) + '</p></div>';
+  try { MailApp.sendEmail(to, subject + ' — ' + status, text, { name: SHOP_NAME, htmlBody: html, replyTo: shopEmail() }); return true; } catch (err) { console.error(err); return false; }
+}
+
+// ---- Helpers ----
+function cleanOrder(x) {
+  if (!x || x.format !== 'ferosa-order') return null;
+  const no = String(x.no || '');
+  if (!/^FO-\d{6}-[A-Z0-9]{4}$/.test(no)) return null;
+  const c = x.customer || {};
+  const name = str(c.name, 100), phone = str(c.phone, 30), email = str(c.email, 120), note = str(c.note, 500);
+  if (!name) return null;   // contact details come from the customer's account, or the email they type
+  if (!Array.isArray(x.items) || !x.items.length || x.items.length > 100) return null;
+  const items = [];
+  for (let k = 0; k < x.items.length; k++) {
+    const i = x.items[k] || {};
+    const qty = Math.floor(Number(i.qty)), price = Number(i.price);
+    if (!(qty >= 1 && qty <= 9999) || !(price >= 0 && price <= 100000)) return null;
+    const it = { pid: str(i.pid, 20), sku: str(i.sku, 40), name: str(i.name, 200), qty: qty, price: Math.round(price * 100) / 100, unit: str(i.unit, 20), preorder: !!i.preorder };
+    if (i.sale) { it.sale = str(i.sale, 80); it.was = Math.round((Number(i.was) || 0) * 100) / 100; }
+    items.push(it);
+  }
+  const total = Math.round(items.reduce(function (a, i) { return a + i.price * i.qty; }, 0) * 100) / 100;
+  const site = (typeof SITE_NAMES !== 'undefined' && SITE_NAMES.indexOf(str(x.shop, 80)) >= 0) ? str(x.shop, 80) : SHOP_NAME;   // which of the shop's websites it came from
+  return { format: 'ferosa-order', v: 1, no: no, created: str(x.created, 40) || new Date().toISOString(), shop: site,
+    currency: str(x.currency, 8), customer: { name: name, phone: phone, email: email, note: note }, items: items, total: total };
+}
+function str(v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, max); }
+function safe(v) { v = String(v == null ? '' : v); return /^[=+\-@\t\r]/.test(v) ? "'" + v : v; }   // stop spreadsheet formulas
+function shopEmail() { return SHOP_EMAIL || Session.getEffectiveUser().getEmail(); }
+function money(o, n) { return (o.currency || '') + Number(n).toFixed(2); }
+function csvQ(v) { v = String(v == null ? '' : v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function orderCsv(o) {
+  const rows = o.items.map(function (l) {
+    return [o.no, o.created, 'New', safe(o.customer.name), safe(o.customer.phone), safe(o.customer.email), safe(o.customer.note), l.pid, l.sku, safe(l.name), l.qty, l.unit,
+      l.price.toFixed(2), (l.price * l.qty).toFixed(2), o.total.toFixed(2), ''].map(csvQ).join(',');
+  });
+  return '﻿' + CSV_COLS.join(',') + '\r\n' + rows.join('\r\n') + '\r\n';
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); }
+function sendOrderEmail(o) {
+  const lines = o.items.map(function (i) { return i.qty + ' x ' + i.name + ' [' + i.pid + '] @ ' + money(o, i.price) + (i.sale ? ' (' + i.sale + ', was ' + money(o, i.was) + ')' : '') + ' = ' + money(o, i.price * i.qty) + (i.preorder ? ' (pre-order)' : ''); });
+  const text = 'New pre-order ' + o.no + '\n\nName: ' + o.customer.name + '\nPhone: ' + o.customer.phone +
+    (o.customer.email ? '\nEmail: ' + o.customer.email : '') + (o.customer.note ? '\nNote: ' + o.customer.note : '') +
+    '\n\n' + lines.join('\n') + '\n\nTOTAL: ' + money(o, o.total) + '\n\nThe order CSV is attached. In your admin page: Orders > Get new orders (or Import order CSV).';
+  const html = '<div style="font-family:Arial,sans-serif;font-size:14px;color:#2b2230">' +
+    '<h2 style="color:#8a3b6b;margin:0 0 8px">New pre-order ' + esc(o.no) + '</h2>' +
+    '<p><b>' + esc(o.customer.name) + '</b><br>📞 ' + esc(o.customer.phone) + (o.customer.email ? '<br>✉️ ' + esc(o.customer.email) : '') + '</p>' +
+    (o.customer.note ? '<p style="background:#fff8e8;padding:8px">💬 ' + esc(o.customer.note) + '</p>' : '') +
+    '<table cellpadding="6" style="border-collapse:collapse;border:1px solid #ebe4e0">' +
+    '<tr style="background:#f8f3f0"><th align="left">Item</th><th>Product ID</th><th align="right">Qty</th><th align="right">Price</th><th align="right">Total</th></tr>' +
+    o.items.map(function (i) { return '<tr><td>' + esc(i.name) + (i.preorder ? ' <i>(pre-order)</i>' : '') + (i.sale ? '<br><small style="color:#b3261e">🏷️ ' + esc(i.sale) + ' (was ' + money(o, i.was) + ')</small>' : '') + '</td><td>' + esc(i.pid) + '</td><td align="right">' + i.qty + ' ' + esc(i.unit) +
+      '</td><td align="right">' + money(o, i.price) + '</td><td align="right"><b>' + money(o, i.price * i.qty) + '</b></td></tr>'; }).join('') +
+    '<tr><td colspan="4" align="right"><b>Order total</b></td><td align="right"><b>' + money(o, o.total) + '</b></td></tr></table>' +
+    '<p style="color:#7a6f7f">The order CSV is attached. In your admin page: 📦 Orders → Get new orders.</p></div>';
+  const fname = 'ferosa-order-' + o.no + '-' + (o.customer.name.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'customer') + '.csv';
+  const opts = { name: SHOP_NAME + ' website', htmlBody: html, attachments: [Utilities.newBlob(orderCsv(o), 'text/csv', fname)] };
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.customer.email)) opts.replyTo = o.customer.email;
+  MailApp.sendEmail(shopEmail(), (o.shop && o.shop !== SHOP_NAME ? '[' + o.shop + '] ' : '') + 'Pre-order ' + o.no + ' — ' + o.customer.name, text, opts);
+}
+function getSheet() {
+  let ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) {
+    const props = PropertiesService.getScriptProperties();
+    const id = props.getProperty('SHEET_ID');
+    ss = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.create(SHOP_NAME + ' — Orders');
+    if (!id) props.setProperty('SHEET_ID', ss.getId());
+  }
+  let sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh) { sh = ss.insertSheet(SHEET_NAME); }
+  if (sh.getLastRow() === 0) { sh.appendRow(HEADERS); sh.setFrozenRows(1); sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold'); }
+  else if (sh.getLastColumn() < HEADERS.length) { sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold'); }
+  return sh;
+}
+function out(obj) { return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON); }
+
+// Run this once from the editor (select "testSetup" > Run) to grant permissions and send yourself a test email.
+
+
+const SITE_NAMES = ["Ferosa the Beads Lady", "DISTRICT2"];   // websites that share this order system
+
+/* ================= Core: which skin, site plugin and plugins each website runs, and packages loaded by hand =================
+   The Core installation window (admin page) saves each website's setup here, so every visitor gets it.
+   Packages loaded from .zip files are kept in Google Drive ("Shell core packages"), one file per package. */
+const CORE_FOLDER = 'Shell core packages';
+function coreSite(x) { return String(x || '').replace(/[^\w-]/g, '').slice(0, 40) || 'site'; }
+function coreIndex() { return jsonProp('SHELL_PKGS') || {}; }
+function coreFolder() { const it = DriveApp.getFoldersByName(CORE_FOLDER); return it.hasNext() ? it.next() : DriveApp.createFolder(CORE_FOLDER); }
+function coreState(p) { return { ok: true, state: jsonProp('SHELL_STATE_' + coreSite(p.site)), pkgs: coreIndex() }; }
+function coreSet(b) {
+  const s = b.state; if (!s || typeof s !== 'object') return { ok: false, error: 'no setup sent' };
+  const one = function (x) { return { skin: String(x.skin || '').slice(0, 41), site: String(x.site || '').slice(0, 41),
+    plugins: (Array.isArray(x.plugins) ? x.plugins : []).map(function (y) { return String(y).slice(0, 41); }).slice(0, 60) }; };
+  const clean = s.core ? { core: true } : one(s);
+  if (s.core && s.was && typeof s.was === 'object') clean.was = one(s.was);   // the setup it ran before, offered again when it is activated
+  clean.at = new Date().toISOString();
+  PropertiesService.getScriptProperties().setProperty('SHELL_STATE_' + coreSite(b.site), JSON.stringify(clean)); return { ok: true, state: clean };
+}
+function corePkgPut(b) {
+  const m = b.manifest || {}, files = b.files || {};
+  if (!/^[a-z0-9][a-z0-9-]{0,40}$/.test(String(m.id || ''))) return { ok: false, error: 'bad package id' };
+  if (['skin', 'site', 'plugin'].indexOf(m.type) < 0) return { ok: false, error: 'bad package type' };
+  const body = JSON.stringify({ manifest: m, files: files }); if (body.length > 25e6) return { ok: false, error: 'package too big' };
+  const idx = coreIndex(), old = idx[m.id]; let f = null;
+  if (old && old.fileId) { try { f = DriveApp.getFileById(old.fileId); f.setContent(body); } catch (err) { f = null; } }
+  if (!f) f = coreFolder().createFile(m.id + '.json', body, 'application/json');
+  const keep = {}; ['id', 'type', 'name', 'icon', 'version', 'base', 'requires', 'sites', 'features', 'tile', 'wire', 'bot', 'server'].forEach(function (k) { if (m[k] != null) keep[k] = m[k]; });
+  keep.description = String(m.description || '').slice(0, 240); keep.fileId = f.getId(); keep.hash = Utilities.getUuid().slice(0, 12); keep.files = Object.keys(files); keep.at = new Date().toISOString();
+  idx[m.id] = keep; PropertiesService.getScriptProperties().setProperty('SHELL_PKGS', JSON.stringify(idx)); return { ok: true, pkg: keep };
+}
+function corePkgDel(b) {
+  const idx = coreIndex(), m = idx[String(b.id || '')]; if (!m) return { ok: false, error: 'not loaded' };
+  try { DriveApp.getFileById(m.fileId).setTrashed(true); } catch (err) {}
+  delete idx[b.id]; PropertiesService.getScriptProperties().setProperty('SHELL_PKGS', JSON.stringify(idx)); return { ok: true };
+}
+function corePkgFile(p) {
+  const m = coreIndex()[String(p.id || '')]; if (!m) return { ok: false, error: 'no such package' };
+  const pk = JSON.parse(DriveApp.getFileById(m.fileId).getBlob().getDataAsString()); const t = pk.files[String(p.f || '')];
+  return t == null ? { ok: false, error: 'no such file' } : { ok: true, text: t };
+}
+plug('core', { get: { coreState: coreState, corePkgFile: corePkgFile }, admin: { 'admin.coreSet': coreSet, 'admin.corePkgPut': corePkgPut, 'admin.corePkgDel': corePkgDel } });
+
+/* ===== plugin: deliveries — server.gs ===== */
+/* ================= Deliveries: fees by area, routes and status ================= */
+const DEL_HEADERS = ['Order no', 'Created', 'Customer', 'Email', 'Phone', 'Region', 'Address', 'Fee', 'Status', 'Reason', 'Lat', 'Lng', 'Run', 'Date', 'Updated', 'Account id', 'Stop'];
+const DEL_LABELS = { pending: 'Waiting to be scheduled', scheduled: 'Scheduled', out: 'Out for delivery', delivered: 'Delivered', failed: 'Delivery attempt failed', cancelled: 'Delivery cancelled' };
+const DEL_REASONS = { nothome: 'nobody was home', address: 'we couldn\'t find the address', refused: 'the package was refused', unreachable: 'we couldn\'t reach you by phone', weather: 'bad weather or road conditions', vehicle: 'a vehicle problem', stock: 'an item wasn\'t ready', request: 'you asked us to', other: '' };
+function delSheet() { return namedSheet('Deliveries', DEL_HEADERS); }
+function delCfg() { const c = jsonProp('DELIVERY') || {}; const fees = {}; TT_REGIONS.forEach(function (r) { const v = c.fees && c.fees[r]; if (v !== '' && v != null && Number(v) >= 0) fees[r] = Math.round(Number(v) * 100) / 100; });
+  return { on: !!c.on, fees: fees, freeOver: Number(c.freeOver) || 0, note: str(c.note, 300), origin: str(c.origin, 200), originLat: Number(c.originLat) || 0, originLng: Number(c.originLng) || 0, returnToShop: c.returnToShop !== false }; }
+function delPublicCfg() { const c = delCfg(); return { on: c.on && Object.keys(c.fees).length > 0, fees: c.fees, freeOver: c.freeOver, note: c.note }; }
+function delRows() { return mkRows(delSheet(), DEL_HEADERS.length).map(function (v) { return { row: v.row, no: mkU(v[0]), created: v[1] ? new Date(v[1]).toISOString() : '', name: mkU(v[2]), email: mkU(v[3]), phone: mkU(v[4]), region: mkU(v[5]), address: mkU(v[6]), fee: Number(v[7]) || 0, status: mkU(v[8]) || 'pending', reason: mkU(v[9]), lat: Number(v[10]) || 0, lng: Number(v[11]) || 0, run: mkU(v[12]), date: mkU(v[13]), updated: v[14] ? new Date(v[14]).toISOString() : '', sub: mkU(v[15]), stop: Number(v[16]) || 0 }; }); }
+function delAddrText(a) { a = a || {}; return [a.line1, a.line2, a.town || a.city, a.region].map(function (x) { return str(x, 120); }).filter(Boolean).join(', '); }
+function delPrepare(order, raw, acct) {   // called by postOrder: works out the delivery fee on the server (never trusts the page)
+  const d = raw || {}; if (d.method !== 'delivery') { order.delivery = { method: 'pickup' }; return null; }
+  const c = delPublicCfg(); if (!c.on) return 'nodelivery';
+  const sp = order.customer.shipping; let a = sp && sp.line1 ? { line1: str(sp.line1, 120), line2: str(sp.line2, 120), town: str(sp.town || sp.city, 60), region: str(sp.region, 60) } : null;
+  if (!a) { const g = d.address || {}; a = { line1: str(g.line1, 120), line2: str(g.line2, 120), town: str(g.town, 60), region: str(g.region, 60) }; }
+  if (!a.line1 || !a.town || TT_REGIONS.indexOf(a.region) < 0) return 'address';
+  if (!(a.region in c.fees)) return 'area';
+  const items = order.total, fee = c.freeOver && items >= c.freeOver ? 0 : c.fees[a.region];
+  order.delivery = { method: 'delivery', region: a.region, address: a, fee: fee, notes: str(d.notes, 200) };
+  order.itemsTotal = items; order.total = Math.round((items + fee) * 100) / 100; return null;
+}
+function delRecord(order, acct) { if (!order.delivery || order.delivery.method !== 'delivery') return;
+  delSheet().appendRow([order.no, new Date(), safe(order.customer.name), safe(order.customer.email), safe(order.customer.phone), order.delivery.region, safe(delAddrText(order.delivery.address) + (order.delivery.notes ? ' — ' + order.delivery.notes : '')), order.delivery.fee, 'pending', '', '', '', '', '', new Date(), acct ? acct.sub : '', '']); }
+function delFor(no, rows) { const r = (rows || delRows()).filter(function (x) { return x.no === no; })[0]; if (!r) return null;
+  return { status: r.status, label: DEL_LABELS[r.status] || r.status, reason: r.reason, date: r.date, fee: r.fee, region: r.region, updated: r.updated }; }
+function delGeocode(addr) {
+  const g = Maps.newGeocoder().setRegion('tt').setBounds(9.9, -61.95, 11.4, -60.45).geocode(addr + ', Trinidad and Tobago');
+  const r = g && g.results && g.results[0]; if (!r) return null; const l = r.geometry.location;
+  if (l.lat < 9.9 || l.lat > 11.4 || l.lng < -61.95 || l.lng > -60.45) return null; return { lat: l.lat, lng: l.lng, label: r.formatted_address, partial: !!r.partial_match };
+}
+function setupDeliveries() { const r = delGeocode('Port of Spain'); Logger.log('Maps works: ' + JSON.stringify(r)); return r; }
+function delAdmin(act, b) {
+  if (act === 'admin.deliveries') { const ords = {}; allOrders(3000).forEach(function (o) { ords[o.no] = o; }); const pays = plugOn('payments') ? allPayments() : [];
+    return { ok: true, cfg: delCfg(), regions: TT_REGIONS, reasons: DEL_REASONS, rows: delRows().reverse().slice(0, 600).map(function (r) { const o = ords[r.no] || {}; return Object.assign({}, r, { row: undefined, orderStatus: o.status || '', total: o.total || 0, items: (o.items || []).reduce(function (a, i) { return a + i.qty; }, 0), pay: o.no && plugOn('payments') ? payState(o.no, o, pays) : null }); }) }; }
+  if (act === 'admin.deliveryCfg') { const q = b.delivery || {}, fees = {}; TT_REGIONS.forEach(function (r) { const v = q.fees && q.fees[r]; if (v !== '' && v != null && !isNaN(Number(v)) && Number(v) >= 0) fees[r] = Math.min(1000, Math.round(Number(v) * 100) / 100); });
+    const c = { on: !!q.on, fees: fees, freeOver: Math.max(0, Number(q.freeOver) || 0), note: str(q.note, 300), origin: str(q.origin, 200), returnToShop: q.returnToShop !== false };
+    const old = delCfg(); if (c.origin && c.origin !== old.origin) { const g = delGeocode(c.origin); if (!g) return { ok: false, error: 'origin' }; c.originLat = g.lat; c.originLng = g.lng; } else { c.originLat = old.originLat; c.originLng = old.originLng; }
+    PropertiesService.getScriptProperties().setProperty('DELIVERY', JSON.stringify(c)); return { ok: true, cfg: delCfg() }; }
+  if (act === 'admin.deliveryGeocode') { const want = (Array.isArray(b.nos) ? b.nos : []).map(String).slice(0, 40), res = {};
+    delRows().forEach(function (r) { if (want.indexOf(r.no) < 0) return; let g = null; try { g = delGeocode(r.address.split(' — ')[0]); } catch (err) { res[r.no] = { error: String(err).slice(0, 120) }; return; }
+      if (!g) { try { g = delGeocode(r.region); if (g) g.partial = true; } catch (err) {} }
+      if (g) { delSheet().getRange(r.row, 11, 1, 2).setValues([[g.lat, g.lng]]); res[r.no] = g; } else res[r.no] = { error: 'notfound' }; });
+    return { ok: true, results: res }; }
+  if (act === 'admin.deliveryPin') { const r = delRows().filter(function (x) { return x.no === str(b.no, 40); })[0]; if (!r) return { ok: false, error: 'notfound' };
+    const lat = Number(b.lat), lng = Number(b.lng); if (!(lat > 9.9 && lat < 11.4 && lng > -61.95 && lng < -60.45)) return { ok: false, error: 'place' };
+    delSheet().getRange(r.row, 11, 1, 2).setValues([[lat, lng]]); return { ok: true }; }
+  if (act === 'admin.deliveryRoute') { const c = delCfg(), rows = delRows(), stops = (Array.isArray(b.nos) ? b.nos : []).map(function (n) { return rows.filter(function (r) { return r.no === String(n) && r.lat; })[0]; }).filter(Boolean);
+    if (!c.originLat) return { ok: false, error: 'origin' }; if (!stops.length) return { ok: false, error: 'stops' }; if (stops.length > 23) return { ok: false, error: 'toomany' };
+    const f = Maps.newDirectionFinder().setOrigin(c.originLat, c.originLng).setMode(Maps.DirectionFinder.Mode.DRIVING).setOptimizeWaypoints(true).setRegion('tt');
+    let dest = stops; if (c.returnToShop) f.setDestination(c.originLat, c.originLng); else { // end at the stop farthest from the shop
+      const far = stops.slice().sort(function (x, y) { return Math.pow(y.lat - c.originLat, 2) + Math.pow(y.lng - c.originLng, 2) - Math.pow(x.lat - c.originLat, 2) - Math.pow(x.lng - c.originLng, 2); })[0];
+      f.setDestination(far.lat, far.lng); dest = stops.filter(function (s) { return s !== far; }); dest.far = far; }
+    dest.forEach(function (s) { f.addWaypoint(s.lat, s.lng); });
+    const d = f.getDirections(); const rt = d && d.routes && d.routes[0]; if (!rt) return { ok: false, error: 'noroute', status: d && d.status };
+    const order = (rt.waypoint_order || dest.map(function (_, i) { return i; })).map(function (i) { return dest[i].no; }); if (dest.far) order.push(dest.far.no);
+    return { ok: true, order: order, legs: rt.legs.map(function (l) { return { m: l.distance.value, s: l.duration.value }; }), polyline: rt.overview_polyline && rt.overview_polyline.points, paths: delStepPaths(rt) }; }
+  if (act === 'admin.deliveryUpdate') { const nos = (Array.isArray(b.nos) ? b.nos : [b.no]).map(String).slice(0, 60), st = str(b.status, 12), reason = str(b.reason, 20), note = str(b.note, 300), day = str(b.date, 12), run = str(b.run, 30);
+    if (!DEL_LABELS[st]) return { ok: false, error: 'status' }; const rows = delRows(), order = Array.isArray(b.order) ? b.order.map(String) : [];
+    const ords = {}; allOrders(3000).forEach(function (o) { ords[o.no] = o; }); let n = 0;
+    rows.forEach(function (r) { if (nos.indexOf(r.no) < 0) return; n++;
+      const why = (st === 'failed' || st === 'cancelled') ? ((DEL_REASONS[reason] ? DEL_REASONS[reason] : '') + (note ? (DEL_REASONS[reason] ? ' — ' : '') + note : '')) : note;
+      delSheet().getRange(r.row, 9, 1, 2).setValues([[st, safe(why)]]); delSheet().getRange(r.row, 13, 1, 3).setValues([[run || r.run, day || r.date, new Date()]]);
+      if (order.indexOf(r.no) >= 0) delSheet().getRange(r.row, 17).setValue(order.indexOf(r.no) + 1);
+      if (st === 'delivered') { const sh = getSheet(), row = findRow(sh, 2, r.no); if (row) sh.getRange(row, 11, 1, 3).setValues([['collected', sh.getRange(row, 12).getValue(), new Date()]]); }
+      if (st === 'cancelled' && b.cancelOrder) { const sh = getSheet(), row = findRow(sh, 2, r.no); if (row) sh.getRange(row, 11, 1, 3).setValues([['cancelled', sh.getRange(row, 12).getValue(), new Date()]]); }
+      if (b.notify !== false && r.email) { const msg = { scheduled: 'Your delivery is scheduled' + (day ? ' for ' + day : '') + '.', out: 'Your order is on its way today! Please make sure someone is home' + (r.phone ? ' — we may call ' + r.phone : '') + '.', delivered: 'Your order was delivered. Enjoy, and thank you for shopping with us!', failed: 'We tried to deliver your order but ' + (why || 'couldn\'t complete the delivery') + '. We\'ll be in touch to arrange another time.', cancelled: 'Your delivery was cancelled' + (why ? ' because ' + why : '') + '. Contact us if you have questions.', pending: 'Your delivery is waiting to be scheduled.' }[st];
+        notifyCustomer(r.email, r.name, 'Delivery for pre-order ' + r.no, DEL_LABELS[st], msg); } });
+    return { ok: true, updated: n }; }
+  return { ok: false, error: 'unknown action' };
+}
+
+function delStepPaths(rt) { const out2 = []; (rt.legs || []).forEach(function (l) { (l.steps || []).forEach(function (st) { if (st.polyline && st.polyline.points) out2.push(st.polyline.points); }); });
+  if (!out2.length && rt.overview_polyline && rt.overview_polyline.points) out2.push(rt.overview_polyline.points); return out2; }
+function delPath(pts) {   // road-following line (and real distances) for stops already in order
+  pts = (Array.isArray(pts) ? pts : []).map(function (p) { return [Number(p[0]), Number(p[1])]; }).filter(function (p) { return p[0] > 9.9 && p[0] < 11.4 && p[1] > -61.95 && p[1] < -60.45; }).slice(0, 120);
+  if (pts.length < 2) return { ok: false, error: 'stops' }; const paths = [], legs = [];
+  for (let i = 0; i < pts.length - 1; i += 24) { const w = pts.slice(i, i + 25); if (w.length < 2) break;
+    const f = Maps.newDirectionFinder().setOrigin(w[0][0], w[0][1]).setDestination(w[w.length - 1][0], w[w.length - 1][1]).setMode(Maps.DirectionFinder.Mode.DRIVING).setRegion('tt');
+    w.slice(1, -1).forEach(function (p) { f.addWaypoint(p[0], p[1]); });
+    const d = f.getDirections(), rt = d && d.routes && d.routes[0]; if (!rt) return { ok: false, error: 'noroute', status: d && d.status };
+    delStepPaths(rt).forEach(function (x) { paths.push(x); }); rt.legs.forEach(function (l) { legs.push({ m: l.distance.value, s: l.duration.value }); }); }
+  return { ok: true, paths: paths, legs: legs };
+}
+plug('deliveries', {
+  config: function () { return { delivery: delPublicCfg() }; },
+  orderPrepare: function (order, raw, acct) { return delPrepare(order, raw.delivery, acct); },
+  orderSaved: function (order, acct) { delRecord(order, acct); },
+  orderView: function (o, v, ctx) { if (!o.delivery || o.delivery.method !== 'delivery') return; if (!ctx.dels) { try { ctx.dels = delRows(); } catch (err) { ctx.dels = []; } }
+    v.delivery = Object.assign({ address: delAddrText(o.delivery.address) }, delFor(o.no, ctx.dels) || { status: 'pending', label: DEL_LABELS.pending, fee: o.delivery.fee }); },
+  admin: { 'admin.deliveryPath': function (b) { try { return delPath(b.pts); } catch (err) { return (function (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; })(err); } },
+           'admin.deliveries': function (b) { try { return delAdmin('admin.deliveries', b); } catch (err) { return (function (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; })(err); } },
+           'admin.deliveryCfg': function (b) { try { return delAdmin('admin.deliveryCfg', b); } catch (err) { return (function (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; })(err); } },
+           'admin.deliveryGeocode': function (b) { try { return delAdmin('admin.deliveryGeocode', b); } catch (err) { return (function (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; })(err); } },
+           'admin.deliveryPin': function (b) { try { return delAdmin('admin.deliveryPin', b); } catch (err) { return (function (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; })(err); } },
+           'admin.deliveryRoute': function (b) { try { return delAdmin('admin.deliveryRoute', b); } catch (err) { return (function (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; })(err); } },
+           'admin.deliveryUpdate': function (b) { try { return delAdmin('admin.deliveryUpdate', b); } catch (err) { return (function (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; })(err); } } }
+});
+
+/* ===== plugin: store-credit — server.gs ===== */
+const CRED_HEADERS = ['Date', 'Entry no', 'Account id', 'Email', 'Name', 'Amount', 'Type', 'Note', 'Ref', 'By'];
+const PROMO_HEADERS = ['Received', 'Promo no', 'Account id', 'Email', 'Name', 'Platform', 'Link', 'Note', 'Status', 'Credit', 'Updated'];
+// ---- Store credit ----
+function credSheet() { return namedSheet('Credit', CRED_HEADERS); }
+function promoSheet() { return namedSheet('Promotions', PROMO_HEADERS); }
+function creditConfig() { let c = null; try { c = JSON.parse(PropertiesService.getScriptProperties().getProperty('CREDIT') || 'null'); } catch (err) {} return c || { referSignup: 0, referOrder: 20, promo: 10, giftMax: 500 }; }
+function ledger() { const sh = credSheet(), last = sh.getLastRow(); if (last < 2) return [];
+  return sh.getRange(2, 1, last - 1, CRED_HEADERS.length).getValues().map(function (v) { return { date: v[0] ? new Date(v[0]).toISOString() : '', no: String(v[1]), sub: String(v[2]), email: String(v[3]), name: String(v[4]).replace(/^'/, ''), amount: Number(v[5]) || 0, type: String(v[6]), note: String(v[7]).replace(/^'/, ''), ref: String(v[8]), by: String(v[9]) }; }); }
+function creditBalance(sub) { return Math.round(ledger().filter(function (e) { return e.sub === sub; }).reduce(function (a, e) { return a + e.amount; }, 0) * 100) / 100; }
+function addCredit(who, amount, type, note, ref, by) {
+  const no = 'CR-' + Utilities.formatDate(new Date(), 'GMT', 'yyMMdd') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+  credSheet().appendRow([new Date(), no, who.sub, who.email || '', safe(who.name || ''), Math.round(amount * 100) / 100, type, safe(note || ''), ref || '', by || '']); return no; }
+function creditFor(acct) { const led = ledger().filter(function (e) { return e.sub === acct.sub; });
+  return { balance: Math.round(led.reduce(function (a, e) { return a + e.amount; }, 0) * 100) / 100, code: refCode(acct.sub), entries: led.slice(-60).reverse(),
+    promos: allPromos().filter(function (p) { return p.sub === acct.sub; }), referrals: customerRows().filter(function (x) { return x.referredBy === acct.sub; }).length, config: creditConfig() }; }
+function orderCreditHooks(o, status) {
+  if (!o || !o.no) return; const led = ledger();
+  if (status === 'cancelled' && o.creditUse > 0 && o.account && !led.some(function (e) { return e.type === 'refund' && e.ref === o.no; }))
+    addCredit(o.account, o.creditUse, 'refund', 'Pre-order ' + o.no + ' was cancelled', o.no, 'auto');
+  if (status === 'collected' && o.account) {
+    const me = customerRows().filter(function (x) { return x.sub === o.account.sub; })[0]; if (!me || !me.referredBy) return;
+    if (led.some(function (e) { return e.type === 'referral-order' && e.ref === me.sub; })) return;
+    const amt = creditConfig().referOrder; const ref = customerRows().filter(function (x) { return x.sub === me.referredBy; })[0];
+    if (amt > 0 && ref) addCredit(ref, amt, 'referral-order', (o.account.name || 'Someone you referred') + ' collected their first order', me.sub, 'auto');
+  }
+}
+function postPromo(body) {
+  const acct = verifyToken(body.idToken); if (!acct) return out({ ok: false, error: 'signin' });
+  const r = body.promo || {}; const link = str(r.link, 400); if (!/^https?:\/\//i.test(link)) return out({ ok: false, error: 'link' });
+  const all = allPromos(); if (all.some(function (p) { return p.link === link; })) return out({ ok: false, error: 'duplicate' });
+  const no = 'PR-' + Utilities.formatDate(new Date(), 'GMT', 'yyMMdd') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+  promoSheet().appendRow([new Date(), no, acct.sub, acct.email, safe(acct.name), safe(str(r.platform, 40)), link, safe(str(r.note, 300)), 'new', '', new Date()]);
+  try { MailApp.sendEmail(shopEmail(), 'Promotion to review ' + no + ' — ' + acct.name, acct.name + ' shared your shop on ' + str(r.platform, 40) + ':\n' + link + '\n\nApprove it in your admin page: Menu → Store credit.', { name: SHOP_NAME + ' website' }); } catch (err) {}
+  return out({ ok: true, no: no });
+}
+function allPromos() { const sh = promoSheet(), last = sh.getLastRow(); if (last < 2) return [];
+  return sh.getRange(2, 1, last - 1, PROMO_HEADERS.length).getValues().map(function (v) { const u = function (x) { return String(x == null ? '' : x).replace(/^'/, ''); };
+    return { created: v[0] ? new Date(v[0]).toISOString() : '', no: u(v[1]), sub: u(v[2]), email: u(v[3]), name: u(v[4]), platform: u(v[5]), link: u(v[6]), note: u(v[7]), status: u(v[8]) || 'new', credit: Number(v[9]) || 0, updated: v[10] ? new Date(v[10]).toISOString() : '' }; }).reverse(); }
+function postGift(body) {
+  const acct = verifyToken(body.idToken); if (!acct) return out({ ok: false, error: 'signin' });
+  const to = str(body.to, 120).toLowerCase(), amt = Math.round((Number(body.amount) || 0) * 100) / 100, note = str(body.note, 140);
+  if (!(amt > 0)) return out({ ok: false, error: 'amount' }); const max = creditConfig().giftMax; if (max && amt > max) return out({ ok: false, error: 'max', max: max });
+  if (to === acct.email) return out({ ok: false, error: 'self' });
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const r = customerRows().filter(function (x) { return x.email === to; })[0]; if (!r) return out({ ok: false, error: 'nocustomer' });
+    if (creditBalance(acct.sub) < amt) return out({ ok: false, error: 'balance' });
+    addCredit(acct, -amt, 'gift-out', 'Gift to ' + r.name + (note ? ' — ' + note : ''), r.sub, 'customer');
+    addCredit(r, amt, 'gift-in', 'Gift from ' + acct.name + (note ? ' — ' + note : ''), acct.sub, 'customer');
+  } finally { lock.releaseLock(); }
+  try { MailApp.sendEmail(to, acct.name + ' sent you store credit', 'Hi,\n\n' + acct.name + ' sent you ' + amt.toFixed(2) + ' in store credit at ' + SHOP_NAME + (note ? ':\n"' + note + '"' : '.') + '\n\nSign in on our shop to use it on your next pre-order.', { name: SHOP_NAME }); } catch (err) {}
+  return out({ ok: true, balance: creditBalance(acct.sub) });
+}
+function crAdmin(act, b) {
+  if (act === 'admin.credit') {
+    const c = customerRows().filter(function (x) { return x.sub === String(b.sub) || (b.email && x.email === String(b.email).toLowerCase()); })[0];
+    if (!c) return ({ ok: false, error: 'no customer' });
+    const amt = Math.round((Number(b.amount) || 0) * 100) / 100; if (!amt) return ({ ok: false, error: 'amount' });
+    if (amt < 0 && creditBalance(c.sub) + amt < -0.001) return ({ ok: false, error: 'balance' });
+    addCredit(c, amt, str(b.type, 20) || 'admin', str(b.note, 200), str(b.ref, 40), 'shop');
+    return ({ ok: true, balance: creditBalance(c.sub) });
+  }
+  if (act === 'admin.promoUpdate') {
+    const sh = promoSheet(); const row = findRow(sh, 2, String(b.no)); if (!row) return ({ ok: false, error: 'not found' });
+    const v = sh.getRange(row, 1, 1, PROMO_HEADERS.length).getValues()[0]; const status = ['approved', 'rejected', 'new'].indexOf(b.status) >= 0 ? b.status : 'new';
+    let credit = Number(v[9]) || 0;
+    if (status === 'approved' && !credit) { credit = Math.round((Number(b.amount) || creditConfig().promo || 0) * 100) / 100; if (credit > 0) addCredit({ sub: String(v[2]), email: String(v[3]), name: String(v[4]) }, credit, 'promo', 'Thanks for sharing us on ' + v[5], String(b.no), 'shop'); }
+    sh.getRange(row, 9, 1, 3).setValues([[status, credit, new Date()]]);
+    return ({ ok: true, credit: credit });
+  }
+  return { ok: false, error: 'unknown action' };
+}
+plug('store-credit', {
+  bot: ['promo', 'gift'],
+  config: function () { return { credit: creditConfig() }; },
+  adminConfig: function (b, props) {
+    if (b.credit) props.setProperty('CREDIT', JSON.stringify({ referSignup: Math.max(0, Number(b.credit.referSignup) || 0), referOrder: Math.max(0, Number(b.credit.referOrder) || 0), promo: Math.max(0, Number(b.credit.promo) || 0), giftMax: Math.max(0, Number(b.credit.giftMax) || 0) }));
+  },
+  admin: { 'admin.credit': function (b) { return crAdmin('admin.credit', b); }, 'admin.promoUpdate': function (b) { return crAdmin('admin.promoUpdate', b); } },
+  adminGet: { credit: function (p) { const led = ledger(); const bal = {}; led.forEach(function (e) { bal[e.sub] = Math.round(((bal[e.sub] || 0) + e.amount) * 100) / 100; });
+    return ({ ok: true, ledger: led.slice(-500).reverse(), balances: bal, promos: allPromos(), config: creditConfig() }); } },
+  post: { promo: postPromo, gift: postGift },
+  orderLocked: function (order, acct, raw) { const want = Math.max(0, Number(raw.creditUse) || 0);
+    if (acct && want > 0) { const use = Math.min(want, order.total, creditBalance(acct.sub)); if (use > 0) { order.creditUse = Math.round(use * 100) / 100; addCredit(acct, -order.creditUse, 'order', 'Used on pre-order ' + order.no, order.no, 'customer'); } } },
+  orderStatus: orderCreditHooks,
+  meReply: function (acct, reply) { reply.credit = creditFor(acct); },
+  referralSignup: function (reward, acct) { const amt = creditConfig().referSignup; if (amt > 0) addCredit(reward, amt, 'referral', acct.name + ' signed up with your link', acct.sub, 'auto'); }
+});
+
+/* ===== plugin: payments — server.gs ===== */
+/* ================= Payments: deposit by card (WiPay) or bank transfer — Trinidad & Tobago only ================= */
+const PAY_HEADERS = ['Date', 'Payment no', 'Order no', 'Method', 'Amount', 'Status', 'Reference', 'Transaction id', 'Account id', 'Customer', 'Note', 'Updated'];
+function paySheet() { return namedSheet('Payments', PAY_HEADERS); }
+function payConfig() { let c = {}; try { c = JSON.parse(PropertiesService.getScriptProperties().getProperty('PAY') || '{}') || {}; } catch (err) {}
+  return { on: !!c.on, depositPct: c.depositPct || 50, card: c.card !== false, bank: c.bank !== false, env: c.env === 'live' ? 'live' : 'sandbox', account: c.account || '', banks: c.banks || [], note: c.note || '', methods: c.methods || {} }; }
+// extra ways to pay: wallets and payment links are confirmed by the shop; PayPal confirms itself
+const PAY_METHODS = {
+  paypal:   { label: 'PayPal', kind: 'paypal', fields: ['clientId', 'note'] },
+  paywise:  { label: 'PayWise', kind: 'wallet', fields: ['handle', 'name', 'qr', 'note'] },
+  wam:      { label: 'Wam!', kind: 'wallet', fields: ['handle', 'name', 'qr', 'note'] },
+  endcash:  { label: 'Endcash', kind: 'wallet', fields: ['handle', 'name', 'qr', 'note'] },
+  handypay: { label: 'HandyPay', kind: 'link', fields: ['link', 'note'] },
+  epay:     { label: 'Republic Bank EPay', kind: 'link', fields: ['link', 'note'] },
+  scotia:   { label: 'Scotiabank eCom+', kind: 'link', fields: ['link', 'note'] },
+  powertranz: { label: 'PowerTranz', kind: 'link', fields: ['link', 'note'] } };
+function methodReady(id, m) { const d = PAY_METHODS[id]; if (!d || !m || !m.on) return false;
+  if (d.kind === 'wallet') return !!(m.handle || m.qr); if (d.kind === 'link') return !!m.link;
+  if (d.kind === 'paypal') return !!(m.clientId && PropertiesService.getScriptProperties().getProperty('PAYPAL_SECRET')); return false; }
+function payMethodsPublic() { const c = payConfig(); if (!c.on) return [];
+  return Object.keys(PAY_METHODS).filter(function (id) { return methodReady(id, c.methods[id]); }).map(function (id) { const m = c.methods[id], d = PAY_METHODS[id];
+    return { id: id, label: d.label, kind: d.kind, handle: m.handle || '', name: m.name || '', qr: m.qr || '', link: m.link || '', note: m.note || '', test: d.kind === 'paypal' && m.env !== 'live', rate: m.rate || 0 }; }); }
+function payPublic() { const c = payConfig(), key = PropertiesService.getScriptProperties().getProperty('WIPAY_KEY');
+  const live = c.env === 'live';
+  const card = !!(c.on && c.card && live && c.account && key), cardTest = !!(c.on && c.card && !live), bank = !!(c.on && c.bank && c.banks.length > 0);
+  // test-mode card payments are only offered to the shop owner (signed in with the shop's Google account)
+  const extra = c.on ? Object.keys(PAY_METHODS).filter(function (id) { return methodReady(id, (c.methods || {})[id]); }) : [];
+  return { on: !!(c.on && (card || bank || extra.length)), depositPct: Number(c.depositPct) || 50, card: card, cardTest: cardTest, bank: bank, test: !live, methods: extra }; }
+function money2(v) { return 'TT$' + (Math.round(Number(v) * 100) / 100).toFixed(2); }
+function allPayments() { const sh = paySheet(), last = sh.getLastRow(); if (last < 2) return [];
+  return sh.getRange(2, 1, last - 1, PAY_HEADERS.length).getValues().map(function (v) { const u = function (x) { return String(x == null ? '' : x).replace(/^'/, ''); };
+    return { date: v[0] ? new Date(v[0]).toISOString() : '', payNo: u(v[1]), orderNo: u(v[2]), method: u(v[3]), amount: Number(v[4]) || 0, status: u(v[5]), ref: u(v[6]), txn: u(v[7]), sub: u(v[8]), customer: u(v[9]), note: u(v[10]), updated: v[11] ? new Date(v[11]).toISOString() : '' }; }); }
+function orderInfo(no) { const sh = getSheet(); const row = findRow(sh, 2, String(no)); if (!row) return null;
+  const v = sh.getRange(row, 1, 1, Math.min(13, sh.getLastColumn())).getValues()[0]; let o = {}; try { o = JSON.parse(v[8] || '{}'); } catch (err) {}
+  o.no = String(v[1]); o.total = Number(v[7]) || Number(o.total) || 0; o.status = String(v[10] || 'new'); return o; }
+function payState(no, o, pays) { o = o || orderInfo(no) || {}; const c = payConfig(); pays = (pays || allPayments()).filter(function (p) { return p.orderNo === no; });
+  const r2 = function (x) { return Math.round(x * 100) / 100; };
+  const due = r2(Math.max(0, (Number(o.total) || 0) - (Number(o.creditUse) || 0)));
+  const paid = r2(pays.filter(function (p) { return p.status === 'confirmed'; }).reduce(function (a, p) { return a + p.amount; }, 0));
+  const pending = r2(pays.filter(function (p) { return p.status === 'pending'; }).reduce(function (a, p) { return a + p.amount; }, 0));
+  const deposit = r2(Math.min(due, Math.ceil(due * c.depositPct) / 100));
+  const depositLeft = r2(Math.max(0, deposit - paid - pending)), balance = r2(Math.max(0, due - paid));
+  return { due: due, deposit: deposit, depositPct: c.depositPct, paid: paid, pending: pending, depositLeft: depositLeft, balance: balance,
+    state: balance <= 0 && due > 0 ? 'paid' : paid >= deposit && deposit > 0 ? 'deposit' : pending > 0 ? 'pending' : due > 0 ? 'unpaid' : 'none',
+    canPay: !!((payPublic().on || payPublic().cardTest) && depositLeft > 0 && o.status !== 'cancelled' && o.status !== 'collected'), cardMin: 7 }; }
+function payLine(no) { const s = payState(no); return 'Pre-order ' + no + ': paid ' + money2(s.paid) + (s.balance > 0 ? ', ' + money2(s.balance) + ' left to pay at pickup.' : ' — fully paid. Thank you!'); }
+function addPayment(o, method, amount, status, ref, txn, note) {
+  const no = 'PY' + Utilities.formatDate(new Date(), 'GMT', 'yyMMddHHmmss') + Utilities.getUuid().replace(/-/g, '').slice(0, 4).toUpperCase();
+  paySheet().appendRow([new Date(), no, o.no, method, Math.round(amount * 100) / 100, status, safe(ref || ''), txn || '', (o.account && o.account.sub) || '', safe((o.customer && o.customer.name) || ''), safe(note || ''), new Date()]);
+  return no; }
+function payMailCustomer(o, subject, text) { const to = (o.account && o.account.email) || (o.customer && o.customer.email); if (!to) return false;
+  try { return notifyCustomer(to, (o.customer && o.customer.name) || '', subject, 'Pre-order ' + o.no, text); } catch (err) { return false; } }
+function md5hex(s) { return Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, s, Utilities.Charset.UTF_8).map(function (b) { return ('0' + ((b + 256) % 256).toString(16)).slice(-2); }).join(''); }
+function postPay(body) {
+  const pub = payPublic(), owner = isOwner(body); if (!pub.on && !(pub.cardTest && owner)) return out({ ok: false, error: 'off' });
+  const o = orderInfo(String(body.no || '')); if (!o || !o.no) return out({ ok: false, error: 'not found' });
+  // light check that the payer knows the order: signed-in owner, or the phone number on the order
+  const acct = body.idToken ? verifyToken(body.idToken) : null; const phone = String(body.phone || '').replace(/\D/g, ''), oPhone = String((o.customer && o.customer.phone) || '').replace(/\D/g, '');
+  const em = String(body.email || '').trim().toLowerCase(), oEm = String((o.customer && o.customer.email) || '').trim().toLowerCase();
+  if (!(acct && o.account && acct.sub === o.account.sub) && !(em && oEm && em === oEm) && !(phone && oPhone && phone.slice(-7) === oPhone.slice(-7))) return out({ ok: false, error: 'owner' });
+  const st = payState(o.no, o); if (!st.canPay) return out({ ok: false, error: 'nothing', pay: st });
+  const amount = st.depositLeft;
+  if (PAY_METHODS[body.method]) {
+    const id = body.method, d = PAY_METHODS[id], m = payConfig().methods[id];
+    if (!methodReady(id, m)) return out({ ok: false, error: 'off' });
+    if (d.kind === 'paypal') return payPaypalStart(o, amount, m, body);
+    const ref = str(body.ref, 80); if (!ref) return out({ ok: false, error: 'ref' });
+    const lock = LockService.getScriptLock(); lock.waitLock(20000);
+    try { addPayment(o, id, amount, 'pending', ref, '', str(body.note, 200)); } finally { lock.releaseLock(); }
+    try { MailApp.sendEmail({ to: shopEmail(), subject: d.label + ' payment to check: ' + money2(amount) + ' for ' + o.no, body: (o.customer && o.customer.name || '') + ' says they paid ' + money2(amount) + ' with ' + d.label + ' for pre-order ' + o.no + '.\nReference: ' + ref + '\n\nCheck it, then confirm it in the admin page: Menu → Payments.' }); } catch (err) {}
+    return out({ ok: true, method: id, pay: payState(o.no, o) });
+  }
+  if (body.method === 'bank') {
+    if (!pub.bank) return out({ ok: false, error: 'off' });
+    const ref = str(body.ref, 80); if (!ref) return out({ ok: false, error: 'ref' });
+    const lock = LockService.getScriptLock(); lock.waitLock(20000);
+    try { addPayment(o, 'bank', amount, 'pending', ref, '', str(body.note, 200)); } finally { lock.releaseLock(); }
+    try { MailApp.sendEmail({ to: shopEmail(), subject: 'Bank transfer to check: ' + money2(amount) + ' for ' + o.no, body: (o.customer && o.customer.name || '') + ' says they paid ' + money2(amount) + ' by bank transfer for pre-order ' + o.no + '.\nReference: ' + ref + '\n\nConfirm it in the admin page: Menu → Payments.' }); } catch (err) {}
+    return out({ ok: true, method: 'bank', pay: payState(o.no, o) });
+  }
+  if (!pub.card && !(pub.cardTest && owner)) return out({ ok: false, error: pub.cardTest ? 'testonly' : 'off' });
+  if (amount < st.cardMin) return out({ ok: false, error: 'min', pay: st });
+  const c = payConfig(), key = PropertiesService.getScriptProperties().getProperty('WIPAY_KEY') || '';
+  const live = c.env === 'live'; const account = live ? c.account : '1234567890';
+  const payNo = addPayment(o, 'card', amount, 'started', '', '', live ? '' : 'TEST');
+  let ret = String(body.returnUrl || ''); if (ret.indexOf(SHOP_URL) !== 0) ret = SHOP_URL; ret = ret.split('#')[0].split('?')[0] + '?wipay=1';
+  const payload = { account_number: account, country_code: 'TT', currency: 'TTD', environment: live ? 'live' : 'sandbox', fee_structure: 'merchant_absorb', method: 'credit_card',
+    order_id: payNo, origin: 'FerosaShop', response_url: ret, total: amount.toFixed(2), data: JSON.stringify({ o: o.no }) };
+  let j = null;
+  try { const r = UrlFetchApp.fetch('https://tt.wipayfinancial.com/plugins/payments/request', { method: 'post', payload: payload, headers: { Accept: 'application/json' }, muteHttpExceptions: true, followRedirects: false });
+    j = JSON.parse(r.getContentText() || '{}'); } catch (err) { console.error(err); }
+  if (!j || !j.url || !/^https:\/\/[a-z]{2}\.wipayfinancial\.com\//.test(j.url)) { payMark(payNo, 'failed', '', 'Could not start: ' + ((j && j.message) || 'no answer')); return out({ ok: false, error: 'gateway', message: (j && j.message) || '' }); }
+  return out({ ok: true, method: 'card', url: j.url, payNo: payNo, amount: amount, test: !live });
+}
+function paypalBase(m) { return m.env === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com'; }
+function paypalToken(m) { const secret = PropertiesService.getScriptProperties().getProperty('PAYPAL_SECRET') || '';
+  const r = UrlFetchApp.fetch(paypalBase(m) + '/v1/oauth2/token', { method: 'post', payload: { grant_type: 'client_credentials' }, headers: { Authorization: 'Basic ' + Utilities.base64Encode(m.clientId + ':' + secret) }, muteHttpExceptions: true });
+  const j = JSON.parse(r.getContentText() || '{}'); return j.access_token || ''; }
+function payPaypalStart(o, amount, m, body) {
+  const usd = (Math.round(amount / (m.rate || 6.8) * 100) / 100).toFixed(2); if (Number(usd) < 1) return out({ ok: false, error: 'min' });
+  let ret = String(body.returnUrl || ''); if (ret.indexOf(SHOP_URL) !== 0) ret = SHOP_URL; ret = ret.split('#')[0].split('?')[0];
+  const payNo = addPayment(o, 'paypal', amount, 'started', '', '', 'US$' + usd + (m.env === 'live' ? '' : ' · TEST'));
+  let j = null;
+  try { const tok = paypalToken(m); if (!tok) throw new Error('auth');
+    const r = UrlFetchApp.fetch(paypalBase(m) + '/v2/checkout/orders', { method: 'post', contentType: 'application/json', headers: { Authorization: 'Bearer ' + tok, 'PayPal-Request-Id': payNo }, muteHttpExceptions: true,
+      payload: JSON.stringify({ intent: 'CAPTURE', purchase_units: [{ reference_id: payNo, custom_id: payNo, invoice_id: payNo, description: 'Deposit for pre-order ' + o.no + ' (' + money2(amount) + ')', amount: { currency_code: 'USD', value: usd } }],
+        application_context: { brand_name: SHOP_NAME, user_action: 'PAY_NOW', shipping_preference: 'NO_SHIPPING', return_url: ret + '?paypal=1&pn=' + payNo, cancel_url: ret + '?paypal=cancel&pn=' + payNo } }) });
+    j = JSON.parse(r.getContentText() || '{}'); } catch (err) { console.error(err); }
+  const link = j && (j.links || []).filter(function (l) { return l.rel === 'approve' || l.rel === 'payer-action'; })[0];
+  if (!j || !j.id || !link) { payMark(payNo, 'failed', '', 'PayPal did not start: ' + ((j && (j.message || j.name)) || 'check your PayPal keys')); return out({ ok: false, error: 'gateway', message: (j && j.message) || '' }); }
+  payMark(payNo, 'started', j.id, '');
+  return out({ ok: true, method: 'paypal', url: link.href, payNo: payNo, amount: amount, usd: usd, test: m.env !== 'live' });
+}
+function postPaypalReturn(q) {   // capture on PayPal's side, then check what PayPal says was paid
+  const payNo = str(q.pn, 60), ppId = str(q.token, 60); const sh = paySheet(); const row = findRow(sh, 2, payNo); if (!row) return out({ ok: false, error: 'not found' });
+  const v = sh.getRange(row, 1, 1, PAY_HEADERS.length).getValues()[0]; const orderNo = String(v[2]), amount = Number(v[4]); const o = orderInfo(orderNo) || { no: orderNo };
+  if (String(v[5]) === 'confirmed') return out({ ok: true, status: 'success', orderNo: orderNo, amount: amount, pay: payState(orderNo, o), again: true });
+  if (q.paypal === 'cancel' || !ppId) { payMark(payNo, 'failed', '', 'Cancelled on PayPal'); return out({ ok: true, status: 'failed', orderNo: orderNo, message: 'Cancelled', pay: payState(orderNo, o) }); }
+  if (String(v[7]) !== ppId) return out({ ok: false, error: 'verify', orderNo: orderNo });
+  const m = payConfig().methods.paypal || {}; let j = null;
+  try { const tok = paypalToken(m); const r = UrlFetchApp.fetch(paypalBase(m) + '/v2/checkout/orders/' + encodeURIComponent(ppId) + '/capture', { method: 'post', contentType: 'application/json', headers: { Authorization: 'Bearer ' + tok, 'PayPal-Request-Id': payNo + '-cap' }, payload: '{}', muteHttpExceptions: true });
+    j = JSON.parse(r.getContentText() || '{}');
+    if (j && j.name === 'UNPROCESSABLE_ENTITY' && /ORDER_ALREADY_CAPTURED/.test(JSON.stringify(j))) { j = JSON.parse(UrlFetchApp.fetch(paypalBase(m) + '/v2/checkout/orders/' + encodeURIComponent(ppId), { headers: { Authorization: 'Bearer ' + tok }, muteHttpExceptions: true }).getContentText() || '{}'); } } catch (err) { console.error(err); }
+  const unit = j && j.purchase_units && j.purchase_units[0]; const cap = unit && unit.payments && unit.payments.captures && unit.payments.captures[0];
+  const usdWant = (String(v[10]).match(/US\$([\d.]+)/) || [])[1];
+  if (!j || j.status !== 'COMPLETED' || !cap || cap.status !== 'COMPLETED' || (unit.custom_id && unit.custom_id !== payNo) || (usdWant && Math.abs(Number(cap.amount.value) - Number(usdWant)) > 0.005)) {
+    payMark(payNo, j && j.status === 'COMPLETED' ? 'check' : 'failed', ppId, 'PayPal: ' + ((j && (j.status || j.message)) || 'no answer')); return out({ ok: true, status: 'failed', orderNo: orderNo, message: 'PayPal did not complete the payment', pay: payState(orderNo, o) }); }
+  payMark(payNo, 'confirmed', cap.id || ppId, 'PayPal US$' + cap.amount.value + (m.env === 'live' ? '' : ' · TEST'));
+  try { MailApp.sendEmail({ to: shopEmail(), subject: (m.env === 'live' ? '' : '[TEST] ') + 'PayPal payment ' + money2(amount) + ' for ' + orderNo, body: 'PayPal payment received (US$' + cap.amount.value + ').\nPre-order: ' + orderNo + '\nPayPal capture: ' + (cap.id || '') + '\n\n' + payLine(orderNo) }); } catch (err) {}
+  payMailCustomer(o, 'Payment received: ' + money2(amount), payLine(orderNo));
+  return out({ ok: true, status: 'success', orderNo: orderNo, amount: amount, pay: payState(orderNo, o) });
+}
+function payMark(payNo, status, txn, note) { const sh = paySheet(); const row = findRow(sh, 2, String(payNo)); if (!row) return;
+  sh.getRange(row, 6).setValue(status); if (txn) sh.getRange(row, 8).setValue(txn); if (note) sh.getRange(row, 11).setValue(safe(note)); sh.getRange(row, 12).setValue(new Date()); }
+function postPayReturn(body) {   // the customer came back from WiPay or PayPal: check with them before trusting anything
+  const q = body.params || {}; if (q.paypal) return postPaypalReturn(q); const payNo = str(q.order_id, 60), txn = str(q.transaction_id, 120), total = str(q.total, 20), hash = str(q.hash, 64).toLowerCase(), status = str(q.status, 20);
+  const sh = paySheet(); const row = findRow(sh, 2, payNo); if (!row) return out({ ok: false, error: 'not found' });
+  const v = sh.getRange(row, 1, 1, PAY_HEADERS.length).getValues()[0]; const orderNo = String(v[2]), amount = Number(v[4]);
+  const o = orderInfo(orderNo) || { no: orderNo };
+  if (String(v[5]) === 'confirmed') return out({ ok: true, status: 'success', orderNo: orderNo, amount: amount, pay: payState(orderNo, o), again: true });
+  if (status !== 'success') { payMark(payNo, 'failed', txn, str(q.message, 200) || 'Payment not completed'); return out({ ok: true, status: 'failed', orderNo: orderNo, message: str(q.message, 200), pay: payState(orderNo, o) }); }
+  const c = payConfig(); const key = c.env === 'live' ? (PropertiesService.getScriptProperties().getProperty('WIPAY_KEY') || '') : '123';
+  if (!key || !hash || md5hex(txn + total + key) !== hash || Math.abs(Number(total) - amount) > 0.005) { payMark(payNo, 'check', txn, 'Signature did not match — check WiPay before accepting'); return out({ ok: false, error: 'verify', orderNo: orderNo }); }
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try { if (allPayments().some(function (p) { return p.txn === txn && p.status === 'confirmed'; })) return out({ ok: true, status: 'success', orderNo: orderNo, amount: amount, pay: payState(orderNo, o), again: true });
+    payMark(payNo, 'confirmed', txn, 'Card ' + str(q.card, 30) + (c.env === 'live' ? '' : ' · TEST')); } finally { lock.releaseLock(); }
+  const st = payState(orderNo, o);
+  try { MailApp.sendEmail({ to: shopEmail(), subject: (c.env === 'live' ? '' : '[TEST] ') + 'Card payment ' + money2(amount) + ' for ' + orderNo, body: 'Card payment received through WiPay.\nPre-order: ' + orderNo + '\nAmount: ' + money2(amount) + '\nTransaction: ' + txn + '\n\n' + payLine(orderNo) }); } catch (err) {}
+  payMailCustomer(o, 'Payment received: ' + money2(amount), payLine(orderNo));
+  return out({ ok: true, status: 'success', orderNo: orderNo, amount: amount, pay: st });
+}
+function payAdmin(act, b) {
+  if (act === 'admin.payUpdate') {   // confirm or reject a bank transfer
+    const sh = paySheet(); const row = findRow(sh, 2, String(b.payNo)); if (!row) return ({ ok: false, error: 'not found' });
+    const v = sh.getRange(row, 1, 1, PAY_HEADERS.length).getValues()[0]; const st = b.status === 'confirmed' ? 'confirmed' : 'rejected';
+    sh.getRange(row, 6).setValue(st); sh.getRange(row, 11).setValue(safe(str(b.note, 300) || String(v[10] || ''))); sh.getRange(row, 12).setValue(new Date());
+    if (b.notify !== false) { const o = orderInfo(String(v[2])); if (o) payMailCustomer(o, st === 'confirmed' ? 'Your payment of ' + money2(v[4]) + ' was received' : 'We could not find your bank transfer', st === 'confirmed' ? payLine(o.no) : 'Please check the reference and try again, or contact us.' + (b.note ? '\n\n' + str(b.note, 300) : '')); }
+    return ({ ok: true, pay: payState(String(v[2])) });
+  }
+  if (act === 'admin.payAdd') {   // record a payment taken in person (cash, Linx) or checked by hand
+    const o = orderInfo(String(b.orderNo)); if (!o) return ({ ok: false, error: 'not found' });
+    const amt = Math.round(Number(b.amount) * 100) / 100; if (!(amt > 0) && !(amt < 0)) return ({ ok: false, error: 'amount' });
+    const m = ['cash', 'linx', 'bank', 'card', 'refund'].concat(Object.keys(PAY_METHODS)).indexOf(b.method) >= 0 ? b.method : 'cash';
+    addPayment(o, m, amt, 'confirmed', str(b.ref, 80), '', str(b.note, 300) || (m === 'refund' ? 'Refund' : 'Paid in store'));
+    return ({ ok: true, pay: payState(o.no) });
+  }
+  return { ok: false, error: 'unknown action' };
+}
+function payAdminConfig(b, props) {
+    if (b.pay) { const c = payConfig(), q = b.pay;
+      if (q.on !== undefined) c.on = !!q.on;
+      if (q.depositPct !== undefined) c.depositPct = Math.min(100, Math.max(10, Math.round(Number(q.depositPct) || 50)));
+      if (q.card !== undefined) c.card = !!q.card;
+      if (q.bank !== undefined) c.bank = !!q.bank;
+      if (q.env !== undefined) c.env = q.env === 'live' ? 'live' : 'sandbox';
+      if (q.account !== undefined) c.account = String(q.account).replace(/\D/g, '').slice(0, 12);
+      if (Array.isArray(q.banks)) c.banks = q.banks.slice(0, 5).map(function (x) { return { bank: str(x.bank, 60), name: str(x.name, 80), number: str(x.number, 40), type: str(x.type, 30), branch: str(x.branch, 60) }; }).filter(function (x) { return x.bank && x.number; });
+      if (q.note !== undefined) c.note = str(q.note, 300);
+      if (q.methods && typeof q.methods === 'object') { c.methods = c.methods || {};
+        Object.keys(PAY_METHODS).forEach(function (id) { const m = q.methods[id]; if (!m) return; const d = PAY_METHODS[id], o = {};
+          o.on = !!m.on; d.fields.forEach(function (f) { if (m[f] !== undefined) o[f] = f === 'link' || f === 'qr' ? (/^https:\/\//.test(String(m[f]).trim()) ? str(m[f], 400) : '') : str(m[f], f === 'note' ? 300 : 80); });
+          if (id === 'paypal') { o.env = m.env === 'live' ? 'live' : 'sandbox'; o.rate = Math.max(1, Math.min(20, Number(m.rate) || 6.8)); }
+          c.methods[id] = o; }); }
+      if (typeof q.paypalSecret === 'string' && q.paypalSecret.trim()) props.setProperty('PAYPAL_SECRET', q.paypalSecret.trim().slice(0, 200));
+      props.setProperty('PAY', JSON.stringify(c));
+      if (typeof q.apiKey === 'string' && q.apiKey.trim()) props.setProperty('WIPAY_KEY', q.apiKey.trim().slice(0, 100)); }
+}
+plug('payments', {
+  bot: ['pay'],
+  config: function () { return { pay: payPublic() }; },
+  adminConfig: payAdminConfig,
+  admin: { 'admin.payUpdate': function (b) { return payAdmin('admin.payUpdate', b); }, 'admin.payAdd': function (b) { return payAdmin('admin.payAdd', b); } },
+  adminGet: { payments: function (p) { const c = payConfig(); return ({ ok: true, config: c, hasKey: !!PropertiesService.getScriptProperties().getProperty('WIPAY_KEY'), hasPaypal: !!PropertiesService.getScriptProperties().getProperty('PAYPAL_SECRET'), methodsInfo: PAY_METHODS, payments: allPayments().reverse().slice(0, 1000) }); } },
+  post: { pay: postPay, payReturn: postPayReturn },
+  orderReply: function (order, reply) { const pub = payPublic(); reply.pay = (pub.on || pub.cardTest) ? payState(order.no, order) : null; reply.banks = pub.bank ? payConfig().banks : []; reply.methods = payMethodsPublic(); },
+  meReply: function (acct, reply) { reply.payBanks = payPublic().bank ? payConfig().banks : []; reply.payMethods = payMethodsPublic(); },
+  orderView: function (o, v, ctx) { ctx.pays = ctx.pays || allPayments(); v.pay = payState(o.no, o, ctx.pays); }
+});
+
+/* ===== plugin: bot-protection — server.gs ===== */
+/* Bot protection: invisible Google reCAPTCHA v3 on customers' actions (never on the shop owner). The core lists which actions are protected. */
+function captchaCfg() { const p = PropertiesService.getScriptProperties(); return { site: p.getProperty('RC_SITE') || '', secret: p.getProperty('RC_SECRET') || '', min: Number(p.getProperty('RC_MIN') || 0.5), on: p.getProperty('RC_ON') === '1' }; }
+function botCheck(token, act) {
+  const c = captchaCfg(); if (!c.on || !c.site || !c.secret) return { ok: true };
+  if (!token) { botLog(act, 0, 'no token'); return { ok: false, score: 0 }; }
+  let j;
+  try { j = JSON.parse(UrlFetchApp.fetch('https://www.google.com/recaptcha/api/siteverify', { method: 'post', payload: { secret: c.secret, response: String(token).slice(0, 4000) }, muteHttpExceptions: true }).getContentText()); }
+  catch (err) { console.error(err); return { ok: true }; }   // Google unreachable: let customers through
+  if (!j || !j.success) { const codes = (j && j['error-codes'] || []).join(','); if (/invalid-input-secret|missing-input-secret/.test(codes)) return { ok: true }; botLog(act, 0, codes || 'failed'); return { ok: false, score: 0 }; }
+  const score = Number(j.score); if (!isNaN(score) && score < c.min) { botLog(act, score, 'low score'); return { ok: false, score: score }; }
+  return { ok: true, score: score };
+}
+function botLog(act, score, why) {
+  try { const p = PropertiesService.getScriptProperties(); let l = []; try { l = JSON.parse(p.getProperty('RC_LOG') || '[]'); } catch (e) {}
+    l.unshift({ t: new Date().toISOString(), a: act, s: score, w: why }); p.setProperty('RC_LOG', JSON.stringify(l.slice(0, 50)));
+    p.setProperty('RC_BLOCKED', String((Number(p.getProperty('RC_BLOCKED')) || 0) + 1)); } catch (err) {}
+}
+plug('bot-protection', {
+  botCheck: function (token, act) { return botCheck(token, act); },
+  config: function () { const rc = captchaCfg(); return { captcha: rc.on && rc.site && rc.secret ? rc.site : '' }; },
+  adminConfig: function (b, props) {
+    if (b.captcha) { const rc = b.captcha;
+      if (typeof rc.site === 'string') props.setProperty('RC_SITE', str(rc.site, 100));
+      if (typeof rc.secret === 'string' && rc.secret) props.setProperty('RC_SECRET', str(rc.secret, 100));
+      if (rc.min !== undefined) props.setProperty('RC_MIN', String(Math.min(0.9, Math.max(0.1, Number(rc.min) || 0.5))));
+      if (rc.on !== undefined) props.setProperty('RC_ON', rc.on ? '1' : '0');
+      if (rc.resetLog) { props.deleteProperty('RC_LOG'); props.deleteProperty('RC_BLOCKED'); } }
+  },
+  adminGet: { captcha: function (p) { const c = captchaCfg(); const pr = PropertiesService.getScriptProperties(); let log = []; try { log = JSON.parse(pr.getProperty('RC_LOG') || '[]'); } catch (e) {}
+    return ({ ok: true, site: c.site, hasSecret: !!c.secret, min: c.min, on: c.on, blocked: Number(pr.getProperty('RC_BLOCKED')) || 0, log: log }); } }
+});
+
+/* ===== plugin: backups — server.gs ===== */
+/* ================= Weekly backups to Google Drive ================= */
+const BACKUP_FOLDER = 'Ferosa backups', BACKUP_KEEP_SHEETS = 12, BACKUP_KEEP_DATA = 8;
+function backupFolder(sub) { const root = DriveApp.getFoldersByName(BACKUP_FOLDER); let f = root.hasNext() ? root.next() : DriveApp.createFolder(BACKUP_FOLDER);
+  if (!sub) return f; const it = f.getFoldersByName(sub); return it.hasNext() ? it.next() : f.createFolder(sub); }
+function pruneFolder(folder, prefix, keep) { const files = []; const it = folder.getFiles(); while (it.hasNext()) { const x = it.next(); if (x.getName().indexOf(prefix) === 0) files.push(x); }
+  files.sort(function (a, b) { return b.getDateCreated() - a.getDateCreated(); }); files.slice(keep).forEach(function (x) { x.setTrashed(true); }); }   // old copies go to Drive's bin (kept 30 days)
+function weeklyBackup() {   // runs every week by itself (see setupBackups)
+  const ss = getSheet().getParent(); const folder = backupFolder('Order sheet');
+  const name = 'Ferosa Orders backup ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  DriveApp.getFileById(ss.getId()).makeCopy(name, folder); pruneFolder(folder, 'Ferosa Orders backup ', BACKUP_KEEP_SHEETS);
+  PropertiesService.getScriptProperties().setProperty('BACKUP_SHEET_LAST', new Date().toISOString());
+  return name; }
+function setupBackups() {   // run once from the editor: makes the folder, a first backup, and the weekly schedule
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'weeklyBackup') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('weeklyBackup').timeBased().everyWeeks(1).onWeekDay(ScriptApp.WeekDay.SUNDAY).atHour(3).create();
+  const name = weeklyBackup(); console.log('Weekly backups are on. First backup: ' + name + ' in Drive → ' + BACKUP_FOLDER); }
+function backupStatus() { const p = PropertiesService.getScriptProperties(); let on = false, url = '';
+  try { on = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'weeklyBackup'; }); } catch (err) {}
+  try { const it = DriveApp.getFoldersByName(BACKUP_FOLDER); if (it.hasNext()) url = it.next().getUrl(); } catch (err) { return { ok: true, needsAuth: true }; }
+  return { ok: true, weekly: on, sheetLast: p.getProperty('BACKUP_SHEET_LAST') || '', dataLast: p.getProperty('BACKUP_DATA_LAST') || '', folder: url }; }
+function saveDataBackup(b) {   // the admin page sends its catalog (gzipped) to keep in Drive
+  const data = Utilities.base64Decode(String(b.gz || '')); if (!data.length) return { ok: false, error: 'empty' };
+  const folder = backupFolder('Shop data'); const name = 'Ferosa shop data ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HHmm') + '.json.gz';
+  const f = folder.createFile(Utilities.newBlob(data, 'application/gzip', name)); pruneFolder(folder, 'Ferosa shop data ', BACKUP_KEEP_DATA);
+  PropertiesService.getScriptProperties().setProperty('BACKUP_DATA_LAST', new Date().toISOString());
+  return { ok: true, name: name, url: f.getUrl(), size: data.length }; }
+function testSetup() {
+  const sh = getSheet(); cusSheet(); reqSheet(); accSheet(); credSheet(); promoSheet(); paySheet();
+  UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token=test', { muteHttpExceptions: true });   // asks for the permission used to check Google sign-ins
+  MailApp.sendEmail(shopEmail(), SHOP_NAME + ' order inbox is working', 'Your order inbox is set up. Orders will be saved in the sheet "' + sh.getParent().getName() + '".');
+}
+plug('backups', {
+  admin: { 'admin.backupSave': function (b) { try { return saveDataBackup(b); } catch (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; } },
+           'admin.backupNow': function (b) { try { const n = weeklyBackup(); return { ok: true, name: n, status: backupStatus() }; } catch (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; } } },
+  adminGet: { backup: function (p) { try { return backupStatus(); } catch (err) { return { ok: true, needsAuth: true }; } } }
+});
+
+/* ===== plugin: marketplace — server.gs ===== */
+/* ================= Marketplace: verified local makers sell to customers for store credit ================= */
+const SELLER_HEADERS = ['Applied', 'Seller no', 'Account id', 'Email', 'Name', 'Business name', 'Business type', 'About', 'Town', 'Region', 'Phone', 'Social links', 'Registration no', 'Evidence', 'Status', 'Admin note', 'Updated', 'Payout method', 'Payout details'];
+const LIST_HEADERS = ['Created', 'Listing no', 'Account id', 'Seller no', 'Business name', 'Title', 'Category', 'Price', 'Qty', 'Details', 'Photos', 'Status', 'Admin note', 'Updated', 'Reports'];
+const SALE_HEADERS = ['Date', 'Sale no', 'Listing no', 'Title', 'Buyer id', 'Buyer email', 'Buyer name', 'Seller id', 'Seller email', 'Business name', 'Qty', 'Total', 'Fee', 'Status', 'Handover', 'Note', 'Updated', 'Seller no'];
+const MREP_HEADERS = ['Date', 'Report no', 'Listing no', 'Reporter id', 'Reporter email', 'Reason', 'Details', 'Status'];
+const MK_RULES = '• Only sell jewellery, décor and crafts you made yourself (or with your team).\n• Use your own photos and describe pieces honestly, including materials.\n• No weapons, drugs, alcohol, counterfeit brands, or anything unsafe or illegal.\n• Buyers pay only through the shop with store credit — never ask for payment outside the shop.\n• Drop sold pieces at the shop within 5 days, or cancel the sale.\n• No links, phone numbers or emails in listings.\n• The shop can remove listings or pause sellers who break these rules.';
+const MK_CATS = ['Necklaces', 'Bracelets', 'Earrings', 'Rings', 'Anklets', 'Brooches & pins', 'Hair accessories', 'Jewellery sets', 'Keychains & bag charms', 'Beaded bags & accessories', 'Home décor', 'Wall hangings', 'Suncatchers & mobiles', 'Ornaments', 'Crochet & lace', 'Other handmade'];
+const MK_MATERIALS = ['Seed beads', 'Crystal', 'Glass beads', 'Gemstone', 'Pearl', 'Wood', 'Clay', 'Resin', 'Sterling silver', 'Gold-filled', 'Stainless steel', 'Brass / copper', 'Leather', 'Thread / cord', 'Wire', 'Shell', 'Fabric', 'Other'];
+const MK_CLOSURES = ['Lobster clasp', 'Toggle', 'Magnetic', 'Adjustable / slide knot', 'Elastic / stretch', 'Hook earrings', 'Stud earrings', 'Clip-on', 'Screw clasp', 'Not applicable'];
+const MK_SOCIAL = /^https:\/\/(www\.|m\.|web\.)?(facebook\.com|fb\.com|instagram\.com|tiktok\.com|x\.com|twitter\.com|pinterest\.com|etsy\.com|youtube\.com|linktr\.ee|wa\.me|threads\.net|snapchat\.com)\/[^\s<>"']{1,180}$/i;
+function mkCfg() { const c = jsonProp('MARKET') || {}; return { on: c.on !== false, approve: c.approve !== false, fee: Math.min(30, Math.max(0, Number(c.fee) || 0)), maxPrice: Number(c.maxPrice) || 2000, maxListings: Number(c.maxListings) || 30, handover: c.handover === 'both' ? 'both' : 'shop', autoHide: Number(c.autoHide) || 3, rules: str(c.rules, 3000) || MK_RULES, payoutMin: c.payoutMin == null ? 50 : Math.max(0, Number(c.payoutMin) || 0), bankFee: Math.min(20, Math.max(0, Number(c.bankFee) || 0)), cashFee: c.cashFee == null ? 5 : Math.min(30, Math.max(0, Number(c.cashFee) || 0)), cashMax: c.cashMax == null ? 500 : Math.max(0, Number(c.cashMax) || 0), cashOn: c.cashOn !== false }; }
+function mkPublicCfg() { const c = mkCfg(); return { on: c.on, fee: c.fee, handover: c.handover, approve: c.approve, maxPrice: c.maxPrice, cats: MK_CATS, materials: MK_MATERIALS, closures: MK_CLOSURES, rules: c.rules, payoutMin: c.payoutMin, bankFee: c.bankFee, cashFee: c.cashFee, cashMax: c.cashMax, cashOn: c.cashOn, banks: MK_BANKS, wallets: MK_WALLETS }; }
+function sellerSheet() { return namedSheet('Market sellers', SELLER_HEADERS); }
+function listSheet() { return namedSheet('Market listings', LIST_HEADERS); }
+function saleSheet() { return namedSheet('Market sales', SALE_HEADERS); }
+function mrepSheet() { return namedSheet('Market reports', MREP_HEADERS); }
+function mkU(x) { return String(x == null ? '' : x).replace(/^'/, ''); }
+function mkJ(x, d) { try { const v = JSON.parse(mkU(x) || 'null'); return v == null ? d : v; } catch (err) { return d; } }
+function mkRows(sh, n) { const last = sh.getLastRow(); if (last < 2) return []; return sh.getRange(2, 1, last - 1, n).getValues().map(function (v, i) { v.row = i + 2; return v; }); }
+function mkNo(p) { return p + '-' + Utilities.formatDate(new Date(), 'GMT', 'yyMMdd') + '-' + Utilities.getUuid().replace(/-/g, '').slice(0, 5).toUpperCase(); }
+function sellers() { return mkRows(sellerSheet(), SELLER_HEADERS.length).map(function (v) { return { row: v.row, applied: v[0] ? new Date(v[0]).toISOString() : '', no: mkU(v[1]), sub: mkU(v[2]), email: mkU(v[3]), name: mkU(v[4]), business: mkU(v[5]), type: mkU(v[6]), about: mkU(v[7]), town: mkU(v[8]), region: mkU(v[9]), phone: mkU(v[10]), social: mkJ(v[11], []), regNo: mkU(v[12]), evidence: mkJ(v[13], []), status: mkU(v[14]) || 'pending', note: mkU(v[15]), updated: v[16] ? new Date(v[16]).toISOString() : '', payMethod: mkU(v[17]), payDetails: mkJ(v[18], {}) }; }); }
+function listings() { return mkRows(listSheet(), LIST_HEADERS.length).map(function (v) { return { row: v.row, created: v[0] ? new Date(v[0]).toISOString() : '', no: mkU(v[1]), sub: mkU(v[2]), sellerNo: mkU(v[3]), business: mkU(v[4]), title: mkU(v[5]), cat: mkU(v[6]), price: Number(v[7]) || 0, qty: Number(v[8]) || 0, details: mkJ(v[9], {}), photos: mkJ(v[10], []), status: mkU(v[11]) || 'pending', note: mkU(v[12]), updated: v[13] ? new Date(v[13]).toISOString() : '', reports: Number(v[14]) || 0 }; }); }
+function sales() { return mkRows(saleSheet(), SALE_HEADERS.length).map(function (v) { return { row: v.row, date: v[0] ? new Date(v[0]).toISOString() : '', no: mkU(v[1]), listing: mkU(v[2]), title: mkU(v[3]), buyer: mkU(v[4]), buyerEmail: mkU(v[5]), buyerName: mkU(v[6]), seller: mkU(v[7]), sellerEmail: mkU(v[8]), business: mkU(v[9]), qty: Number(v[10]) || 0, total: Number(v[11]) || 0, fee: Number(v[12]) || 0, status: mkU(v[13]) || 'held', handover: mkU(v[14]) || 'shop', note: mkU(v[15]), updated: v[16] ? new Date(v[16]).toISOString() : '', sellerNo: mkU(v[17]) }; }); }
+function mrepRows() { return mkRows(mrepSheet(), MREP_HEADERS.length).map(function (v) { return { row: v.row, date: v[0] ? new Date(v[0]).toISOString() : '', no: mkU(v[1]), listing: mkU(v[2]), sub: mkU(v[3]), email: mkU(v[4]), reason: mkU(v[5]), details: mkU(v[6]), status: mkU(v[7]) || 'new' }; }); }
+function sellerOf(sub) { return sellers().filter(function (s) { return s.sub === sub; }).pop() || null; }
+function mkRate(key, max, secs) { const c = CacheService.getScriptCache(); const n = Number(c.get('rl_' + key) || 0); if (n >= max) return false; c.put('rl_' + key, String(n + 1), secs); return true; }
+function mkBust() { try { CacheService.getScriptCache().put('mk_pub', '', 1); } catch (err) {} }
+// ---- files: only real photos (and PDFs for registration papers) ----
+function mkFolder(sub) { const it = DriveApp.getFoldersByName('Ferosa marketplace'); const root = it.hasNext() ? it.next() : DriveApp.createFolder('Ferosa marketplace'); const s = root.getFoldersByName(sub); return s.hasNext() ? s.next() : root.createFolder(sub); }
+function mkFile(data, allowPdf, name, folder) {
+  const m = String(data || '').match(/^data:(image\/jpeg|image\/png|image\/webp|application\/pdf);base64,([A-Za-z0-9+\/=]+)$/);
+  if (!m || (m[1] === 'application/pdf' && !allowPdf)) throw new Error('filetype');
+  if (m[2].length > 6.8e6) throw new Error('filesize');
+  const bytes = Utilities.base64Decode(m[2]); const h = bytes.slice(0, 12).map(function (b) { return (b + 256) % 256; });
+  const ok = m[1] === 'image/jpeg' ? h[0] === 0xFF && h[1] === 0xD8 : m[1] === 'image/png' ? h[0] === 0x89 && h[1] === 0x50 && h[2] === 0x4E && h[3] === 0x47
+    : m[1] === 'image/webp' ? h[0] === 0x52 && h[1] === 0x49 && h[8] === 0x57 && h[9] === 0x45 : h[0] === 0x25 && h[1] === 0x50 && h[2] === 0x44 && h[3] === 0x46;
+  if (!ok) throw new Error('filetype');
+  const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'application/pdf': 'pdf' }[m[1]];
+  return folder.createFile(Utilities.newBlob(bytes, m[1], name + '.' + ext)).getId();
+}
+function mkShare(ids) { (ids || []).forEach(function (id) { try { DriveApp.getFileById(id).setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (err) {} }); }
+function mkUnshare(ids) { (ids || []).forEach(function (id) { try { DriveApp.getFileById(id).setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.NONE); } catch (err) {} }); }
+function mkTrash(ids) { (ids || []).forEach(function (id) { try { DriveApp.getFileById(id).setTrashed(true); } catch (err) {} }); }
+function mkNoLinks(t) { return /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|tt|co|io|shop|store|ly|me)\b|@[a-z0-9_.-]+\.[a-z]{2,}|\b\d{3}[\s.-]?\d{4}\b)/i.test(t); }
+function mkMail(to, subject, text) { if (!to) return; try { MailApp.sendEmail(to, subject, text + '\n\n— ' + SHOP_NAME + '\n' + SHOP_URL + '#marketplace', { name: SHOP_NAME }); } catch (err) {} }
+// ---- what everyone sees ----
+function mkPublicSeller(s) { return { pid: typeof pubId === 'function' && plugOn('community') ? pubId(s.sub) : '', no: s.no, business: s.business, type: s.type, about: s.about, town: s.town, region: s.region, social: s.social, since: s.updated || s.applied, registered: !!s.regNo || s.evidence.some(function (e) { return e.kind === 'registration'; }) }; }
+function mkPublicListing(l, s) { return { no: l.no, title: l.title, cat: l.cat, price: l.price, qty: l.qty, details: l.details, photos: l.photos, created: l.created, seller: s ? mkPublicSeller(s) : null, status: l.status }; }
+function marketPublic() {
+  const c = CacheService.getScriptCache(), hit = c.get('mk_pub'); if (hit) return JSON.parse(hit);
+  const cfg = mkCfg(); if (!cfg.on) return { on: false, listings: [] };
+  const ok = {}; sellers().forEach(function (s) { if (s.status === 'verified') ok[s.no] = s; });
+  const res = { on: true, cfg: mkPublicCfg(), listings: listings().filter(function (l) { return l.status === 'live' && l.qty > 0 && ok[l.sellerNo]; }).reverse().slice(0, 600).map(function (l) { return mkPublicListing(l, ok[l.sellerNo]); }) };
+  const s = JSON.stringify(res); if (s.length < 95000) c.put('mk_pub', s, 120); return res;
+}
+// ---- customers ----
+function postMarket(act, body) {
+  const cfg = mkCfg(); if (!cfg.on && act !== 'market.mine') return out({ ok: false, error: 'off' });
+  const acct = verifyToken(body.idToken); if (!acct) return out({ ok: false, error: 'signin' });
+  if (act !== 'market.mine' && !mkRate('w_' + acct.sub, 40, 3600)) return out({ ok: false, error: 'slow' });
+  if (act === 'market.mine') return out(mkMine(acct));
+  if (act === 'market.apply') return out(mkApply(acct, body.seller || {}));
+  if (act === 'market.list') return out(mkList(acct, body.listing || {}));
+  if (act === 'market.unlist') return out(mkUnlist(acct, str(body.no, 40)));
+  if (act === 'market.buy') return out(mkBuy(acct, str(body.no, 40), Math.floor(Number(body.qty) || 1)));
+  if (act === 'market.sale') return out(mkSaleAct(acct, str(body.no, 40), str(body.step, 20), str(body.note, 300)));
+  if (act === 'market.payoutSet') return out(mkPayoutSet(acct, body.payout || {}));
+  if (act === 'market.payout') return out(mkPayoutReq(acct, str(body.method, 10), Number(body.amount) || 0));
+  if (act === 'market.report') return out(mkReport(acct, str(body.no, 40), str(body.reason, 40), str(body.details, 500)));
+  return out({ ok: false, error: 'unknown action' });
+}
+function mkMine(acct) {
+  const s = sellerOf(acct.sub), all = sales();
+  const earn = s ? earnFor(acct.sub) : null;
+  return { ok: true, cfg: mkPublicCfg(), balance: creditBalance(acct.sub), earnings: earn,
+    seller: s ? { no: s.no, status: s.status, note: s.status === 'verified' ? '' : s.note, business: s.business, type: s.type, about: s.about, town: s.town, region: s.region, phone: s.phone, social: s.social, regNo: s.regNo, applied: s.applied, payMethod: s.payMethod, payout: mkMaskPay(s.payMethod, s.payDetails) } : null,
+    listings: s ? listings().filter(function (l) { return l.sub === acct.sub && l.status !== 'removed'; }).reverse().map(function (l) { const p = mkPublicListing(l, null); p.note = l.status === 'rejected' || l.status === 'hidden' ? l.note : ''; return p; }) : [],
+    sales: all.filter(function (x) { return x.seller === acct.sub; }).reverse().slice(0, 100).map(function (x) { return { no: x.no, listing: x.listing, title: x.title, qty: x.qty, total: x.total, fee: x.fee, status: x.status, handover: x.handover, buyer: x.buyerName.split(' ')[0], date: x.date, updated: x.updated }; }),
+    purchases: all.filter(function (x) { return x.buyer === acct.sub; }).reverse().slice(0, 100).map(function (x) { return { no: x.no, listing: x.listing, title: x.title, qty: x.qty, total: x.total, status: x.status, handover: x.handover, business: x.business, date: x.date, updated: x.updated }; }) };
+}
+function mkApply(acct, q) {
+  const cur = sellerOf(acct.sub); if (cur && cur.status !== 'rejected') return { ok: false, error: cur.status === 'suspended' ? 'suspended' : 'exists' };
+  if (sellers().filter(function (s) { return s.sub === acct.sub; }).length >= 3) return { ok: false, error: 'tries' };
+  const business = str(q.business, 80), type = str(q.type, 40), about = str(q.about, 600), town = str(q.town, 60), region = str(q.region, 60), phone = str(q.phone, 25).replace(/[^\d+ ()-]/g, ''), regNo = str(q.regNo, 40);
+  if (business.length < 2 || town.length < 2 || TT_REGIONS.indexOf(region) < 0) return { ok: false, error: 'fields' };
+  if (!/^(\+?1[\s-]?)?\(?868\)?[\s-]?\d{3}[\s-]?\d{4}$/.test(phone)) return { ok: false, error: 'phone' };
+  const social = (Array.isArray(q.social) ? q.social : []).map(function (u) { return str(u, 200); }).filter(function (u) { return MK_SOCIAL.test(u); }).slice(0, 5);
+  if (!social.length) return { ok: false, error: 'social' };
+  const files = (Array.isArray(q.evidence) ? q.evidence : []).slice(0, 8), kinds = {};
+  files.forEach(function (f) { if (f && ['location', 'products', 'registration'].indexOf(f.kind) >= 0) kinds[f.kind] = (kinds[f.kind] || 0) + 1; });
+  if (!kinds.registration && !(kinds.location && kinds.products)) return { ok: false, error: 'evidence' };
+  if (!mkRate('apply_' + acct.sub, 3, 86400)) return { ok: false, error: 'slow' };
+  if (cur) mkTrash(cur.evidence.map(function (e) { return e.id; }));
+  const no = mkNo('MS'), folder = mkFolder('Verification'); let ev;
+  try { ev = files.filter(function (f) { return f && kinds[f.kind]; }).map(function (f, i) { return { kind: f.kind, id: mkFile(f.data, f.kind === 'registration', no + '-' + f.kind + '-' + (i + 1), folder) }; }); }   // private: only the shop can open them
+  catch (err) { return { ok: false, error: String(err.message) === 'filesize' ? 'filesize' : 'filetype' }; }
+  const row0 = [new Date(), no, acct.sub, acct.email, safe(acct.name), safe(business), safe(type), safe(about), safe(town), region, safe(phone), JSON.stringify(social), safe(regNo), JSON.stringify(ev), 'pending', '', new Date(), cur ? cur.payMethod : '', cur ? JSON.stringify(cur.payDetails) : ''];
+  sellerSheet().appendRow(row0);
+  upsertCustomer(acct, '', false, '');
+  mkMail(shopEmail(), 'Marketplace seller to verify — ' + business, acct.name + ' (' + acct.email + ') applied to sell on the marketplace as "' + business + '".\n\nCheck their social pages and documents in your admin page: Menu → Marketplace → Sellers.');
+  return { ok: true, no: no };
+}
+function mkCleanDetails(d) { d = d || {};
+  const pick = function (arr, list, max) { return (Array.isArray(arr) ? arr : []).map(function (x) { return str(x, 30); }).filter(function (x) { return list.indexOf(x) >= 0; }).slice(0, max); };
+  const colours = (Array.isArray(d.colours) ? d.colours : []).map(function (x) { return str(x, 20); }).filter(function (x) { return /^[A-Za-z &-]{2,20}$/.test(x); }).slice(0, 8);
+  return { desc: str(d.desc, 1500), materials: pick(d.materials, MK_MATERIALS, 8), colours: colours, size: str(d.size, 80), closure: MK_CLOSURES.indexOf(str(d.closure, 40)) >= 0 ? str(d.closure, 40) : '', care: str(d.care, 200),
+    madeToOrder: !!d.madeToOrder, days: Math.min(60, Math.max(0, Math.floor(Number(d.days) || 0))), custom: !!d.custom, nickelFree: !!d.nickelFree, handmade: !!d.handmade, weight: str(d.weight, 30) }; }
+function mkList(acct, q) {
+  const s = sellerOf(acct.sub); if (!s || s.status !== 'verified') return { ok: false, error: 'notverified' };
+  const cfg = mkCfg(), title = str(q.title, 80), cat = str(q.cat, 40), price = Math.round((Number(q.price) || 0) * 100) / 100, qty = Math.floor(Number(q.qty) || 0), d = mkCleanDetails(q.details);
+  if (title.length < 3 || MK_CATS.indexOf(cat) < 0 || !(price >= 1) || price > cfg.maxPrice || !(qty >= 1 && qty <= 99) || !d.handmade) return { ok: false, error: 'fields', maxPrice: cfg.maxPrice };
+  if (mkNoLinks(title + ' ' + d.desc + ' ' + d.care + ' ' + d.size)) return { ok: false, error: 'links' };
+  const all = listings(), mine = all.filter(function (l) { return l.sub === acct.sub; });
+  const old = q.no ? mine.filter(function (l) { return l.no === str(q.no, 40) && l.status !== 'removed'; })[0] : null;
+  if (q.no && !old) return { ok: false, error: 'notfound' };
+  if (!old && mine.filter(function (l) { return ['live', 'pending'].indexOf(l.status) >= 0; }).length >= cfg.maxListings) return { ok: false, error: 'max', max: cfg.maxListings };
+  if (!old && !mkRate('list_' + acct.sub, 15, 86400)) return { ok: false, error: 'slow' };
+  if (old && old.status === 'hidden') return { ok: false, error: 'hidden' };
+  const keep = (Array.isArray(q.keep) ? q.keep : []).map(String).filter(function (id) { return old && old.photos.indexOf(id) >= 0; });
+  const adds = (Array.isArray(q.photos) ? q.photos : []).slice(0, 5);
+  if (keep.length + adds.length < 1 || keep.length + adds.length > 5) return { ok: false, error: 'photos' };
+  const no = old ? old.no : mkNo('MK'), folder = mkFolder('Listing photos'); let added;
+  try { added = adds.map(function (p, i) { return mkFile(p, false, no + '-' + Date.now() + '-' + i, folder); }); } catch (err) { return { ok: false, error: String(err.message) === 'filesize' ? 'filesize' : 'filetype' }; }
+  const photos = keep.concat(added), status = cfg.approve ? 'pending' : 'live';
+  if (old) { mkTrash(old.photos.filter(function (id) { return photos.indexOf(id) < 0; })); if (status === 'pending') mkUnshare(old.photos); }
+  if (status === 'live') mkShare(photos);
+  const row = [old ? new Date(old.created) : new Date(), no, acct.sub, s.no, safe(s.business), safe(title), cat, price, qty, JSON.stringify(d), JSON.stringify(photos), status, '', new Date(), old ? old.reports : 0];
+  if (old) listSheet().getRange(old.row, 1, 1, row.length).setValues([row]); else listSheet().appendRow(row);
+  mkBust();
+  if (status === 'pending') mkMail(shopEmail(), 'Marketplace listing to approve — ' + title, s.business + ' ' + (old ? 'changed' : 'posted') + ' "' + title + '" for TT$' + price.toFixed(2) + '.\n\nApprove it in your admin page: Menu → Marketplace → Listings.');
+  return { ok: true, no: no, status: status };
+}
+function mkUnlist(acct, no) {
+  const l = listings().filter(function (x) { return x.no === no && x.sub === acct.sub; })[0]; if (!l) return { ok: false, error: 'notfound' };
+  if (sales().some(function (x) { return x.listing === no && ['held', 'dropped', 'handed', 'dispute'].indexOf(x.status) >= 0; })) return { ok: false, error: 'open' };
+  listSheet().getRange(l.row, 12, 1, 3).setValues([['removed', l.note, new Date()]]); mkUnshare(l.photos); mkBust(); return { ok: true };
+}
+function mkBuy(acct, no, qty) {
+  if (!(qty >= 1 && qty <= 20)) return { ok: false, error: 'qty' };
+  if (!mkRate('buy_' + acct.sub, 10, 86400)) return { ok: false, error: 'slow' };
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const l = listings().filter(function (x) { return x.no === no; })[0]; if (!l || l.status !== 'live') return { ok: false, error: 'gone' };
+    const s = sellers().filter(function (x) { return x.no === l.sellerNo; })[0]; if (!s || s.status !== 'verified') return { ok: false, error: 'gone' };
+    if (l.sub === acct.sub) return { ok: false, error: 'own' };
+    if (l.qty < qty) return { ok: false, error: 'stock', left: l.qty };
+    const total = Math.round(l.price * qty * 100) / 100, bal = creditBalance(acct.sub);
+    if (bal < total) return { ok: false, error: 'balance', balance: bal, total: total };
+    const cfg = mkCfg(), fee = Math.round(total * cfg.fee) / 100, saleNo = mkNo('MP');
+    addCredit(acct, -total, 'market-buy', 'Marketplace: ' + l.title + (qty > 1 ? ' × ' + qty : '') + ' from ' + s.business + ' (held until you collect)', saleNo, 'customer');
+    const left = l.qty - qty; listSheet().getRange(l.row, 9).setValue(left); if (left <= 0) listSheet().getRange(l.row, 12).setValue('sold');
+    saleSheet().appendRow([new Date(), saleNo, l.no, safe(l.title), acct.sub, acct.email, safe(acct.name), s.sub, s.email, safe(s.business), qty, total, fee, 'held', cfg.handover === 'both' ? 'meet' : 'shop', '', new Date(), s.no]);
+    upsertCustomer(acct, '', false, ''); mkBust();
+    const how = cfg.handover === 'both' ? 'Arrange the handover with the shop, or drop it off at the shop.' : 'Please drop it off at the shop so the buyer can collect it there.';
+    mkMail(s.email, 'You made a sale on the marketplace — ' + l.title, 'Good news! ' + acct.name.split(' ')[0] + ' bought "' + l.title + '"' + (qty > 1 ? ' × ' + qty : '') + ' for TT$' + total.toFixed(2) + ' in store credit.\n\n' + how + '\nTT$' + (total - fee).toFixed(2) + (fee ? ' (after the shop fee)' : '') + ' goes to your marketplace earnings when the buyer collects it.\n\nSale ' + saleNo + '. See it under Marketplace → My marketplace.');
+    mkMail(shopEmail(), 'Marketplace sale ' + saleNo + ' — ' + l.title, acct.name + ' bought "' + l.title + '" × ' + qty + ' (TT$' + total.toFixed(2) + ') from ' + s.business + '.\nThe buyer\'s credit is held until the item is collected.');
+    return { ok: true, sale: saleNo, balance: creditBalance(acct.sub) };
+  } finally { lock.releaseLock(); }
+}
+function mkSettle(x, how, by, note) {   // finish a sale: 'complete' pays the seller, 'refund' gives the buyer their credit back
+  const led = ledger(); const sh = saleSheet();
+  if (how === 'complete') { if (!earnLedger().some(function (e) { return e.type === 'sale' && e.ref === x.no; }))
+      addEarn({ sub: x.seller, email: x.sellerEmail, name: x.business }, Math.round((x.total - x.fee) * 100) / 100, 'sale', 'Sale: ' + x.title + (x.qty > 1 ? ' × ' + x.qty : '') + (x.fee ? ' (after TT$' + x.fee.toFixed(2) + ' shop fee)' : ''), x.no, by);
+    sh.getRange(x.row, 14, 1, 4).setValues([['completed', x.handover, safe(note || x.note), new Date()]]);
+    mkMail(x.sellerEmail, 'Marketplace earnings received — ' + x.title, 'The buyer collected "' + x.title + '". TT$' + (x.total - x.fee).toFixed(2) + ' has been added to your marketplace earnings. You can withdraw it under Marketplace → My marketplace.'); }
+  if (how === 'refund') { if (!led.some(function (e) { return e.type === 'market-refund' && e.ref === x.no; }))
+      addCredit({ sub: x.buyer, email: x.buyerEmail, name: x.buyerName }, x.total, 'market-refund', 'Marketplace refund: ' + x.title, x.no, by);
+    sh.getRange(x.row, 14, 1, 4).setValues([['refunded', x.handover, safe(note || x.note), new Date()]]);
+    const l = listings().filter(function (y) { return y.no === x.listing; })[0];
+    if (l && ['live', 'sold'].indexOf(l.status) >= 0) listSheet().getRange(l.row, 9, 1, 4).setValues([[l.qty + x.qty, l.details ? JSON.stringify(l.details) : '{}', JSON.stringify(l.photos), 'live']]);
+    mkMail(x.buyerEmail, 'Marketplace order cancelled — ' + x.title, 'Your marketplace order for "' + x.title + '" was cancelled' + (note ? ': ' + note : '.') + '\nTT$' + x.total.toFixed(2) + ' store credit is back in your account.'); }
+  mkBust();
+}
+function mkSaleAct(acct, no, step, note) {
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const x = sales().filter(function (y) { return y.no === no; })[0]; if (!x) return { ok: false, error: 'notfound' };
+    const seller = x.seller === acct.sub, buyer = x.buyer === acct.sub; if (!seller && !buyer) return { ok: false, error: 'notfound' };
+    const sh = saleSheet();
+    if (seller && step === 'dropped' && x.status === 'held') { sh.getRange(x.row, 14, 1, 4).setValues([[x.handover === 'meet' ? 'handed' : 'dropped', x.handover, safe(note), new Date()]]);
+      mkMail(x.buyerEmail, x.handover === 'meet' ? 'Your marketplace item was handed over' : 'Your marketplace item is at the shop', x.handover === 'meet' ? '"' + x.title + '" was marked as handed to you. Please confirm you received it under Marketplace → My marketplace.' : '"' + x.title + '" is waiting for you at the shop. Collect it and the shop will confirm.');
+      mkMail(shopEmail(), 'Marketplace item dropped off — ' + x.no, x.business + ' says "' + x.title + '" (sale ' + x.no + ') is ' + (x.handover === 'meet' ? 'handed to the buyer.' : 'dropped off at the shop for ' + x.buyerName + '.')); return { ok: true }; }
+    if (seller && step === 'cancel' && x.status === 'held') { mkSettle(x, 'refund', 'seller', note || 'The seller cancelled'); return { ok: true }; }
+    if (buyer && step === 'cancel' && x.status === 'held') { mkSettle(x, 'refund', 'buyer', note || 'You cancelled'); mkMail(x.sellerEmail, 'Marketplace order cancelled — ' + x.title, 'The buyer cancelled their order for "' + x.title + '". It is back on sale.'); return { ok: true }; }
+    if (buyer && step === 'received' && ['dropped', 'handed'].indexOf(x.status) >= 0) { mkSettle(x, 'complete', 'buyer', note); return { ok: true }; }
+    if (buyer && step === 'problem' && ['held', 'dropped', 'handed'].indexOf(x.status) >= 0) { sh.getRange(x.row, 14, 1, 4).setValues([['dispute', x.handover, safe(note), new Date()]]);
+      mkMail(shopEmail(), 'Marketplace problem reported — ' + x.no, x.buyerName + ' reported a problem with "' + x.title + '" from ' + x.business + ':\n' + note + '\n\nSort it out in Menu → Marketplace → Sales.'); return { ok: true }; }
+    return { ok: false, error: 'step' };
+  } finally { lock.releaseLock(); }
+}
+function mkReport(acct, no, reason, details) {
+  const reasons = ['scam', 'not-handmade', 'prohibited', 'stolen-photos', 'offensive', 'wrong-price', 'other']; if (reasons.indexOf(reason) < 0) return { ok: false, error: 'reason' };
+  if (!mkRate('rep_' + acct.sub, 10, 86400)) return { ok: false, error: 'slow' };
+  const l = listings().filter(function (x) { return x.no === no; })[0]; if (!l) return { ok: false, error: 'notfound' };
+  if (mrepRows().some(function (r) { return r.listing === no && r.sub === acct.sub; })) return { ok: true, already: true };
+  mrepSheet().appendRow([new Date(), mkNo('MR'), no, acct.sub, acct.email, reason, safe(details), 'new']);
+  const n = l.reports + 1; listSheet().getRange(l.row, 15).setValue(n);
+  if (n >= mkCfg().autoHide && l.status === 'live') { listSheet().getRange(l.row, 12, 1, 2).setValues([['hidden', 'Hidden automatically after ' + n + ' reports — the shop will review it.']]); mkBust(); }
+  mkMail(shopEmail(), 'Marketplace listing reported — ' + l.title, acct.name + ' reported "' + l.title + '" (' + reason + '):\n' + details + '\n\nReports so far: ' + n + '. Review it in Menu → Marketplace → Reports.');
+  return { ok: true };
+}
+// ---- shop owner ----
+function mkAdmin(act, b) {
+  if (act === 'admin.market') { const ss = sellers(); return { ok: true, cfg: mkCfg(), sellers: ss.reverse(), listings: listings().reverse().slice(0, 800), sales: sales().reverse().slice(0, 500), reports: mrepRows().reverse().slice(0, 300), payouts: payouts().reverse().slice(0, 300), earnings: earnTotals() }; }
+  if (act === 'admin.marketCfg') { const q = b.market || {}, c = { on: q.on !== false, approve: q.approve !== false, fee: Math.min(30, Math.max(0, Number(q.fee) || 0)), maxPrice: Math.min(100000, Math.max(10, Number(q.maxPrice) || 2000)), maxListings: Math.min(200, Math.max(1, Math.floor(Number(q.maxListings) || 30))), handover: q.handover === 'both' ? 'both' : 'shop', autoHide: Math.min(20, Math.max(1, Math.floor(Number(q.autoHide) || 3))), rules: str(q.rules, 3000), payoutMin: Math.min(5000, Math.max(0, Number(q.payoutMin) || 0)), bankFee: Math.min(20, Math.max(0, Number(q.bankFee) || 0)), cashFee: Math.min(30, Math.max(0, Number(q.cashFee) || 0)), cashMax: Math.min(50000, Math.max(0, Number(q.cashMax) || 0)), cashOn: q.cashOn !== false };
+    PropertiesService.getScriptProperties().setProperty('MARKET', JSON.stringify(c)); mkBust(); return { ok: true, cfg: c }; }
+  if (act === 'admin.sellerUpdate') { const s = sellers().filter(function (x) { return x.no === str(b.no, 40); })[0]; if (!s) return { ok: false, error: 'notfound' };
+    const st = str(b.status, 20); if (['verified', 'rejected', 'suspended', 'pending'].indexOf(st) < 0) return { ok: false, error: 'status' };
+    const note = str(b.note, 500); sellerSheet().getRange(s.row, 15, 1, 3).setValues([[st, safe(note), new Date()]]);
+    if (st === 'suspended' || st === 'rejected') listings().filter(function (l) { return l.sellerNo === s.no && l.status === 'live'; }).forEach(function (l) { listSheet().getRange(l.row, 12, 1, 2).setValues([['hidden', 'Seller ' + st]]); mkUnshare(l.photos); });
+    const msg = { verified: 'You are now a verified seller on the ' + SHOP_NAME + ' marketplace! You can post your pieces under Marketplace → Sell.', rejected: 'We could not verify your business for the marketplace yet' + (note ? ': ' + note : '.') + '\nYou can update your details and apply again.', suspended: 'Your marketplace seller account has been paused' + (note ? ': ' + note : '.') + '\nContact the shop if you have questions.' }[st];
+    if (msg) mkMail(s.email, 'Marketplace seller account: ' + st, msg); mkBust(); return { ok: true }; }
+  if (act === 'admin.listingUpdate') { const l = listings().filter(function (x) { return x.no === str(b.no, 40); })[0]; if (!l) return { ok: false, error: 'notfound' };
+    const st = str(b.status, 20); if (['live', 'rejected', 'hidden'].indexOf(st) < 0) return { ok: false, error: 'status' };
+    const note = str(b.note, 500); listSheet().getRange(l.row, 12, 1, 3).setValues([[st, safe(note), new Date()]]); if (st === 'live') { listSheet().getRange(l.row, 15).setValue(0); mkShare(l.photos); } else mkUnshare(l.photos);
+    const s = sellers().filter(function (x) { return x.no === l.sellerNo; })[0];
+    if (s && st !== 'hidden') mkMail(s.email, st === 'live' ? 'Your piece is live on the marketplace — ' + l.title : 'Your marketplace listing needs changes — ' + l.title, st === 'live' ? '"' + l.title + '" is now on the marketplace.' : '"' + l.title + '" was not approved' + (note ? ': ' + note : '.') + '\nYou can edit it and send it again.');
+    mkBust(); return { ok: true }; }
+  if (act === 'admin.saleUpdate') { const lock = LockService.getScriptLock(); lock.waitLock(20000);
+    try { const x = sales().filter(function (y) { return y.no === str(b.no, 40); })[0]; if (!x) return { ok: false, error: 'notfound' };
+      if (['completed', 'refunded'].indexOf(x.status) >= 0) return { ok: false, error: 'done' };
+      const how = str(b.how, 20); if (how !== 'complete' && how !== 'refund') return { ok: false, error: 'how' };
+      mkSettle(x, how, 'shop', str(b.note, 300)); return { ok: true }; } finally { lock.releaseLock(); } }
+  if (act === 'admin.payoutUpdate') { const lock = LockService.getScriptLock(); lock.waitLock(20000);
+    try { const p = payouts().filter(function (x) { return x.no === str(b.no, 40); })[0]; if (!p) return { ok: false, error: 'notfound' }; if (p.status !== 'requested') return { ok: false, error: 'done' };
+      const st = str(b.status, 20), ref = str(b.ref, 80); if (st !== 'paid' && st !== 'cancelled') return { ok: false, error: 'status' };
+      payoutSheet().getRange(p.row, 11, 1, 3).setValues([[st, safe(ref), new Date()]]);
+      if (st === 'cancelled' && !earnLedger().some(function (e) { return e.type === 'payout-return' && e.ref === p.no; })) addEarn({ sub: p.sub, email: p.email, name: p.business }, p.amount, 'payout-return', 'Withdrawal ' + p.no + ' cancelled' + (ref ? ' — ' + ref : ''), p.no, 'shop');
+      mkMail(p.email, st === 'paid' ? 'Your marketplace earnings were paid out' : 'Your withdrawal was cancelled', st === 'paid' ? 'TT$' + p.net.toFixed(2) + ' was ' + (p.method === 'cash' ? 'paid to you in cash' : 'sent to your ' + (p.method === 'bank' ? 'bank account' : 'wallet')) + (ref ? ' (reference ' + ref + ')' : '') + '. Withdrawal ' + p.no + '.' : 'Withdrawal ' + p.no + ' was cancelled' + (ref ? ': ' + ref : '.') + ' TT$' + p.amount.toFixed(2) + ' is back in your marketplace earnings.');
+      return { ok: true }; } finally { lock.releaseLock(); } }
+  if (act === 'admin.reportUpdate') { const r = mrepRows().filter(function (x) { return x.no === str(b.no, 40); })[0]; if (!r) return { ok: false, error: 'notfound' };
+    mrepSheet().getRange(r.row, 8).setValue(str(b.status, 20) === 'dismissed' ? 'dismissed' : 'done'); return { ok: true }; }
+  return { ok: false, error: 'unknown action' };
+}
+
+/* ---- marketplace earnings (separate from store credit) and withdrawals ---- */
+const EARN_HEADERS = ['Date', 'Entry no', 'Account id', 'Email', 'Business', 'Amount', 'Type', 'Note', 'Ref', 'By'];
+const PAYOUT_HEADERS = ['Requested', 'Withdrawal no', 'Account id', 'Email', 'Business', 'Method', 'Amount', 'Fee', 'You pay', 'Pay to', 'Status', 'Reference', 'Updated'];
+const MK_BANKS = ['Republic Bank', 'First Citizens', 'Scotiabank', 'RBC Royal Bank', 'JMMB Bank', 'Citibank', 'TTUTC / Unit Trust', 'Credit union'];
+const MK_WALLETS = ['Wam!', 'PayWise', 'Endcash', 'WiPay'];
+function earnSheet() { return namedSheet('Market earnings', EARN_HEADERS); }
+function payoutSheet() { return namedSheet('Market payouts', PAYOUT_HEADERS); }
+function earnLedger() { return mkRows(earnSheet(), EARN_HEADERS.length).map(function (v) { return { date: v[0] ? new Date(v[0]).toISOString() : '', no: mkU(v[1]), sub: mkU(v[2]), email: mkU(v[3]), business: mkU(v[4]), amount: Number(v[5]) || 0, type: mkU(v[6]), note: mkU(v[7]), ref: mkU(v[8]), by: mkU(v[9]) }; }); }
+function addEarn(who, amount, type, note, ref, by) { const no = mkNo('ME'); earnSheet().appendRow([new Date(), no, who.sub, who.email || '', safe(who.name || ''), Math.round(amount * 100) / 100, type, safe(note || ''), ref || '', by || '']); return no; }
+function earnBalance(sub) { return Math.round(earnLedger().filter(function (e) { return e.sub === sub; }).reduce(function (a, e) { return a + e.amount; }, 0) * 100) / 100; }
+function payouts() { return mkRows(payoutSheet(), PAYOUT_HEADERS.length).map(function (v) { return { row: v.row, date: v[0] ? new Date(v[0]).toISOString() : '', no: mkU(v[1]), sub: mkU(v[2]), email: mkU(v[3]), business: mkU(v[4]), method: mkU(v[5]), amount: Number(v[6]) || 0, fee: Number(v[7]) || 0, net: Number(v[8]) || 0, payTo: mkJ(v[9], {}), status: mkU(v[10]) || 'requested', ref: mkU(v[11]), updated: v[12] ? new Date(v[12]).toISOString() : '' }; }); }
+function earnTotals() { const t = {}; earnLedger().forEach(function (e) { t[e.sub] = Math.round(((t[e.sub] || 0) + e.amount) * 100) / 100; }); return t; }
+function mkCashUsed(sub) { const since = Date.now() - 30 * 86400000; return payouts().filter(function (p) { return p.sub === sub && p.method === 'cash' && p.status !== 'cancelled' && new Date(p.date).getTime() > since; }).reduce(function (a, p) { return a + p.amount; }, 0); }
+function earnFor(sub) { const c = mkCfg(); return { balance: earnBalance(sub), entries: earnLedger().filter(function (e) { return e.sub === sub; }).slice(-60).reverse().map(function (e) { return { date: e.date, amount: e.amount, type: e.type, note: e.note }; }),
+  payouts: payouts().filter(function (p) { return p.sub === sub; }).reverse().slice(0, 40).map(function (p) { return { no: p.no, date: p.date, method: p.method, amount: p.amount, fee: p.fee, net: p.net, status: p.status, ref: p.status === 'paid' ? p.ref : '' }; }),
+  cashLeft: Math.max(0, Math.round((c.cashMax - mkCashUsed(sub)) * 100) / 100) }; }
+function mkMaskPay(m, d) { d = d || {}; if (m === 'bank') return { method: 'bank', label: (d.bank || 'Bank') + ' ····' + String(d.number || '').slice(-4), name: d.name || '' };
+  if (m === 'wallet') return { method: 'wallet', label: (d.wallet || 'Wallet') + ' ····' + String(d.id || '').slice(-4), name: d.name || '' }; return null; }
+function mkPayoutSet(acct, q) {
+  const s = sellerOf(acct.sub); if (!s || ['verified', 'suspended'].indexOf(s.status) < 0) return { ok: false, error: 'notverified' };
+  if (!mkRate('payset_' + acct.sub, 5, 86400)) return { ok: false, error: 'slow' };
+  const m = str(q.method, 10); let d;
+  if (m === 'bank') { d = { bank: str(q.bank, 40), branch: str(q.branch, 60), name: str(q.name, 80), number: str(q.number, 30).replace(/[^\d-]/g, ''), type: str(q.type, 20) === 'Chequing' ? 'Chequing' : 'Savings' };
+    if (MK_BANKS.indexOf(d.bank) < 0 || d.name.length < 3 || !/^\d[\d-]{4,24}$/.test(d.number)) return { ok: false, error: 'payfields' }; }
+  else if (m === 'wallet') { d = { wallet: str(q.wallet, 20), id: str(q.id, 40).replace(/[^\w@.+ -]/g, ''), name: str(q.name, 80) };
+    if (MK_WALLETS.indexOf(d.wallet) < 0 || d.id.length < 5 || d.name.length < 3) return { ok: false, error: 'payfields' }; }
+  else return { ok: false, error: 'payfields' };
+  sellerSheet().getRange(s.row, 18, 1, 2).setValues([[m, JSON.stringify(d)]]);
+  mkMail(s.email, 'Your marketplace payout details were changed', 'The account your marketplace earnings are paid to was just changed to: ' + mkMaskPay(m, d).label + '.\n\nIf this wasn\'t you, contact the shop straight away.');
+  return { ok: true, payout: mkMaskPay(m, d) };
+}
+function mkPayoutReq(acct, method, amount) {
+  const s = sellerOf(acct.sub); if (!s || ['verified', 'suspended'].indexOf(s.status) < 0) return { ok: false, error: 'notverified' };
+  if (['bank', 'wallet', 'cash', 'credit'].indexOf(method) < 0) return { ok: false, error: 'method' };
+  amount = Math.round(amount * 100) / 100; const c = mkCfg(); if (!(amount > 0)) return { ok: false, error: 'amount' };
+  if (method !== 'credit' && amount < c.payoutMin) return { ok: false, error: 'min', min: c.payoutMin };
+  if ((method === 'bank' || method === 'wallet') && s.payMethod !== method) return { ok: false, error: 'nopayto' };
+  if (method === 'cash' && !c.cashOn) return { ok: false, error: 'nocash' };
+  if (!mkRate('payout_' + acct.sub, 6, 86400)) return { ok: false, error: 'slow' };
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    if (earnBalance(acct.sub) < amount) return { ok: false, error: 'earnings' };
+    if (method === 'cash') { const left = c.cashMax - mkCashUsed(acct.sub); if (amount > left + 0.001) return { ok: false, error: 'cashmax', left: Math.max(0, Math.round(left * 100) / 100), max: c.cashMax }; }
+    if (method === 'credit') { const no = mkNo('MW'); addEarn({ sub: acct.sub, email: acct.email, name: s.business }, -amount, 'to-credit', 'Moved to store credit', no, 'seller'); addCredit(acct, amount, 'market-earnings', 'From your marketplace earnings', no, 'seller'); return { ok: true, no: no, method: 'credit' }; }
+    const pct = method === 'cash' ? c.cashFee : c.bankFee, fee = Math.round(amount * pct) / 100, net = Math.round((amount - fee) * 100) / 100, no = mkNo('MW');
+    const payTo = method === 'cash' ? { cash: 'Collect at the shop' } : s.payDetails;
+    addEarn({ sub: acct.sub, email: acct.email, name: s.business }, -amount, 'payout', 'Withdrawal ' + no + ' (' + method + ')', no, 'seller');
+    payoutSheet().appendRow([new Date(), no, acct.sub, acct.email, safe(s.business), method, amount, fee, net, JSON.stringify(payTo), 'requested', '', new Date()]);
+    mkMail(shopEmail(), 'Marketplace withdrawal to pay — ' + s.business, s.business + ' asked to withdraw TT$' + amount.toFixed(2) + ' by ' + method + (fee ? ' (fee TT$' + fee.toFixed(2) + ', pay them TT$' + net.toFixed(2) + ')' : '') + '.\n\nPay it and mark it paid in Menu → Marketplace → Payouts.');
+    return { ok: true, no: no, fee: fee, net: net };
+  } finally { lock.releaseLock(); }
+}
+plug('marketplace', {
+  requires: ['store-credit'],
+  bot: ['market.apply', 'market.list', 'market.buy', 'market.report', 'market.sale', 'market.payoutSet', 'market.payout'],
+  prefix: { 'market.': postMarket },
+  config: function () { return { market: mkCfg().on }; },
+  get: { market: function (p) { return Object.assign({ ok: true }, marketPublic()); } },
+  admin: { 'admin.payoutUpdate': function (b) { try { return mkAdmin('admin.payoutUpdate', b); } catch (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; } },
+           'admin.market': function (b) { try { return mkAdmin('admin.market', b); } catch (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; } },
+           'admin.marketCfg': function (b) { try { return mkAdmin('admin.marketCfg', b); } catch (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; } },
+           'admin.sellerUpdate': function (b) { try { return mkAdmin('admin.sellerUpdate', b); } catch (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; } },
+           'admin.listingUpdate': function (b) { try { return mkAdmin('admin.listingUpdate', b); } catch (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; } },
+           'admin.saleUpdate': function (b) { try { return mkAdmin('admin.saleUpdate', b); } catch (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; } },
+           'admin.reportUpdate': function (b) { try { return mkAdmin('admin.reportUpdate', b); } catch (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; } } }
+});
+
+/* ===== plugin: ferosa-harold — server.gs ===== */
+/* ================= Ferosa Harold page (edited from the admin page) ================= */
+const FH_FOLDER = 'Ferosa Harold photos';
+function fhFolder() { const it = DriveApp.getFoldersByName(FH_FOLDER); return it.hasNext() ? it.next() : DriveApp.createFolder(FH_FOLDER); }
+function fhSavePhoto(data, i) {
+  const m = String(data).match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+\/=]+)$/); if (!m) throw new Error('bad image');
+  if (m[2].length > 4.5e6) throw new Error('image too big');
+  const ext = m[1] === 'jpeg' ? 'jpg' : m[1];
+  const file = fhFolder().createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), 'image/' + m[1], 'ferosa-harold-' + (i + 1) + '-' + Date.now() + '.' + ext));
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);   // the shop shows it to visitors
+  return file.getId();
+}
+function fhSave(q) {
+  const cur = jsonProp('FHPAGE') || {}, o = {};
+  o.role = str(q.role, 140); o.photoTitle = str(q.photoTitle, 80);
+  let total = 0; o.bio = (Array.isArray(q.bio) ? q.bio : []).map(function (p) { return str(p, 3000); }).filter(function (p) { total += p.length; return p && total <= 7000; }).slice(0, 30);
+  o.photos = [];
+  for (let i = 0; i < 3; i++) { const p = (Array.isArray(q.photos) ? q.photos[i] : null) || {};
+    let id = String(p.id || '').replace(/[^A-Za-z0-9_\-]/g, '').slice(0, 80);
+    if (p.data) id = fhSavePhoto(p.data, i);
+    o.photos.push({ id: id, cap: str(p.cap, 160) }); }
+  (cur.photos || []).forEach(function (p) { if (p && p.id && !o.photos.some(function (x) { return x.id === p.id; })) { try { DriveApp.getFileById(p.id).setTrashed(true); } catch (err) {} } });
+  PropertiesService.getScriptProperties().setProperty('FHPAGE', JSON.stringify(o));
+  return { ok: true, fh: o };
+}
+plug('ferosa-harold', {
+  config: function () { return { fhpage: jsonProp('FHPAGE') }; },
+  admin: { 'admin.fhSave': function (b) { try { return fhSave(b.fh || {}); } catch (err) { return (function (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; })(err); } } }
+});
+
+/* ===== plugin: community — server.gs ===== */
+/* ================= Community: reviews, comments and public profiles ================= */
+const POST_HEADERS = ['Date', 'Post no', 'Target', 'Target title', 'Account id', 'Public id', 'Name', 'Kind', 'Rating', 'Text', 'Verified', 'Status', 'Reports', 'Shop reply', 'Updated', 'Parent', 'Helpful'];
+const PROF_HEADERS = ['Account id', 'Public id', 'Display name', 'Bio', 'Public', 'Joined', 'Updated', 'Muted'];
+function postSheet() { return namedSheet('Community posts', POST_HEADERS); }
+function profSheet() { return namedSheet('Community profiles', PROF_HEADERS); }
+function pubId(sub) { const p = PropertiesService.getScriptProperties(); let salt = p.getProperty('PUB_SALT'); if (!salt) { salt = Utilities.getUuid(); p.setProperty('PUB_SALT', salt); }
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, salt + ':' + sub).slice(0, 8).map(function (b) { return ('0' + ((b + 256) % 256).toString(16)).slice(-2); }).join(''); }
+function cmPosts() { return mkRows(postSheet(), POST_HEADERS.length).map(function (v) { return { row: v.row, date: v[0] ? new Date(v[0]).toISOString() : '', no: mkU(v[1]), target: mkU(v[2]), title: mkU(v[3]), sub: mkU(v[4]), pub: mkU(v[5]), name: mkU(v[6]), kind: mkU(v[7]), rating: Number(v[8]) || 0, text: mkU(v[9]), verified: v[10] === true || v[10] === 'TRUE' || v[10] === 'yes', status: mkU(v[11]) || 'live', reports: Number(v[12]) || 0, reply: mkU(v[13]), updated: v[14] ? new Date(v[14]).toISOString() : '', parent: mkU(v[15]), helpful: mkJ(v[16], []) }; }); }
+function cmProfiles() { return mkRows(profSheet(), PROF_HEADERS.length).map(function (v) { return { row: v.row, sub: mkU(v[0]), pub: mkU(v[1]), name: mkU(v[2]), bio: mkU(v[3]), public: v[4] !== false && v[4] !== 'FALSE', joined: v[5] ? new Date(v[5]).toISOString() : '', updated: v[6] ? new Date(v[6]).toISOString() : '', muted: v[7] === true || v[7] === 'TRUE' }; }); }
+function cmShortName(n) { const p = String(n || '').trim().split(/\s+/); return p.length > 1 ? p[0] + ' ' + p[p.length - 1].charAt(0) + '.' : (p[0] || 'Customer'); }
+function cmProfileOf(acct, create) { const all = cmProfiles(); let me = all.filter(function (p) { return p.sub === acct.sub; })[0];
+  if (!me && create) { const pid = pubId(acct.sub); profSheet().appendRow([acct.sub, pid, safe(cmShortName(acct.name)), '', true, new Date(), new Date(), false]); me = { row: profSheet().getLastRow(), sub: acct.sub, pub: pid, name: cmShortName(acct.name), bio: '', public: true, joined: new Date().toISOString(), muted: false }; }
+  return me || null; }
+function cmBust(t) { const c = CacheService.getScriptCache(); try { c.put('cm_' + t, '', 1); c.put('cm_sum', '', 1); } catch (err) {} }
+function cmPublic(p, names) { const removed = p.status !== 'live'; return { no: p.no, kind: p.kind, rating: p.kind === 'review' ? p.rating : 0, text: removed ? '' : p.text, removed: removed, verified: p.verified, name: names[p.pub] || p.name, pid: p.pub, date: p.date, updated: p.updated, reply: p.reply, parent: p.parent, helpful: p.helpful.length }; }
+function cmNames() { const m = {}; cmProfiles().forEach(function (p) { m[p.pub] = p.name; }); return m; }
+function cmTargetPublic(t) {
+  const c = CacheService.getScriptCache(), hit = c.get('cm_' + t); if (hit) return JSON.parse(hit);
+  const names = cmNames(), all = cmPosts().filter(function (p) { return p.target === t && p.status !== 'deleted'; });
+  const live = all.filter(function (p) { return p.kind === 'review' && p.status === 'live'; }), dist = [0, 0, 0, 0, 0];
+  live.forEach(function (p) { if (p.rating >= 1 && p.rating <= 5) dist[p.rating - 1]++; });
+  const res = { ok: true, target: t, summary: { count: live.length, avg: live.length ? Math.round(live.reduce(function (a, p) { return a + p.rating; }, 0) / live.length * 10) / 10 : 0, dist: dist, removed: all.filter(function (p) { return p.status === 'hidden'; }).length },
+    posts: all.filter(function (p) { return p.status === 'live' || (p.status === 'hidden' && p.kind === 'comment'); }).slice(-400).map(function (p) { return cmPublic(p, names); }) };
+  const s = JSON.stringify(res); if (s.length < 95000) c.put('cm_' + t, s, 90); return res;
+}
+function cmSummary() { const c = CacheService.getScriptCache(), hit = c.get('cm_sum'); if (hit) return JSON.parse(hit);
+  const m = {}; cmPosts().forEach(function (p) { if (p.kind !== 'review' || p.status !== 'live') return; const x = m[p.target] || (m[p.target] = [0, 0]); x[0] += p.rating; x[1]++; });
+  const out2 = {}; Object.keys(m).forEach(function (k) { out2[k] = [Math.round(m[k][0] / m[k][1] * 10) / 10, m[k][1]]; });
+  const s = JSON.stringify(out2); if (s.length < 95000) c.put('cm_sum', s, 300); return out2; }
+function cmProfilePublic(pid) {   // a public profile shows ONLY: display name, links the member made public, and their live Marketplace listings
+  const pr = cmProfiles().filter(function (p) { return p.pub === pid; })[0]; if (!pr) return { ok: false, error: 'notfound' };
+  if (!pr.public) return { ok: true, private: true, pid: pid, name: pr.name };
+  const cus = typeof customerRows === 'function' ? customerRows().filter(function (c) { return c.sub === pr.sub; })[0] : null;
+  const links = typeof socialPublicLinks === 'function' ? socialPublicLinks(cus && cus.social) : [];
+  const s = typeof sellers === 'function' && plugOn('marketplace') ? sellers().filter(function (x) { return x.sub === pr.sub && x.status === 'verified'; })[0] : null;
+  if (s) (s.social || []).forEach(function (u) { if (/^https:\/\//i.test(u) && !links.some(function (l) { return l.url === u; })) links.push({ k: 'shop', url: u }); });   // the shop links a vendor already shows on every listing
+  const ls = s ? listings().filter(function (l) { return l.sellerNo === s.no && l.status === 'live' && l.qty > 0; }).slice(-24).reverse()
+    .map(function (l) { return { no: l.no, title: l.title, cat: l.cat, price: l.price, photo: l.photos[0] || '' }; }) : [];
+  return { ok: true, pid: pid, name: pr.name, links: links.slice(0, 10), shop: s ? s.business : '', listings: ls };
+}
+function cmVerified(acct, t) {
+  try { if (t.indexOf('p:') === 0) { const pid = t.slice(2); return ordersFor(acct).some(function (o) { return o.status !== 'cancelled' && (o.items || []).some(function (i) { return i.pid === pid; }); }); }
+    if (t.indexOf('mk:') === 0) { const no = t.slice(3); return sales().some(function (x) { return x.buyer === acct.sub && x.listing === no && x.status === 'completed'; }); } } catch (err) {}
+  return false; }
+function postCommunity(act, body) {
+  const acct = verifyToken(body.idToken); if (!acct) return out({ ok: false, error: 'signin' });
+  if (act === 'community.me') { const me = cmProfileOf(acct, true); return out({ ok: true, profile: { pid: me.pub, name: me.name, bio: me.bio, public: me.public, muted: me.muted } }); }
+  if (!mkRate('cmw_' + acct.sub, 60, 3600)) return out({ ok: false, error: 'slow' });
+  const me = cmProfileOf(acct, true);
+  if (act === 'community.profile') { const name = str(body.name, 40), bio = str(body.bio, 300);
+    if (name.length < 2 || mkNoLinks(name + ' ' + bio)) return out({ ok: false, error: name.length < 2 ? 'name' : 'links' });
+    profSheet().getRange(me.row, 3, 1, 5).setValues([[safe(name), safe(bio), body.public !== false, me.joined ? new Date(me.joined) : new Date(), new Date()]]);
+    CacheService.getScriptCache().put('cm_names_v', String(Date.now()), 600); return out({ ok: true }); }
+  if (me.muted) return out({ ok: false, error: 'muted' });
+  if (act === 'community.post') {
+    const t = str(body.target, 60), kind = body.kind === 'review' ? 'review' : 'comment', text = str(body.text, 1000), rating = Math.floor(Number(body.rating) || 0), title = str(body.title, 120), parent = str(body.parent, 40);
+    if (!/^(p|mk|fh):[\w.\-]{1,40}$/.test(t)) return out({ ok: false, error: 'target' });
+    if (kind === 'review' && !(rating >= 1 && rating <= 5)) return out({ ok: false, error: 'rating' });
+    if (kind === 'comment' && text.length < 2) return out({ ok: false, error: 'short' });
+    if (mkNoLinks(text)) return out({ ok: false, error: 'links' });
+    if (t.indexOf('mk:') === 0) { if (typeof listings !== 'function' || !plugOn('marketplace')) return out({ ok: false, error: 'target' }); const l = listings().filter(function (x) { return x.no === t.slice(3); })[0]; if (!l) return out({ ok: false, error: 'target' }); if (kind === 'review' && l.sub === acct.sub) return out({ ok: false, error: 'own' }); }
+    if (!mkRate('cmp_' + acct.sub, 25, 86400)) return out({ ok: false, error: 'slow' });
+    const lock = LockService.getScriptLock(); lock.waitLock(20000);
+    try {
+      const all = cmPosts();
+      if (parent) { const par = all.filter(function (p) { return p.no === parent && p.target === t; })[0]; if (!par || par.parent) return out({ ok: false, error: 'parent' }); }
+      if (kind === 'review') { const old = all.filter(function (p) { return p.target === t && p.sub === acct.sub && p.kind === 'review' && p.status !== 'deleted'; })[0];
+        if (old) { if (old.status === 'hidden') return out({ ok: false, error: 'hidden' }); postSheet().getRange(old.row, 9, 1, 2).setValues([[rating, safe(text)]]); postSheet().getRange(old.row, 11).setValue(cmVerified(acct, t)); postSheet().getRange(old.row, 15).setValue(new Date()); cmBust(t); return out({ ok: true, no: old.no, edited: true }); } }
+      const no = mkNo('CP'); postSheet().appendRow([new Date(), no, t, safe(title), acct.sub, me.pub, safe(me.name), kind, kind === 'review' ? rating : '', safe(text), cmVerified(acct, t), 'live', 0, '', new Date(), parent, '[]']);
+      cmBust(t); return out({ ok: true, no: no });
+    } finally { lock.releaseLock(); } }
+  if (act === 'community.delete') { const p = cmPosts().filter(function (x) { return x.no === str(body.no, 40) && x.sub === acct.sub; })[0]; if (!p) return out({ ok: false, error: 'notfound' });
+    postSheet().getRange(p.row, 12).setValue('deleted'); cmBust(p.target); return out({ ok: true }); }
+  if (act === 'community.helpful') { const p = cmPosts().filter(function (x) { return x.no === str(body.no, 40) && x.status === 'live'; })[0]; if (!p) return out({ ok: false, error: 'notfound' });
+    if (p.sub === acct.sub) return out({ ok: false, error: 'own' }); const h = p.helpful, i = h.indexOf(me.pub); if (i >= 0) h.splice(i, 1); else if (h.length < 1000) h.push(me.pub);
+    postSheet().getRange(p.row, 17).setValue(JSON.stringify(h)); cmBust(p.target); return out({ ok: true, helpful: h.length, on: i < 0 }); }
+  if (act === 'community.report') { const reasons = ['spam', 'rude', 'fake', 'personal', 'offtopic', 'other']; const reason = str(body.reason, 20); if (reasons.indexOf(reason) < 0) return out({ ok: false, error: 'reason' });
+    if (!mkRate('cmr_' + acct.sub, 15, 86400)) return out({ ok: false, error: 'slow' });
+    const p = cmPosts().filter(function (x) { return x.no === str(body.no, 40); })[0]; if (!p || p.status !== 'live') return out({ ok: true });
+    const c = CacheService.getScriptCache(), k = 'cmrep_' + p.no + '_' + acct.sub; if (c.get(k)) return out({ ok: true, already: true }); c.put(k, '1', 21600);
+    const n = p.reports + 1; postSheet().getRange(p.row, 13).setValue(n);
+    if (n >= 3) { postSheet().getRange(p.row, 12).setValue('hidden'); cmBust(p.target); }
+    if (n === 1 || n === 3) mkMail(shopEmail(), 'Community post reported — ' + reason, 'A post on "' + p.title + '" was reported (' + reason + ', ' + n + ' report' + (n > 1 ? 's' : '') + (n >= 3 ? ', now hidden until you check it' : '') + '):\n\n"' + p.text + '"\n\nReview it in your admin page: Menu → Community.');
+    return out({ ok: true }); }
+  return out({ ok: false, error: 'unknown action' });
+}
+function cmAdmin(act, b) {
+  if (act === 'admin.community') { const names = cmNames(); return { ok: true, posts: cmPosts().filter(function (p) { return p.status !== 'deleted'; }).slice(-800).reverse().map(function (p) { const o = cmPublic(p, names); o.text = p.text; o.status = p.status; o.reports = p.reports; o.target = p.target; o.title = p.title; o.email = ''; return o; }),
+    profiles: cmProfiles().filter(function (p) { return p.muted; }).map(function (p) { return { pid: p.pub, name: p.name }; }) }; }
+  if (act === 'admin.postUpdate') { const p = cmPosts().filter(function (x) { return x.no === str(b.no, 40); })[0]; if (!p) return { ok: false, error: 'notfound' };
+    const st = str(b.status, 10); if (st !== 'live' && st !== 'hidden') return { ok: false, error: 'status' };
+    postSheet().getRange(p.row, 12, 1, 2).setValues([[st, st === 'live' ? 0 : p.reports]]); cmBust(p.target); return { ok: true }; }
+  if (act === 'admin.postReply') { const p = cmPosts().filter(function (x) { return x.no === str(b.no, 40); })[0]; if (!p) return { ok: false, error: 'notfound' };
+    postSheet().getRange(p.row, 14).setValue(safe(str(b.text, 800))); cmBust(p.target); return { ok: true }; }
+  if (act === 'admin.mute') { const pr = cmProfiles().filter(function (x) { return x.pub === str(b.pid, 40); })[0]; if (!pr) return { ok: false, error: 'notfound' };
+    profSheet().getRange(pr.row, 8).setValue(!!b.muted); return { ok: true }; }
+  return { ok: false, error: 'unknown action' };
+}
+plug('community', {
+  bot: ['community.post', 'community.report', 'community.profile'],
+  prefix: { 'community.': postCommunity },
+  get: { posts: function (p) { const t = str(p.t, 60); if (!/^(p|mk|fh):[\w.\-]{1,40}$/.test(t)) return { ok: false, error: 'target' }; return cmTargetPublic(t); },
+         postsum: function () { return { ok: true, sum: cmSummary() }; },
+         profile: function (p) { return cmProfilePublic(str(p.u, 40)); } },
+  admin: { 'admin.community': function (b) { return cmAdmin('admin.community', b); }, 'admin.postUpdate': function (b) { return cmAdmin('admin.postUpdate', b); },
+           'admin.postReply': function (b) { return cmAdmin('admin.postReply', b); }, 'admin.mute': function (b) { return cmAdmin('admin.mute', b); } }
+});
+
+/* ===== plugin: seo-google — server.gs ===== */
+/* SEO & Google Ads — server part. Saves the editable SEO details and Google tag settings, and shares them with the shop. */
+plug('seo-google', {
+  config: function () { return { seo: jsonProp('SEO'), track: jsonProp('GADS') }; },
+  adminConfig: function (b, props) {
+    if (b.seo && typeof b.seo === 'object') { const q = b.seo, o = {};
+      o.title = str(q.title, 70); o.description = str(q.description, 170); o.image = /^https:\/\//.test(String(q.image || '')) ? str(q.image, 400) : '';
+      o.phone = str(q.phone, 30); o.town = str(q.town, 60); o.street = str(q.street, 120); o.hours = str(q.hours, 160); o.verify = str(q.verify, 80).replace(/[^A-Za-z0-9_\-]/g, '');
+      o.social = String(q.social || '').split(/[\s,]+/).filter(function (u) { return /^https:\/\//.test(u); }).slice(0, 6).map(function (u) { return u.slice(0, 200); });
+      o.terms = str(q.terms, 12000);
+      props.setProperty('SEO', JSON.stringify(o)); }
+    if (b.gads && typeof b.gads === 'object' && !Array.isArray(b.gads)) { const q = b.gads, o = {};
+      o.adsId = /^AW-\d{6,14}$/.test(String(q.adsId || '').trim()) ? String(q.adsId).trim() : '';
+      o.ga4 = /^G-[A-Z0-9]{6,14}$/i.test(String(q.ga4 || '').trim()) ? String(q.ga4).trim().toUpperCase() : '';
+      o.labelOrder = str(q.labelOrder, 40).replace(/[^A-Za-z0-9_\-]/g, ''); o.labelPay = str(q.labelPay, 40).replace(/[^A-Za-z0-9_\-]/g, ''); o.labelSignup = str(q.labelSignup, 40).replace(/[^A-Za-z0-9_\-]/g, '');
+      o.cookieNotice = q.cookieNotice !== false; o.on = !!q.on;
+      props.setProperty('GADS', JSON.stringify(o)); }
+  }
+});
+
+/* ===== plugin: business-ads — server.gs ===== */
+// ---- Business ads shown on the shop ----
+function cleanAd(a) { a = a || {}; return { id: str(a.id, 20) || Math.random().toString(36).slice(2, 9), business: str(a.business, 80), title: str(a.title, 100), text: str(a.text, 220), image: /^https:\/\//.test(String(a.image || '')) ? str(a.image, 500) : '', link: /^https?:\/\//.test(String(a.link || '')) ? str(a.link, 500) : '', start: str(a.start, 10), end: str(a.end, 10), on: a.on !== false, contact: str(a.contact, 120), paid: str(a.paid, 60) }; }
+function allAds() { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('ADS') || '[]'); } catch (err) { return []; } }
+function adsPublic() { const today = Utilities.formatDate(new Date(), 'GMT', 'yyyy-MM-dd');
+return allAds().filter(function (a) { return a.on && (!a.start || a.start <= today) && (!a.end || a.end >= today); }).map(function (a) { return { id: a.id, business: a.business, title: a.title, text: a.text, image: a.image, link: a.link }; }); }
+plug('business-ads', {
+  config: function () { return { ads: adsPublic() }; },
+  admin: { 'admin.ads': function (b) { PropertiesService.getScriptProperties().setProperty('ADS', JSON.stringify((Array.isArray(b.ads) ? b.ads : []).slice(0, 20).map(cleanAd))); return { ok: true, ads: allAds() }; } },
+  adminGet: { ads: function () { return { ok: true, ads: allAds() }; } }
+});
+
+/* ===== plugin: roles — server.gs ===== */
+/* ================= Roles: everyone is a customer; vendor, wholesaler, moderator and admin are applied for and approved =================
+   vendor     = a verified Marketplace seller (the Marketplace seller verification is the vendor application). Only vendors can list.
+   wholesaler = proof of business (registration, a photo of the location, or supporting photos). Badge only for now.
+   moderator  = competency credentials. Can hide/restore reviews and comments, mute members, approve Marketplace listings.
+   admin      = reviews wholesaler and moderator applications. No orders, prices or settings: the shop's admin key stays the only full key.
+   The shop owner (admin key, or signed in with the shop's own Google account) holds every role and decides admin applications. */
+const ROLE_HEADERS = ['Applied', 'Application no', 'Account id', 'Email', 'Name', 'Role', 'Details', 'Evidence', 'Status', 'Admin note', 'Reviewed by', 'Updated'];
+const MODLOG_HEADERS = ['Date', 'By id', 'By email', 'Role', 'Action', 'Target', 'Detail'];
+const ROLES = ['customer', 'vendor', 'wholesaler', 'moderator', 'admin'];
+const ROLE_APPLY = ['wholesaler', 'moderator', 'admin'];
+const ROLE_PROOF = { wholesaler: ['registration', 'location', 'photos'], moderator: ['credential'], admin: [] };
+const ROLE_ST = ['pending', 'approved', 'rejected', 'revoked'];
+function roleSheet() { return namedSheet('Role applications', ROLE_HEADERS); }
+function modLogSheet() { return namedSheet('Moderation log', MODLOG_HEADERS); }
+function rlU(x) { return String(x == null ? '' : x).replace(/^'/, ''); }
+function rlJ(x, d) { try { const v = JSON.parse(rlU(x) || 'null'); return v == null ? d : v; } catch (err) { return d; } }
+let RL_MEMO = null;
+function roleApps() {
+  if (RL_MEMO) return RL_MEMO; const sh = roleSheet(), last = sh.getLastRow(); if (last < 2) return (RL_MEMO = []);
+  return (RL_MEMO = sh.getRange(2, 1, last - 1, ROLE_HEADERS.length).getValues().map(function (v, i) { return { row: i + 2,
+    applied: v[0] ? new Date(v[0]).toISOString() : '', no: rlU(v[1]), sub: rlU(v[2]), email: rlU(v[3]), name: rlU(v[4]), role: rlU(v[5]),
+    details: rlJ(v[6], {}), evidence: rlJ(v[7], []), status: rlU(v[8]) || 'pending', note: rlU(v[9]), by: rlU(v[10]), updated: v[11] ? new Date(v[11]).toISOString() : '' }; }));
+}
+function rlOwner(acct) { return !!(acct && acct.email && String(acct.email).toLowerCase() === String(shopEmail()).toLowerCase()); }
+function rolesOf(acct) {   // the server's answer to "what may this person do" — every role-gated action asks this
+  if (!acct) return [];
+  if (rlOwner(acct)) return ROLES.slice();
+  const r = { customer: 1 };
+  if (plugOn('marketplace') && typeof sellerOf === 'function') { const s = sellerOf(acct.sub); if (s && s.status === 'verified') r.vendor = 1; }
+  const latest = {}; roleApps().forEach(function (a) { if (a.sub === acct.sub) latest[a.role] = a; });
+  ROLE_APPLY.forEach(function (k) { if (latest[k] && latest[k].status === 'approved') r[k] = 1; });
+  return ROLES.filter(function (k) { return r[k]; });
+}
+function hasRole(acct, role) { return rolesOf(acct).indexOf(role) >= 0; }
+function rlFolder(role) { const it = DriveApp.getFoldersByName('Shell role applications'); const root = it.hasNext() ? it.next() : DriveApp.createFolder('Shell role applications'); const s = root.getFoldersByName(role); return s.hasNext() ? s.next() : root.createFolder(role); }
+function rlFile(data, name, folder) {   // images or PDF, checked by their first bytes; kept private in the shop's Drive
+  const m = String(data || '').match(/^data:(image\/jpeg|image\/png|image\/webp|application\/pdf);base64,([A-Za-z0-9+\/=]+)$/);
+  if (!m) throw new Error('filetype'); if (m[2].length > 6.8e6) throw new Error('filesize');
+  const bytes = Utilities.base64Decode(m[2]); const h = bytes.slice(0, 12).map(function (b) { return (b + 256) % 256; });
+  const ok = m[1] === 'image/jpeg' ? h[0] === 0xFF && h[1] === 0xD8 : m[1] === 'image/png' ? h[0] === 0x89 && h[1] === 0x50 && h[2] === 0x4E && h[3] === 0x47
+    : m[1] === 'image/webp' ? h[0] === 0x52 && h[1] === 0x49 && h[8] === 0x57 && h[9] === 0x45 : h[0] === 0x25 && h[1] === 0x50 && h[2] === 0x44 && h[3] === 0x46;
+  if (!ok) throw new Error('filetype');
+  const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'application/pdf': 'pdf' }[m[1]];
+  return folder.createFile(Utilities.newBlob(bytes, m[1], name + '.' + ext)).getId();
+}
+function rlRate(key, max, secs) { const c = CacheService.getScriptCache(); const n = Number(c.get('rl_' + key) || 0); if (n >= max) return false; c.put('rl_' + key, String(n + 1), secs); return true; }
+function rlMail(to, subject, text) { if (!to) return; try { MailApp.sendEmail(to, subject, text + '\n\n— ' + SHOP_NAME + '\n' + SHOP_URL, { name: SHOP_NAME }); } catch (err) {} }
+function rlLog(acct, role, action, target, detail) { try { modLogSheet().appendRow([new Date(), acct.sub, acct.email, role, action, safe(String(target || '')), safe(String(detail || '').slice(0, 300))]); } catch (err) {} }
+function rlLinks(a) { return (Array.isArray(a) ? a : []).map(function (u) { return str(u, 200); }).filter(function (u) { return /^https:\/\/[^\s<>"']{4,190}$/i.test(u); }).slice(0, 3); }
+function rlDetails(role, d) {   // returns {ok, details} or {ok:false, error}
+  d = d || {};
+  if (role === 'wholesaler') {
+    const o = { business: str(d.business, 80), regNo: str(d.regNo, 40), town: str(d.town, 60), region: str(d.region, 60), about: str(d.about, 600), phone: str(d.phone, 25).replace(/[^\d+ ()-]/g, '') };
+    if (o.business.length < 2 || o.town.length < 2 || TT_REGIONS.indexOf(o.region) < 0) return { ok: false, error: 'fields' };
+    if (o.phone && o.phone.replace(/\D/g, '').length < 7) return { ok: false, error: 'phone' };
+    return { ok: true, details: o }; }
+  if (role === 'moderator') { const o = { experience: str(d.experience, 1500), links: rlLinks(d.links) };
+    if (o.experience.length < 40) return { ok: false, error: 'experience' }; return { ok: true, details: o }; }
+  if (role === 'admin') { const o = { reason: str(d.reason, 800) }; if (o.reason.length < 20) return { ok: false, error: 'reason' }; return { ok: true, details: o }; }
+  return { ok: false, error: 'role' };
+}
+function rlMineApp(a) { return { no: a.no, role: a.role, status: a.status, note: a.status === 'approved' ? '' : a.note, applied: a.applied, updated: a.updated }; }
+function rlApply(acct, b) {
+  const role = str(b.role, 20);
+  if (role === 'vendor') return { ok: false, error: 'vendor-market' };   // vendors apply through Marketplace seller verification
+  if (ROLE_APPLY.indexOf(role) < 0) return { ok: false, error: 'role' };
+  if (hasRole(acct, role)) return { ok: false, error: 'has' };
+  const mine = roleApps().filter(function (a) { return a.sub === acct.sub && a.role === role; });
+  if (mine.some(function (a) { return a.status === 'pending'; })) return { ok: false, error: 'pending' };
+  if (mine.length && mine[mine.length - 1].status === 'revoked') return { ok: false, error: 'revoked' };
+  if (mine.length >= 3) return { ok: false, error: 'tries' };
+  const dv = rlDetails(role, b.details); if (!dv.ok) return dv;
+  const kinds = ROLE_PROOF[role], files = (Array.isArray(b.evidence) ? b.evidence : []).filter(function (f) { return f && kinds.indexOf(f.kind) >= 0; }).slice(0, 8);
+  if (kinds.length && !files.length) return { ok: false, error: 'evidence' };   // wholesaler: any one kind of proof; moderator: at least one credential
+  if (!rlRate('apply_' + acct.sub, 4, 86400)) return { ok: false, error: 'slow' };
+  const no = 'RA-' + Utilities.formatDate(new Date(), 'GMT', 'yyMMdd') + '-' + Utilities.getUuid().replace(/-/g, '').slice(0, 5).toUpperCase();
+  let ev = [];
+  if (files.length) { const folder = rlFolder(role);
+    try { ev = files.map(function (f, i) { return { kind: f.kind, id: rlFile(f.data, no + '-' + f.kind + '-' + (i + 1), folder), label: str(f.label, 80) }; }); }
+    catch (err) { return { ok: false, error: String(err.message) === 'filesize' ? 'filesize' : 'filetype' }; } }
+  roleSheet().appendRow([new Date(), no, acct.sub, acct.email, safe(acct.name), role, JSON.stringify(dv.details), JSON.stringify(ev), 'pending', '', '', new Date()]); RL_MEMO = null;
+  upsertCustomer(acct, '', false, '');
+  rlMail(shopEmail(), 'Role application — ' + role + ' — ' + (acct.name || acct.email), (acct.name || '') + ' (' + acct.email + ') applied to be a ' + role + '.\n\nReview it in your admin page: Menu → Roles.');
+  return { ok: true, no: no };
+}
+function rlReviewable(acct, a) {   // which applications a signed-in reviewer may decide
+  if (rlOwner(acct)) return true;
+  return hasRole(acct, 'admin') && (a.role === 'wholesaler' || a.role === 'moderator') && a.sub !== acct.sub;
+}
+function rlForReview(a, owner) { const o = { no: a.no, role: a.role, name: a.name, email: owner ? a.email : '', applied: a.applied, details: a.details, status: a.status, note: a.note, by: a.by, updated: a.updated,
+  evidence: a.evidence.map(function (e, i) { const x = { i: i, kind: e.kind, label: e.label || '' }; if (owner) x.url = 'https://drive.google.com/file/d/' + e.id + '/view'; return x; }) }; return o; }
+function rlDecide(by, a, status, note) {   // by: {sub,email,name} or 'owner'
+  roleSheet().getRange(a.row, 9, 1, 4).setValues([[status, safe(note), by === 'owner' ? 'shop' : by.email, new Date()]]); RL_MEMO = null;
+  const nice = { approved: 'approved', rejected: 'not approved', revoked: 'removed' }[status];
+  if (nice) rlMail(a.email, 'Your ' + a.role + ' application — ' + nice, status === 'approved' ? 'Good news — you are now a ' + a.role + ' at ' + SHOP_NAME + '. Sign in to see what you can do.'
+    : status === 'revoked' ? 'Your ' + a.role + ' role was removed' + (note ? ': ' + note : '.') : 'Your application to be a ' + a.role + ' was not approved' + (note ? ': ' + note : '.') + '\nYou can apply again from your profile.');
+}
+function postRoles(act, body) {
+  const acct = verifyToken(body.idToken); if (!acct) return out({ ok: false, error: 'signin' });
+  if (act === 'role.mine') { const roles = rolesOf(acct); let vendor = null;
+    if (plugOn('marketplace') && typeof sellerOf === 'function') { const s = sellerOf(acct.sub); vendor = { market: true, status: s ? s.status : '' }; }
+    return out({ ok: true, roles: roles, owner: rlOwner(acct), vendor: vendor, apps: roleApps().filter(function (a) { return a.sub === acct.sub; }).reverse().map(rlMineApp),
+      can: { review: roles.indexOf('admin') >= 0, moderate: roles.indexOf('moderator') >= 0 } }); }
+  if (!rlRate('w_' + acct.sub, 60, 3600)) return out({ ok: false, error: 'slow' });
+  if (act === 'role.apply') return out(rlApply(acct, body));
+  if (act === 'role.review') { if (!hasRole(acct, 'admin')) return out({ ok: false, error: 'forbidden' });
+    const owner = rlOwner(acct); return out({ ok: true, apps: roleApps().filter(function (a) { return rlReviewable(acct, a); }).reverse().slice(0, 200).map(function (a) { return rlForReview(a, owner); }) }); }
+  if (act === 'role.file') { if (!hasRole(acct, 'admin')) return out({ ok: false, error: 'forbidden' });
+    const a = roleApps().filter(function (x) { return x.no === str(body.no, 40); })[0]; if (!a || !rlReviewable(acct, a)) return out({ ok: false, error: 'forbidden' });
+    const e = a.evidence[Math.floor(Number(body.i) || 0)]; if (!e) return out({ ok: false, error: 'notfound' });
+    try { const blob = DriveApp.getFileById(e.id).getBlob(); const by = blob.getBytes(); if (by.length > 5e6) return out({ ok: false, error: 'filesize' });
+      return out({ ok: true, type: blob.getContentType(), data: 'data:' + blob.getContentType() + ';base64,' + Utilities.base64Encode(by) }); } catch (err) { return out({ ok: false, error: 'notfound' }); } }
+  if (act === 'role.decide') { if (!hasRole(acct, 'admin')) return out({ ok: false, error: 'forbidden' });
+    const a = roleApps().filter(function (x) { return x.no === str(body.no, 40); })[0]; if (!a || !rlReviewable(acct, a)) return out({ ok: false, error: 'forbidden' });
+    const st = str(body.status, 12), note = str(body.note, 500); if (['approved', 'rejected'].indexOf(st) < 0 && !(st === 'revoked' && a.status === 'approved')) return out({ ok: false, error: 'status' });
+    if (st === 'rejected' && note.length < 3) return out({ ok: false, error: 'note' });
+    rlDecide(acct, a, st, note); rlLog(acct, 'admin', 'application ' + st, a.no + ' (' + a.role + ')', note); return out({ ok: true }); }
+  if (act === 'role.note') { if (!hasRole(acct, 'admin')) return out({ ok: false, error: 'forbidden' });
+    const a = roleApps().filter(function (x) { return x.no === str(body.no, 40); })[0]; if (!a || !rlReviewable(acct, a)) return out({ ok: false, error: 'forbidden' });
+    roleSheet().getRange(a.row, 10).setValue(safe(str(body.note, 500))); RL_MEMO = null; return out({ ok: true }); }
+  return out({ ok: false, error: 'unknown action' });
+}
+/* ---------- moderator tools: each action is checked against the moderator role here, then logged ---------- */
+function postMod(act, body) {
+  const acct = verifyToken(body.idToken); if (!acct) return out({ ok: false, error: 'signin' });
+  if (!hasRole(acct, 'moderator')) return out({ ok: false, error: 'forbidden' });
+  if (act !== 'mod.queue' && !rlRate('mod_' + acct.sub, 200, 3600)) return out({ ok: false, error: 'slow' });
+  const cm = plugOn('community') && typeof cmAdmin === 'function', mk = plugOn('marketplace') && typeof mkAdmin === 'function';
+  if (act === 'mod.queue') { const o = { ok: true, community: cm, market: mk, posts: [], muted: [], listings: [] };
+    if (cm) { const names = cmNames(); o.posts = cmPosts().filter(function (p) { return p.status !== 'deleted' && p.sub !== acct.sub; }).slice(-400).reverse()
+        .map(function (p) { return { no: p.no, kind: p.kind, rating: p.kind === 'review' ? p.rating : 0, text: p.text, status: p.status, reports: p.reports, title: p.title, name: names[p.pub] || p.name, pid: p.pub, date: p.date }; });
+      o.muted = cmProfiles().filter(function (p) { return p.muted; }).map(function (p) { return { pid: p.pub, name: p.name }; }); }
+    if (mk) o.listings = listings().filter(function (l) { return (l.status === 'pending' || l.status === 'live' && l.reports > 0) && l.sub !== acct.sub; }).reverse().slice(0, 200)
+        .map(function (l) { return { no: l.no, title: l.title, cat: l.cat, price: l.price, qty: l.qty, business: l.business, details: l.details, status: l.status, reports: l.reports || 0, created: l.created, photos: l.photos }; });
+    return out(o); }
+  if (act === 'mod.post') { if (!cm) return out({ ok: false, error: 'plugin-off' });
+    const p = cmPosts().filter(function (x) { return x.no === str(body.no, 40); })[0]; if (!p) return out({ ok: false, error: 'notfound' }); if (p.sub === acct.sub) return out({ ok: false, error: 'own' });
+    const r = cmAdmin('admin.postUpdate', { no: p.no, status: str(body.status, 10) }); if (r.ok) rlLog(acct, 'moderator', body.status === 'hidden' ? 'hid post' : 'restored post', p.no, p.text.slice(0, 120)); return out(r); }
+  if (act === 'mod.mute') { if (!cm) return out({ ok: false, error: 'plugin-off' });
+    const pr = cmProfiles().filter(function (x) { return x.pub === str(body.pid, 40); })[0]; if (!pr) return out({ ok: false, error: 'notfound' });
+    if (pr.sub === acct.sub) return out({ ok: false, error: 'own' }); if (rlOwner({ email: (customerRows().filter(function (c) { return c.sub === pr.sub; })[0] || {}).email })) return out({ ok: false, error: 'forbidden' });
+    const r = cmAdmin('admin.mute', { pid: pr.pub, muted: !!body.muted }); if (r.ok) rlLog(acct, 'moderator', body.muted ? 'muted member' : 'unmuted member', pr.pub, pr.name); return out(r); }
+  if (act === 'mod.listing') { if (!mk) return out({ ok: false, error: 'plugin-off' });
+    const l = listings().filter(function (x) { return x.no === str(body.no, 40); })[0]; if (!l) return out({ ok: false, error: 'notfound' }); if (l.sub === acct.sub) return out({ ok: false, error: 'own' });
+    const st = str(body.status, 20), note = str(body.note, 500); if (['live', 'rejected', 'hidden'].indexOf(st) < 0) return out({ ok: false, error: 'status' });
+    if (st !== 'live' && note.length < 3) return out({ ok: false, error: 'note' });
+    const r = mkAdmin('admin.listingUpdate', { no: l.no, status: st, note: note }); if (r.ok) rlLog(acct, 'moderator', 'listing ' + st, l.no, l.title + (note ? ' — ' + note : '')); return out(r); }
+  return out({ ok: false, error: 'unknown action' });
+}
+function rlAdmin(act, b) {
+  if (act === 'admin.roles') { const apps = roleApps().slice().reverse().slice(0, 1000).map(function (a) { return rlForReview(a, true); });
+    const mlSh = modLogSheet(), n = mlSh.getLastRow(), log = n < 2 ? [] : mlSh.getRange(Math.max(2, n - 299), 1, Math.min(300, n - 1), MODLOG_HEADERS.length).getValues().reverse()
+      .map(function (v) { return { date: v[0] ? new Date(v[0]).toISOString() : '', email: rlU(v[2]), role: rlU(v[3]), action: rlU(v[4]), target: rlU(v[5]), detail: rlU(v[6]) }; });
+    const holders = {}; const seen = {}; roleApps().forEach(function (a) { seen[a.sub + '|' + a.role] = a; });
+    Object.keys(seen).forEach(function (k) { const a = seen[k]; if (a.status === 'approved') (holders[a.role] = holders[a.role] || []).push({ no: a.no, name: a.name, email: a.email, since: a.updated }); });
+    let vendors = []; if (plugOn('marketplace') && typeof sellers === 'function') vendors = sellers().filter(function (s) { return s.status === 'verified'; }).map(function (s) { return { name: s.name, email: s.email, business: s.business }; });
+    return { ok: true, apps: apps, log: log, holders: holders, vendors: vendors }; }
+  if (act === 'admin.roleUpdate') { const a = roleApps().filter(function (x) { return x.no === str(b.no, 40); })[0]; if (!a) return { ok: false, error: 'notfound' };
+    const st = str(b.status, 12), note = str(b.note, 500); if (ROLE_ST.indexOf(st) < 0) return { ok: false, error: 'status' };
+    if (st === a.status) { roleSheet().getRange(a.row, 10).setValue(safe(note)); RL_MEMO = null; return { ok: true }; }
+    rlDecide('owner', a, st, note); rlLog({ sub: '', email: 'shop' }, 'owner', 'application ' + st, a.no + ' (' + a.role + ')', note); return { ok: true }; }
+  return { ok: false, error: 'unknown action' };
+}
+plug('roles', {
+  bot: ['role.apply'],
+  prefix: { 'role.': postRoles, 'mod.': postMod },
+  admin: { 'admin.roles': function (b) { return rlAdmin('admin.roles', b); }, 'admin.roleUpdate': function (b) { return rlAdmin('admin.roleUpdate', b); } }
+});
+
+plug('supplier-import', {});   // admin-only plugin: registered so it can be switched on/off
+
+plug('in-store-stock', {});   // admin-only plugin: registered so it can be switched on/off
+
+plug('labels', {});   // admin-only plugin: registered so it can be switched on/off
+
+plug('size-picker', {});   // admin-only plugin: registered so it can be switched on/off
