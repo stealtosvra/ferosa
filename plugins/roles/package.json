@@ -1,0 +1,20 @@
+{
+  "id": "roles",
+  "name": "Roles",
+  "icon": "🎖️",
+  "version": "1.0.0",
+  "description": "Customer by default; vendor, wholesaler, moderator and admin by application with proof. Approve, reject and add notes; each role's permissions are enforced on the server.",
+  "tile": {
+    "go": "roles",
+    "label": "Roles",
+    "sub": "Applications for vendor, wholesaler, moderator &amp; admin",
+    "open": "rlaOpen",
+    "badge": "rlaBadge"
+  },
+  "wire": "wireRla",
+  "bot": [
+    "role.apply"
+  ],
+  "type": "plugin",
+  "server": true
+}
