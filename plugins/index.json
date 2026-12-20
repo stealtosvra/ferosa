@@ -20,7 +20,7 @@
    "icon": "🎨",
    "version": "1.0",
    "description": "The standard shop layout and look: header with search, departments bar, In store / Order in sidebar with filters, product grid and list, product details, cart drawer, account and checkout pop-ups. Neutral greys. Other skins build on it.",
-   "hash": "c7a8083f7928",
+   "hash": "892666581759",
    "files": [
     "skin.json"
    ]
@@ -64,7 +64,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "d851aa24a29f",
+   "hash": "24805584b239",
    "files": [
     "admin.json",
     "public.json"
@@ -85,7 +85,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "9338d84f6dd5",
+   "hash": "b490d41a2e6a",
    "files": [
     "admin.json",
     "public.json"
@@ -106,7 +106,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "c1761044be70",
+   "hash": "8d8af373c2c0",
    "files": [
     "admin.json",
     "public.json"
@@ -132,7 +132,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "e9a7b58a8501",
+   "hash": "0c32cdef9987",
    "files": [
     "admin.json",
     "public.json"
@@ -153,7 +153,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "dde1a61fcf90",
+   "hash": "bbf3d2ba0ab2",
    "files": [
     "admin.json",
     "public.json"
@@ -187,7 +187,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "99343e71c0f9",
+   "hash": "6911509bb9bc",
    "files": [
     "admin.json",
     "public.json"
@@ -208,7 +208,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "f6683a4c3a86",
+   "hash": "3e90357366fe",
    "files": [
     "admin.json",
     "public.json"
@@ -233,7 +233,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "902abe99aca9",
+   "hash": "06fd6840f5e6",
    "files": [
     "admin.json",
     "public.json"
@@ -258,7 +258,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "51943111f121",
+   "hash": "58a0d46bf26b",
    "files": [
     "admin.json",
     "public.json"
@@ -279,7 +279,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "9ff783d37faf",
+   "hash": "2486f2aee88d",
    "files": [
     "admin.json",
     "public.json"
@@ -305,7 +305,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "c8f3f9d5783e",
+   "hash": "f7f633528f12",
    "files": [
     "admin.json",
     "public.json"
@@ -430,24 +430,9 @@
      "partOf": "storefront",
      "type": "plugin",
      "server": false
-    },
-    {
-     "id": "members",
-     "name": "Member list",
-     "icon": "👥",
-     "version": "1.0.0",
-     "description": "One table of every member with their contact details, sign-up and last visit, orders, money spent, requests, store credit, referrals and address; search, sort and download as a spreadsheet.",
-     "tile": {
-      "go": "members",
-      "label": "Members",
-      "sub": "Everyone who signed up, with all their details in one list"
-     },
-     "partOf": "storefront",
-     "type": "plugin",
-     "server": false
     }
    ],
-   "hash": "dae41e0fd324",
+   "hash": "ac08311fa891",
    "files": [
     "feature-deliveries.admin.json",
     "feature-deliveries.public.json",
@@ -457,8 +442,6 @@
     "feature-in-store-stock.public.json",
     "feature-labels.admin.json",
     "feature-labels.public.json",
-    "feature-members.admin.json",
-    "feature-members.public.json",
     "feature-seasonal-logo.admin.json",
     "feature-seasonal-logo.public.json",
     "feature-site-visits.admin.json",
