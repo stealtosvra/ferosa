@@ -117,6 +117,21 @@
       "partOf": "storefront",
       "type": "plugin",
       "server": false
+    },
+    {
+      "id": "members",
+      "name": "Member list",
+      "icon": "👥",
+      "version": "1.0.0",
+      "description": "One table of every member with their contact details, sign-up and last visit, orders, money spent, requests, store credit, referrals and address; search, sort and download as a spreadsheet.",
+      "tile": {
+        "go": "members",
+        "label": "Members",
+        "sub": "Everyone who signed up, with all their details in one list"
+      },
+      "partOf": "storefront",
+      "type": "plugin",
+      "server": false
     }
   ]
 }

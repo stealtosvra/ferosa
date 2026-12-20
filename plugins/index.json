@@ -64,7 +64,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "b89cc3747f95",
+   "hash": "626726a3aa19",
    "files": [
     "admin.json",
     "public.json"
@@ -85,7 +85,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "c3f3429dd88c",
+   "hash": "a48527593042",
    "files": [
     "admin.json",
     "public.json"
@@ -106,7 +106,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "fc16bf532c32",
+   "hash": "f539dd2a8726",
    "files": [
     "admin.json",
     "public.json"
@@ -132,7 +132,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "1896a00ef829",
+   "hash": "16a471d8c84c",
    "files": [
     "admin.json",
     "public.json"
@@ -153,7 +153,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "d37564d8f292",
+   "hash": "a2fcbbb3e929",
    "files": [
     "admin.json",
     "public.json"
@@ -187,7 +187,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "8214967eadd7",
+   "hash": "a60a33eeb5ff",
    "files": [
     "admin.json",
     "public.json"
@@ -208,7 +208,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "1617ba6a457c",
+   "hash": "99341af5f2c5",
    "files": [
     "admin.json",
     "public.json"
@@ -233,7 +233,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "42ca37552f68",
+   "hash": "100c96aa30dd",
    "files": [
     "admin.json",
     "public.json"
@@ -258,7 +258,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "00559bf67a0c",
+   "hash": "91b5052ec16a",
    "files": [
     "admin.json",
     "public.json"
@@ -279,7 +279,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "4167a59abbdb",
+   "hash": "6467d4e54a7b",
    "files": [
     "admin.json",
     "public.json"
@@ -305,7 +305,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "68a7b1060509",
+   "hash": "5adc18027db5",
    "files": [
     "admin.json",
     "public.json"
@@ -430,9 +430,24 @@
      "partOf": "storefront",
      "type": "plugin",
      "server": false
+    },
+    {
+     "id": "members",
+     "name": "Member list",
+     "icon": "👥",
+     "version": "1.0.0",
+     "description": "One table of every member with their contact details, sign-up and last visit, orders, money spent, requests, store credit, referrals and address; search, sort and download as a spreadsheet.",
+     "tile": {
+      "go": "members",
+      "label": "Members",
+      "sub": "Everyone who signed up, with all their details in one list"
+     },
+     "partOf": "storefront",
+     "type": "plugin",
+     "server": false
     }
    ],
-   "hash": "fdda113a3df1",
+   "hash": "e364679053d5",
    "files": [
     "feature-deliveries.admin.json",
     "feature-deliveries.public.json",
@@ -442,6 +457,8 @@
     "feature-in-store-stock.public.json",
     "feature-labels.admin.json",
     "feature-labels.public.json",
+    "feature-members.admin.json",
+    "feature-members.public.json",
     "feature-seasonal-logo.admin.json",
     "feature-seasonal-logo.public.json",
     "feature-site-visits.admin.json",
