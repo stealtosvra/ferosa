@@ -64,7 +64,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "710bc372156a",
+   "hash": "d0706245482c",
    "files": [
     "admin.json",
     "public.json"
@@ -85,7 +85,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "67225c634f1e",
+   "hash": "fb3babb554dd",
    "files": [
     "admin.json",
     "public.json"
@@ -106,7 +106,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "e292a9b3fd23",
+   "hash": "4e1e9699a397",
    "files": [
     "admin.json",
     "public.json"
@@ -132,7 +132,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "4b59b814b0e7",
+   "hash": "d8adfd3591d7",
    "files": [
     "admin.json",
     "public.json"
@@ -153,7 +153,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "d1d9f9da98e1",
+   "hash": "6c1de6ed1094",
    "files": [
     "admin.json",
     "public.json"
@@ -187,7 +187,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "66a5bd828cc5",
+   "hash": "eb76440003c0",
    "files": [
     "admin.json",
     "public.json"
@@ -208,7 +208,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "9bcdbf64a1af",
+   "hash": "bb46203b2ae8",
    "files": [
     "admin.json",
     "public.json"
@@ -233,7 +233,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "9cd685a8369c",
+   "hash": "de6310e46a2c",
    "files": [
     "admin.json",
     "public.json"
@@ -258,7 +258,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "4a380ec3cc2f",
+   "hash": "adbeb69b19c0",
    "files": [
     "admin.json",
     "public.json"
@@ -279,7 +279,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "c12ae6338f7e",
+   "hash": "eae9909f025d",
    "files": [
     "admin.json",
     "public.json"
@@ -305,7 +305,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "d170c69c3eff",
+   "hash": "ce45ce2405d3",
    "files": [
     "admin.json",
     "public.json"
@@ -475,10 +475,22 @@
      "partOf": "storefront",
      "type": "plugin",
      "server": false
+    },
+    {
+     "id": "admin-cart",
+     "name": "Cart in the admin",
+     "icon": "🛒",
+     "version": "1.0.0",
+     "description": "A cart on the admin page: add products from the admin, see and change the cart, then check out on the shop page (same cart, same browser).",
+     "partOf": "storefront",
+     "type": "plugin",
+     "server": false
     }
    ],
-   "hash": "5e135fc214c6",
+   "hash": "ba3d34898b19",
    "files": [
+    "feature-admin-cart.admin.json",
+    "feature-admin-cart.public.json",
     "feature-counter.admin.json",
     "feature-counter.public.json",
     "feature-deliveries.admin.json",

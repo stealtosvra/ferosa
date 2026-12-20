@@ -162,6 +162,16 @@
       "partOf": "storefront",
       "type": "plugin",
       "server": false
+    },
+    {
+      "id": "admin-cart",
+      "name": "Cart in the admin",
+      "icon": "🛒",
+      "version": "1.0.0",
+      "description": "A cart on the admin page: add products from the admin, see and change the cart, then check out on the shop page (same cart, same browser).",
+      "partOf": "storefront",
+      "type": "plugin",
+      "server": false
     }
   ]
 }
