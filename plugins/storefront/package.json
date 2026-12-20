@@ -82,6 +82,31 @@
       "partOf": "storefront",
       "type": "plugin",
       "server": false
+    },
+    {
+      "id": "documents",
+      "name": "Printing & documents",
+      "icon": "🖨",
+      "version": "1.0.0",
+      "description": "Print orders, shipments and sales as invoices, bills, receipts, manifests and price lists on the letterhead (text only, for pre-printed paper); 26 document templates to write and print; the bill printer for orders.",
+      "tile": {
+        "go": "documents",
+        "label": "Documents",
+        "sub": "Letters, quotes, invoices, notices and more to write and print on your letterhead"
+      },
+      "partOf": "storefront",
+      "type": "plugin",
+      "server": false
+    },
+    {
+      "id": "site-visits",
+      "name": "Site visits",
+      "icon": "🌐",
+      "version": "1.0.0",
+      "description": "Counts visits to every page of the site (once per visitor session; robots and the owner's browser left out) and shows the total, today and the last 30 days at the top of Statistics.",
+      "partOf": "storefront",
+      "type": "plugin",
+      "server": true
     }
   ]
 }

@@ -20,7 +20,7 @@
    "icon": "🎨",
    "version": "1.0",
    "description": "The standard shop layout and look: header with search, departments bar, In store / Order in sidebar with filters, product grid and list, product details, cart drawer, account and checkout pop-ups. Neutral greys. Other skins build on it.",
-   "hash": "fc9c48b096c8",
+   "hash": "19655f320628",
    "files": [
     "skin.json"
    ]
@@ -64,7 +64,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "c9b268fc9071",
+   "hash": "333cf6b9eefe",
    "files": [
     "admin.json",
     "public.json"
@@ -85,7 +85,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "f51f0c3d5f69",
+   "hash": "4e5bc9300593",
    "files": [
     "admin.json",
     "public.json"
@@ -106,7 +106,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "796e4f27256d",
+   "hash": "1c258d6eeff8",
    "files": [
     "admin.json",
     "public.json"
@@ -132,7 +132,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "63dabeb3f1b1",
+   "hash": "e29db69b63c7",
    "files": [
     "admin.json",
     "public.json"
@@ -153,7 +153,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "7daf4969ff61",
+   "hash": "c05c20de71b1",
    "files": [
     "admin.json",
     "public.json"
@@ -187,7 +187,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "aba9550096ea",
+   "hash": "6efee4c5e64f",
    "files": [
     "admin.json",
     "public.json"
@@ -208,7 +208,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "ad70b0ffc5ff",
+   "hash": "cb950a876bb4",
    "files": [
     "admin.json",
     "public.json"
@@ -233,7 +233,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "8e73d2a77b96",
+   "hash": "5dac50417d11",
    "files": [
     "admin.json",
     "public.json"
@@ -258,7 +258,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "05c1f5fc27dd",
+   "hash": "aca674302abf",
    "files": [
     "admin.json",
     "public.json"
@@ -279,7 +279,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "cec71b4cced1",
+   "hash": "f65e18586fcb",
    "files": [
     "admin.json",
     "public.json"
@@ -305,7 +305,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "92df2c8f5a7d",
+   "hash": "7b76890c2a96",
    "files": [
     "admin.json",
     "public.json"
@@ -395,16 +395,45 @@
      "partOf": "storefront",
      "type": "plugin",
      "server": false
+    },
+    {
+     "id": "documents",
+     "name": "Printing & documents",
+     "icon": "🖨",
+     "version": "1.0.0",
+     "description": "Print orders, shipments and sales as invoices, bills, receipts, manifests and price lists on the letterhead (text only, for pre-printed paper); 26 document templates to write and print; the bill printer for orders.",
+     "tile": {
+      "go": "documents",
+      "label": "Documents",
+      "sub": "Letters, quotes, invoices, notices and more to write and print on your letterhead"
+     },
+     "partOf": "storefront",
+     "type": "plugin",
+     "server": false
+    },
+    {
+     "id": "site-visits",
+     "name": "Site visits",
+     "icon": "🌐",
+     "version": "1.0.0",
+     "description": "Counts visits to every page of the site (once per visitor session; robots and the owner's browser left out) and shows the total, today and the last 30 days at the top of Statistics.",
+     "partOf": "storefront",
+     "type": "plugin",
+     "server": true
     }
    ],
-   "hash": "bf4f9ee6b846",
+   "hash": "ebbab96744cd",
    "files": [
     "feature-deliveries.admin.json",
     "feature-deliveries.public.json",
+    "feature-documents.admin.json",
+    "feature-documents.public.json",
     "feature-in-store-stock.admin.json",
     "feature-in-store-stock.public.json",
     "feature-labels.admin.json",
     "feature-labels.public.json",
+    "feature-site-visits.admin.json",
+    "feature-site-visits.public.json",
     "feature-size-picker.admin.json",
     "feature-size-picker.public.json",
     "feature-supplier-import.admin.json",
