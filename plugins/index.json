@@ -64,7 +64,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "3f8c888ba758",
+   "hash": "d9c851bf9bc8",
    "files": [
     "admin.json",
     "public.json"
@@ -85,7 +85,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "e1cb2dfc8ed1",
+   "hash": "5d34e2668ea1",
    "files": [
     "admin.json",
     "public.json"
@@ -106,7 +106,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "9d19421bbc11",
+   "hash": "4f06cec4d16d",
    "files": [
     "admin.json",
     "public.json"
@@ -132,7 +132,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "98648786e327",
+   "hash": "32fd6baf5cda",
    "files": [
     "admin.json",
     "public.json"
@@ -153,7 +153,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "91e34ba9f9ba",
+   "hash": "eb057f399444",
    "files": [
     "admin.json",
     "public.json"
@@ -187,7 +187,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "08c01615f754",
+   "hash": "52f38a4ebd86",
    "files": [
     "admin.json",
     "public.json"
@@ -208,7 +208,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "2facb6cf5eb5",
+   "hash": "1870a895155c",
    "files": [
     "admin.json",
     "public.json"
@@ -233,7 +233,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "9eea1500e49e",
+   "hash": "57d6d34ae4f6",
    "files": [
     "admin.json",
     "public.json"
@@ -258,7 +258,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "f3aa365e4da7",
+   "hash": "2737ecd9c02a",
    "files": [
     "admin.json",
     "public.json"
@@ -279,7 +279,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "b1b6ce8e9cf6",
+   "hash": "07563cfbbbf7",
    "files": [
     "admin.json",
     "public.json"
@@ -305,7 +305,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "928a8966a901",
+   "hash": "7dd55e327f1b",
    "files": [
     "admin.json",
     "public.json"
@@ -436,7 +436,7 @@
      "name": "Counter & QR scan",
      "icon": "🧾",
      "version": "1.0.0",
-     "description": "In-store counter page: find in-store products by item number, build a cart and show its QR code so the customer scans it and pays on their own phone. On phones, a Scan button reads product labels and counter QR codes and adds the items to the cart.",
+     "description": "In-store counter page: find in-store products by item number, build a cart and show its QR code so the customer scans it and pays on their own phone. On phones, a Scan button reads product labels and counter QR codes and adds the items to the cart. Open …/terminal.html on a tablet for a customer terminal.",
      "tile": {
       "go": "counter",
       "label": "Counter",
@@ -447,7 +447,7 @@
      "server": false
     }
    ],
-   "hash": "52e4e51b7386",
+   "hash": "0f8bd38ac9af",
    "files": [
     "feature-counter.admin.json",
     "feature-counter.public.json",
