@@ -20,7 +20,7 @@
    "icon": "🎨",
    "version": "1.0",
    "description": "The standard shop layout and look: header with search, departments bar, In store / Order in sidebar with filters, product grid and list, product details, cart drawer, account and checkout pop-ups. Neutral greys. Other skins build on it.",
-   "hash": "2b132a011f1c",
+   "hash": "32bce22b371a",
    "files": [
     "skin.json"
    ]
@@ -64,7 +64,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "078da97ef06f",
+   "hash": "2960136af10a",
    "files": [
     "admin.json",
     "public.json"
@@ -85,7 +85,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "7d3d5226a07d",
+   "hash": "c83ba8c22514",
    "files": [
     "admin.json",
     "public.json"
@@ -106,7 +106,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "1af99523134e",
+   "hash": "782b844cec81",
    "files": [
     "admin.json",
     "public.json"
@@ -132,7 +132,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "30ffbaf2713f",
+   "hash": "e579283c3852",
    "files": [
     "admin.json",
     "public.json"
@@ -153,7 +153,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "73259256bb5c",
+   "hash": "549558705e5e",
    "files": [
     "admin.json",
     "public.json"
@@ -187,7 +187,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "bba12989f795",
+   "hash": "9e7688fdea2e",
    "files": [
     "admin.json",
     "public.json"
@@ -208,7 +208,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "2c312dc5d6de",
+   "hash": "83777712d38e",
    "files": [
     "admin.json",
     "public.json"
@@ -233,7 +233,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "98c4f9869dc9",
+   "hash": "05d8edd7070d",
    "files": [
     "admin.json",
     "public.json"
@@ -258,7 +258,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "faead1bc6ce1",
+   "hash": "d91eb22f2377",
    "files": [
     "admin.json",
     "public.json"
@@ -279,7 +279,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "5202f03e000b",
+   "hash": "563cbddf71ba",
    "files": [
     "admin.json",
     "public.json"
@@ -305,7 +305,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "9c0c3f582a02",
+   "hash": "8937ea01cf2c",
    "files": [
     "admin.json",
     "public.json"
@@ -397,7 +397,7 @@
      "server": false
     }
    ],
-   "hash": "97a3061ba563",
+   "hash": "5bdac19d6482",
    "files": [
     "feature-deliveries.admin.json",
     "feature-deliveries.public.json",
