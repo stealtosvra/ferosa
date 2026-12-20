@@ -137,7 +137,7 @@
       "id": "store-map",
       "name": "Store map",
       "icon": "🗺",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "Stage 1 of the store finder: walk the shop with your phone; steps and compass draw a floor plan while you mark aisles and bays (with a photo each). Saved to your order system for the 3D store finder.",
       "tile": {
         "go": "storemap",
@@ -147,6 +147,21 @@
       "partOf": "storefront",
       "type": "plugin",
       "server": true
+    },
+    {
+      "id": "product-finder",
+      "name": "Product finder",
+      "icon": "🔎",
+      "version": "0.1.0",
+      "description": "Type an in-store product number and find it in the shop: on Android a glowing marker appears at its bay in the camera view (AR); on other phones an arrow and distance guide you there. Uses the Store map and its product locations.",
+      "tile": {
+        "go": "finder",
+        "label": "Product finder",
+        "sub": "Type a number, follow the camera to its shelf"
+      },
+      "partOf": "storefront",
+      "type": "plugin",
+      "server": false
     }
   ]
 }
