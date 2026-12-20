@@ -1,5 +1,5 @@
 /**
- * Ferosa the Beads Lady — Order inbox (Google Apps Script)
+ * Shop order inbox (Google Apps Script)
  * ---------------------------------------------------------
  * Receives pre-orders from the website, saves each one as a row in this
  * Google Sheet, and emails you the order with the CSV file attached.
@@ -10,7 +10,9 @@
  */
 const SHOP_EMAIL = '{{EMAIL}}';      // where order emails go (blank = the Google account that owns this script)
 const ADMIN_KEY  = '{{KEY}}';        // secret: only your admin page knows it
-const SHOP_NAME  = '{{SHOP}}';
+const NAMES_ = PropertiesService.getScriptProperties();   // the shop's names live in the script properties (set by the admin page), not in this code
+const SHOP_NAME  = NAMES_.getProperty('SHOP_NAME') || 'Our shop';
+const BRAND      = NAMES_.getProperty('BRAND') || 'Shop';
 const SHEET_NAME = 'Orders';
 const VERSION = 2;
 
@@ -158,6 +160,10 @@ function postAdmin(act, b) {
   if (act === 'admin.config') {
     if (b.geo) props.setProperty('GEO', JSON.stringify({ on: !!b.geo.on, countries: (Array.isArray(b.geo.countries) ? b.geo.countries : ['TT']).map(function (c) { return str(c, 2).toUpperCase(); }).filter(function (c) { return /^[A-Z]{2}$/.test(c); }).slice(0, 20) }));
     if (typeof b.clientId === 'string') props.setProperty('CLIENT_ID', str(b.clientId, 200));
+    if (b.names && typeof b.names === 'object') {   // the shop's names, kept out of this code
+      if (b.names.shop) props.setProperty('SHOP_NAME', str(b.names.shop, 80)); if (b.names.brand) props.setProperty('BRAND', str(b.names.brand, 40));
+      if (Array.isArray(b.names.sites)) props.setProperty('SITE_NAMES', JSON.stringify(b.names.sites.slice(0, 10).map(function (x) { return str(x, 80); })));
+      if (typeof b.names.url === 'string') props.setProperty('SHOP_URL', str(b.names.url, 200)); }
     if (b.edits && typeof b.edits === 'object') editsMerge(b.edits);
     if (b.texts && typeof b.texts === 'object') {   // shop wording changed in the admin: original text → new text ('' = removed, null = back to the original)
       const t = textsGet();
@@ -236,7 +242,7 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   { const r = plugRoute('get', p.action, p); if (r) return r; }
   if (p.action === 'public') return out({ ok: true, v: VERSION, config: publicConfig() });
-  if (p.key !== ADMIN_KEY) return out({ ok: true, service: 'ferosa-orders', v: VERSION });
+  if (p.key !== ADMIN_KEY) return out({ ok: true, service: 'shop-orders', v: VERSION });
   { const r = plugRoute('adminGet', p.action, p); if (r) return r; }
   const sh = getSheet();
   if (p.action === 'ping') return out({ ok: true, v: VERSION, shop: SHOP_NAME, sheet: sh.getParent().getName(), email: shopEmail(), orders: Math.max(0, sh.getLastRow() - 1), config: publicConfig() });
@@ -556,7 +562,7 @@ function notifyCustomer(to, name, subject, status, reply) {
 
 // ---- Helpers ----
 function cleanOrder(x) {
-  if (!x || x.format !== 'ferosa-order') return null;
+  if (!x || !/^[a-z0-9]+-order$/.test(String(x.format || ''))) return null;
   const no = String(x.no || '');
   if (!/^FO-\d{6}-[A-Z0-9]{4}$/.test(no)) return null;
   const c = x.customer || {};
@@ -574,7 +580,7 @@ function cleanOrder(x) {
   }
   const total = Math.round(items.reduce(function (a, i) { return a + i.price * i.qty; }, 0) * 100) / 100;
   const site = (typeof SITE_NAMES !== 'undefined' && SITE_NAMES.indexOf(str(x.shop, 80)) >= 0) ? str(x.shop, 80) : SHOP_NAME;   // which of the shop's websites it came from
-  return { format: 'ferosa-order', v: 1, no: no, created: str(x.created, 40) || new Date().toISOString(), shop: site,
+  return { format: String(x.format), v: 1, no: no, created: str(x.created, 40) || new Date().toISOString(), shop: site,
     currency: str(x.currency, 8), customer: { name: name, phone: phone, email: email, note: note }, items: items, total: total };
 }
 function str(v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, max); }
@@ -605,7 +611,7 @@ function sendOrderEmail(o) {
       '</td><td align="right">' + money(o, i.price) + '</td><td align="right"><b>' + money(o, i.price * i.qty) + '</b></td></tr>'; }).join('') +
     '<tr><td colspan="4" align="right"><b>Order total</b></td><td align="right"><b>' + money(o, o.total) + '</b></td></tr></table>' +
     '<p style="color:#7a6f7f">The order CSV is attached. In your admin page: 📦 Orders → Get new orders.</p></div>';
-  const fname = 'ferosa-order-' + o.no + '-' + (o.customer.name.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'customer') + '.csv';
+  const fname = 'order-' + o.no + '-' + (o.customer.name.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'customer') + '.csv';
   const opts = { name: SHOP_NAME + ' website', htmlBody: html, attachments: [Utilities.newBlob(orderCsv(o), 'text/csv', fname)] };
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.customer.email)) opts.replyTo = o.customer.email;
   sendMail(shopEmail(), (o.shop && o.shop !== SHOP_NAME ? '[' + o.shop + '] ' : '') + 'Pre-order ' + o.no + ' — ' + o.customer.name, text, opts);
@@ -629,8 +635,8 @@ function out(obj) { return ContentService.createTextOutput(JSON.stringify(obj)).
 // Run this once from the editor (select "testSetup" > Run) to grant permissions and send yourself a test email.
 
 
-const SITE_NAMES = ["Ferosa the Beads Lady", "DISTRICT2"];   // websites that share this order system
-const SHOP_URL = "https://stealtosvra.github.io/ferosa/";   // this website's address (from its site setup)
+const SITE_NAMES = JSON.parse(NAMES_.getProperty('SITE_NAMES') || '[]').concat([SHOP_NAME]);   // websites that share this order system (names set by the admin page)
+const SHOP_URL = NAMES_.getProperty('SHOP_URL') || '';   // this website's address (from its site setup)
 
 /* ================= Core: which skin, site plugin and plugins each website runs, and packages loaded by hand =================
    The Core installation window (admin page) saves each website's setup here, so every visitor gets it.
@@ -710,7 +716,7 @@ plug('core', { get: { coreState: coreState, corePkgFile: corePkgFile }, admin: {
   'admin.mail': function (b) { return mailAdmin('admin.mail', b); }, 'admin.mailQueue': function (b) { return mailAdmin('admin.mailQueue', b); },
   'admin.mailSend': function (b) { return mailAdmin('admin.mailSend', b); }, 'admin.mailDiscard': function (b) { return mailAdmin('admin.mailDiscard', b); } } });
 
-/* ===== plugin: deliveries — server.gs ===== */
+/* ===== plugin part: server.gs ===== */
 /* ================= Deliveries: fees by area, routes and status ================= */
 const DEL_HEADERS = ['Order no', 'Created', 'Customer', 'Email', 'Phone', 'Region', 'Address', 'Fee', 'Status', 'Reason', 'Lat', 'Lng', 'Run', 'Date', 'Updated', 'Account id', 'Stop'];
 const DEL_LABELS = { pending: 'Waiting to be scheduled', scheduled: 'Scheduled', out: 'Out for delivery', delivered: 'Delivered', failed: 'Delivery attempt failed', cancelled: 'Delivery cancelled' };
@@ -809,7 +815,7 @@ plug('deliveries', {
            'admin.deliveryUpdate': function (b) { try { return delAdmin('admin.deliveryUpdate', b); } catch (err) { return (function (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; })(err); } } }
 });
 
-/* ===== plugin: site-visits — server.gs ===== */
+/* ===== plugin part: server.gs ===== */
 /* ---------- Site visits: one per browser session, sent by every page of the site (the shop, Marketplace, profiles and the
    pages made for search engines). Kept as small running counts in the script properties: the total, one count per day (last
    400 days) and the most visited pages. The owner's own browser and robots don't send any. */
@@ -838,7 +844,7 @@ plug('shipview', { get: { 'ship.manifest': shipManifestPublic } });
 
 plug('visits', { get: { visit: visitHit }, adminGet: { 'admin.visits': visitStats } });
 
-/* ===== plugin: store-credit — server.gs ===== */
+/* ===== plugin part: server.gs ===== */
 const CRED_HEADERS = ['Date', 'Entry no', 'Account id', 'Email', 'Name', 'Amount', 'Type', 'Note', 'Ref', 'By'];
 const PROMO_HEADERS = ['Received', 'Promo no', 'Account id', 'Email', 'Name', 'Platform', 'Link', 'Note', 'Status', 'Credit', 'Updated'];
 // ---- Store credit ----
@@ -928,7 +934,7 @@ plug('store-credit', {
   referralSignup: function (reward, acct) { const amt = creditConfig().referSignup; if (amt > 0) addCredit(reward, amt, 'referral', acct.name + ' signed up with your link', acct.sub, 'auto'); }
 });
 
-/* ===== plugin: payments — server.gs ===== */
+/* ===== plugin part: server.gs ===== */
 /* ================= Payments: deposit by card (WiPay) or bank transfer — Trinidad & Tobago only ================= */
 const PAY_HEADERS = ['Date', 'Payment no', 'Order no', 'Method', 'Amount', 'Status', 'Reference', 'Transaction id', 'Account id', 'Customer', 'Note', 'Updated'];
 function paySheet() { return namedSheet('Payments', PAY_HEADERS); }
@@ -1015,7 +1021,7 @@ function postPay(body) {
   const payNo = addPayment(o, 'card', amount, 'started', '', '', live ? '' : 'TEST');
   let ret = String(body.returnUrl || ''); if (ret.indexOf(SHOP_URL) !== 0) ret = SHOP_URL; ret = ret.split('#')[0].split('?')[0] + '?wipay=1';
   const payload = { account_number: account, country_code: 'TT', currency: 'TTD', environment: live ? 'live' : 'sandbox', fee_structure: 'merchant_absorb', method: 'credit_card',
-    order_id: payNo, origin: 'FerosaShop', response_url: ret, total: amount.toFixed(2), data: JSON.stringify({ o: o.no }) };
+    order_id: payNo, origin: 'Shop', response_url: ret, total: amount.toFixed(2), data: JSON.stringify({ o: o.no }) };
   let j = null;
   try { const r = UrlFetchApp.fetch('https://tt.wipayfinancial.com/plugins/payments/request', { method: 'post', payload: payload, headers: { Accept: 'application/json' }, muteHttpExceptions: true, followRedirects: false });
     j = JSON.parse(r.getContentText() || '{}'); } catch (err) { console.error(err); }
@@ -1127,7 +1133,7 @@ plug('payments', {
   orderView: function (o, v, ctx) { ctx.pays = ctx.pays || allPayments(); v.pay = payState(o.no, o, ctx.pays); }
 });
 
-/* ===== plugin: bot-protection — server.gs ===== */
+/* ===== plugin part: server.gs ===== */
 /* Bot protection: invisible Google reCAPTCHA v3 on customers' actions (never on the shop owner). The core lists which actions are protected. */
 function captchaCfg() { const p = PropertiesService.getScriptProperties(); return { site: p.getProperty('RC_SITE') || '', secret: p.getProperty('RC_SECRET') || '', min: Number(p.getProperty('RC_MIN') || 0.5), on: p.getProperty('RC_ON') === '1' }; }
 function botCheck(token, act) {
@@ -1160,17 +1166,17 @@ plug('bot-protection', {
     return ({ ok: true, site: c.site, hasSecret: !!c.secret, min: c.min, on: c.on, blocked: Number(pr.getProperty('RC_BLOCKED')) || 0, log: log }); } }
 });
 
-/* ===== plugin: backups — server.gs ===== */
+/* ===== plugin part: server.gs ===== */
 /* ================= Weekly backups to Google Drive ================= */
-const BACKUP_FOLDER = 'Ferosa backups', BACKUP_KEEP_SHEETS = 12, BACKUP_KEEP_DATA = 8;
+const BACKUP_FOLDER = BRAND + ' backups', BACKUP_KEEP_SHEETS = 12, BACKUP_KEEP_DATA = 8;
 function backupFolder(sub) { const root = DriveApp.getFoldersByName(BACKUP_FOLDER); let f = root.hasNext() ? root.next() : DriveApp.createFolder(BACKUP_FOLDER);
   if (!sub) return f; const it = f.getFoldersByName(sub); return it.hasNext() ? it.next() : f.createFolder(sub); }
 function pruneFolder(folder, prefix, keep) { const files = []; const it = folder.getFiles(); while (it.hasNext()) { const x = it.next(); if (x.getName().indexOf(prefix) === 0) files.push(x); }
   files.sort(function (a, b) { return b.getDateCreated() - a.getDateCreated(); }); files.slice(keep).forEach(function (x) { x.setTrashed(true); }); }   // old copies go to Drive's bin (kept 30 days)
 function weeklyBackup() {   // runs every week by itself (see setupBackups)
   const ss = getSheet().getParent(); const folder = backupFolder('Order sheet');
-  const name = 'Ferosa Orders backup ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
-  DriveApp.getFileById(ss.getId()).makeCopy(name, folder); pruneFolder(folder, 'Ferosa Orders backup ', BACKUP_KEEP_SHEETS);
+  const name = BRAND + ' Orders backup ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  DriveApp.getFileById(ss.getId()).makeCopy(name, folder); pruneFolder(folder, BRAND + ' Orders backup ', BACKUP_KEEP_SHEETS);
   PropertiesService.getScriptProperties().setProperty('BACKUP_SHEET_LAST', new Date().toISOString());
   return name; }
 function setupBackups() {   // run once from the editor: makes the folder, a first backup, and the weekly schedule
@@ -1183,8 +1189,8 @@ function backupStatus() { const p = PropertiesService.getScriptProperties(); let
   return { ok: true, weekly: on, sheetLast: p.getProperty('BACKUP_SHEET_LAST') || '', dataLast: p.getProperty('BACKUP_DATA_LAST') || '', folder: url }; }
 function saveDataBackup(b) {   // the admin page sends its catalog (gzipped) to keep in Drive
   const data = Utilities.base64Decode(String(b.gz || '')); if (!data.length) return { ok: false, error: 'empty' };
-  const folder = backupFolder('Shop data'); const name = 'Ferosa shop data ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HHmm') + '.json.gz';
-  const f = folder.createFile(Utilities.newBlob(data, 'application/gzip', name)); pruneFolder(folder, 'Ferosa shop data ', BACKUP_KEEP_DATA);
+  const folder = backupFolder('Shop data'); const name = BRAND + ' shop data ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HHmm') + '.json.gz';
+  const f = folder.createFile(Utilities.newBlob(data, 'application/gzip', name)); pruneFolder(folder, BRAND + ' shop data ', BACKUP_KEEP_DATA);
   PropertiesService.getScriptProperties().setProperty('BACKUP_DATA_LAST', new Date().toISOString());
   return { ok: true, name: name, url: f.getUrl(), size: data.length }; }
 function testSetup() {
@@ -1198,7 +1204,7 @@ plug('backups', {
   adminGet: { backup: function (p) { try { return backupStatus(); } catch (err) { return { ok: true, needsAuth: true }; } } }
 });
 
-/* ===== plugin: marketplace — server.gs ===== */
+/* ===== plugin part: server.gs ===== */
 /* ================= Marketplace: verified local makers sell to customers for store credit ================= */
 const SELLER_HEADERS = ['Applied', 'Seller no', 'Account id', 'Email', 'Name', 'Business name', 'Business type', 'About', 'Town', 'Region', 'Phone', 'Social links', 'Registration no', 'Evidence', 'Status', 'Admin note', 'Updated', 'Payout method', 'Payout details'];
 const LIST_HEADERS = ['Created', 'Listing no', 'Account id', 'Seller no', 'Business name', 'Title', 'Category', 'Price', 'Qty', 'Details', 'Photos', 'Status', 'Admin note', 'Updated', 'Reports'];
@@ -1227,7 +1233,7 @@ function sellerOf(sub) { return sellers().filter(function (s) { return s.sub ===
 function mkRate(key, max, secs) { const c = CacheService.getScriptCache(); const n = Number(c.get('rl_' + key) || 0); if (n >= max) return false; c.put('rl_' + key, String(n + 1), secs); return true; }
 function mkBust() { try { CacheService.getScriptCache().put('mk_pub', '', 1); } catch (err) {} }
 // ---- files: only real photos (and PDFs for registration papers) ----
-function mkFolder(sub) { const it = DriveApp.getFoldersByName('Ferosa marketplace'); const root = it.hasNext() ? it.next() : DriveApp.createFolder('Ferosa marketplace'); const s = root.getFoldersByName(sub); return s.hasNext() ? s.next() : root.createFolder(sub); }
+function mkFolder(sub) { const it = DriveApp.getFoldersByName(BRAND + ' marketplace'); const root = it.hasNext() ? it.next() : DriveApp.createFolder(BRAND + ' marketplace'); const s = root.getFoldersByName(sub); return s.hasNext() ? s.next() : root.createFolder(sub); }
 function mkFile(data, allowPdf, name, folder) {
   const m = String(data || '').match(/^data:(image\/jpeg|image\/png|image\/webp|application\/pdf);base64,([A-Za-z0-9+\/=]+)$/);
   if (!m || (m[1] === 'application/pdf' && !allowPdf)) throw new Error('filetype');
@@ -1501,15 +1507,15 @@ plug('marketplace', {
            'admin.reportUpdate': function (b) { try { return mkAdmin('admin.reportUpdate', b); } catch (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; } } }
 });
 
-/* ===== plugin: ferosa-harold — server.gs ===== */
-/* ================= Ferosa Harold page (edited from the admin page) ================= */
-const FH_FOLDER = 'Ferosa Harold photos';
+/* ===== plugin part: server.gs ===== */
+/* ================= Designer page (edited from the admin page) ================= */
+const FH_FOLDER = BRAND + ' Harold photos';
 function fhFolder() { const it = DriveApp.getFoldersByName(FH_FOLDER); return it.hasNext() ? it.next() : DriveApp.createFolder(FH_FOLDER); }
 function fhSavePhoto(data, i) {
   const m = String(data).match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+\/=]+)$/); if (!m) throw new Error('bad image');
   if (m[2].length > 4.5e6) throw new Error('image too big');
   const ext = m[1] === 'jpeg' ? 'jpg' : m[1];
-  const file = fhFolder().createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), 'image/' + m[1], 'ferosa-harold-' + (i + 1) + '-' + Date.now() + '.' + ext));
+  const file = fhFolder().createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), 'image/' + m[1], BRAND.toLowerCase() + '-harold-' + (i + 1) + '-' + Date.now() + '.' + ext));
   file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);   // the shop shows it to visitors
   return file.getId();
 }
@@ -1526,12 +1532,13 @@ function fhSave(q) {
   PropertiesService.getScriptProperties().setProperty('FHPAGE', JSON.stringify(o));
   return { ok: true, fh: o };
 }
-plug('ferosa-harold', {
+plug(BRAND.toLowerCase() + '-harold',   // this plugin's id, built from the shop's brand name (script properties)
+ {
   config: function () { return { fhpage: jsonProp('FHPAGE') }; },
   admin: { 'admin.fhSave': function (b) { try { return fhSave(b.fh || {}); } catch (err) { return (function (err) { return { ok: false, error: /authoriz|permission/i.test(String(err)) ? 'auth' : String(err).slice(0, 200) }; })(err); } } }
 });
 
-/* ===== plugin: community — server.gs ===== */
+/* ===== plugin part: server.gs ===== */
 /* ================= Community: reviews, comments and public profiles ================= */
 const POST_HEADERS = ['Date', 'Post no', 'Target', 'Target title', 'Account id', 'Public id', 'Name', 'Kind', 'Rating', 'Text', 'Verified', 'Status', 'Reports', 'Shop reply', 'Updated', 'Parent', 'Helpful'];
 const PROF_HEADERS = ['Account id', 'Public id', 'Display name', 'Bio', 'Public', 'Joined', 'Updated', 'Muted'];
@@ -1640,7 +1647,7 @@ plug('community', {
            'admin.postReply': function (b) { return cmAdmin('admin.postReply', b); }, 'admin.mute': function (b) { return cmAdmin('admin.mute', b); } }
 });
 
-/* ===== plugin: seo-google — server.gs ===== */
+/* ===== plugin part: server.gs ===== */
 /* SEO & Google Ads — server part. Saves the editable SEO details and Google tag settings, and shares them with the shop. */
 plug('seo-google', {
   config: function () { return { seo: jsonProp('SEO'), track: jsonProp('GADS') }; },
@@ -1660,7 +1667,7 @@ plug('seo-google', {
   }
 });
 
-/* ===== plugin: business-ads — server.gs ===== */
+/* ===== plugin part: server.gs ===== */
 // ---- Business ads shown on the shop ----
 function cleanAd(a) { a = a || {}; return { id: str(a.id, 20) || Math.random().toString(36).slice(2, 9), business: str(a.business, 80), title: str(a.title, 100), text: str(a.text, 220), image: /^https:\/\//.test(String(a.image || '')) ? str(a.image, 500) : '', link: /^https?:\/\//.test(String(a.link || '')) ? str(a.link, 500) : '', start: str(a.start, 10), end: str(a.end, 10), on: a.on !== false, contact: str(a.contact, 120), paid: str(a.paid, 60) }; }
 function allAds() { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('ADS') || '[]'); } catch (err) { return []; } }
@@ -1672,7 +1679,7 @@ plug('business-ads', {
   adminGet: { ads: function () { return { ok: true, ads: allAds() }; } }
 });
 
-/* ===== plugin: roles — server.gs ===== */
+/* ===== plugin part: server.gs ===== */
 /* ================= Roles: everyone is a customer; vendor, wholesaler, moderator and admin are applied for and approved =================
    vendor     = a verified Marketplace seller (the Marketplace seller verification is the vendor application). Only vendors can list.
    wholesaler = proof of business (registration, a photo of the location, or supporting photos). Badge only for now.
