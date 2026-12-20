@@ -8,7 +8,7 @@
    "version": "1.0",
    "description": "Ferosa's look: Playfair/Dancing Script logo with a strand of beads that falls onto the name, a bead preloader, pink & plum colours. Uses the classic catalogue layout (departments, filters, product grid, cart drawer).",
    "base": "classic",
-   "hash": "99df6bffee52",
+   "hash": "32a39d1ac738",
    "files": [
     "skin.json"
    ]
@@ -20,7 +20,7 @@
    "icon": "🎨",
    "version": "1.0",
    "description": "The standard shop layout and look: header with search, departments bar, In store / Order in sidebar with filters, product grid and list, product details, cart drawer, account and checkout pop-ups. Neutral greys. Other skins build on it.",
-   "hash": "08f3dd684eed",
+   "hash": "e5712342acc8",
    "files": [
     "skin.json"
    ]
@@ -64,7 +64,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "a017b93ea3f7",
+   "hash": "638accbf8a0e",
    "files": [
     "admin.json",
     "public.json"
@@ -85,7 +85,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "dfeaf9b19856",
+   "hash": "2fd48ce9185c",
    "files": [
     "admin.json",
     "public.json"
@@ -106,7 +106,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "5655ff0e4b59",
+   "hash": "af11be0d7956",
    "files": [
     "admin.json",
     "public.json"
@@ -132,7 +132,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "2cae5d8fa88d",
+   "hash": "9a33d6a2acf1",
    "files": [
     "admin.json",
     "public.json"
@@ -153,7 +153,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "b4df2f8e5943",
+   "hash": "0582fe9f87aa",
    "files": [
     "admin.json",
     "public.json"
@@ -187,7 +187,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "b39f1e7d55fe",
+   "hash": "952642a9556d",
    "files": [
     "admin.json",
     "public.json"
@@ -208,7 +208,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "b468dfe929c0",
+   "hash": "cb6391538b63",
    "files": [
     "admin.json",
     "public.json"
@@ -233,7 +233,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "e87ec2697d2d",
+   "hash": "14ac1b1c72fd",
    "files": [
     "admin.json",
     "public.json"
@@ -258,7 +258,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "932c0d50b0b8",
+   "hash": "60c7c170c702",
    "files": [
     "admin.json",
     "public.json"
@@ -279,7 +279,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "e0821a9c851f",
+   "hash": "c88bf8183831",
    "files": [
     "admin.json",
     "public.json"
@@ -305,7 +305,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "6b3c214231fb",
+   "hash": "896ac81e2870",
    "files": [
     "admin.json",
     "public.json"
@@ -397,7 +397,7 @@
      "server": false
     }
    ],
-   "hash": "845d8628529c",
+   "hash": "bedf107ea9cc",
    "files": [
     "feature-deliveries.admin.json",
     "feature-deliveries.public.json",
