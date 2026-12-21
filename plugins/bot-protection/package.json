@@ -2,7 +2,7 @@
   "id": "bot-protection",
   "name": "Bot Protection",
   "icon": "🤖",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Google reCAPTCHA checkbox or score verification for customer actions.",
   "tile": {
     "go": "bots",
