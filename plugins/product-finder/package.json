@@ -1,12 +1,12 @@
 {
   "id": "product-finder",
-  "name": "Product finder",
+  "name": "Product Finder",
   "icon": "🔎",
   "version": "0.1.0",
   "description": "Type an in-store product number and find it in the shop: on Android a glowing marker appears at its bay in the camera view (AR); on other phones an arrow and distance guide you there. Uses the Store map and its product locations.",
   "tile": {
     "go": "finder",
-    "label": "Product finder",
+    "label": "Product Finder",
     "sub": "Type a number, follow the camera to its shelf"
   },
   "requires": [

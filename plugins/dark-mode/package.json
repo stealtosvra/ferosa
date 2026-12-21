@@ -1,6 +1,6 @@
 {
   "id": "dark-mode",
-  "name": "Light / dark mode",
+  "name": "Light / Dark Mode",
   "icon": "🌓",
   "version": "1.0.0",
   "description": "A light / dark button in the header. Follows the visitor's phone or computer setting, remembers their pick, and switches smoothly. Dark colours are made from the skin automatically (skins marked light-only stay light).",

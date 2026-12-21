@@ -65,19 +65,19 @@
   },
   "arrange": {
    "id": "arrange",
-   "name": "Arrange the page",
+   "name": "Arrange the Page",
    "icon": "↔",
    "version": "1.0.0",
    "description": "Its own plugin: drag the top buttons, the menu bar and the sidebar sections into your own order (admin: Menu → Arrange page; on the shop, in your own browser: the ↔ button). Goes to customers with Publish website.",
    "tile": {
     "go": "arrange",
-    "label": "Arrange page",
+    "label": "Arrange Page",
     "sub": "Drag the top buttons, menu and sidebar into your own order",
     "open": "arrStart"
    },
    "type": "plugin",
    "server": false,
-   "hash": "0af503af6b37",
+   "hash": "1109f8075c02",
    "files": [
     "admin.json",
     "public.json"
@@ -97,7 +97,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "283c70f75d61",
+   "hash": "855dbf6cc55c",
    "files": [
     "admin.json",
     "public.json"
@@ -105,20 +105,20 @@
   },
   "bot-protection": {
    "id": "bot-protection",
-   "name": "Bot protection",
+   "name": "Bot Protection",
    "icon": "🤖",
    "version": "1.0.0",
    "description": "Invisible Google reCAPTCHA v3 on customers' pre-orders, requests, sign-ups, payments and marketplace actions. The shop owner is never checked.",
    "tile": {
     "go": "bots",
-    "label": "Bot protection",
+    "label": "Bot Protection",
     "sub": "Invisible reCAPTCHA on the customer shop",
     "open": "rcOpen"
    },
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "ec1533356f4f",
+   "hash": "bcab66a42e16",
    "files": [
     "admin.json",
     "public.json"
@@ -126,20 +126,20 @@
   },
   "business-ads": {
    "id": "business-ads",
-   "name": "Business ads",
+   "name": "Business Ads",
    "icon": "📢",
    "version": "1.0.0",
    "description": "A Sponsored strip of other local businesses' ads above your products, with view and click counts. You arrange payment with each business yourself.",
    "tile": {
     "go": "ads",
-    "label": "Business ads",
+    "label": "Business Ads",
     "sub": "Sponsored strip on your shop: add, pause, see views & clicks",
     "open": "adsOpen"
    },
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "a7eced611070",
+   "hash": "400786e0f18c",
    "files": [
     "admin.json",
     "public.json"
@@ -165,7 +165,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "7632158efc63",
+   "hash": "f2a6543bb549",
    "files": [
     "admin.json",
     "public.json"
@@ -173,7 +173,7 @@
   },
   "counter": {
    "id": "counter",
-   "name": "Counter & QR scan",
+   "name": "Counter & QR Scan",
    "icon": "🧾",
    "version": "1.0.0",
    "description": "In-store counter page: find in-store products by item number, build a cart and show its QR code so the customer scans it and pays on their own phone. On phones, a Scan button reads product labels and counter QR codes and adds the items to the cart. Open …/terminal.html on a tablet for a customer terminal.",
@@ -184,7 +184,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "a5707652b3d0",
+   "hash": "0e35355ff05a",
    "files": [
     "admin.json",
     "public.json"
@@ -192,13 +192,13 @@
   },
   "dark-mode": {
    "id": "dark-mode",
-   "name": "Light / dark mode",
+   "name": "Light / Dark Mode",
    "icon": "🌓",
    "version": "1.0.0",
    "description": "A light / dark button in the header. Follows the visitor's phone or computer setting, remembers their pick, and switches smoothly. Dark colours are made from the skin automatically (skins marked light-only stay light).",
    "type": "plugin",
    "server": false,
-   "hash": "04d740cbf4a7",
+   "hash": "a50838fc30a0",
    "files": [
     "admin.json",
     "public.json"
@@ -206,7 +206,7 @@
   },
   "documents": {
    "id": "documents",
-   "name": "Printing & documents",
+   "name": "Printing & Documents",
    "icon": "🖨",
    "version": "1.0.0",
    "description": "Print orders, shipments and sales as invoices, bills, receipts, manifests and price lists on the letterhead (text only, for pre-printed paper); 26 document templates to write and print; the bill printer for orders.",
@@ -217,7 +217,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "c79b3624d1fa",
+   "hash": "56e495ba4455",
    "files": [
     "admin.json",
     "public.json"
@@ -225,20 +225,20 @@
   },
   "ferosa-harold": {
    "id": "ferosa-harold",
-   "name": "Ferosa Harold page",
+   "name": "Ferosa Harold Page",
    "icon": "🕊️",
    "version": "1.0.0",
    "description": "A memorial page for Ferosa Harold: her bio, 110 crochet designs, photos, the spinning doily and falling petals, with an editor for her photos and words.",
    "tile": {
     "go": "fhedit",
-    "label": "Ferosa Harold page",
+    "label": "Ferosa Harold Page",
     "sub": "Her photos, words and title on her page",
     "open": "fhEdOpen"
    },
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "278c9adee69d",
+   "hash": "46b357754c24",
    "files": [
     "admin.json",
     "public.json"
@@ -246,13 +246,13 @@
   },
   "labels": {
    "id": "labels",
-   "name": "Price labels",
+   "name": "Price Labels",
    "icon": "🏷️",
    "version": "1.0.0",
    "description": "Print product labels (name, ID, price, colour and QR code) on 1″×½″ label sheets.",
    "tile": {
     "go": "labels",
-    "label": "Print labels",
+    "label": "Print Labels",
     "sub": "Name, ID, price, colour &amp; QR on 1″×½″ sheets"
    },
    "wire": [
@@ -260,7 +260,7 @@
    ],
    "type": "plugin",
    "server": false,
-   "hash": "42e50c32be5f",
+   "hash": "db9c4902fab7",
    "files": [
     "admin.json",
     "public.json"
@@ -294,7 +294,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "2f11c44524f5",
+   "hash": "fb8abb86fdde",
    "files": [
     "admin.json",
     "public.json"
@@ -315,7 +315,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "a6a2c726c230",
+   "hash": "7b5af8d11658",
    "files": [
     "admin.json",
     "public.json"
@@ -340,7 +340,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "3c0324c00085",
+   "hash": "53846a625af2",
    "files": [
     "admin.json",
     "public.json"
@@ -348,13 +348,13 @@
   },
   "product-finder": {
    "id": "product-finder",
-   "name": "Product finder",
+   "name": "Product Finder",
    "icon": "🔎",
    "version": "0.1.0",
    "description": "Type an in-store product number and find it in the shop: on Android a glowing marker appears at its bay in the camera view (AR); on other phones an arrow and distance guide you there. Uses the Store map and its product locations.",
    "tile": {
     "go": "finder",
-    "label": "Product finder",
+    "label": "Product Finder",
     "sub": "Type a number, follow the camera to its shelf"
    },
    "requires": [
@@ -362,7 +362,7 @@
    ],
    "type": "plugin",
    "server": false,
-   "hash": "368c5498131a",
+   "hash": "0f6dbcb9d377",
    "files": [
     "admin.json",
     "public.json"
@@ -387,7 +387,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "b9688da9d024",
+   "hash": "c4c2da48e148",
    "files": [
     "admin.json",
     "public.json"
@@ -395,13 +395,13 @@
   },
   "seasonal-logo": {
    "id": "seasonal-logo",
-   "name": "Seasonal logo",
+   "name": "Seasonal Logo",
    "icon": "🎄",
    "version": "1.0.0",
    "description": "Decorates the logo for holidays from a week before: snow at Christmas, fireworks at New Year, hearts at Valentine's, eggs at Easter, ghosts at Halloween, and small touches for Carnival, Divali, Independence and other Trinidad & Tobago holidays.",
    "type": "plugin",
    "server": false,
-   "hash": "e11d3e04679b",
+   "hash": "100d9db135c6",
    "files": [
     "admin.json",
     "public.json"
@@ -422,7 +422,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "842c16fd9b6a",
+   "hash": "bf30d9d11af3",
    "files": [
     "admin.json",
     "public.json"
@@ -430,13 +430,13 @@
   },
   "site-visits": {
    "id": "site-visits",
-   "name": "Site visits",
+   "name": "Site Visits",
    "icon": "🌐",
    "version": "1.0.0",
    "description": "Counts visits to every page of the site (once per visitor session; robots and the owner's browser left out) and shows the total, today and the last 30 days at the top of Statistics.",
    "type": "plugin",
    "server": true,
-   "hash": "19792fafee2f",
+   "hash": "2b7d69ecad7e",
    "files": [
     "admin.json",
     "public.json"
@@ -444,13 +444,13 @@
   },
   "store-credit": {
    "id": "store-credit",
-   "name": "Store credit",
+   "name": "Store Credit",
    "icon": "🎁",
    "version": "1.0.0",
    "description": "Customer store credit: referral links, promotion rewards, gifts between customers, and credit used at checkout (refunded if an order is cancelled).",
    "tile": {
     "go": "credit",
-    "label": "Store credit",
+    "label": "Store Credit",
     "sub": "Referrals, promotions and gifts",
     "open": "crOpen",
     "badge": "crBadge"
@@ -462,7 +462,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "8175c6ac5dda",
+   "hash": "5add426be67c",
    "files": [
     "admin.json",
     "public.json"
@@ -470,18 +470,18 @@
   },
   "store-map": {
    "id": "store-map",
-   "name": "Store map",
+   "name": "Store Map",
    "icon": "🗺",
    "version": "0.2.0",
    "description": "Stage 1 of the store finder: walk the shop with your phone; steps and compass draw a floor plan while you mark aisles and bays (with a photo each). Saved to your order system for the 3D store finder.",
    "tile": {
     "go": "storemap",
-    "label": "Store map",
+    "label": "Store Map",
     "sub": "Walk the shop with your phone to map aisles &amp; bays"
    },
    "type": "plugin",
    "server": true,
-   "hash": "0e636ff661e6",
+   "hash": "64fca946a4d0",
    "files": [
     "admin.json",
     "public.json"
@@ -502,7 +502,7 @@
    "features": [
     {
      "id": "supplier-import",
-     "name": "Supplier catalogues",
+     "name": "Supplier Catalogues",
      "icon": "🛒",
      "version": "1.0.0",
      "description": "Bring in supplier products (PandaHall, BeadSmith) with the grab button, list or clear each supplier's items, and find and merge duplicate products.",
@@ -534,7 +534,7 @@
     },
     {
      "id": "in-store-stock",
-     "name": "In-store stock",
+     "name": "In-Store Stock",
      "icon": "🏬",
      "version": "1.0.0",
      "description": "Log the orders you place with suppliers so those products become your own in-store stock with counts; order history and the order grab button.",
@@ -547,7 +547,7 @@
     },
     {
      "id": "size-picker",
-     "name": "Size picker",
+     "name": "Size Picker",
      "icon": "📏",
      "version": "1.0.0",
      "description": "Customers choose a size (S, M, L…) before a product goes in the cart; the size shows on the cart, the order and your order emails. Needs a storefront with clothing-style sizes.",
@@ -557,7 +557,7 @@
     },
     {
      "id": "admin-cart",
-     "name": "Cart in the admin",
+     "name": "Cart in the Admin",
      "icon": "🛒",
      "version": "1.0.0",
      "description": "A cart on the admin page: add products from the admin, see and change the cart, then check out on the shop page (same cart, same browser).",
@@ -566,7 +566,7 @@
      "server": false
     }
    ],
-   "hash": "f187e2bd6e01",
+   "hash": "a8b6d49bc402",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",

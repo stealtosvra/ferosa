@@ -13,7 +13,7 @@
   "features": [
     {
       "id": "supplier-import",
-      "name": "Supplier catalogues",
+      "name": "Supplier Catalogues",
       "icon": "🛒",
       "version": "1.0.0",
       "description": "Bring in supplier products (PandaHall, BeadSmith) with the grab button, list or clear each supplier's items, and find and merge duplicate products.",
@@ -45,7 +45,7 @@
     },
     {
       "id": "in-store-stock",
-      "name": "In-store stock",
+      "name": "In-Store Stock",
       "icon": "🏬",
       "version": "1.0.0",
       "description": "Log the orders you place with suppliers so those products become your own in-store stock with counts; order history and the order grab button.",
@@ -58,7 +58,7 @@
     },
     {
       "id": "size-picker",
-      "name": "Size picker",
+      "name": "Size Picker",
       "icon": "📏",
       "version": "1.0.0",
       "description": "Customers choose a size (S, M, L…) before a product goes in the cart; the size shows on the cart, the order and your order emails. Needs a storefront with clothing-style sizes.",
@@ -68,7 +68,7 @@
     },
     {
       "id": "admin-cart",
-      "name": "Cart in the admin",
+      "name": "Cart in the Admin",
       "icon": "🛒",
       "version": "1.0.0",
       "description": "A cart on the admin page: add products from the admin, see and change the cart, then check out on the shop page (same cart, same browser).",

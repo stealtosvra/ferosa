@@ -1,12 +1,12 @@
 {
   "id": "bot-protection",
-  "name": "Bot protection",
+  "name": "Bot Protection",
   "icon": "🤖",
   "version": "1.0.0",
   "description": "Invisible Google reCAPTCHA v3 on customers' pre-orders, requests, sign-ups, payments and marketplace actions. The shop owner is never checked.",
   "tile": {
     "go": "bots",
-    "label": "Bot protection",
+    "label": "Bot Protection",
     "sub": "Invisible reCAPTCHA on the customer shop",
     "open": "rcOpen"
   },
