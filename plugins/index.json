@@ -77,7 +77,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "3ecd0a6bbd07",
+   "hash": "d10f352412a4",
    "files": [
     "admin.json",
     "public.json"
@@ -98,7 +98,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "419c6607874a",
+   "hash": "24ed64426502",
    "files": [
     "admin.json",
     "public.json"
@@ -119,7 +119,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "b442683bf7fd",
+   "hash": "338d7beeb040",
    "files": [
     "admin.json",
     "public.json"
@@ -145,7 +145,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "7c6813f1d8f0",
+   "hash": "590fb9346e5c",
    "files": [
     "admin.json",
     "public.json"
@@ -159,7 +159,7 @@
    "description": "A light / dark button in the header. Follows the visitor's phone or computer setting, remembers their pick, and switches smoothly. Dark colours are made from the skin automatically (skins marked light-only stay light).",
    "type": "plugin",
    "server": false,
-   "hash": "cdc5460e57ac",
+   "hash": "e8fe213dc520",
    "files": [
     "admin.json",
     "public.json"
@@ -180,7 +180,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "4a77da24a5d8",
+   "hash": "53155f984e6a",
    "files": [
     "admin.json",
     "public.json"
@@ -214,7 +214,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "bbac9744dc97",
+   "hash": "6c5e79d74c22",
    "files": [
     "admin.json",
     "public.json"
@@ -235,7 +235,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "7e45b6fa91e5",
+   "hash": "ec6cb0559336",
    "files": [
     "admin.json",
     "public.json"
@@ -260,7 +260,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "cdac901f6ac8",
+   "hash": "d388dc88d13d",
    "files": [
     "admin.json",
     "public.json"
@@ -285,7 +285,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "abee6c1765bc",
+   "hash": "5ab0a81a5972",
    "files": [
     "admin.json",
     "public.json"
@@ -306,7 +306,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "9faa7fa223c8",
+   "hash": "ae0fcaad3dfd",
    "files": [
     "admin.json",
     "public.json"
@@ -332,7 +332,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "6413448b1cdb",
+   "hash": "f12e67ee12eb",
    "files": [
     "admin.json",
     "public.json"
@@ -515,7 +515,7 @@
      "server": false
     }
    ],
-   "hash": "efffb7d184ef",
+   "hash": "47a89c224be6",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",
