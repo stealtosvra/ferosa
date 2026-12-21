@@ -103,27 +103,7 @@
     "public.json"
    ]
   },
-  "bot-protection": {
-   "id": "bot-protection",
-   "name": "Bot Protection",
-   "icon": "🤖",
-   "version": "1.0.1",
-   "description": "Invisible Google reCAPTCHA v3 on customers' pre-orders, requests, sign-ups, payments and marketplace actions. The shop owner is never checked.",
-   "tile": {
-    "go": "bots",
-    "label": "Bot Protection",
-    "sub": "Invisible reCAPTCHA on the customer shop",
-    "open": "rcOpen"
-   },
-   "wire": "wireBots",
-   "type": "plugin",
-   "server": true,
-   "hash": "32abd337d483",
-   "files": [
-    "admin.json",
-    "public.json"
-   ]
-  },
+  "bot-protection": {"id":"bot-protection","name":"Bot Protection","icon":"🤖","version":"1.1.0","description":"Google reCAPTCHA checkbox or score verification for customer actions.","tile":{"go":"bots","label":"Bot Protection","sub":"Customer verification on the shop","open":"rcOpen"},"wire":"wireBots","type":"plugin","server":true,"hash":"426726cf3ab4","files":["admin.json","public.json"]},
   "business-ads": {
    "id": "business-ads",
    "name": "Business Ads",

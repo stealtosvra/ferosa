@@ -2,12 +2,12 @@
   "id": "bot-protection",
   "name": "Bot Protection",
   "icon": "🤖",
-  "version": "1.0.1",
-  "description": "Invisible Google reCAPTCHA v3 on customers' pre-orders, requests, sign-ups, payments and marketplace actions. The shop owner is never checked.",
+  "version": "1.1.0",
+  "description": "Google reCAPTCHA checkbox or score verification for customer actions.",
   "tile": {
     "go": "bots",
     "label": "Bot Protection",
-    "sub": "Invisible reCAPTCHA on the customer shop",
+    "sub": "Customer verification on the shop",
     "open": "rcOpen"
   },
   "wire": "wireBots",
