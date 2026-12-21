@@ -1,0 +1,9 @@
+{
+  "id": "favorites",
+  "name": "Favorites",
+  "icon": "❤️",
+  "version": "1.0.0",
+  "description": "Customers tap the heart on a product to keep it. The Favorites tab in their account lists everything they kept, and signed-in customers see the same list on every device.",
+  "type": "plugin",
+  "server": true
+}

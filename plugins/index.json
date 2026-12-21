@@ -8,7 +8,7 @@
    "version": "1.0",
    "description": "Ferosa's look: Playfair/Dancing Script logo with a strand of beads that falls onto the name, a bead preloader, pink & plum colours. Uses the classic catalogue layout (departments, filters, product grid, cart drawer).",
    "base": "classic",
-   "hash": "522aba3ee9aa",
+   "hash": "ef2fa0b2dbb0",
    "files": [
     "skin.json"
    ]
@@ -77,7 +77,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "25bbf1715ded",
+   "hash": "7d93502970b5",
    "files": [
     "admin.json",
     "public.json"
@@ -97,7 +97,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "2428872ae583",
+   "hash": "b553820b4548",
    "files": [
     "admin.json",
     "public.json"
@@ -118,7 +118,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "cc12de374a10",
+   "hash": "c8a78fe08256",
    "files": [
     "admin.json",
     "public.json"
@@ -139,7 +139,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "49730f188dd0",
+   "hash": "ae44e231b650",
    "files": [
     "admin.json",
     "public.json"
@@ -165,7 +165,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "80fc3db27b0d",
+   "hash": "a118640de5c4",
    "files": [
     "admin.json",
     "public.json"
@@ -184,7 +184,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "723cbb7b617d",
+   "hash": "945994f23372",
    "files": [
     "admin.json",
     "public.json"
@@ -198,7 +198,7 @@
    "description": "A light / dark button in the header. Follows the visitor's phone or computer setting, remembers their pick, and switches smoothly. Dark colours are made from the skin automatically (skins marked light-only stay light).",
    "type": "plugin",
    "server": false,
-   "hash": "bf91f38fb7fb",
+   "hash": "84ab46309ef4",
    "files": [
     "admin.json",
     "public.json"
@@ -217,7 +217,21 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "84e3b890509b",
+   "hash": "6d1519bbc6e1",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "favorites": {
+   "id": "favorites",
+   "name": "Favorites",
+   "icon": "❤️",
+   "version": "1.0.0",
+   "description": "Customers tap the heart on a product to keep it. The Favorites tab in their account lists everything they kept, and signed-in customers see the same list on every device.",
+   "type": "plugin",
+   "server": true,
+   "hash": "7b9a30c64ed2",
    "files": [
     "admin.json",
     "public.json"
@@ -238,7 +252,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "1551b2e6dd0f",
+   "hash": "ff89898c9688",
    "files": [
     "admin.json",
     "public.json"
@@ -260,7 +274,7 @@
    ],
    "type": "plugin",
    "server": false,
-   "hash": "6409f9aae030",
+   "hash": "ce9a438fddbc",
    "files": [
     "admin.json",
     "public.json"
@@ -294,7 +308,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "19487c6717ef",
+   "hash": "53f760ca47da",
    "files": [
     "admin.json",
     "public.json"
@@ -315,7 +329,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "2396a308eb9e",
+   "hash": "d5e1fb26e02f",
    "files": [
     "admin.json",
     "public.json"
@@ -340,7 +354,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "9684bbafc33f",
+   "hash": "014c548236a5",
    "files": [
     "admin.json",
     "public.json"
@@ -362,7 +376,7 @@
    ],
    "type": "plugin",
    "server": false,
-   "hash": "f723465c0ce5",
+   "hash": "ef36374ef1c3",
    "files": [
     "admin.json",
     "public.json"
@@ -387,7 +401,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "81f9b7cb9691",
+   "hash": "07c2e9908cb0",
    "files": [
     "admin.json",
     "public.json"
@@ -401,7 +415,7 @@
    "description": "Decorates the logo for holidays from a week before: snow at Christmas, fireworks at New Year, hearts at Valentine's, eggs at Easter, ghosts at Halloween, and small touches for Carnival, Divali, Independence and other Trinidad & Tobago holidays.",
    "type": "plugin",
    "server": false,
-   "hash": "f1b7139308fc",
+   "hash": "3cc7440e657c",
    "files": [
     "admin.json",
     "public.json"
@@ -422,7 +436,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "6c31f861fe7b",
+   "hash": "21ac5a6ac66d",
    "files": [
     "admin.json",
     "public.json"
@@ -436,7 +450,7 @@
    "description": "Counts visits to every page of the site (once per visitor session; robots and the owner's browser left out) and shows the total, today and the last 30 days at the top of Statistics.",
    "type": "plugin",
    "server": true,
-   "hash": "ecc59a35b039",
+   "hash": "6ddf33e33721",
    "files": [
     "admin.json",
     "public.json"
@@ -462,7 +476,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "ad3b49a2ed3a",
+   "hash": "eb0aa41bfb2a",
    "files": [
     "admin.json",
     "public.json"
@@ -481,7 +495,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "2799500996b9",
+   "hash": "7fd93b2abd59",
    "files": [
     "admin.json",
     "public.json"
@@ -492,7 +506,7 @@
    "type": "site",
    "name": "Storefront",
    "icon": "🛍️",
-   "version": "1.0.2",
+   "version": "1.0.3",
    "description": "The storefront: catalogue, In store / Order in, filters, product details, cart, pre-orders, accounts, requests, the shop admin and order inbox — with supplier catalogues, in-store stock, price labels, the size picker and deliveries built in.",
    "sites": [
     "beadstore",
@@ -566,7 +580,7 @@
      "server": false
     }
    ],
-   "hash": "d0be9b46fa12",
+   "hash": "481a0e00e8c3",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",
