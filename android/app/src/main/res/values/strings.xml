@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Ferosa</string>
-    <string name="launch_url">https://stealtosvra.github.io/ferosa/</string>
-    <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://stealtosvra.github.io\"}}]</string>
+    <string name="app_name">Ferosa The Beads Lady</string>
+    <string name="launch_url">https://ferosah.com/</string>
+    <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://ferosah.com\"}}]</string>
 </resources>
