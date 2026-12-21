@@ -7,7 +7,8 @@
   "description": "The storefront: catalogue, In store / Order in, filters, product details, cart, pre-orders, accounts, requests, the shop admin and order inbox — with supplier catalogues, in-store stock, price labels, the size picker and deliveries built in.",
   "sites": [
     "beadstore",
-    "district2"
+    "district2",
+    "nested-nails"
   ],
   "features": [
     {

@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.stealtosvra.ferosa",
+    "sha256_cert_fingerprints": [
+      "CB:7C:EB:66:94:7E:F4:55:57:60:B9:68:59:F6:37:1B:12:B9:29:50:61:8D:17:64:8D:9B:60:9A:E1:EB:D8:8D"
+    ]
+  }
+}]

@@ -1,0 +1,14 @@
+{
+  "name": "Ferosa the Beads Lady",
+  "short_name": "Ferosa",
+  "description": "Beads and jewellery-making supplies in Trinidad & Tobago.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#fbe8f0",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

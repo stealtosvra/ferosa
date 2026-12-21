@@ -1,0 +1,18 @@
+// Ferosa app: a Trusted Web Activity that opens the Ferosa website full screen (no app code of its own).
+plugins { id 'com.android.application' }
+def ks = System.getenv('KEYSTORE_FILE')
+android {
+    namespace 'io.github.stealtosvra.ferosa'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.stealtosvra.ferosa'
+        minSdk 21
+        targetSdk 36                       // Google Play: new apps and updates must target Android 16 (API 36)
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer)   // goes up by itself with every GitHub build
+        versionName '1.0.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+    }
+    signingConfigs { release { if (ks) { storeFile file(ks); storePassword System.getenv('KEYSTORE_PASSWORD'); keyAlias System.getenv('KEY_ALIAS'); keyPassword System.getenv('KEY_PASSWORD') } } }
+    buildTypes { release { minifyEnabled false; if (ks) signingConfig signingConfigs.release } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0' }

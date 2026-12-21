@@ -1,0 +1,9 @@
+{
+  "id": "nested",
+  "type": "skin",
+  "name": "Nested Nails",
+  "icon": "🎨",
+  "version": "1.0",
+  "description": "Nested Nails' own look on the classic layout: light blue and pink, IBM Plex Sans for all text, everything square (panels, buttons, fields) with a 1% white diagonal stripe on panels, a small nest logo mark, full-width uppercase add buttons, a promo strip and a footer band. Works with the light / dark mode plugin.",
+  "base": "classic"
+}
