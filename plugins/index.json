@@ -20,7 +20,7 @@
    "icon": "🎨",
    "version": "1.0",
    "description": "The standard shop layout and look: header with search, departments bar, In store / Order in sidebar with filters, product grid and list, product details, cart drawer, account and checkout pop-ups. Neutral greys. Other skins build on it.",
-   "hash": "e151cdfa4218",
+   "hash": "33b33a3849b7",
    "files": [
     "skin.json"
    ]
@@ -77,7 +77,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "f13d471bf28c",
+   "hash": "5a9cd76217f4",
    "files": [
     "admin.json",
     "public.json"
@@ -98,7 +98,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "95dce8aa440e",
+   "hash": "a0b08e494d36",
    "files": [
     "admin.json",
     "public.json"
@@ -119,7 +119,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "65916edcd4b3",
+   "hash": "9bee12a6c990",
    "files": [
     "admin.json",
     "public.json"
@@ -145,7 +145,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "5c95346d311b",
+   "hash": "86596ace93e0",
    "files": [
     "admin.json",
     "public.json"
@@ -159,7 +159,7 @@
    "description": "A light / dark button in the header. Follows the visitor's phone or computer setting, remembers their pick, and switches smoothly. Dark colours are made from the skin automatically (skins marked light-only stay light).",
    "type": "plugin",
    "server": false,
-   "hash": "c2097f7d6f9b",
+   "hash": "e644826e585c",
    "files": [
     "admin.json",
     "public.json"
@@ -180,7 +180,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "507174e462a8",
+   "hash": "03a3644ee8d8",
    "files": [
     "admin.json",
     "public.json"
@@ -214,7 +214,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "04ae3182a696",
+   "hash": "f8d89a141ca4",
    "files": [
     "admin.json",
     "public.json"
@@ -235,7 +235,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "e52a6c66e6a4",
+   "hash": "c323c49339ad",
    "files": [
     "admin.json",
     "public.json"
@@ -260,7 +260,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "276532d0cc3d",
+   "hash": "7a9e6dbcaa73",
    "files": [
     "admin.json",
     "public.json"
@@ -285,7 +285,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "195684a3ad06",
+   "hash": "d743f2ad3f28",
    "files": [
     "admin.json",
     "public.json"
@@ -306,7 +306,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "1fd8c90b0559",
+   "hash": "fc48fc6caf5a",
    "files": [
     "admin.json",
     "public.json"
@@ -332,7 +332,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "8ff550107d4f",
+   "hash": "c8ca6a891b93",
    "files": [
     "admin.json",
     "public.json"
@@ -515,7 +515,7 @@
      "server": false
     }
    ],
-   "hash": "3e12d8f5db1f",
+   "hash": "d0bddfcab8a7",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",
