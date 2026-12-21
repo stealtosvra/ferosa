@@ -57,109 +57,11 @@
       "server": false
     },
     {
-      "id": "labels",
-      "name": "Price labels",
-      "icon": "🏷️",
-      "version": "1.0.0",
-      "description": "Print product labels (name, ID, price, colour and QR code) on 1″×½″ label sheets.",
-      "tile": {
-        "go": "labels",
-        "label": "Print labels",
-        "sub": "Name, ID, price, colour &amp; QR on 1″×½″ sheets"
-      },
-      "wire": [
-        "wireLabels"
-      ],
-      "partOf": "storefront",
-      "type": "plugin",
-      "server": false
-    },
-    {
       "id": "size-picker",
       "name": "Size picker",
       "icon": "📏",
       "version": "1.0.0",
       "description": "Customers choose a size (S, M, L…) before a product goes in the cart; the size shows on the cart, the order and your order emails. Needs a storefront with clothing-style sizes.",
-      "partOf": "storefront",
-      "type": "plugin",
-      "server": false
-    },
-    {
-      "id": "documents",
-      "name": "Printing & documents",
-      "icon": "🖨",
-      "version": "1.0.0",
-      "description": "Print orders, shipments and sales as invoices, bills, receipts, manifests and price lists on the letterhead (text only, for pre-printed paper); 26 document templates to write and print; the bill printer for orders.",
-      "tile": {
-        "go": "documents",
-        "label": "Documents",
-        "sub": "Letters, quotes, invoices, notices and more to write and print on your letterhead"
-      },
-      "partOf": "storefront",
-      "type": "plugin",
-      "server": false
-    },
-    {
-      "id": "site-visits",
-      "name": "Site visits",
-      "icon": "🌐",
-      "version": "1.0.0",
-      "description": "Counts visits to every page of the site (once per visitor session; robots and the owner's browser left out) and shows the total, today and the last 30 days at the top of Statistics.",
-      "partOf": "storefront",
-      "type": "plugin",
-      "server": true
-    },
-    {
-      "id": "seasonal-logo",
-      "name": "Seasonal logo",
-      "icon": "🎄",
-      "version": "1.0.0",
-      "description": "Decorates the logo for holidays from a week before: snow at Christmas, fireworks at New Year, hearts at Valentine's, eggs at Easter, ghosts at Halloween, and small touches for Carnival, Divali, Independence and other Trinidad & Tobago holidays.",
-      "partOf": "storefront",
-      "type": "plugin",
-      "server": false
-    },
-    {
-      "id": "counter",
-      "name": "Counter & QR scan",
-      "icon": "🧾",
-      "version": "1.0.0",
-      "description": "In-store counter page: find in-store products by item number, build a cart and show its QR code so the customer scans it and pays on their own phone. On phones, a Scan button reads product labels and counter QR codes and adds the items to the cart. Open …/terminal.html on a tablet for a customer terminal.",
-      "tile": {
-        "go": "counter",
-        "label": "Counter",
-        "sub": "In-store sale: find by item #, build a cart, show a QR to pay"
-      },
-      "partOf": "storefront",
-      "type": "plugin",
-      "server": false
-    },
-    {
-      "id": "store-map",
-      "name": "Store map",
-      "icon": "🗺",
-      "version": "0.2.0",
-      "description": "Stage 1 of the store finder: walk the shop with your phone; steps and compass draw a floor plan while you mark aisles and bays (with a photo each). Saved to your order system for the 3D store finder.",
-      "tile": {
-        "go": "storemap",
-        "label": "Store map",
-        "sub": "Walk the shop with your phone to map aisles &amp; bays"
-      },
-      "partOf": "storefront",
-      "type": "plugin",
-      "server": true
-    },
-    {
-      "id": "product-finder",
-      "name": "Product finder",
-      "icon": "🔎",
-      "version": "0.1.0",
-      "description": "Type an in-store product number and find it in the shop: on Android a glowing marker appears at its bay in the camera view (AR); on other phones an arrow and distance guide you there. Uses the Store map and its product locations.",
-      "tile": {
-        "go": "finder",
-        "label": "Product finder",
-        "sub": "Type a number, follow the camera to its shelf"
-      },
       "partOf": "storefront",
       "type": "plugin",
       "server": false

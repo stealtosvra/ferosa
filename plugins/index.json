@@ -77,7 +77,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "c77b3e5f26c1",
+   "hash": "0af503af6b37",
    "files": [
     "admin.json",
     "public.json"
@@ -97,7 +97,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "e55173296ba9",
+   "hash": "283c70f75d61",
    "files": [
     "admin.json",
     "public.json"
@@ -118,7 +118,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "ec69ea6ede9c",
+   "hash": "ec1533356f4f",
    "files": [
     "admin.json",
     "public.json"
@@ -139,7 +139,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "e91b89d26b8b",
+   "hash": "a7eced611070",
    "files": [
     "admin.json",
     "public.json"
@@ -165,7 +165,26 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "c6a5b0e67166",
+   "hash": "7632158efc63",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "counter": {
+   "id": "counter",
+   "name": "Counter & QR scan",
+   "icon": "🧾",
+   "version": "1.0.0",
+   "description": "In-store counter page: find in-store products by item number, build a cart and show its QR code so the customer scans it and pays on their own phone. On phones, a Scan button reads product labels and counter QR codes and adds the items to the cart. Open …/terminal.html on a tablet for a customer terminal.",
+   "tile": {
+    "go": "counter",
+    "label": "Counter",
+    "sub": "In-store sale: find by item #, build a cart, show a QR to pay"
+   },
+   "type": "plugin",
+   "server": false,
+   "hash": "a5707652b3d0",
    "files": [
     "admin.json",
     "public.json"
@@ -179,7 +198,26 @@
    "description": "A light / dark button in the header. Follows the visitor's phone or computer setting, remembers their pick, and switches smoothly. Dark colours are made from the skin automatically (skins marked light-only stay light).",
    "type": "plugin",
    "server": false,
-   "hash": "13393fc3d628",
+   "hash": "04d740cbf4a7",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "documents": {
+   "id": "documents",
+   "name": "Printing & documents",
+   "icon": "🖨",
+   "version": "1.0.0",
+   "description": "Print orders, shipments and sales as invoices, bills, receipts, manifests and price lists on the letterhead (text only, for pre-printed paper); 26 document templates to write and print; the bill printer for orders.",
+   "tile": {
+    "go": "documents",
+    "label": "Documents",
+    "sub": "Letters, quotes, invoices, notices and more to write and print on your letterhead"
+   },
+   "type": "plugin",
+   "server": false,
+   "hash": "c79b3624d1fa",
    "files": [
     "admin.json",
     "public.json"
@@ -200,7 +238,29 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "b5d755eefbc3",
+   "hash": "278c9adee69d",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "labels": {
+   "id": "labels",
+   "name": "Price labels",
+   "icon": "🏷️",
+   "version": "1.0.0",
+   "description": "Print product labels (name, ID, price, colour and QR code) on 1″×½″ label sheets.",
+   "tile": {
+    "go": "labels",
+    "label": "Print labels",
+    "sub": "Name, ID, price, colour &amp; QR on 1″×½″ sheets"
+   },
+   "wire": [
+    "wireLabels"
+   ],
+   "type": "plugin",
+   "server": false,
+   "hash": "42e50c32be5f",
    "files": [
     "admin.json",
     "public.json"
@@ -234,7 +294,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "749faf8a582e",
+   "hash": "2f11c44524f5",
    "files": [
     "admin.json",
     "public.json"
@@ -255,7 +315,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "0090466be554",
+   "hash": "a6a2c726c230",
    "files": [
     "admin.json",
     "public.json"
@@ -280,7 +340,29 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "287c56b944b1",
+   "hash": "3c0324c00085",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "product-finder": {
+   "id": "product-finder",
+   "name": "Product finder",
+   "icon": "🔎",
+   "version": "0.1.0",
+   "description": "Type an in-store product number and find it in the shop: on Android a glowing marker appears at its bay in the camera view (AR); on other phones an arrow and distance guide you there. Uses the Store map and its product locations.",
+   "tile": {
+    "go": "finder",
+    "label": "Product finder",
+    "sub": "Type a number, follow the camera to its shelf"
+   },
+   "requires": [
+    "store-map"
+   ],
+   "type": "plugin",
+   "server": false,
+   "hash": "368c5498131a",
    "files": [
     "admin.json",
     "public.json"
@@ -305,7 +387,21 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "22c0839a9ee1",
+   "hash": "b9688da9d024",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "seasonal-logo": {
+   "id": "seasonal-logo",
+   "name": "Seasonal logo",
+   "icon": "🎄",
+   "version": "1.0.0",
+   "description": "Decorates the logo for holidays from a week before: snow at Christmas, fireworks at New Year, hearts at Valentine's, eggs at Easter, ghosts at Halloween, and small touches for Carnival, Divali, Independence and other Trinidad & Tobago holidays.",
+   "type": "plugin",
+   "server": false,
+   "hash": "e11d3e04679b",
    "files": [
     "admin.json",
     "public.json"
@@ -326,7 +422,21 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "8c068037b40f",
+   "hash": "842c16fd9b6a",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "site-visits": {
+   "id": "site-visits",
+   "name": "Site visits",
+   "icon": "🌐",
+   "version": "1.0.0",
+   "description": "Counts visits to every page of the site (once per visitor session; robots and the owner's browser left out) and shows the total, today and the last 30 days at the top of Statistics.",
+   "type": "plugin",
+   "server": true,
+   "hash": "19792fafee2f",
    "files": [
     "admin.json",
     "public.json"
@@ -352,7 +462,26 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "a2a65e95c8e7",
+   "hash": "8175c6ac5dda",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "store-map": {
+   "id": "store-map",
+   "name": "Store map",
+   "icon": "🗺",
+   "version": "0.2.0",
+   "description": "Stage 1 of the store finder: walk the shop with your phone; steps and compass draw a floor plan while you mark aisles and bays (with a photo each). Saved to your order system for the 3D store finder.",
+   "tile": {
+    "go": "storemap",
+    "label": "Store map",
+    "sub": "Walk the shop with your phone to map aisles &amp; bays"
+   },
+   "type": "plugin",
+   "server": true,
+   "hash": "0e636ff661e6",
    "files": [
     "admin.json",
     "public.json"
@@ -417,109 +546,11 @@
      "server": false
     },
     {
-     "id": "labels",
-     "name": "Price labels",
-     "icon": "🏷️",
-     "version": "1.0.0",
-     "description": "Print product labels (name, ID, price, colour and QR code) on 1″×½″ label sheets.",
-     "tile": {
-      "go": "labels",
-      "label": "Print labels",
-      "sub": "Name, ID, price, colour &amp; QR on 1″×½″ sheets"
-     },
-     "wire": [
-      "wireLabels"
-     ],
-     "partOf": "storefront",
-     "type": "plugin",
-     "server": false
-    },
-    {
      "id": "size-picker",
      "name": "Size picker",
      "icon": "📏",
      "version": "1.0.0",
      "description": "Customers choose a size (S, M, L…) before a product goes in the cart; the size shows on the cart, the order and your order emails. Needs a storefront with clothing-style sizes.",
-     "partOf": "storefront",
-     "type": "plugin",
-     "server": false
-    },
-    {
-     "id": "documents",
-     "name": "Printing & documents",
-     "icon": "🖨",
-     "version": "1.0.0",
-     "description": "Print orders, shipments and sales as invoices, bills, receipts, manifests and price lists on the letterhead (text only, for pre-printed paper); 26 document templates to write and print; the bill printer for orders.",
-     "tile": {
-      "go": "documents",
-      "label": "Documents",
-      "sub": "Letters, quotes, invoices, notices and more to write and print on your letterhead"
-     },
-     "partOf": "storefront",
-     "type": "plugin",
-     "server": false
-    },
-    {
-     "id": "site-visits",
-     "name": "Site visits",
-     "icon": "🌐",
-     "version": "1.0.0",
-     "description": "Counts visits to every page of the site (once per visitor session; robots and the owner's browser left out) and shows the total, today and the last 30 days at the top of Statistics.",
-     "partOf": "storefront",
-     "type": "plugin",
-     "server": true
-    },
-    {
-     "id": "seasonal-logo",
-     "name": "Seasonal logo",
-     "icon": "🎄",
-     "version": "1.0.0",
-     "description": "Decorates the logo for holidays from a week before: snow at Christmas, fireworks at New Year, hearts at Valentine's, eggs at Easter, ghosts at Halloween, and small touches for Carnival, Divali, Independence and other Trinidad & Tobago holidays.",
-     "partOf": "storefront",
-     "type": "plugin",
-     "server": false
-    },
-    {
-     "id": "counter",
-     "name": "Counter & QR scan",
-     "icon": "🧾",
-     "version": "1.0.0",
-     "description": "In-store counter page: find in-store products by item number, build a cart and show its QR code so the customer scans it and pays on their own phone. On phones, a Scan button reads product labels and counter QR codes and adds the items to the cart. Open …/terminal.html on a tablet for a customer terminal.",
-     "tile": {
-      "go": "counter",
-      "label": "Counter",
-      "sub": "In-store sale: find by item #, build a cart, show a QR to pay"
-     },
-     "partOf": "storefront",
-     "type": "plugin",
-     "server": false
-    },
-    {
-     "id": "store-map",
-     "name": "Store map",
-     "icon": "🗺",
-     "version": "0.2.0",
-     "description": "Stage 1 of the store finder: walk the shop with your phone; steps and compass draw a floor plan while you mark aisles and bays (with a photo each). Saved to your order system for the 3D store finder.",
-     "tile": {
-      "go": "storemap",
-      "label": "Store map",
-      "sub": "Walk the shop with your phone to map aisles &amp; bays"
-     },
-     "partOf": "storefront",
-     "type": "plugin",
-     "server": true
-    },
-    {
-     "id": "product-finder",
-     "name": "Product finder",
-     "icon": "🔎",
-     "version": "0.1.0",
-     "description": "Type an in-store product number and find it in the shop: on Android a glowing marker appears at its bay in the camera view (AR); on other phones an arrow and distance guide you there. Uses the Store map and its product locations.",
-     "tile": {
-      "go": "finder",
-      "label": "Product finder",
-      "sub": "Type a number, follow the camera to its shelf"
-     },
      "partOf": "storefront",
      "type": "plugin",
      "server": false
@@ -535,30 +566,16 @@
      "server": false
     }
    ],
-   "hash": "9299e84c767a",
+   "hash": "f187e2bd6e01",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",
-    "feature-counter.admin.json",
-    "feature-counter.public.json",
     "feature-deliveries.admin.json",
     "feature-deliveries.public.json",
-    "feature-documents.admin.json",
-    "feature-documents.public.json",
     "feature-in-store-stock.admin.json",
     "feature-in-store-stock.public.json",
-    "feature-labels.admin.json",
-    "feature-labels.public.json",
-    "feature-product-finder.admin.json",
-    "feature-product-finder.public.json",
-    "feature-seasonal-logo.admin.json",
-    "feature-seasonal-logo.public.json",
-    "feature-site-visits.admin.json",
-    "feature-site-visits.public.json",
     "feature-size-picker.admin.json",
     "feature-size-picker.public.json",
-    "feature-store-map.admin.json",
-    "feature-store-map.public.json",
     "feature-supplier-import.admin.json",
     "feature-supplier-import.public.json",
     "site-beadstore.admin.json",

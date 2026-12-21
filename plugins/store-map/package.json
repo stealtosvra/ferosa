@@ -1,0 +1,14 @@
+{
+  "id": "store-map",
+  "name": "Store map",
+  "icon": "🗺",
+  "version": "0.2.0",
+  "description": "Stage 1 of the store finder: walk the shop with your phone; steps and compass draw a floor plan while you mark aisles and bays (with a photo each). Saved to your order system for the 3D store finder.",
+  "tile": {
+    "go": "storemap",
+    "label": "Store map",
+    "sub": "Walk the shop with your phone to map aisles &amp; bays"
+  },
+  "type": "plugin",
+  "server": true
+}

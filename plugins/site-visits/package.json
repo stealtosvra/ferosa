@@ -1,0 +1,9 @@
+{
+  "id": "site-visits",
+  "name": "Site visits",
+  "icon": "🌐",
+  "version": "1.0.0",
+  "description": "Counts visits to every page of the site (once per visitor session; robots and the owner's browser left out) and shows the total, today and the last 30 days at the top of Statistics.",
+  "type": "plugin",
+  "server": true
+}

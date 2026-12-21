@@ -1,0 +1,17 @@
+{
+  "id": "labels",
+  "name": "Price labels",
+  "icon": "🏷️",
+  "version": "1.0.0",
+  "description": "Print product labels (name, ID, price, colour and QR code) on 1″×½″ label sheets.",
+  "tile": {
+    "go": "labels",
+    "label": "Print labels",
+    "sub": "Name, ID, price, colour &amp; QR on 1″×½″ sheets"
+  },
+  "wire": [
+    "wireLabels"
+  ],
+  "type": "plugin",
+  "server": false
+}
