@@ -2,7 +2,7 @@
   "id": "ferosa-harold",
   "name": "Ferosa Harold Page",
   "icon": "🕊️",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A memorial page for Ferosa Harold: her bio, 110 crochet designs, photos, the spinning doily and falling petals, with an editor for her photos and words.",
   "tile": {
     "go": "fhedit",

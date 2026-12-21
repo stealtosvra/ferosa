@@ -2,7 +2,7 @@
   "id": "store-map",
   "name": "Store Map",
   "icon": "🗺",
-  "version": "0.6.0",
+  "version": "0.5.0",
   "description": "Map your shop wall by wall: add each wall, upload a video of it (sweeps right → left and back, row after row) and every product's place on that wall is found and stitched into a picture of the wall. Training photos teach it your labels. Used by the Product Finder.",
   "tile": {
     "go": "storemap",

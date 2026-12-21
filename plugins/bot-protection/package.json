@@ -2,7 +2,7 @@
   "id": "bot-protection",
   "name": "Bot Protection",
   "icon": "🤖",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Invisible Google reCAPTCHA v3 on customers' pre-orders, requests, sign-ups, payments and marketplace actions. The shop owner is never checked.",
   "tile": {
     "go": "bots",

@@ -77,7 +77,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "717fe182df96",
+   "hash": "1bc51f694201",
    "files": [
     "admin.json",
     "public.json"
@@ -97,7 +97,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "d16cb6767775",
+   "hash": "2e7bb20ffe8e",
    "files": [
     "admin.json",
     "public.json"
@@ -107,7 +107,7 @@
    "id": "bot-protection",
    "name": "Bot Protection",
    "icon": "🤖",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "description": "Invisible Google reCAPTCHA v3 on customers' pre-orders, requests, sign-ups, payments and marketplace actions. The shop owner is never checked.",
    "tile": {
     "go": "bots",
@@ -118,7 +118,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "cda2ba7d6041",
+   "hash": "4d315b9b1af8",
    "files": [
     "admin.json",
     "public.json"
@@ -139,7 +139,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "a1e850134f8b",
+   "hash": "8fee06ecf3be",
    "files": [
     "admin.json",
     "public.json"
@@ -165,7 +165,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "c21f5fd07285",
+   "hash": "06036601b5b3",
    "files": [
     "admin.json",
     "public.json"
@@ -184,7 +184,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "a0e8e86abbd7",
+   "hash": "31ab659eae8a",
    "files": [
     "admin.json",
     "public.json"
@@ -198,7 +198,7 @@
    "description": "A light / dark button in the header. Follows the visitor's phone or computer setting, remembers their pick, and switches smoothly. Dark colours are made from the skin automatically (skins marked light-only stay light).",
    "type": "plugin",
    "server": false,
-   "hash": "fec0e96afb31",
+   "hash": "c81a961d516e",
    "files": [
     "admin.json",
     "public.json"
@@ -208,7 +208,7 @@
    "id": "documents",
    "name": "Printing & Documents",
    "icon": "🖨",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "description": "Print orders, shipments and sales as invoices, bills, receipts, manifests and price lists on the letterhead (text only, for pre-printed paper); 26 document templates to write and print; the bill printer for orders.",
    "tile": {
     "go": "documents",
@@ -217,7 +217,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "ed7297a080b9",
+   "hash": "48978558a1b3",
    "files": [
     "admin.json",
     "public.json"
@@ -227,7 +227,7 @@
    "id": "ferosa-harold",
    "name": "Ferosa Harold Page",
    "icon": "🕊️",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "description": "A memorial page for Ferosa Harold: her bio, 110 crochet designs, photos, the spinning doily and falling petals, with an editor for her photos and words.",
    "tile": {
     "go": "fhedit",
@@ -238,7 +238,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "cf4b31f1998e",
+   "hash": "fd48f05ab1f2",
    "files": [
     "admin.json",
     "public.json"
@@ -248,7 +248,7 @@
    "id": "labels",
    "name": "Price Labels",
    "icon": "🏷️",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "description": "Print product labels (name, ID, price, colour and QR code) on 1″×½″ label sheets.",
    "tile": {
     "go": "labels",
@@ -260,7 +260,7 @@
    ],
    "type": "plugin",
    "server": false,
-   "hash": "105a1722da93",
+   "hash": "69800e414244",
    "files": [
     "admin.json",
     "public.json"
@@ -294,7 +294,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "35b1303dd78a",
+   "hash": "cd23e0773a26",
    "files": [
     "admin.json",
     "public.json"
@@ -315,7 +315,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "c628f415e0d6",
+   "hash": "3f78cd0670d3",
    "files": [
     "admin.json",
     "public.json"
@@ -340,7 +340,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "7250decdf2ac",
+   "hash": "b680b3295d84",
    "files": [
     "admin.json",
     "public.json"
@@ -362,7 +362,7 @@
    ],
    "type": "plugin",
    "server": false,
-   "hash": "ce68148c35d6",
+   "hash": "072be04a2b8e",
    "files": [
     "admin.json",
     "public.json"
@@ -387,7 +387,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "5a4d7c734894",
+   "hash": "5381cec3d154",
    "files": [
     "admin.json",
     "public.json"
@@ -401,7 +401,7 @@
    "description": "Decorates the logo for holidays from a week before: snow at Christmas, fireworks at New Year, hearts at Valentine's, eggs at Easter, ghosts at Halloween, and small touches for Carnival, Divali, Independence and other Trinidad & Tobago holidays.",
    "type": "plugin",
    "server": false,
-   "hash": "853883c98ea6",
+   "hash": "d3f4b561472f",
    "files": [
     "admin.json",
     "public.json"
@@ -411,7 +411,7 @@
    "id": "seo-google",
    "name": "SEO & Google Ads",
    "icon": "🔎",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "description": "Edit how the shop shows up on Google (title, description, business details, terms), connect Search Console, and measure Google Ads / Analytics with a cookie notice.",
    "tile": {
     "go": "seo",
@@ -422,7 +422,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "6890731df832",
+   "hash": "a3a3e4ed93f9",
    "files": [
     "admin.json",
     "public.json"
@@ -436,7 +436,7 @@
    "description": "Counts visits to every page of the site (once per visitor session; robots and the owner's browser left out) and shows the total, today and the last 30 days at the top of Statistics.",
    "type": "plugin",
    "server": true,
-   "hash": "0e546ef5c389",
+   "hash": "a2c215aaeaf2",
    "files": [
     "admin.json",
     "public.json"
@@ -446,7 +446,7 @@
    "id": "store-credit",
    "name": "Store Credit",
    "icon": "🎁",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "description": "Customer store credit: referral links, promotion rewards, gifts between customers, and credit used at checkout (refunded if an order is cancelled).",
    "tile": {
     "go": "credit",
@@ -462,7 +462,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "b762397d6767",
+   "hash": "7811c4151bbc",
    "files": [
     "admin.json",
     "public.json"
@@ -481,7 +481,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "0b6af92eec83",
+   "hash": "adace501536d",
    "files": [
     "admin.json",
     "public.json"
@@ -492,7 +492,7 @@
    "type": "site",
    "name": "Storefront",
    "icon": "🛍️",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "description": "The storefront: catalogue, In store / Order in, filters, product details, cart, pre-orders, accounts, requests, the shop admin and order inbox — with supplier catalogues, in-store stock, price labels, the size picker and deliveries built in.",
    "sites": [
     "beadstore",
@@ -566,7 +566,7 @@
      "server": false
     }
    ],
-   "hash": "c3e1f6fade1a",
+   "hash": "e85eee6dcc62",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",

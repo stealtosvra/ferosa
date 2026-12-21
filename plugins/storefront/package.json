@@ -3,7 +3,7 @@
   "type": "site",
   "name": "Storefront",
   "icon": "🛍️",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "The storefront: catalogue, In store / Order in, filters, product details, cart, pre-orders, accounts, requests, the shop admin and order inbox — with supplier catalogues, in-store stock, price labels, the size picker and deliveries built in.",
   "sites": [
     "beadstore",

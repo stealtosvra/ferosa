@@ -2,7 +2,7 @@
   "id": "labels",
   "name": "Price Labels",
   "icon": "🏷️",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Print product labels (name, ID, price, colour and QR code) on 1″×½″ label sheets.",
   "tile": {
     "go": "labels",
