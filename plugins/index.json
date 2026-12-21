@@ -63,6 +63,26 @@
     "skin.json"
    ]
   },
+  "arrange": {
+   "id": "arrange",
+   "name": "Arrange the page",
+   "icon": "↔",
+   "version": "1.0.0",
+   "description": "Its own plugin: drag the top buttons, the menu bar and the sidebar sections into your own order (admin: Menu → Arrange page; on the shop, in your own browser: the ↔ button). Goes to customers with Publish website.",
+   "tile": {
+    "go": "arrange",
+    "label": "Arrange page",
+    "sub": "Drag the top buttons, menu and sidebar into your own order",
+    "open": "arrStart"
+   },
+   "type": "plugin",
+   "server": false,
+   "hash": "c77b3e5f26c1",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
   "backups": {
    "id": "backups",
    "name": "Backups",
@@ -77,7 +97,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "54caa7de93a8",
+   "hash": "e55173296ba9",
    "files": [
     "admin.json",
     "public.json"
@@ -98,7 +118,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "828e8a36a40d",
+   "hash": "ec69ea6ede9c",
    "files": [
     "admin.json",
     "public.json"
@@ -119,7 +139,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "82c7f5ddf964",
+   "hash": "e91b89d26b8b",
    "files": [
     "admin.json",
     "public.json"
@@ -145,7 +165,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "33608d46e3fa",
+   "hash": "c6a5b0e67166",
    "files": [
     "admin.json",
     "public.json"
@@ -159,7 +179,7 @@
    "description": "A light / dark button in the header. Follows the visitor's phone or computer setting, remembers their pick, and switches smoothly. Dark colours are made from the skin automatically (skins marked light-only stay light).",
    "type": "plugin",
    "server": false,
-   "hash": "5ece4cb67092",
+   "hash": "13393fc3d628",
    "files": [
     "admin.json",
     "public.json"
@@ -180,7 +200,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "891c44a8e5e5",
+   "hash": "b5d755eefbc3",
    "files": [
     "admin.json",
     "public.json"
@@ -214,7 +234,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "cedf231f5825",
+   "hash": "749faf8a582e",
    "files": [
     "admin.json",
     "public.json"
@@ -235,7 +255,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "80b60ca80f5c",
+   "hash": "0090466be554",
    "files": [
     "admin.json",
     "public.json"
@@ -260,7 +280,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "4de925579be4",
+   "hash": "287c56b944b1",
    "files": [
     "admin.json",
     "public.json"
@@ -285,7 +305,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "9d9b29731d4b",
+   "hash": "22c0839a9ee1",
    "files": [
     "admin.json",
     "public.json"
@@ -306,7 +326,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "a54507ddc2f5",
+   "hash": "8c068037b40f",
    "files": [
     "admin.json",
     "public.json"
@@ -332,7 +352,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "322f4d5083c9",
+   "hash": "a2a65e95c8e7",
    "files": [
     "admin.json",
     "public.json"
@@ -513,29 +533,12 @@
      "partOf": "storefront",
      "type": "plugin",
      "server": false
-    },
-    {
-     "id": "arrange",
-     "name": "Arrange the page",
-     "icon": "↔",
-     "version": "1.0.0",
-     "description": "Drag the top buttons, the menu bar and the sidebar sections into your own order (admin: Menu → Arrange page; on the shop, in your own browser: the ↔ button). Goes to customers with Publish website.",
-     "tile": {
-      "go": "arrange",
-      "label": "Arrange page",
-      "sub": "Drag the top buttons, menu and sidebar into your own order"
-     },
-     "partOf": "storefront",
-     "type": "plugin",
-     "server": false
     }
    ],
-   "hash": "3aa63f160ce4",
+   "hash": "9299e84c767a",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",
-    "feature-arrange.admin.json",
-    "feature-arrange.public.json",
     "feature-counter.admin.json",
     "feature-counter.public.json",
     "feature-deliveries.admin.json",
