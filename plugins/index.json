@@ -77,7 +77,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "6357d8ea50b0",
+   "hash": "d3ac8464228a",
    "files": [
     "admin.json",
     "public.json"
@@ -97,7 +97,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "ce44d5c82b36",
+   "hash": "09ca0ea96f0f",
    "files": [
     "admin.json",
     "public.json"
@@ -118,7 +118,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "1d1cb2eba242",
+   "hash": "32abd337d483",
    "files": [
     "admin.json",
     "public.json"
@@ -139,7 +139,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "33d62a99c3ec",
+   "hash": "9ac32c18b86e",
    "files": [
     "admin.json",
     "public.json"
@@ -165,7 +165,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "0f431ef034e1",
+   "hash": "d69515b5bf24",
    "files": [
     "admin.json",
     "public.json"
@@ -184,7 +184,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "f1eb384d86f2",
+   "hash": "773caab2d5da",
    "files": [
     "admin.json",
     "public.json"
@@ -198,7 +198,7 @@
    "description": "A light / dark button in the header. Follows the visitor's phone or computer setting, remembers their pick, and switches smoothly. Dark colours are made from the skin automatically (skins marked light-only stay light).",
    "type": "plugin",
    "server": false,
-   "hash": "83bf1b1cfba0",
+   "hash": "bec6996982c9",
    "files": [
     "admin.json",
     "public.json"
@@ -208,7 +208,7 @@
    "id": "documents",
    "name": "Printing & Documents",
    "icon": "🖨",
-   "version": "1.0.12",
+   "version": "1.0.13",
    "description": "Print orders, shipments and sales as invoices, bills, receipts, manifests and price lists on the letterhead (text only, for pre-printed paper); 26 document templates to write and print; the bill printer for orders.",
    "tile": {
     "go": "documents",
@@ -217,7 +217,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "23c3721ca51d",
+   "hash": "76062bcc8533",
    "files": [
     "admin.json",
     "public.json"
@@ -231,7 +231,7 @@
    "description": "Customers tap the heart on a product to keep it. The Favorites tab in their account lists everything they kept, and signed-in customers see the same list on every device.",
    "type": "plugin",
    "server": true,
-   "hash": "2bf486336804",
+   "hash": "b62a1cddece0",
    "files": [
     "admin.json",
     "public.json"
@@ -252,7 +252,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "4e47c28146b3",
+   "hash": "3267d8056e48",
    "files": [
     "admin.json",
     "public.json"
@@ -274,7 +274,7 @@
    ],
    "type": "plugin",
    "server": false,
-   "hash": "2d5f4034da0a",
+   "hash": "4a2e7d0f0882",
    "files": [
     "admin.json",
     "public.json"
@@ -308,7 +308,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "48223034df0e",
+   "hash": "009c2fae251e",
    "files": [
     "admin.json",
     "public.json"
@@ -329,7 +329,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "9a442b6456eb",
+   "hash": "9b3bb4bcef8d",
    "files": [
     "admin.json",
     "public.json"
@@ -354,7 +354,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "3151a6d5a528",
+   "hash": "6a3031eaf231",
    "files": [
     "admin.json",
     "public.json"
@@ -376,7 +376,7 @@
    ],
    "type": "plugin",
    "server": false,
-   "hash": "d9a4526deb7e",
+   "hash": "fefba3c339a3",
    "files": [
     "admin.json",
     "public.json"
@@ -401,7 +401,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "6cccaccd3c44",
+   "hash": "6c748a9f8d1b",
    "files": [
     "admin.json",
     "public.json"
@@ -415,7 +415,7 @@
    "description": "Decorates the logo for holidays from a week before: snow at Christmas, fireworks at New Year, hearts at Valentine's, eggs at Easter, ghosts at Halloween, and small touches for Carnival, Divali, Independence and other Trinidad & Tobago holidays.",
    "type": "plugin",
    "server": false,
-   "hash": "c7b80eef6763",
+   "hash": "76e6d4592cb2",
    "files": [
     "admin.json",
     "public.json"
@@ -436,7 +436,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "308850ff62e5",
+   "hash": "f6ff65c8e057",
    "files": [
     "admin.json",
     "public.json"
@@ -450,7 +450,7 @@
    "description": "Counts visits to every page of the site (once per visitor session; robots and the owner's browser left out) and shows the total, today and the last 30 days at the top of Statistics.",
    "type": "plugin",
    "server": true,
-   "hash": "c30d1e0390ae",
+   "hash": "c03cddecb75e",
    "files": [
     "admin.json",
     "public.json"
@@ -476,7 +476,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "711d1c6afdfb",
+   "hash": "ddd012261892",
    "files": [
     "admin.json",
     "public.json"
@@ -495,7 +495,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "8df87564e08c",
+   "hash": "3447a8cbb21e",
    "files": [
     "admin.json",
     "public.json"
@@ -580,7 +580,7 @@
      "server": false
     }
    ],
-   "hash": "6221fb7713d0",
+   "hash": "04dd8c0d381c",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",
