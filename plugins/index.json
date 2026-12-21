@@ -77,7 +77,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "c2b58f935a27",
+   "hash": "3475cc323552",
    "files": [
     "admin.json",
     "public.json"
@@ -98,7 +98,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "a12185ceaab1",
+   "hash": "4eb147023792",
    "files": [
     "admin.json",
     "public.json"
@@ -119,7 +119,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "f274996d90ad",
+   "hash": "a6c990d8e72e",
    "files": [
     "admin.json",
     "public.json"
@@ -145,7 +145,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "aab699032bbd",
+   "hash": "aba94d51da4b",
    "files": [
     "admin.json",
     "public.json"
@@ -159,7 +159,7 @@
    "description": "A light / dark button in the header. Follows the visitor's phone or computer setting, remembers their pick, and switches smoothly. Dark colours are made from the skin automatically (skins marked light-only stay light).",
    "type": "plugin",
    "server": false,
-   "hash": "329c4be02de3",
+   "hash": "421a8db65eec",
    "files": [
     "admin.json",
     "public.json"
@@ -180,7 +180,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "d772a7f808df",
+   "hash": "13cdbb5e3012",
    "files": [
     "admin.json",
     "public.json"
@@ -214,7 +214,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "e184fe936627",
+   "hash": "d3b326358d7a",
    "files": [
     "admin.json",
     "public.json"
@@ -235,7 +235,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "88192a86d736",
+   "hash": "ef7a43903edf",
    "files": [
     "admin.json",
     "public.json"
@@ -260,7 +260,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "b4ba5a06542a",
+   "hash": "f4fbee806de5",
    "files": [
     "admin.json",
     "public.json"
@@ -285,7 +285,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "c44f3d2fb442",
+   "hash": "8595ac018389",
    "files": [
     "admin.json",
     "public.json"
@@ -306,7 +306,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "7f34dd1265b3",
+   "hash": "547b64ab3977",
    "files": [
     "admin.json",
     "public.json"
@@ -332,7 +332,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "d1a75ac3c60a",
+   "hash": "c9cc642d144b",
    "files": [
     "admin.json",
     "public.json"
@@ -513,12 +513,29 @@
      "partOf": "storefront",
      "type": "plugin",
      "server": false
+    },
+    {
+     "id": "arrange",
+     "name": "Arrange the page",
+     "icon": "↔",
+     "version": "1.0.0",
+     "description": "Drag the top buttons, the menu bar and the sidebar sections into your own order (admin: Menu → Arrange page; on the shop, in your own browser: the ↔ button). Goes to customers with Publish website.",
+     "tile": {
+      "go": "arrange",
+      "label": "Arrange page",
+      "sub": "Drag the top buttons, menu and sidebar into your own order"
+     },
+     "partOf": "storefront",
+     "type": "plugin",
+     "server": false
     }
    ],
-   "hash": "f125caea4659",
+   "hash": "9e6e5b332089",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",
+    "feature-arrange.admin.json",
+    "feature-arrange.public.json",
     "feature-counter.admin.json",
     "feature-counter.public.json",
     "feature-deliveries.admin.json",

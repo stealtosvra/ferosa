@@ -173,6 +173,21 @@
       "partOf": "storefront",
       "type": "plugin",
       "server": false
+    },
+    {
+      "id": "arrange",
+      "name": "Arrange the page",
+      "icon": "↔",
+      "version": "1.0.0",
+      "description": "Drag the top buttons, the menu bar and the sidebar sections into your own order (admin: Menu → Arrange page; on the shop, in your own browser: the ↔ button). Goes to customers with Publish website.",
+      "tile": {
+        "go": "arrange",
+        "label": "Arrange page",
+        "sub": "Drag the top buttons, menu and sidebar into your own order"
+      },
+      "partOf": "storefront",
+      "type": "plugin",
+      "server": false
     }
   ]
 }
