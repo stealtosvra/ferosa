@@ -2,12 +2,12 @@
   "id": "store-map",
   "name": "Store Map",
   "icon": "🗺",
-  "version": "0.2.0",
-  "description": "Stage 1 of the store finder: walk the shop with your phone; steps and compass draw a floor plan while you mark aisles and bays (with a photo each). Saved to your order system for the 3D store finder.",
+  "version": "0.3.0",
+  "description": "Map your shop wall by wall: add each wall, upload a video of it (sweeps right → left and back, row after row) and every product's place on that wall is found and stitched into a picture of the wall. Training photos teach it your labels. Used by the Product Finder.",
   "tile": {
     "go": "storemap",
     "label": "Store Map",
-    "sub": "Walk the shop with your phone to map aisles &amp; bays"
+    "sub": "One section per wall: upload a video of each wall"
   },
   "type": "plugin",
   "server": true

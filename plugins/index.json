@@ -77,7 +77,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "4291a8c28363",
+   "hash": "362f776a314a",
    "files": [
     "admin.json",
     "public.json"
@@ -97,7 +97,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "de0bff5a9cd1",
+   "hash": "47431b888f53",
    "files": [
     "admin.json",
     "public.json"
@@ -118,7 +118,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "25a9023541e7",
+   "hash": "6cc85be67c03",
    "files": [
     "admin.json",
     "public.json"
@@ -139,7 +139,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "66467b5d4e75",
+   "hash": "89d7eb26ebaf",
    "files": [
     "admin.json",
     "public.json"
@@ -165,7 +165,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "52ef46589945",
+   "hash": "e01d109a13fb",
    "files": [
     "admin.json",
     "public.json"
@@ -184,7 +184,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "03bd494d490d",
+   "hash": "61fdaabe7ea3",
    "files": [
     "admin.json",
     "public.json"
@@ -198,7 +198,7 @@
    "description": "A light / dark button in the header. Follows the visitor's phone or computer setting, remembers their pick, and switches smoothly. Dark colours are made from the skin automatically (skins marked light-only stay light).",
    "type": "plugin",
    "server": false,
-   "hash": "c0cbe396a2ff",
+   "hash": "1d3f5c2f00f2",
    "files": [
     "admin.json",
     "public.json"
@@ -217,7 +217,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "be51269cd50d",
+   "hash": "90d503a0fb8b",
    "files": [
     "admin.json",
     "public.json"
@@ -238,7 +238,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "46cf9c038063",
+   "hash": "a6153cc9ad20",
    "files": [
     "admin.json",
     "public.json"
@@ -260,7 +260,7 @@
    ],
    "type": "plugin",
    "server": false,
-   "hash": "248a4db80a19",
+   "hash": "dc3885ae547f",
    "files": [
     "admin.json",
     "public.json"
@@ -294,7 +294,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "34227be2ce26",
+   "hash": "130d9f6bf0e2",
    "files": [
     "admin.json",
     "public.json"
@@ -315,7 +315,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "a103ed8c152d",
+   "hash": "cb2cb1594ab5",
    "files": [
     "admin.json",
     "public.json"
@@ -340,7 +340,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "6485b1380f55",
+   "hash": "ebb7e8825c3f",
    "files": [
     "admin.json",
     "public.json"
@@ -362,7 +362,7 @@
    ],
    "type": "plugin",
    "server": false,
-   "hash": "f06248e06e47",
+   "hash": "a7842c5b9856",
    "files": [
     "admin.json",
     "public.json"
@@ -387,7 +387,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "6c72f8799bd6",
+   "hash": "5bacb61d5c21",
    "files": [
     "admin.json",
     "public.json"
@@ -401,7 +401,7 @@
    "description": "Decorates the logo for holidays from a week before: snow at Christmas, fireworks at New Year, hearts at Valentine's, eggs at Easter, ghosts at Halloween, and small touches for Carnival, Divali, Independence and other Trinidad & Tobago holidays.",
    "type": "plugin",
    "server": false,
-   "hash": "3a2fdeeb154a",
+   "hash": "2884f56dbffc",
    "files": [
     "admin.json",
     "public.json"
@@ -422,7 +422,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "24c9846d8854",
+   "hash": "c992f7aa63d7",
    "files": [
     "admin.json",
     "public.json"
@@ -436,7 +436,7 @@
    "description": "Counts visits to every page of the site (once per visitor session; robots and the owner's browser left out) and shows the total, today and the last 30 days at the top of Statistics.",
    "type": "plugin",
    "server": true,
-   "hash": "8919d8ccb6a5",
+   "hash": "4a464071c6a3",
    "files": [
     "admin.json",
     "public.json"
@@ -462,7 +462,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "e3e515425803",
+   "hash": "e8912578791a",
    "files": [
     "admin.json",
     "public.json"
@@ -472,16 +472,16 @@
    "id": "store-map",
    "name": "Store Map",
    "icon": "🗺",
-   "version": "0.2.0",
-   "description": "Stage 1 of the store finder: walk the shop with your phone; steps and compass draw a floor plan while you mark aisles and bays (with a photo each). Saved to your order system for the 3D store finder.",
+   "version": "0.3.0",
+   "description": "Map your shop wall by wall: add each wall, upload a video of it (sweeps right → left and back, row after row) and every product's place on that wall is found and stitched into a picture of the wall. Training photos teach it your labels. Used by the Product Finder.",
    "tile": {
     "go": "storemap",
     "label": "Store Map",
-    "sub": "Walk the shop with your phone to map aisles &amp; bays"
+    "sub": "One section per wall: upload a video of each wall"
    },
    "type": "plugin",
    "server": true,
-   "hash": "fff9618caf77",
+   "hash": "6288a1a661c4",
    "files": [
     "admin.json",
     "public.json"
@@ -566,7 +566,7 @@
      "server": false
     }
    ],
-   "hash": "93cad2939c3a",
+   "hash": "7a956626a7fa",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",
