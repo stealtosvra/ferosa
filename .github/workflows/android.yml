@@ -1,4 +1,4 @@
-# Builds the Ferosa Android app (android/ folder) on GitHub. Download the results from the run's "Artifacts":
+# Builds the Ferosa Android app (android/ folder) on GitHub. Direct download: https://github.com/stealtosvra/ferosa/releases/tag/app-latest
 #   ferosa-app-release.aab  -> upload to Google Play (signed with your upload key, once the secrets below are set)
 #   ferosa-app-test.apk     -> install on a phone to try it
 # Secrets (repository Settings > Secrets and variables > Actions): KEYSTORE_B64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
@@ -7,6 +7,8 @@ on:
   push:
     paths: ['android/**', '.github/workflows/android.yml']
   workflow_dispatch:
+permissions:
+  contents: write   # to put the app on the Releases page
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -33,3 +35,9 @@ jobs:
           if [ -n "$KEYSTORE_FILE" ]; then gradle --no-daemon bundleRelease && cp app/build/outputs/bundle/release/app-release.aab ../out/ferosa-app-release.aab; fi
       - uses: actions/upload-artifact@v4
         with: { name: ferosa-app, path: out/ }
+      - name: Put the app on the Releases page (direct download link)
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          N="Ferosa app - build ${{ github.run_number }}"
+          if gh release view app-latest >/dev/null 2>&1; then gh release edit app-latest --title "$N"; gh release upload app-latest out/* --clobber;
+          else gh release create app-latest out/* --title "$N" --notes "Latest Ferosa Android app. ferosa-app-test.apk installs on any Android phone; ferosa-app-release.aab is for Google Play." --prerelease; fi
