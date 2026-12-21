@@ -2,7 +2,7 @@
   "id": "seo-google",
   "name": "SEO & Google Ads",
   "icon": "🔎",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Edit how the shop shows up on Google (title, description, business details, terms), connect Search Console, and measure Google Ads / Analytics with a cookie notice.",
   "tile": {
     "go": "seo",

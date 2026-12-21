@@ -77,7 +77,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "1bc51f694201",
+   "hash": "25bbf1715ded",
    "files": [
     "admin.json",
     "public.json"
@@ -97,7 +97,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "2e7bb20ffe8e",
+   "hash": "2428872ae583",
    "files": [
     "admin.json",
     "public.json"
@@ -118,7 +118,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "4d315b9b1af8",
+   "hash": "cc12de374a10",
    "files": [
     "admin.json",
     "public.json"
@@ -139,7 +139,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "8fee06ecf3be",
+   "hash": "49730f188dd0",
    "files": [
     "admin.json",
     "public.json"
@@ -165,7 +165,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "06036601b5b3",
+   "hash": "80fc3db27b0d",
    "files": [
     "admin.json",
     "public.json"
@@ -184,7 +184,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "31ab659eae8a",
+   "hash": "723cbb7b617d",
    "files": [
     "admin.json",
     "public.json"
@@ -198,7 +198,7 @@
    "description": "A light / dark button in the header. Follows the visitor's phone or computer setting, remembers their pick, and switches smoothly. Dark colours are made from the skin automatically (skins marked light-only stay light).",
    "type": "plugin",
    "server": false,
-   "hash": "c81a961d516e",
+   "hash": "bf91f38fb7fb",
    "files": [
     "admin.json",
     "public.json"
@@ -217,7 +217,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "48978558a1b3",
+   "hash": "84e3b890509b",
    "files": [
     "admin.json",
     "public.json"
@@ -238,7 +238,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "fd48f05ab1f2",
+   "hash": "1551b2e6dd0f",
    "files": [
     "admin.json",
     "public.json"
@@ -260,7 +260,7 @@
    ],
    "type": "plugin",
    "server": false,
-   "hash": "69800e414244",
+   "hash": "6409f9aae030",
    "files": [
     "admin.json",
     "public.json"
@@ -294,7 +294,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "cd23e0773a26",
+   "hash": "19487c6717ef",
    "files": [
     "admin.json",
     "public.json"
@@ -315,7 +315,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "3f78cd0670d3",
+   "hash": "2396a308eb9e",
    "files": [
     "admin.json",
     "public.json"
@@ -340,7 +340,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "b680b3295d84",
+   "hash": "9684bbafc33f",
    "files": [
     "admin.json",
     "public.json"
@@ -362,7 +362,7 @@
    ],
    "type": "plugin",
    "server": false,
-   "hash": "072be04a2b8e",
+   "hash": "f723465c0ce5",
    "files": [
     "admin.json",
     "public.json"
@@ -387,7 +387,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "5381cec3d154",
+   "hash": "81f9b7cb9691",
    "files": [
     "admin.json",
     "public.json"
@@ -401,7 +401,7 @@
    "description": "Decorates the logo for holidays from a week before: snow at Christmas, fireworks at New Year, hearts at Valentine's, eggs at Easter, ghosts at Halloween, and small touches for Carnival, Divali, Independence and other Trinidad & Tobago holidays.",
    "type": "plugin",
    "server": false,
-   "hash": "d3f4b561472f",
+   "hash": "f1b7139308fc",
    "files": [
     "admin.json",
     "public.json"
@@ -411,7 +411,7 @@
    "id": "seo-google",
    "name": "SEO & Google Ads",
    "icon": "🔎",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "description": "Edit how the shop shows up on Google (title, description, business details, terms), connect Search Console, and measure Google Ads / Analytics with a cookie notice.",
    "tile": {
     "go": "seo",
@@ -422,7 +422,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "a3a3e4ed93f9",
+   "hash": "6c31f861fe7b",
    "files": [
     "admin.json",
     "public.json"
@@ -436,7 +436,7 @@
    "description": "Counts visits to every page of the site (once per visitor session; robots and the owner's browser left out) and shows the total, today and the last 30 days at the top of Statistics.",
    "type": "plugin",
    "server": true,
-   "hash": "a2c215aaeaf2",
+   "hash": "ecc59a35b039",
    "files": [
     "admin.json",
     "public.json"
@@ -462,7 +462,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "7811c4151bbc",
+   "hash": "ad3b49a2ed3a",
    "files": [
     "admin.json",
     "public.json"
@@ -481,7 +481,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "adace501536d",
+   "hash": "2799500996b9",
    "files": [
     "admin.json",
     "public.json"
@@ -492,7 +492,7 @@
    "type": "site",
    "name": "Storefront",
    "icon": "🛍️",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "description": "The storefront: catalogue, In store / Order in, filters, product details, cart, pre-orders, accounts, requests, the shop admin and order inbox — with supplier catalogues, in-store stock, price labels, the size picker and deliveries built in.",
    "sites": [
     "beadstore",
@@ -566,7 +566,7 @@
      "server": false
     }
    ],
-   "hash": "e85eee6dcc62",
+   "hash": "d0be9b46fa12",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",
