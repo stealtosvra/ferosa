@@ -77,7 +77,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "1109f8075c02",
+   "hash": "f8858ef05333",
    "files": [
     "admin.json",
     "public.json"
@@ -97,7 +97,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "855dbf6cc55c",
+   "hash": "c29ee95e8d25",
    "files": [
     "admin.json",
     "public.json"
@@ -118,7 +118,7 @@
    "wire": "wireBots",
    "type": "plugin",
    "server": true,
-   "hash": "bcab66a42e16",
+   "hash": "eb498486813c",
    "files": [
     "admin.json",
     "public.json"
@@ -139,7 +139,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "400786e0f18c",
+   "hash": "fef61d94300a",
    "files": [
     "admin.json",
     "public.json"
@@ -165,7 +165,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "f2a6543bb549",
+   "hash": "0ce1e71dfcea",
    "files": [
     "admin.json",
     "public.json"
@@ -184,7 +184,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "0e35355ff05a",
+   "hash": "ffb7393fc3c5",
    "files": [
     "admin.json",
     "public.json"
@@ -198,7 +198,7 @@
    "description": "A light / dark button in the header. Follows the visitor's phone or computer setting, remembers their pick, and switches smoothly. Dark colours are made from the skin automatically (skins marked light-only stay light).",
    "type": "plugin",
    "server": false,
-   "hash": "a50838fc30a0",
+   "hash": "50139b4ff714",
    "files": [
     "admin.json",
     "public.json"
@@ -217,7 +217,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "56e495ba4455",
+   "hash": "bfbc2688fc77",
    "files": [
     "admin.json",
     "public.json"
@@ -238,7 +238,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "46b357754c24",
+   "hash": "11046e4cd6b0",
    "files": [
     "admin.json",
     "public.json"
@@ -260,7 +260,7 @@
    ],
    "type": "plugin",
    "server": false,
-   "hash": "db9c4902fab7",
+   "hash": "1ebe66f9a932",
    "files": [
     "admin.json",
     "public.json"
@@ -294,7 +294,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "fb8abb86fdde",
+   "hash": "9b6ccc00aa5e",
    "files": [
     "admin.json",
     "public.json"
@@ -315,7 +315,7 @@
    "wire": "wirePale",
    "type": "plugin",
    "server": false,
-   "hash": "7b5af8d11658",
+   "hash": "d7cdbac39f15",
    "files": [
     "admin.json",
     "public.json"
@@ -340,7 +340,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "53846a625af2",
+   "hash": "bded7892bfd7",
    "files": [
     "admin.json",
     "public.json"
@@ -362,7 +362,7 @@
    ],
    "type": "plugin",
    "server": false,
-   "hash": "0f6dbcb9d377",
+   "hash": "f821475a8a3f",
    "files": [
     "admin.json",
     "public.json"
@@ -387,7 +387,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "c4c2da48e148",
+   "hash": "ff0aaf4ebe5a",
    "files": [
     "admin.json",
     "public.json"
@@ -401,7 +401,7 @@
    "description": "Decorates the logo for holidays from a week before: snow at Christmas, fireworks at New Year, hearts at Valentine's, eggs at Easter, ghosts at Halloween, and small touches for Carnival, Divali, Independence and other Trinidad & Tobago holidays.",
    "type": "plugin",
    "server": false,
-   "hash": "100d9db135c6",
+   "hash": "e3903b2d9984",
    "files": [
     "admin.json",
     "public.json"
@@ -422,7 +422,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "bf30d9d11af3",
+   "hash": "185cf3171c3d",
    "files": [
     "admin.json",
     "public.json"
@@ -436,7 +436,7 @@
    "description": "Counts visits to every page of the site (once per visitor session; robots and the owner's browser left out) and shows the total, today and the last 30 days at the top of Statistics.",
    "type": "plugin",
    "server": true,
-   "hash": "2b7d69ecad7e",
+   "hash": "bdf13c067e07",
    "files": [
     "admin.json",
     "public.json"
@@ -462,7 +462,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "5add426be67c",
+   "hash": "cd289c7cf071",
    "files": [
     "admin.json",
     "public.json"
@@ -481,7 +481,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "64fca946a4d0",
+   "hash": "02751d88d865",
    "files": [
     "admin.json",
     "public.json"
@@ -566,7 +566,7 @@
      "server": false
     }
    ],
-   "hash": "a8b6d49bc402",
+   "hash": "ffb93b584349",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",
