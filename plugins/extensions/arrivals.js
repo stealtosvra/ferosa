@@ -35,11 +35,16 @@
    const aside=q('#aside'),main=q('main');if(!aside||!main||q('#arrivalsPage'))return;
    const nav=document.createElement('div');nav.className='card side-sec nav-sec';nav.id='arrivalsNav';
    nav.innerHTML='<a class="btn" href="#new-arrivals">New Arrivals</a>';
+   const updates=aside.querySelector('.store-news')||document.createElement('a');
+   updates.className='card side-sec nav-sec btn primary store-news';
+   updates.href='/updates/';
+   updates.textContent='Store updates →';
    function place(){
      const market=q('#mkSide'),store=q('.instore-sec');
      if(market){if(market.nextElementSibling!==nav)market.after(nav)}
-     else if(store){if(store.previousElementSibling!==nav)store.before(nav)}
+     else if(store){if(store.previousElementSibling!==updates||updates.previousElementSibling!==nav)store.before(nav)}
      else if(!nav.isConnected)aside.append(nav);
+     if(nav.nextElementSibling!==updates)nav.after(updates);
    }
    place();new MutationObserver(place).observe(aside,{childList:true});
    const page=document.createElement('section');page.id='arrivalsPage';page.hidden=true;
