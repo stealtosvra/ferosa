@@ -73,18 +73,28 @@ self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(
 function storable(res){
  return res.type==='opaque'||(res.ok&&res.status===200&&!res.redirected&&!/no-store|private/i.test(res.headers.get('cache-control')||''));
 }
-async function refreshPhoto(req){
+async function refreshPhoto(req,hit){
  const entry=await records('readonly',s=>s.get(req.url)).catch(()=>null);
  if(entry&&Date.now()-entry.time<WEEK)return;
  if(refreshes.has(req.url))return refreshes.get(req.url);
- const job=fetch(req).then(res=>storable(res)?rememberPhoto(req,res):undefined)
+ const headers=new Headers(req.headers);
+ const etag=hit.headers.get('etag'),date=hit.headers.get('last-modified');
+ const conditional=new URL(req.url).origin===self.location.origin&&!req.integrity;
+ if(conditional&&etag)headers.set('If-None-Match',etag);
+ else if(conditional&&date)headers.set('If-Modified-Since',date);
+ const job=fetch(req,conditional?{headers,mode:'same-origin',cache:'no-cache'}:{}).then(res=>{
+  if(res.status===304||(res.ok&&etag&&etag===res.headers.get('etag'))){
+   return records('readwrite',s=>s.put({time:Date.now()},req.url));
+  }
+  if(storable(res))return rememberPhoto(req,res);
+ })
   .finally(()=>refreshes.delete(req.url));
  refreshes.set(req.url,job);
  return job;
 }
 async function photo(req){
  const hit=await cached(PHOTOS,req);
- if(hit)return {res:hit,done:refreshPhoto(req)};
+ if(hit)return {res:hit,done:refreshPhoto(req,hit)};
  const res=await fetch(req);
  return {res,done:storable(res)?rememberPhoto(req,res.clone()):null};
 }
@@ -125,6 +135,16 @@ async function resource(req,versioned,page){
  if(!page&&/text\/html/i.test(res.headers.get('content-type')||''))return {res};
  return {res,done:saveResource(req,res.clone(),!page)};
 }
+// Only share matching, concurrent public asset reads. Do not share navigations.
+const pendingAssets=new Map();
+function sharedAsset(req,code){
+ const id=JSON.stringify([req.url,req.mode,req.credentials,req.cache,req.integrity,[...req.headers]]);
+ const active=pendingAssets.get(id);
+ if(active)return active.then(({res,done})=>({res:res.clone(),done}));
+ const work=resource(req,code,false).finally(()=>pendingAssets.delete(id));
+ pendingAssets.set(id,work);
+ return work;
+}
 self.addEventListener('fetch',event=>{
  const req=event.request;
  if(req.method!=='GET'||req.cache==='no-store'||req.headers.has('range')||req.headers.has('authorization'))return;
@@ -136,7 +156,7 @@ self.addEventListener('fetch',event=>{
   const code=/\/plugins\/.*\.json$/.test(u.pathname)&&u.searchParams.has('v');
   const data=/\/(catalog-data|legacy-data)\.js$|\/data\/[^/]+\.js$/.test(u.pathname);
   const page=req.mode==='navigate'&&!u.search&&(u.href===self.registration.scope||u.href===new URL('index.html',self.registration.scope).href);
-  if(code||data||page)response=resource(req,code,page);
+  if(page)response=resource(req,false,true);else if(code||data)response=sharedAsset(req,code);
  }
  if(!response)return;
  event.respondWith(response.then(x=>x.res));
