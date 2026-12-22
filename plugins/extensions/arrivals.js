@@ -34,7 +34,7 @@
  function mount(){
    const aside=q('#aside'),main=q('main');if(!aside||!main||q('#arrivalsPage'))return;
    const nav=document.createElement('div');nav.className='card side-sec nav-sec';nav.id='arrivalsNav';
-   nav.innerHTML='<a class="btn primary arrivalLink" href="#new-arrivals">New Arrivals</a><a class="btn store-news" href="/updates/">Store updates</a>';
+   nav.innerHTML='<a class="btn primary arrivalLink" href="#new-arrivals">New Arrivals</a><a class="btn updatesLink" href="/updates/">Store updates</a>';
    function place(){
      const market=q('#mkSide'),store=q('.instore-sec');
      if(market){if(market.nextElementSibling!==nav)market.after(nav)}
