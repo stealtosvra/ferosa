@@ -1,19 +1,20 @@
 import fs from 'node:fs'
 import crypto from 'node:crypto'
 import {setTimeout as sleep} from 'node:timers/promises'
-const env=process.env, id=env.GITHUB_RUN_ID, base='https://ferosah.com/updates/'
+const env=process.env, edit=process.argv[2]==='write'?JSON.parse(env.ENTRY).article?.trim():'', id=edit||env.GITHUB_RUN_ID, base='https://ferosah.com/updates/'
 const file='updates/posts.json', posts=JSON.parse(fs.readFileSync(file))
 let post=posts.find(p=>p.id===id)
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 function write(){
- if(post)return
+ if(edit&&(!/^\d+$/.test(edit)||!post))throw Error('Unknown article')
+ if(post&&!edit)return
  const data=JSON.parse(env.ENTRY), title=data.title.trim(), body=data.body.trim().replaceAll('\\n','\n'), image=(data.image||'').trim()
- const channels=(env.CHANNELS||'').toLowerCase().split(/[, ]+/).filter(c=>['facebook','instagram','x'].includes(c)&&data[c]===true)
+ const channels=edit?[]:(env.CHANNELS||'').toLowerCase().split(/[, ]+/).filter(c=>['facebook','instagram','x'].includes(c)&&data[c]===true)
  if(!title||!body||title.length>150||body.length>12000)throw Error('Use a headline up to 150 characters and text up to 12000.')
  if(image&&new URL(image).protocol!=='https:')throw Error('Use HTTPS for the photo.')
  if(channels.includes('instagram')&&!image)throw Error('Add a public JPEG or uncheck Instagram.')
- post={id,title,body,image,channels:[...new Set(channels)],date:new Date().toISOString()}
- posts.unshift(post)
+ if(edit)Object.assign(post,{title,body,image,updated:new Date().toISOString()})
+ else {post={id,title,body,image,channels:[...new Set(channels)],date:new Date().toISOString()};posts.unshift(post)}
  fs.writeFileSync(file,JSON.stringify(posts,null,2)+'\n')
  const url=base+id+'.html'
  const html=fs.readFileSync('updates/index.html','utf8')

@@ -2,6 +2,10 @@ name: Publish store update
 on:
   workflow_dispatch:
     inputs:
+      article:
+        description: Existing post ID (leave blank for a new update)
+        required: false
+        type: string
       title:
         description: Headline
         required: true
@@ -47,6 +51,7 @@ jobs:
             git push origin HEAD:main
           fi
       - name: Share published article
+        if: inputs.article == ''
         env:
           META_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           PAGE: ${{ vars.FB_PAGE_ID }}
