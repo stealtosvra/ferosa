@@ -430,7 +430,7 @@
    "description": "Counts visits to every page of the site (once per visitor session; robots and the owner's browser left out) and shows the total, today and the last 30 days at the top of Statistics.",
    "type": "plugin",
    "server": true,
-   "hash": "679f3f6805e0",
+   "hash": "9a9da23466e3",
    "files": [
     "admin.json",
     "public.json"
@@ -560,7 +560,7 @@
      "server": false
     }
    ],
-   "hash": "0ffe2b1a8ac4",
+   "hash": "f7fcce6d37d0",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",
