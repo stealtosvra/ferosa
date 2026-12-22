@@ -22,3 +22,8 @@ html body .ferosaAdminBar .top-actions:has(#acBtn){display:flex!important;flex-w
  box-shadow:0 0 11px 1px color-mix(in srgb,var(--accent,#c68bce) 32%,transparent),inset 0 0 8px #ffffff18;
 }
 #aside #arrivalsNav>a.arrivalLink[aria-current]{outline:1px solid currentColor;outline-offset:-3px}
+
+#aside #arrivalsNav>a.btn.primary.store-news{
+ filter:brightness(.97);
+ box-shadow:0 0 11px 1px color-mix(in srgb,var(--accent,#c68bce) 26%,transparent),inset 0 0 8px #ffffff12;
+}
