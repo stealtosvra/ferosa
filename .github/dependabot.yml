@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: npm
+    directory: /updates/vendor
+    schedule:
+      interval: weekly
+    groups:
+      sodium:
+        patterns: ["libsodium", "libsodium-wrappers"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]

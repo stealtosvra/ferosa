@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><script>
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'self' https://www.googletagmanager.com 'sha256-yfFYiCV8uDjgsBEPLCxvK/SIqtByqjV2xwkyUdH5HVs=' 'sha256-o2oOn0GFyUDhwYaxfoGJ0aWVR8j8irXx4/SPcvVMDjs=' 'sha256-wpiqTkRXc/I/Fk4cMLGn3MPUfxkISRP4gUCmZmbCr0I=';script-src-attr 'none';object-src 'none';base-uri 'none';form-action 'self';upgrade-insecure-requests"><script>
 window.dataLayer=window.dataLayer||[];
 function gtag(){window.dataLayer.push(arguments)}
 (function(){
@@ -23,6 +23,7 @@ function applyTheme(){
  document.documentElement.dataset.theme=mode
 }
 applyTheme()
+document.addEventListener('DOMContentLoaded',()=>document.getElementById('toggleModeButton').addEventListener('click',toggleMode))
 systemMode.addEventListener('change',applyTheme)
 addEventListener('storage',applyTheme)
 addEventListener('pageshow',applyTheme)
@@ -42,7 +43,7 @@ button,nav a{background:var(--accent);color:var(--on);border:1px solid transpare
 nav button{background:var(--card);color:var(--ink);border-color:var(--line)}button:hover,nav a:hover{filter:brightness(1.12)}
 [data-theme=dark] .dark,[data-theme=light] .light{display:none}
 @media(max-width:540px){nav,main{padding:16px}nav{gap:7px}em{display:block;font-size:15px}nav button,nav a{padding:10px}}
-</style></head><body><header><nav><strong>Ferosa <em>the Beads Lady</em></strong><button onclick="toggleMode()" aria-label="Switch light or dark mode"><span class="dark">☾ Dark</span><span class="light">☀ Light</span></button><a href="/">Shop →</a></nav></header>
+</style></head><body><header><nav><strong>Ferosa <em>the Beads Lady</em></strong><button id="toggleModeButton" aria-label="Switch light or dark mode"><span class="dark">☾ Dark</span><span class="light">☀ Light</span></button><a href="/">Shop →</a></nav></header>
 <main><time>Ferosah Blog</time><h1>Store updates</h1><section>Loading…</section><button hidden>Older posts</button></main>
 <script>
 const feed=document.querySelector('section'),more=document.querySelector('main button')
