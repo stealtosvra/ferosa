@@ -31,7 +31,7 @@ nav button{background:var(--card);color:var(--ink);border-color:var(--line)}butt
 </style></head><body><header><nav><strong>Ferosa <em>the Beads Lady</em></strong><button onclick="toggleMode()" aria-label="Switch light or dark mode"><span class="dark">☾ Dark</span><span class="light">☀ Light</span></button><a href="/">Shop →</a></nav></header>
 <main><h1>Store updates</h1><section>Loading…</section><button hidden>Older posts</button></main>
 <script>
-const feed=document.querySelector('section'),more=document.querySelector('button')
+const feed=document.querySelector('section'),more=document.querySelector('main button')
 fetch('./posts.json',{cache:'no-store'}).then(r=>r.json()).then(posts=>{
  feed.textContent=posts.length?'':'No updates yet.'
  function next(){
