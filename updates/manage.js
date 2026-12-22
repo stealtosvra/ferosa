@@ -1,3 +1,4 @@
+ferosaOwner(()=>{
 if(window.top!==window.self){document.body.replaceChildren();throw Error('Open directly')}
 
 const $=id=>document.getElementById(id),say=text=>$('statusLine').textContent=text
@@ -93,3 +94,5 @@ task('publish',async()=>{
  say('Queued. See publishing history for completion.');$('publish').hidden=true
 })
 for(const id of ['article','title','body','image'])$(id).addEventListener('input',()=>$('publish').hidden=false)
+
+})
