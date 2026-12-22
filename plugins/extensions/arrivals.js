@@ -34,17 +34,18 @@
  function mount(){
    const aside=q('#aside'),main=q('main');if(!aside||!main||q('#arrivalsPage'))return;
    const nav=document.createElement('div');nav.className='card side-sec nav-sec';nav.id='arrivalsNav';
-   nav.innerHTML='<a class="btn" href="#new-arrivals">New Arrivals</a>';
+   nav.innerHTML='<a class="btn arrivalLink" href="#new-arrivals"><svg aria-hidden="true" width="38" height="42" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 52"><path d="M3 20L21 38M45 20L27 38M16 20L23 38M32 20L25 38" fill="none" stroke="#fff8e5" stroke-width="1.6"/><path fill="#ff8164" d="M2 22a22 20 0 0 1 44 0Q39 16 32 22Q24 16 16 22Q9 16 2 22"/><path fill="#fff4cf" d="M16 22Q16 7 24 2Q32 7 32 22Q24 16 16 22"/><path fill="#ffbf48" d="M14 35H34V50H14Z"/><path fill="#e68932" d="M14 35L18 31H30L34 35Z"/><path fill="#fff1ba" d="M22 31H26V41L24 39L22 41Z"/><path stroke="#ac5722" d="M14 35H34"/></svg><span>New Arrivals</span></a>';
    const updates=aside.querySelector('.store-news')||document.createElement('a');
-   updates.className='card side-sec nav-sec btn primary store-news';
+   updates.className='btn primary store-news';
    updates.href='/updates/';
    updates.textContent='Store updates →';
+   nav.append(updates);
    function place(){
      const market=q('#mkSide'),store=q('.instore-sec');
      if(market){if(market.nextElementSibling!==nav)market.after(nav)}
-     else if(store){if(store.previousElementSibling!==updates||updates.previousElementSibling!==nav)store.before(nav)}
+     else if(store){if(store.previousElementSibling!==nav)store.before(nav)}
      else if(!nav.isConnected)aside.append(nav);
-     if(nav.nextElementSibling!==updates)nav.after(updates);
+     
    }
    place();new MutationObserver(place).observe(aside,{childList:true});
    const page=document.createElement('section');page.id='arrivalsPage';page.hidden=true;
@@ -78,7 +79,7 @@
      }
    }
    page.querySelector('button').onclick=leave;
-   nav.onclick=e=>{e.preventDefault();show()};
+   nav.firstChild.onclick=e=>{e.preventDefault();show()};
    document.addEventListener('click',e=>{if(!page.hidden&&!nav.contains(e.target)&&e.target.closest('#aside a,#aside button:not(#sideClose),#aside [data-cat],#brand,[data-mkside]'))leave()},true);
    addEventListener('hashchange',()=>location.hash===hash?show():leave());
    if(location.hash===hash)show();
