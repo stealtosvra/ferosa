@@ -34,12 +34,7 @@
  function mount(){
    const aside=q('#aside'),main=q('main');if(!aside||!main||q('#arrivalsPage'))return;
    const nav=document.createElement('div');nav.className='card side-sec nav-sec';nav.id='arrivalsNav';
-   nav.innerHTML='<a class="btn arrivalLink" href="#new-arrivals"><svg aria-hidden="true" width="38" height="42" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 52"><path d="M3 20L21 38M45 20L27 38M16 20L23 38M32 20L25 38" fill="none" stroke="#fff8e5" stroke-width="1.6"/><path fill="#ff8164" d="M2 22a22 20 0 0 1 44 0Q39 16 32 22Q24 16 16 22Q9 16 2 22"/><path fill="#fff4cf" d="M16 22Q16 7 24 2Q32 7 32 22Q24 16 16 22"/><path fill="#ffbf48" d="M14 35H34V50H14Z"/><path fill="#e68932" d="M14 35L18 31H30L34 35Z"/><path fill="#fff1ba" d="M22 31H26V41L24 39L22 41Z"/><path stroke="#ac5722" d="M14 35H34"/></svg><span>New Arrivals</span></a>';
-   const updates=aside.querySelector('.store-news')||document.createElement('a');
-   updates.className='btn primary store-news';
-   updates.href='/updates/';
-   updates.textContent='Store updates →';
-   nav.append(updates);
+   nav.innerHTML='<a class="btn arrivalLink" href="#new-arrivals"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5"/></svg><span>New Arrivals</span></a><a class="btn store-news" href="/updates/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h16v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8h2 M5 3v16 M9 7h8 M9 12h8 M9 16h5"/></svg><span>Store updates</span></a>';
    function place(){
      const market=q('#mkSide'),store=q('.instore-sec');
      if(market){if(market.nextElementSibling!==nav)market.after(nav)}
