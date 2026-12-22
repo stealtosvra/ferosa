@@ -1,0 +1,27 @@
+name: Include public website pages in sitemap
+on:
+  push:
+    branches: [main]
+    paths: ['**/*.html', '**/*.htm', 'sitemap.xml', '.github/sitemap.mjs']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sitemap-refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.UPDATES_PUSH_TOKEN || github.token }}
+      - run: |
+          node .github/sitemap.mjs
+          git add sitemap.xml
+          if ! git diff --cached --quiet; then
+            git config user.name "Ferosah Updates"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git commit -m "Include new public pages in sitemap"
+            git push origin HEAD:main
+          fi

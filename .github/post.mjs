@@ -18,7 +18,7 @@ function write(){
  fs.writeFileSync(file,JSON.stringify(posts,null,2)+'\n')
  const url=base+id+'.html'
  const html=fs.readFileSync('updates/index.html','utf8')
- .replace('<title>Store updates | Ferosah</title>',()=>`<title>${escape(title)} | Ferosah</title><meta property="og:title" content="${escape(title)}"><meta property="og:url" content="${url}"><meta property="og:type" content="article"><meta property="og:description" content="${escape(body.slice(0,180))}">${image?'<meta property="og:image" content="'+escape(image)+'">':''}`)
+ .replace(/<!--blog-head-->[\s\S]*?<!--\/blog-head-->/,()=>`<title>${escape(title)} | Ferosah</title><link rel="canonical" href="${url}"><meta name="description" content="${escape(body.slice(0,160))}"><script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting",headline:title,url,datePublished:post.date,dateModified:post.updated||post.date,image:image||undefined,isPartOf:{"@type":"Blog",url:base},author:{"@type":"Organization",name:"Ferosa the Beads Lady"}}).replaceAll('<','\\u003c')}</script><meta property="og:title" content="${escape(title)}"><meta property="og:url" content="${url}"><meta property="og:type" content="article"><meta property="og:description" content="${escape(body.slice(0,180))}">${image?'<meta property="og:image" content="'+escape(image)+'">':''}`)
  .replace(/<main>[\s\S]*?<\/script>/,()=>`<main><a href="./">← All updates</a><article><time>${new Date(post.date).toLocaleDateString('en-GB',{dateStyle:'long',timeZone:'America/Port_of_Spain'})}</time><h2>${escape(title)}</h2>${image?'<img alt="" src="'+escape(image)+'">':''}<p>${escape(body)}</p></article></main>`)
  fs.writeFileSync('updates/'+id+'.html',html)
 }
