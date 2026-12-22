@@ -2,8 +2,8 @@
   "name": "ferosah-social-credentials",
   "private": true,
   "dependencies": {
-    "libsodium": "0.7.15",
-    "libsodium-wrappers": "0.7.15"
+    "libsodium": "0.8.4",
+    "libsodium-wrappers": "0.8.4"
   },
   "scripts": {
     "bundle": "cp node_modules/libsodium/dist/modules/libsodium.js . && cp node_modules/libsodium-wrappers/dist/modules/libsodium-wrappers.js ."
