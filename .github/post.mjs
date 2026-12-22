@@ -64,7 +64,7 @@ async function share(){
  if(!/^\d+$/.test(container.id))throw Error('Photo rejected')
  for(let i=0;i<12;i++){
  await sleep(5000)
- const status=await (await fetch('https://graph.facebook.com/'+env.VERSION+'/'+container.id+'?fields=status_code',{headers:{Authorization:'Bearer '+env.META_TOKEN},signal:AbortSignal.timeout(15000)})).json()
+ const status=await (await fetch('https://graph.facebook.com/'+env.VERSION+'/'+container.id+'?fields=status_code',{redirect:'error',headers:{Authorization:'Bearer '+env.META_TOKEN},signal:AbortSignal.timeout(15000)})).json()
  if(status.status_code==='FINISHED')break
  if(i===11||['ERROR','EXPIRED'].includes(status.status_code))throw Error('Photo processing failed')
  }
@@ -73,7 +73,7 @@ async function share(){
  if(c==='x')result=await tweet(Array.from(post.title).slice(0,120).join('')+'\n'+url)
  if(!result?.id)throw Error('No confirmation')
  console.log(c,'published',result.id)
- }catch(e){console.error(c,e.message);process.exitCode=1}
+ }catch(e){console.error(c,'Publishing failed. Check account settings and provider status.');process.exitCode=1}
  }
 }
 if(process.argv[2]==='write')write()

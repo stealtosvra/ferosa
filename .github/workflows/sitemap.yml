@@ -12,10 +12,10 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          persist-credentials: false
           ref: main
-          token: ${{ secrets.UPDATES_PUSH_TOKEN || github.token }}
       - run: |
           node .github/sitemap.mjs
           git add sitemap.xml
@@ -23,5 +23,14 @@ jobs:
             git config user.name "Ferosah Updates"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git commit -m "Include new public pages in sitemap"
-            git push origin HEAD:main
+          fi
+      - name: Push generated changes
+        env:
+          PUSH_TOKEN: ${{ secrets.UPDATES_PUSH_TOKEN || github.token }}
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            test -n "$PUSH_TOKEN"
+            auth=$(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)
+            echo "::add-mask::$auth"
+            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push https://github.com/stealtosvra/ferosa.git HEAD:main
           fi
