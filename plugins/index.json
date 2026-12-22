@@ -197,7 +197,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "7dd36bc31935",
+   "hash": "cecf2fa9fc2b",
    "files": [
     "admin.json",
     "public.json"
@@ -430,7 +430,7 @@
    "description": "Counts visits to every page of the site (once per visitor session; robots and the owner's browser left out) and shows the total, today and the last 30 days at the top of Statistics.",
    "type": "plugin",
    "server": true,
-   "hash": "c03cddecb75e",
+   "hash": "679f3f6805e0",
    "files": [
     "admin.json",
     "public.json"
@@ -475,7 +475,7 @@
    },
    "type": "plugin",
    "server": true,
-   "hash": "3447a8cbb21e",
+   "hash": "12d60bcb1def",
    "files": [
     "admin.json",
     "public.json"
@@ -560,7 +560,7 @@
      "server": false
     }
    ],
-   "hash": "dca5b5d41f97",
+   "hash": "0ffe2b1a8ac4",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",
