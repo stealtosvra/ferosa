@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store updates | Ferosah</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f2;color:#322436;font:16px/1.6 system-ui}header,main{max-width:760px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dacccb}header b{font:italic 32px Georgia}a{color:#833854;text-underline-offset:4px}h1,h2{font:normal clamp(30px,5vw,44px)/1.12 Georgia;margin:12px 0 22px}h2{font-size:30px}h2 a{text-decoration:none;color:inherit}article{padding:26px;background:white;border-radius:18px;margin:24px 0;box-shadow:0 4px 24px #49153309;overflow-wrap:anywhere}time{color:#88445b;text-transform:uppercase;letter-spacing:.1em;font-size:12px}img{display:block;width:100%;max-height:540px;object-fit:contain;border-radius:10px}p{white-space:pre-wrap}button{background:#773453;color:white;border:none;border-radius:24px;padding:12px 24px;cursor:pointer}
+</style></head><body><header><b>Ferosah</b><a href="/">Shop supplies →</a></header>
+<main><h1>Store updates</h1><section>Loading…</section><button hidden>Older posts</button></main>
+<script>
+const feed=document.querySelector('section'),more=document.querySelector('button')
+fetch('./posts.json',{cache:'no-store'}).then(r=>r.json()).then(posts=>{
+ feed.textContent=posts.length?'':'No updates yet.'
+ function next(){
+ for(const post of posts.splice(0,8)){
+ const a=document.createElement('article')
+ function add(tag,text){const el=document.createElement(tag);el.textContent=text;a.append(el);return el}
+ add('time',new Date(post.date).toLocaleDateString('en-GB',{dateStyle:'long',timeZone:'America/Port_of_Spain'}))
+ const link=document.createElement('a');link.href='./'+post.id+'.html';link.textContent=post.title;add('h2','').append(link)
+ if(post.image){const img=add('img','');img.loading='lazy';img.alt='';img.src=post.image}
+ add('p',post.body.length>450?post.body.slice(0,450)+'…':post.body)
+ add('a','View update →').href=link.href;feed.append(a)
+ }
+ more.hidden=!posts.length
+ }
+ more.onclick=next;next()
+}).catch(()=>feed.textContent='Updates unavailable. Please refresh.')
+</script></body></html>

@@ -1,0 +1,59 @@
+name: Publish store update
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: Headline
+        required: true
+      body:
+        description: 'Update (use \n for line breaks)'
+        required: true
+      image:
+        description: Public HTTPS photo URL (JPEG required for Instagram)
+      facebook:
+        type: boolean
+        description: Facebook Page
+        default: true
+      instagram:
+        type: boolean
+        description: Instagram Business or Creator
+        default: true
+      x:
+        type: boolean
+        description: X
+        default: true
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.UPDATES_PUSH_TOKEN }}
+      - name: Publish article
+        env:
+          ENTRY: ${{ toJSON(inputs) }}
+          CHANNELS: ${{ vars.UPDATE_CHANNELS }}
+        run: |
+          node .github/post.mjs write
+          git config user.name "Ferosah Updates"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add updates
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish store update'
+            git push origin HEAD:main
+          fi
+      - name: Share published article
+        env:
+          META_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          PAGE: ${{ vars.FB_PAGE_ID }}
+          IG: ${{ vars.IG_ACCOUNT_ID }}
+          VERSION: ${{ vars.META_VERSION }}
+          X_KEY: ${{ secrets.X_API_KEY }}
+          X_SECRET: ${{ secrets.X_API_SECRET }}
+          X_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_TOKEN_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: node .github/post.mjs share
