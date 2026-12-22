@@ -16,3 +16,9 @@ html body .ferosaAdminBar .top-actions:has(#acBtn){display:flex!important;flex-w
 #aside #arrivalsNav>a.arrivalLink{font-weight:700}
 #arrivalsNav [aria-current]{box-shadow:inset 0 0 0 1px currentColor}
 #aside:has(#arrivalsNav) #mkSide .marketBlog,#aside:has(#arrivalsNav)>.store-news{display:none!important}
+
+#aside #arrivalsNav>a.btn.primary.arrivalLink{
+ filter:brightness(1.06);
+ box-shadow:0 0 11px 1px color-mix(in srgb,var(--accent,#c68bce) 32%,transparent),inset 0 0 8px #ffffff18;
+}
+#aside #arrivalsNav>a.arrivalLink[aria-current]{outline:1px solid currentColor;outline-offset:-3px}
