@@ -15,7 +15,11 @@ window.ferosaOwner=async function(start){
    proof=response.credential;until=Date.now()+50*60000
   }catch{msg.textContent='Sign-in unavailable. Please retry.';return}
   box.close();box.remove()
-  if(resume){const done=resume;resume=null;done()}if(!started){started=true;start()}
+  if(resume){const done=resume;resume=null;done()}if(!started){started=true;
+    if(location.pathname.endsWith('/admin.html'))try{
+      if(!localStorage.getItem('ferosa-encrypted-catalogue-v1'))localStorage.removeItem('ferosa-drive-backup')
+    }catch{}
+    start()}
  }
  try{
   const cfg=await raw(endpoint+'?action=ownerClient',{cache:'no-store',credentials:'omit'}).then(r=>r.json())
@@ -42,6 +46,8 @@ window.ferosaOwner=async function(start){
     if(!document.querySelector('#ferosaReauth')){const note=document.createElement('div');note.id='ferosaReauth';document.body.append(note);window.ferosaOwner(()=>note.remove())}
     throw Error('Sign in again')
   }
-  return raw(u.href,{...init,method:'POST',body:JSON.stringify({...b,ownerProof:proof}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})
+  const reply=await raw(u.href,{...init,method:'POST',body:JSON.stringify({...b,ownerProof:proof}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})
+  if(b.action==='admin.backupSave'&&reply.ok)try{const data=await reply.clone().json();if(data.ok&&data.name?.endsWith('.fsb'))localStorage.setItem('ferosa-encrypted-catalogue-v1','1')}catch{}
+  return reply
  }
 }
