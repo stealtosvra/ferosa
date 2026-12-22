@@ -1,0 +1,7 @@
+html body #searchForm.search:has(#legacyNumber){display:flex!important;flex-flow:row wrap!important;align-items:stretch!important;gap:8px!important;min-width:0!important;max-width:100%!important;height:auto!important;max-height:none!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;box-sizing:border-box!important}
+html body #searchForm.search:has(#legacyNumber)>:is(#q,#legacyNumber,button){position:static!important;inset:auto!important;transform:none!important;margin:0!important;width:auto!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;border-radius:7px!important;height:43px!important}
+html body #searchForm.search:has(#legacyNumber)>:is(#q,#legacyNumber){background:var(--card,var(--bg))!important;border:1px solid var(--line)!important;padding:0 12px!important;text-overflow:ellipsis!important;color:var(--ink)!important}
+html body #searchForm.search:has(#legacyNumber)>#q{flex:2 1 175px!important}
+html body #searchForm.search:has(#legacyNumber)>#legacyNumber{flex:1 1 155px!important}
+html body #searchForm.search:has(#legacyNumber)>button{flex:0 0 auto!important;padding:0 16px!important}
+@media(max-width:550px){html body #searchForm.search:has(#legacyNumber)>#q{flex-basis:100%!important}html body #searchForm.search:has(#legacyNumber)>#legacyNumber{flex-basis:135px!important}}

@@ -1,0 +1,1 @@
+body:not(.mk-inline) #marketNews{display:none!important}#marketNews,#mkSide .marketBlog{display:flex;justify-content:center;width:100%;box-sizing:border-box;text-decoration:none;margin-block:9px;min-height:42px;align-items:center}#aside:has(#mkSide:not([hidden]))>.store-news{display:none!important}
