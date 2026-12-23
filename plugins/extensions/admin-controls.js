@@ -26,14 +26,7 @@
   if(head)head.after(panel);else side.prepend(panel);
   const list=panel.lastElementChild;const grid=document.querySelector('#menuOv .mgrid');
 const news=document.createElement('button');news.type='button';news.className='card mtile';news.innerHTML='<span class="mic">📰</span><b>Updates &amp; socials</b><small>Write or edit store updates and connect accounts</small>';
-news.onclick=()=>window.open('/updates/manage.html','_blank','noopener,noreferrer,width=840,height=850');(grid||list).append(news);const menuContent=document.querySelector('#menuOv .content');if(menuContent){const first=menuContent.querySelector('.mgrid');if(first&&!first.previousElementSibling?.matches('.msec')){const title=document.createElement('h3');title.className='msec';title.textContent='Overview & updates';first.before(title)}const formatTiles=()=>{for(const tile of menuContent.querySelectorAll('.mgrid>.mtile:not(.mfeat)'))tile.classList.add('mfeat')};let foldId=0;function setupSections(){for(const h of menuContent.querySelectorAll('h3.msec')){if(h.querySelector('.sectionToggle'))continue;const parts=[];for(let n=h.nextElementSibling;n&&!n.matches('.msec');n=n.nextElementSibling){if(n.matches('.msec-note,.mgrid'))parts.push(n)}if(!parts.length)continue;
- const grids=parts.filter(n=>n.matches('.mgrid'));
- const tiles=grids.flatMap(n=>Array.from(n.children));
- if(first&&grids.length===1&&grids[0]!==first&&tiles.length===1&&/supplier[ -]*catalog|in[ -]*store/i.test(h.textContent+' '+tiles[0].textContent)){
-   first.append(tiles[0]);h.remove();parts.forEach(n=>n.remove());continue;
- }
- const b=document.createElement('button');b.type='button';b.className='sectionToggle';b.setAttribute('aria-expanded','false');h.classList.add('folded');for(const n of parts)n.classList.add('menuFolded');b.setAttribute('aria-controls',parts.map(n=>n.id||(n.id='menuFold'+(++foldId))).join(' '));const label=document.createElement('span');label.append(...h.childNodes);b.append(label);b.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>');h.append(b);b.onclick=()=>{const closed=h.classList.toggle('folded');b.setAttribute('aria-expanded',String(!closed));for(const n of parts)n.classList.toggle('menuFolded',closed)}}}setupSections();new MutationObserver(setupSections).observe(menuContent,{childList:true});formatTiles();new MutationObserver(formatTiles).observe(menuContent,{childList:true,subtree:true})}
-  const keep='#themeBtn,.themebtn,#shellSignOut,#shellSignIn,#acctBtn,#cartBtn,.ac-btn,#adminCartBtn,#sideMenuBtn,#legacyActions,.admin-flag,#themeAura';
+news.onclick=()=>window.open('/updates/manage.html','_blank','noopener,noreferrer,width=840,height=850');(grid||list).append(news);  const keep='#themeBtn,.themebtn,#shellSignOut,#shellSignIn,#acctBtn,#cartBtn,.ac-btn,#adminCartBtn,#sideMenuBtn,#legacyActions,.admin-flag,#themeAura';
   function arrange(){
    const brand=document.getElementById('brand'),badge=top.querySelector('.admin-flag');
    top.closest('.topbar')?.classList.add('ferosaAdminBar');
@@ -92,4 +85,56 @@ news.onclick=()=>window.open('/updates/manage.html','_blank','noopener,noreferre
   },true);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})();
+
+;(()=>{
+ const target=/supplier[\s_-]*catalog|in[\s_-]*store/i;
+ let seq=0,visible=false;
+ function sync(){
+  const menu=document.getElementById('menuOv'),root=menu?.querySelector('.content');
+  const open=!!menu?.getClientRects().length,reset=open&&!visible;
+  visible=open;
+  if(!root)return;
+  const grids=[...root.querySelectorAll('.mgrid')].filter(g=>!g.parentElement.closest('.mgrid'));
+  const main=grids.find(g=>g.querySelectorAll('.mtile').length>1)||grids[0];
+  for(const grid of grids){
+   let h=grid.previousElementSibling;
+   const note=h?.matches('.msec-note')?h:null;
+   if(note)h=note.previousElementSibling;
+   if(!h?.matches('.msec'))h=null;
+   const tiles=[...grid.querySelectorAll('.mtile')];
+   for(const tile of tiles){
+    tile.classList.add('mfeat');
+    if(!target.test(tile.textContent))continue;
+    const wrap=tile.parentElement.closest('table,fieldset,section,.mgrid,.card');
+    if(wrap&&wrap!==grid&&grid.contains(wrap)&&wrap.querySelectorAll('.mtile').length===1)wrap.replaceWith(tile);
+   }
+   if(grid!==main&&tiles.length&&tiles.every(t=>target.test(t.textContent)||target.test(h?.textContent||''))&&!grid.querySelector('input,select,textarea')){
+    main.append(...tiles);grid.remove();note?.remove();h?.remove();continue;
+   }
+   if(!h){
+    h=document.createElement('h3');h.className='msec';h.textContent='Overview & updates';(note||grid).before(h);
+   }
+   let b=h.querySelector('.sectionToggle');
+   if(!b){
+    b=document.createElement('button');b.type='button';b.className='sectionToggle';
+    const label=document.createElement('span');label.append(...h.childNodes);
+    b.append(label);b.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>');h.append(b);
+   }
+   if(!reset&&grid.id&&b.getAttribute('aria-controls')===grid.id)continue;
+   b.setAttribute('aria-controls',grid.id||(grid.id='menuFold'+(++seq)));
+   function fold(closed){
+    h.classList.toggle('folded',closed);b.setAttribute('aria-expanded',String(!closed));
+    for(const el of [note,grid])if(el){
+     el.classList.toggle('menuFolded',closed);
+     if(closed)el.style.setProperty('display','none','important');else el.style.removeProperty('display');
+    }
+   }
+   b.onclick=()=>fold(b.getAttribute('aria-expanded')==='true');fold(true);
+  }
+ }
+ new MutationObserver(records=>{
+  if(records.some(r=>r.target.id==='menuOv'||r.type==='childList'&&(r.target.closest?.('#menuOv')||[...r.addedNodes].some(n=>n.id==='menuOv'||n.querySelector?.('#menuOv')))))sync();
+ }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden','aria-hidden']});
+ sync();
 })();
