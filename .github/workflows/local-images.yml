@@ -13,6 +13,7 @@ on:
       - '.github/workflows/local-images.yml'
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: local-catalogue-images
   cancel-in-progress: false
@@ -47,7 +48,10 @@ jobs:
               echo "Catalogue changed. The queued catalogue run will process the latest version."
               exit 0
             fi
-            if git_auth push origin HEAD:main; then exit 0; fi
+            if git_auth push origin HEAD:main; then
+              gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+              exit 0
+            fi
             sleep "$((attempt * 3))"
           done
           exit 1

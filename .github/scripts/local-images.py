@@ -112,6 +112,7 @@ def supplier_images(source):
         return source
     return source[:start] + json.dumps(raw, ensure_ascii=False, separators=(',', ':')) + source[end:]
 
+catalog_changed = False
 random.shuffle(files)
 for path in files:
     if not path.is_file() or path.is_symlink():
@@ -135,6 +136,14 @@ for path in files:
                 remaining.add(value)
     if new != old:
         path.write_bytes(new.encode())
+        catalog_changed = True
+
+# Invalidate the storefront's IndexedDB department snapshots after URL changes.
+if catalog_changed:
+    catalog = Path('catalog-data.js')
+    raw = catalog.read_text()
+    revision = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='milliseconds').replace('+00:00','Z')
+    catalog.write_text(re.sub(r'("published"\s*:\s*")[^"]*"',lambda m:m[1]+revision+'"',raw,count=1))
 print(f'{saved} images saved from {attempts} attempts')
 
 report = dict(done=len(local_refs), remaining=len(remaining), saved=saved,
