@@ -83,6 +83,19 @@
    return running;
  }
  function background(){if(!document.hidden)sync().catch(()=>{last=0})}
+ window.ferosaLocalPhotos=async rows=>{
+   try{
+     if(!available.size){
+       const r=await fetch('/img/available.json',{cache:'no-store'});
+       if(!r.ok)return;
+       for(const id of await r.json())available.add(id);
+     }
+     await Promise.all(rows.map(async row=>{
+       if(!external(row.img))return;
+       await key(row.img);await key(canonical(row.img));row.img=mapped(row.img);
+     }));
+   }catch{}
+ };
  function mount(){
    if(typeof Store!=='undefined'){
      for(const method of ['put','putMany']){

@@ -65,6 +65,7 @@
        if(typeof PARTS!=='undefined'&&PARTS&&typeof myRoot==='function'){
          const root=myRoot();if(root)await loadParts(partsFor(root.id).filter(p=>typeof supplierPartAllowed!=='function'||supplierPartAllowed(p)).map(p=>p.file),false);
        }
+       if(window.sharedStockReady)await window.sharedStockReady;
        const products=await match(data.items);if(turn!==seq)return;
        info.textContent=products.length?'Received in the last 30 days · Newest first':'No new arrivals in the last 30 days.';
        grid.replaceChildren(...products.map(tile));
