@@ -5,25 +5,14 @@
   tile.className='card mtile mfeat';tile.id='imageProgress';
   tile.href='https://github.com/stealtosvra/ferosa/actions/workflows/local-images.yml';
   tile.target='_blank';tile.rel='noopener noreferrer';
-  tile.innerHTML='<span class="mic">🖼️</span><b>Image optimization</b><small role="status">Waiting for first batch</small><small></small>';
-  tile.style.cssText='display:grid;width:100%;box-sizing:border-box;min-width:0;margin:0 0 12px;text-decoration:none';
-  const shortcut=document.createElement('button');
-  shortcut.type='button';shortcut.className='btn';shortcut.textContent='🖼️ Image optimization';
-  shortcut.style.cssText='width:100%;white-space:normal';
-  const dialog=document.createElement('dialog');
-  dialog.className='card';dialog.style.cssText='width:min(90vw,420px);margin:auto;padding:18px;color:inherit';
-  dialog.innerHTML='<form method="dialog"><button class="btn small">Close</button></form>';
-  document.body.append(dialog);
-  shortcut.onclick=()=>{dialog.querySelector('a')?.remove();const copy=tile.cloneNode(true);copy.removeAttribute('id');dialog.prepend(copy);dialog.showModal();refresh()};
+  tile.innerHTML='<span class="mic">🖼️</span><b>Image optimization</b><small role="status">Waiting for first batch</small>';
   function place(){
-   const menu=document.querySelector('#menuOv .content')||document.querySelector('#menuOv .mgrid')?.parentElement;
-   const list=document.querySelector('#ferosaControlList');
-   if(menu&&tile.parentElement!==menu)menu.prepend(tile);
-   if(list&&shortcut.parentElement!==list)list.prepend(shortcut);
+   const grid=document.querySelector('#menuOv .content .mgrid');
+   if(grid&&tile.parentElement!==grid)grid.append(tile);
   }
   place();
   new MutationObserver(place).observe(document.body,{childList:true,subtree:true});
-  const label=tile.querySelector('[role=status]'),detail=tile.lastElementChild;
+  const label=tile.querySelector('[role=status]');
   const api='https://api.github.com/repos/stealtosvra/ferosa/';
   async function get(url,raw=false){
    const r=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:raw?{Accept:'application/vnd.github.raw+json'}:{}});
@@ -45,12 +34,12 @@
      const total=report.done+report.remaining;
      label.textContent=total?report.done.toLocaleString()+' / '+total.toLocaleString()+' local · '+Math.floor(100*report.done/total)+'%':'No external images';
      if(!state)state=!report.remaining?'Complete':report.limited?'Storage limit reached':report.attempted&&!report.saved?'No new images saved':'Next batch scheduled';
-     detail.textContent=state+' · '+new Date(report.updated).toLocaleString();
+     label.textContent=state+' · '+label.textContent;
     }else{
      label.textContent=state||(!job?'Status unavailable':'Waiting for first report');
-     detail.textContent='View background jobs ↗';
+
     }
-   }finally{busy=false;if(dialog.open){const copy=tile.cloneNode(true);copy.removeAttribute('id');dialog.querySelector('a')?.replaceWith(copy)}}
+   }finally{busy=false}
   }
   refresh();setInterval(refresh,180000);
   document.addEventListener('visibilitychange',refresh);

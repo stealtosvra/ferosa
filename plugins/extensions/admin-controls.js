@@ -88,30 +88,29 @@ news.onclick=()=>window.open('/updates/manage.html','_blank','noopener,noreferre
 })();
 
 ;(()=>{
- const target=/supplier[\s_-]*catalog|in[\s_-]*store/i;
  let seq=0,visible=false;
  function sync(){
   const menu=document.getElementById('menuOv'),root=menu?.querySelector('.content');
   const open=!!menu?.getClientRects().length,reset=open&&!visible;
   visible=open;
   if(!root)return;
-  const grids=[...root.querySelectorAll('.mgrid')].filter(g=>!g.parentElement.closest('.mgrid'));
-  const main=grids.find(g=>g.querySelectorAll('.mtile').length>1)||grids[0];
-  for(const grid of grids){
+  // Keep every section and its controls, with one level of folding.
+  for(const inner of root.querySelectorAll('.mgrid .mgrid')){
+   const parent=inner.parentElement.closest('.mgrid');
+   if(!parent)continue;
+   let heading=inner.previousElementSibling;
+   const note=heading?.matches('.msec-note')?heading:null;
+   if(note)heading=note.previousElementSibling;
+   if(heading?.matches('.msec')){
+    parent.after(heading,...(note?[note]:[]),inner);
+   }else inner.replaceWith(...inner.childNodes);
+  }
+  for(const grid of root.querySelectorAll('.mgrid')){
    let h=grid.previousElementSibling;
    const note=h?.matches('.msec-note')?h:null;
    if(note)h=note.previousElementSibling;
    if(!h?.matches('.msec'))h=null;
-   const tiles=[...grid.querySelectorAll('.mtile')];
-   for(const tile of tiles){
-    tile.classList.add('mfeat');
-    if(!target.test(tile.textContent))continue;
-    const wrap=tile.parentElement.closest('table,fieldset,section,.mgrid,.card');
-    if(wrap&&wrap!==grid&&grid.contains(wrap)&&wrap.querySelectorAll('.mtile').length===1)wrap.replaceWith(tile);
-   }
-   if(grid!==main&&tiles.length&&tiles.every(t=>target.test(t.textContent)||target.test(h?.textContent||''))&&!grid.querySelector('input,select,textarea')){
-    main.append(...tiles);grid.remove();note?.remove();h?.remove();continue;
-   }
+   for(const tile of grid.querySelectorAll('.mtile'))tile.classList.add('mfeat');
    if(!h){
     h=document.createElement('h3');h.className='msec';h.textContent='Overview & updates';(note||grid).before(h);
    }

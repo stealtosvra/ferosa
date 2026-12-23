@@ -55,3 +55,11 @@ html body #acctOv #acctOut{width:100%;min-height:44px;font-size:14px!important}
 @media(max-width:359px){
 html body header .topbar .top-actions #acctBtn :is(.abg,.abav,.ini){display:none!important}
 }
+
+#menuOv .content :is(section,fieldset,details,.card,div):has(> .mgrid):not(.content,.mtile,.modal,.menu-page),
+#menuOv .content :is(section,fieldset,details,.card,div):has(> .msec):not(.content,.mtile,.modal,.menu-page){
+ border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;min-width:0
+}
+#menuOv .content .mgrid>.mtile:not([hidden]){height:auto!important;min-width:0;white-space:normal}
+#menuOv #imageProgress{text-decoration:none;margin:0;max-width:100%;color:inherit}
+#menuOv #imageProgress>small{position:static;display:block;max-width:100%;overflow-wrap:anywhere;white-space:normal}
