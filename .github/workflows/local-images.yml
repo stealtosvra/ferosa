@@ -10,6 +10,7 @@ on:
       - 'catalog-data.js'
       - 'legacy-data.js'
       - '.github/scripts/local-images.py'
+      - '.github/workflows/local-images.yml'
 permissions:
   contents: write
 concurrency:
@@ -20,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
           persist-credentials: false
@@ -38,4 +39,15 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "Localize catalogue images"
-          git -c credential.helper='!gh auth git-credential' push origin HEAD:main
+          git_auth() { git -c credential.helper='!gh auth git-credential' "$@"; }
+          for attempt in 1 2 3 4; do
+            git_auth fetch --no-tags origin main
+            if ! git rebase FETCH_HEAD; then
+              git rebase --abort
+              echo "Catalogue changed. The queued catalogue run will process the latest version."
+              exit 0
+            fi
+            if git_auth push origin HEAD:main; then exit 0; fi
+            sleep "$((attempt * 3))"
+          done
+          exit 1
