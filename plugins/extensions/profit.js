@@ -42,6 +42,19 @@ function installProfit(){
  const blank=()=>({sales:0,covered:0,cost:0,units:0,missing:0});
  const margin=r=>r.covered?((r.covered-r.cost)*100/r.covered).toFixed(1)+'%':'—';
  let csv=[];
+ let cashRows=[],cashByNo=new Map(),notice='',loading=false;
+ async function refreshCash(){
+  if(loading)return;
+  loading=true;notice='Loading approved cash… ';draw();
+  try{
+   const result=await inboxPost('admin.profitCash',{});
+   if(!result?.ok||!Array.isArray(result.rows))throw Error();
+   cashRows=result.rows;
+   cashByNo=new Map(cashRows.map(o=>[o.no,o.payments]));
+   notice='';
+  }catch{notice='Cash sync failed. Figures may be incomplete. '}
+  finally{loading=false;draw()}
+ }
  function draw(){
   const cash=n=>(settings.currency||'TT$')+(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   const totals=blank(),groups=new Map(),pids=new Map(),skus=new Map(),seen=new Set();
@@ -49,13 +62,36 @@ function installProfit(){
   const invalidRange=from.value&&to.value&&from.value>to.value;
   function index(map,k,it){if(k)map.set(k,map.has(k)?null:it)}
   for(const it of items){index(pids,key(it.pid),it);index(skus,key(it.sku),it)}
-  for(const o of orders){
-   if(o.status!=='collected'||o.refunded===true||o.paymentStatus==='refunded')continue;
-   const actual=day(o.collectedAt)||day(o.statusDate),date=actual||day(o.created);
-   if(!date){skipped++;continue}
-   if(invalidRange||from.value&&date<from.value||to.value&&date>to.value)continue;
-   if(!o.no||seen.has(o.no)||!Array.isArray(o.items)||!o.items.length||(o.currency&&settings.currency&&o.currency!==settings.currency)){skipped++;continue}
-   seen.add(o.no);count++;if(!actual)fallback++;
+  let cashTotal=0;
+  const all=new Map(orders.map(o=>[o.no,o]));
+  for(const remote of cashRows){
+   const local=all.get(remote.no);
+   all.set(remote.no,{...local,...remote,items:remote.items?.length?remote.items:local?.items,refunded:remote.refunded||local?.refunded,paymentStatus:remote.paymentStatus||local?.paymentStatus});
+  }
+  for(const o of all.values()){
+   if(['cancelled','canceled','refunded'].includes(o.status)||o.refunded===true||o.paymentStatus==='refunded')continue;
+   const payments=(cashByNo.get(o.no)||[]).slice().sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
+   if(o.status!=='collected'&&!payments.length)continue;
+   if(!o.no||!Array.isArray(o.items)||!o.items.length||(o.currency&&settings.currency&&o.currency!==settings.currency)){skipped++;continue}
+   const total=cents(o.total)||o.items.reduce((n,l)=>n+cents(l.price)*Number(l.qty),0)||1;
+   let paid=0,refunds=0;
+   const events=[];
+   for(const payment of payments){
+    if(payment.cents<0)refunds-=payment.cents;
+    const next=Math.min(total,Math.max(0,paid+payment.cents));
+    if(next!==paid)events.push({actual:day(payment.date),start:paid,end:next,cash:next-paid});
+    paid=next;
+   }
+   const final=Math.max(0,total-refunds);
+   if(o.status==='collected'&&final>paid)events.push({actual:day(o.collectedAt)||day(o.statusDate),start:paid,end:final,cash:0});
+   for(const event of events){
+    const date=event.actual||day(o.created);
+    if(!date){skipped++;continue}
+    if(invalidRange||from.value&&date<from.value||to.value&&date>to.value)continue;
+    if(!seen.has(o.no)){seen.add(o.no);count++}
+    if(!event.actual)fallback++;
+    cashTotal+=event.cash;
+    const share=n=>Math.round(n*event.end/total)-Math.round(n*event.start/total);
    for(const line of o.items){
     const qty=Number(line.qty),price=cents(line.price);
     if(!Number.isSafeInteger(qty)||qty<1||price===null){invalid++;continue}
@@ -71,20 +107,25 @@ function installProfit(){
      targets.push(groups.get(id));
     }
     for(const r of targets){
-     r.units+=qty;r.sales+=price*qty;
-     if(known){r.covered+=price*qty;r.cost+=cost*qty}else r.missing+=qty;
+     const units=share(qty*10000)/10000;
+     r.units+=units;r.sales+=share(price*qty);
+     if(known){r.covered+=share(price*qty);r.cost+=share(cost*qty)}else r.missing+=units;
     }
    }
   }
+  }
+  for(const r of [totals,...groups.values()]){
+   r.units=+r.units.toFixed(4);r.missing=+r.missing.toFixed(4);
+  }
   const metrics=q('.prmetrics');metrics.replaceChildren();
   const profit=r=>r.missing===r.units?null:r.covered-r.cost;
-  for(const [title,value] of [['Merchandise sales',cash(totals.sales)],['Known costs',cash(totals.cost)],['Est. gross profit',profit(totals)==null?'—':cash(profit(totals))],['Margin on costed sales',margin(totals)],['Sales missing costs',cash(totals.sales-totals.covered)]]){
+  for(const [title,value] of [['Approved cash',cash(cashTotal)],['Merchandise sales',cash(totals.sales)],['Known costs',cash(totals.cost)],['Est. gross profit',profit(totals)==null?'—':cash(profit(totals))],['Margin on costed sales',margin(totals)],['Sales missing costs',cash(totals.sales-totals.covered)]]){
    const card=document.createElement('div'),b=document.createElement('strong');b.textContent=value;card.append(title,b);metrics.append(card)
   }
-  q('[data-info]').textContent=invalidRange?'Choose an end date on or after the start date.':count+' collected orders · '+totals.units+' units · '+totals.missing+' units without cost. '+fallback+' orders used the creation date. '+skipped+' orders excluded for missing dates, duplicate or incomplete records or other currencies. '+invalid+' invalid lines skipped.';
+  q('[data-info]').textContent=invalidRange?'Choose an end date on or after the start date.':notice+count+' orders · '+totals.units+' units · '+totals.missing+' units without cost. '+fallback+' orders used the creation date. '+skipped+' orders excluded for missing dates, duplicate or incomplete records or other currencies. '+invalid+' invalid lines skipped.';
   const head=['Group','Units','Sales','Costed sales','Known cost','Est. profit','Margin','Units without cost'];
   const rows=[...groups.values()].sort((a,b)=>['month','order'].includes(group.value)?b.name.localeCompare(a.name):(profit(b)??-Infinity)-(profit(a)??-Infinity)||b.sales-a.sales);
-  csv=[head];download.disabled=!rows.length;
+  csv=[head];download.disabled=loading||!rows.length;
   function row(vals,tag){
    const tr=document.createElement('tr');
    for(const val of vals){const cell=document.createElement(tag);cell.textContent=val;tr.append(cell)}
@@ -98,7 +139,7 @@ function installProfit(){
    csv.push([/^[\s]*[=+@-]/.test(r.name)?"'"+r.name:r.name,r.units,r.sales/100,r.covered/100,pr===null?'':r.cost/100,pr===null?'':pr/100,margin(r),r.missing])
   }
   if(!rows.length)body.append(row([group.value==='missing'?'No missing costs in this period.':'No matching sales.'],'td'));
-  q('[data-note]').textContent='Based on collected orders loaded on this device, using Trinidad time. Sales use recorded item prices. Estimates use current catalogue costs. Zero, missing and ambiguous costs are excluded from profit and margin. Shipping, fees, overhead, separate refunds and order-level adjustments are outside this report. Refresh after syncing orders.';
+  q('[data-note]').textContent='Approved cash counts on confirmation. Partial payments allocate sales, units and costs proportionally. Collection counts only the remaining balance. Dates use Trinidad time. Sales use recorded item prices. Estimates use current catalogue costs. Zero, missing and ambiguous costs are excluded from profit and margin. Shipping, fees, overhead, unlinked refunds and order-level adjustments are outside this report. Refresh after syncing orders.';
  }
  period.onchange=()=>{
   const d=day(Date.now()),m=d.slice(0,7),y=d.slice(0,4);
@@ -111,13 +152,13 @@ function installProfit(){
   draw();
  };
  from.onchange=to.onchange=()=>{period.value='custom';draw()};
- group.onchange=q('[data-refresh]').onclick=draw;
+ group.onchange=draw;q('[data-refresh]').onclick=refreshCash;
  q('[data-exit]').onclick=()=>box.close();
  download.onclick=()=>{
   const text=csv.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/csv;charset=utf-8'}));a.download='Ferosa-profit-'+group.value+'-'+(from.value||'start')+'-'+(to.value||'latest')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
  };
- button.onclick=()=>{draw();box.showModal()};
+ button.onclick=()=>{refreshCash();box.showModal()};
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installProfit,{once:true});else installProfit();
 })();
