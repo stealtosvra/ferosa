@@ -12,7 +12,13 @@ pattern = re.compile(r'("(?:img|imgAlt|image|imageUrl|photo|thumbnail)"\s*:\s*)(
 Image.MAX_IMAGE_PIXELS = 24000000
 warnings.simplefilter('error', Image.DecompressionBombWarning)
 size = sum(p.stat().st_size for p in Path('.').rglob('*') if '.git' not in p.parts and p.is_file() and not p.is_symlink())
-limit = min(180*1024**2-sum(p.stat().st_size for p in folder.glob('*.webp')), 880*1024**2-size)
+limit = 880*1024**2-size
+import os
+history = Path(os.environ.get('RUNNER_TEMP','/tmp')) / 'ferosa-attempts'
+tried = set(history.read_text().splitlines()) if history.exists() else set()
+prior = folder/'image-progress.json'
+pending = json.loads(prior.read_text()).get('remaining',0) if prior.is_file() else 0
+budget = min(160000,max(8192,int(0.96*limit/max(1,pending))))
 cache = {}
 attempts = saved = 0
 
@@ -46,6 +52,9 @@ def local(url):
         return str(dest)
     if attempts >= 250 or limit <= 0 or time.monotonic() >= deadline:
         return url
+    if dest.stem in tried:
+        return url
+    tried.add(dest.stem)
     attempts += 1
     try:
         with Image.open(io.BytesIO(download(url)),formats=['JPEG','PNG','WEBP','GIF']) as im:
@@ -53,9 +62,14 @@ def local(url):
                 return url
             im.thumbnail((1200,1200),Image.Resampling.LANCZOS)
             image = ImageOps.exif_transpose(im).convert('RGBA' if 'A' in im.getbands() or 'transparency' in im.info else 'RGB')
-            buf = io.BytesIO()
-            image.save(buf,'WEBP',quality=81,method=5)
+            for edge, quality in [(1200,81),(900,78),(720,76),(560,74),(440,72)]:
+                image.thumbnail((edge,edge), Image.Resampling.LANCZOS)
+                buf = io.BytesIO()
+                image.save(buf,'WEBP',quality=quality,method=4)
+                if buf.tell() <= budget:
+                    break
             if buf.tell()>limit:
+                limit=0
                 return url
             dest.write_bytes(buf.getvalue())
             limit -= buf.tell()
@@ -153,3 +167,8 @@ if status.is_symlink():
     raise ValueError('Invalid status path')
 if attempts or not status.exists() or any(json.loads(status.read_text()).get(k)!=report[k] for k in ('done','remaining','limited')):
     status.write_text(json.dumps(report)+'\n')
+
+history.write_text('\n'.join(tried))
+if os.environ.get('GITHUB_OUTPUT'):
+    with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+        print('more='+str(bool(remaining and attempts and limit>0)).lower(),file=output)

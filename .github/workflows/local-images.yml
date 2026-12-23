@@ -2,25 +2,23 @@ name: Local catalogue images
 on:
   workflow_dispatch:
   schedule:
-    - cron: '27 */4 * * *'
+    - cron: '27 4 * * *'
   push:
     branches: [main]
     paths:
-      - 'data/**'
-      - 'catalog-data.js'
-      - 'legacy-data.js'
       - '.github/scripts/local-images.py'
       - '.github/workflows/local-images.yml'
 permissions:
   contents: write
   pages: write
+  actions: write
 concurrency:
   group: local-catalogue-images
   cancel-in-progress: false
 jobs:
   mirror:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v6
         with:
@@ -29,29 +27,48 @@ jobs:
       - run: |
           sudo apt-get update -qq
           sudo apt-get install -y python3-pil
-          /usr/bin/python3 .github/scripts/local-images.py
-      - name: Publish local images and catalogue together
+      - name: Process and publish consecutive batches
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- img/
-          git add -u -- data catalog-data.js legacy-data.js
-          git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Localize catalogue images"
           git_auth() { git -c credential.helper='!gh auth git-credential' "$@"; }
-          for attempt in 1 2 3 4; do
-            git_auth fetch --no-tags origin main
-            if ! git rebase FETCH_HEAD; then
-              git rebase --abort
-              echo "Catalogue changed. The queued catalogue run will process the latest version."
-              exit 0
+          resume() {
+            gh workflow run local-images.yml --ref main
+            exit 0
+          }
+          stop=$((SECONDS + 16800))
+          last_build=-900
+          while true; do
+            result="$RUNNER_TEMP/batch-result"
+            GITHUB_OUTPUT="$result" /usr/bin/python3 .github/scripts/local-images.py
+            more=$(tail -1 "$result")
+            git add -- img/
+            git add -u -- data catalog-data.js legacy-data.js
+            if ! git diff --cached --quiet; then
+              git commit -qm "Localize catalogue images"
+              pushed=no
+              for attempt in 1 2 3 4; do
+                git_auth fetch --no-tags origin main
+                if ! git rebase FETCH_HEAD; then
+                  git rebase --abort
+                  resume
+                fi
+                if git_auth push origin HEAD:main; then pushed=yes; break; fi
+                sleep "$((attempt * 3))"
+              done
+              test "$pushed" = yes
+              if (( SECONDS-last_build >= 900 )); then
+                gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo "::warning::Pages rebuild not confirmed"
+                last_build=$SECONDS
+              fi
             fi
-            if git_auth push origin HEAD:main; then
-              gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
-              exit 0
+            if [[ "$more" != more=true ]]; then
+              if test -e "$RUNNER_TEMP/ferosa-attempts" && test -s "$RUNNER_TEMP/ferosa-attempts"; then
+                gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo "::warning::Pages rebuild not confirmed"
+              fi
+              break
             fi
-            sleep "$((attempt * 3))"
+            if (( SECONDS >= stop )); then resume; fi
           done
-          exit 1
