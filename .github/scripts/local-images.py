@@ -82,6 +82,13 @@ for path in files:
     if not path.is_file() or path.is_symlink():
         continue
     old = path.read_bytes().decode()
+    if attempts < 250 and limit > 0:
+        matches = list(pattern.finditer(old))
+        random.shuffle(matches)
+        for match in matches:
+            replace(match)
+            if attempts >= 250 or limit <= 0:
+                break
     new = pattern.sub(replace, old)
     if new != old:
         path.write_bytes(new.encode())
