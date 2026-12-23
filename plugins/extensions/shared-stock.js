@@ -1,5 +1,5 @@
 (()=>{
- const admin=!!document.querySelector('#shipBody');
+ const admin=location.pathname.endsWith('/admin.html')||!!document.querySelector('#shipBody');
  let records=[],busy=false,lastItems,stamp='';
  const q=s=>document.querySelector(s);
  const norm=v=>String(v||'').trim().toLowerCase();
@@ -13,14 +13,15 @@
    const index=new Map(items.map(i=>[i.pid,i])),changed=[];
    for(const r of records){
      let it=index.get(r.pid)||items.find(i=>i.id===r.id);
-     if(it?.stockStamp===r.at)continue;
+     if(it?.stockStamp>=r.at&&+it.price===+r.price&&+it.bundle===1)continue;
      if(!it){
        it={id:r.id,pid:r.pid,sku:r.sku,name:r.name,tags:[],created:r.at,catId:myRoot().id};
        items.push(it);index.set(it.pid,it);
      }
      if(!isInStore(it)){it.fromCatId=it.catId;it.catId=myRoot().id}
-     if(r.img)it.img=r.img;
-     Object.assign(it,{price:r.price,qty:r.qty,mine:true,bundle:1,unit:'piece',perUnit:'',lowAt:1,receiptPack:r.pack,stockStamp:r.at,updated:r.at});
+     for(const field of ['img','name','sku','color','shape','size','hole','finish','type','brand','material','dims','origin','description'])if(typeof r[field]==='string'&&(field!=='img'||r.img))it[field]=r[field];
+     if(r.catId&&catById(r.catId)&&descendantIds(myRoot().id).includes(r.catId))it.catId=r.catId;
+     Object.assign(it,{price:r.price,qty:r.qty,mine:true,bundle:1,unit:r.unit||it.unit||'piece',perUnit:r.perUnit||it.perUnit||'',lowAt:1,receiptPack:r.pack,stockStamp:r.at,updated:r.at});
      changed.push(it);
    }
    if(changed.length)invalidate();
@@ -49,10 +50,10 @@
        i={id:'p-'+pid,pid,sku:l.sku||'',name:l.name||l.sku||pid,img:g.img||'',price:'',qty:0};
        created.set(key,i);
      }
-     if(g.orderNo&&typeof moKey==='function'&&(i.orders||[]).includes(moKey({store:g.store,orderNo:g.orderNo})))throw Error('Order already received');
+     if(x.status!=='received'&&g.orderNo&&typeof moKey==='function'&&(i.orders||[]).includes(moKey({store:g.store,orderNo:g.orderNo})))throw Error('Order already received');
      const size=pack(i),price=g.shop?Number(g.shop)/size:i.price==null||i.price===''?'':Number(i.price)/(i.receiptPack?1:size);
      if(price!==''&&(!Number.isFinite(price)||price<0))throw Error('Check the price for '+i.name);
-     return {id:i.id,pid:i.pid,sku:i.sku||'',name:i.name,catId:i.catId||'',pack:size,
+     return {id:i.id,pid:i.pid,sku:i.sku||'',name:i.name,catId:i.catId||'',pack:size,unit:i.unit||"piece",
        base:Math.max(0,Number(i.qty)||0)*(i.receiptPack?1:size),price:price===''?'':price.toFixed(2),img:i.img||g.img||''};
    });
  }
@@ -102,7 +103,56 @@
  }
  function start(){
    if(typeof items==='undefined'||typeof Backend==='undefined')return;
+   const rename=()=>{
+     for(const el of document.querySelectorAll('header *,#aside *,#menuOv *,#pageTitle,.crumbs *,#viewBody .kv>div')){
+       if(el.childElementCount)continue;
+       if(/^store\s+catalog(?:ue)?$/i.test(el.textContent.trim()))el.textContent='Ferosah';
+       if(el.closest('#viewBody .kv')&&/^sold in$/i.test(el.textContent.trim())&&q('#viewBody .pidc')&&records.some(r=>r.pid===q('#viewBody .pidc').textContent.trim())){
+         el.hidden=true;if(el.nextElementSibling)el.nextElementSibling.hidden=true;
+       }
+     }
+   };
+   rename();
+   let scheduled=false;
+   new MutationObserver(()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;rename()})}}).observe(document.body,{childList:true,subtree:true});
    if(admin&&typeof SHIP!=='undefined'){
+     const put=Store.put;
+     Store.put=async function(table,i){
+       if(table==='items'&&i?.stockStamp&&typeof editing!=='undefined'&&editing?.id===i.id&&editing!==i){
+         const item={};
+         for(const k of ['pid','stockStamp','name','sku','color','shape','size','hole','finish','type','brand','material','dims','unit','perUnit','origin','description','catId','price','qty','img'])item[k]=i[k];
+         if(String(item.img||'').startsWith('data:'))throw Error('Upload a web image first');
+         const result=await inboxPost('admin.stockEdit',{item});
+         if(!result?.ok){refresh(true).catch(()=>{});throw Error('Webstore save failed')}
+         i.stockStamp=result.item.at;i.bundle=1;
+         records=records.filter(r=>r.pid!==i.pid).concat(result.item);
+       }
+       return put.call(this,table,i);
+     };
+     async function migrate(){
+       if(!items.length||!myRoot()||!settings.adminKey){setTimeout(attempt,2500);return}
+       const pending=await inboxPost('admin.stockPending',{});
+       if(!pending?.ok||!pending.shipments.length)return;
+       await shipReceiptsLoad();
+       const applied=new Set();
+       for(const x of pending.shipments){
+         const stock=draft(x);
+         for(const row of stock){
+           if(applied.has(row.pid))continue;
+           const received=pending.shipments.filter(y=>SHIP.receipts[y.id]).flatMap(y=>y.lines).filter(l=>shipMatch(l)?.pid===row.pid).reduce((sum,l)=>sum+Number(l.qty),0);
+           row.base=Math.max(0,row.base-received*row.pack);
+           applied.add(row.pid);
+         }
+         if(window.ferosaLocalPhotos)await window.ferosaLocalPhotos(stock);
+         const answer=await inboxPost('admin.shipReceive',{id:x.id,receipt:x.receipt,stock});
+         if(!answer?.ok)throw Error('Receipt sync failed');
+       }
+       while(busy)await new Promise(resolve=>setTimeout(resolve,100));
+       await refresh(true);
+       toast('Received stock and unit prices synced');
+     }
+     const attempt=()=>migrate().catch(()=>toast('Could not sync recent shipments. Reopen Admin to retry.'));
+     setTimeout(attempt,1800);
      document.addEventListener('click',e=>{
        const b=e.target.closest('[data-shreceive]');if(!b)return;
        e.preventDefault();e.stopImmediatePropagation();receive(b.closest('[data-shid]'));
@@ -125,14 +175,14 @@
    };
    const results=q('#results');
    if(results)new MutationObserver(apply).observe(results,{childList:true,subtree:true});
-   load();setInterval(load,90000);document.addEventListener('visibilitychange',load);
+   load();setInterval(load,45000);document.addEventListener('visibilitychange',load);
    window.addEventListener('ferosa-config-ready',()=>records.length?apply():load());
    if(admin&&typeof openEdit==='function'){
      const edit=openEdit;
      openEdit=function(id,...args){
        const result=edit.call(this,id,...args);
        const single=!!items.find(i=>i.id===id)?.stockStamp;
-       for(const el of document.querySelectorAll('#editForm [name=unit],#editForm [name=bundle]')){
+       for(const el of document.querySelectorAll('#editForm [name=bundle]')){
          const row=el.closest('label');if(row)row.hidden=single;
        }
        return result;
