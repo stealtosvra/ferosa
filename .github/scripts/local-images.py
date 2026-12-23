@@ -44,7 +44,7 @@ def local(url):
         return url
     if dest.is_file() and dest.stat().st_size:
         return str(dest)
-    if attempts >= 250 or limit <= 0:
+    if attempts >= 250 or limit <= 0 or time.monotonic() >= deadline:
         return url
     attempts += 1
     try:
@@ -76,7 +76,9 @@ def replace(m):
         cache[key] = local(key)
     return m[1]+json.dumps(cache[key]) if cache[key]!=key else m[0]
 
-import random
+import random, time, datetime
+deadline = time.monotonic()+900
+local_refs, remaining = set(), set()
 random.shuffle(files)
 for path in files:
     if not path.is_file() or path.is_symlink():
@@ -90,6 +92,22 @@ for path in files:
             if attempts >= 250 or limit <= 0:
                 break
     new = pattern.sub(replace, old)
+    for m in pattern.finditer(new):
+        value = json.loads(m[2])
+        if re.fullmatch(r'img/[a-f0-9]{32}\.webp', value):
+            local_refs.add(value)
+        elif value.startswith(('https://','http://','//')):
+            value = 'https:'+value if value.startswith('//') else value
+            if urlsplit(value).hostname not in ('ferosah.com','www.ferosah.com'):
+                remaining.add(value)
     if new != old:
         path.write_bytes(new.encode())
 print(f'{saved} images saved from {attempts} attempts')
+
+report = dict(done=len(local_refs), remaining=len(remaining), saved=saved,
+              attempted=attempts, limited=limit<=0, updated=datetime.datetime.now(datetime.timezone.utc).isoformat())
+status = folder / 'image-progress.json'
+if status.is_symlink():
+    raise ValueError('Invalid status path')
+if attempts or not status.exists() or any(json.loads(status.read_text()).get(k)!=report[k] for k in ('done','remaining','limited')):
+    status.write_text(json.dumps(report)+'\n')

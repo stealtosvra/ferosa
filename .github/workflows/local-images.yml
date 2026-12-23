@@ -2,7 +2,7 @@ name: Local catalogue images
 on:
   workflow_dispatch:
   schedule:
-    - cron: '27 4 * * *'
+    - cron: '27 */4 * * *'
   push:
     branches: [main]
     paths:
@@ -32,7 +32,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- img
+          git add -- img/
           git add -u -- data catalog-data.js legacy-data.js
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
