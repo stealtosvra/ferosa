@@ -172,3 +172,10 @@ history.write_text('\n'.join(tried))
 if os.environ.get('GITHUB_OUTPUT'):
     with open(os.environ['GITHUB_OUTPUT'],'a') as output:
         print('more='+str(bool(remaining and attempts and limit>0)).lower(),file=output)
+
+# Include previous batches so the admin's separate product store can resolve URLs.
+index = folder / 'available.json'
+if index.is_symlink():
+    raise ValueError('Invalid image index')
+index.write_text(json.dumps(sorted(f.stem for f in folder.glob('*.webp')
+    if re.fullmatch('[0-9a-f]{32}', f.stem) and f.is_file() and not f.is_symlink()), separators=(',', ':')))
