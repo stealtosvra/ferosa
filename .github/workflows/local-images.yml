@@ -1,0 +1,41 @@
+name: Local catalogue images
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 4 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - 'catalog-data.js'
+      - 'legacy-data.js'
+      - '.github/scripts/local-images.py'
+permissions:
+  contents: write
+concurrency:
+  group: local-catalogue-images
+  cancel-in-progress: false
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-pil
+          /usr/bin/python3 .github/scripts/local-images.py
+      - name: Publish local images and catalogue together
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- img
+          git add -u -- data catalog-data.js legacy-data.js
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Localize catalogue images"
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:main
