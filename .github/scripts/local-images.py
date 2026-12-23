@@ -79,6 +79,39 @@ def replace(m):
 import random, time, datetime
 deadline = time.monotonic()+900
 local_refs, remaining = set(), set()
+from urllib.parse import quote
+
+def supplier_images(source):
+    # Match the storefront's expandPart defaults, including explicit no-photo entries.
+    header = re.match(r'\s*\(window\.CATALOG_PARTS[^\n]*?\]\s*=\s*', source)
+    if not header:
+        return source
+    start = header.end()
+    try:
+        raw, end = json.JSONDecoder().raw_decode(source, start)
+    except ValueError:
+        return source
+    rows, defaults = (raw, {}) if isinstance(raw, list) else (raw.get('i', []), raw.get('d', {}))
+    if 'img' in defaults:
+        return source
+    changed = False
+    for item in random.sample(rows, len(rows)):
+        sku = item.get('sku', defaults.get('sku'))
+        supplier = item.get('supplier', defaults.get('supplier'))
+        if not sku or 'img' in item or 'beadsmith' not in str(supplier).lower():
+            continue
+        url = 'https://www.beadsmith.com/site/Product_Images/' + quote(str(sku), safe="!~*'()") + '_00.default.jpg'
+        if url not in cache:
+            cache[url] = local(url)
+        if cache[url] == url:
+            remaining.add(url)
+        else:
+            item['img'] = cache[url]
+            changed = True
+    if not changed:
+        return source
+    return source[:start] + json.dumps(raw, ensure_ascii=False, separators=(',', ':')) + source[end:]
+
 random.shuffle(files)
 for path in files:
     if not path.is_file() or path.is_symlink():
@@ -91,7 +124,7 @@ for path in files:
             replace(match)
             if attempts >= 250 or limit <= 0:
                 break
-    new = pattern.sub(replace, old)
+    new = pattern.sub(replace, supplier_images(old))
     for m in pattern.finditer(new):
         value = json.loads(m[2])
         if re.fullmatch(r'img/[a-f0-9]{32}\.webp', value):
