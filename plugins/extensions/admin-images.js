@@ -73,7 +73,7 @@
        }
      }
    }
-   for(const img of document.querySelectorAll('#results img,#viewOv img')){
+   if(window.ferosaImageSource==='github')for(const img of document.querySelectorAll('#results img,#viewOv img')){
      const src=img.getAttribute('src')||'',path=mapped(src);
      if(path!==src&&path.startsWith('https://ferosah.com/img/'))img.src=path;
    }
