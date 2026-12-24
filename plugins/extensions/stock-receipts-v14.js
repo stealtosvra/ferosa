@@ -26,6 +26,8 @@
    const count=Number(i.receiptPack>1?i.receiptPack:+i.bundle>1?i.bundle:match?.[1]||multiPack(i)?.[1]||box?.[1]||piecePackCount(i)||1);
    return Number.isSafeInteger(count)&&count>0?count:1;
  }
+ // pictures saved as img/<code>.webp (a folder that is gone) get the supplier's own address before anything is drawn
+ const pictures=rows=>Promise.all(rows.map(async r=>{if(/img\/[a-f0-9]{32}\.webp/i.test(r.img||'')&&window.ferosaPicOf)r.img=await ferosaPicOf(r.img,r.sku).catch(()=>'')||r.img}));
  const versions=new Map();
  let removedIds=[];
  function merge(reset=false){
@@ -88,6 +90,7 @@
          }
        }
      }
+     await pictures(result.items);
      records=result.items;
      const changed=merge(),deleted=removedIds.splice(0);
      if(admin&&deleted.length)await Store.delMany('items',deleted);
@@ -306,6 +309,7 @@
          }
          if(!myRoot()||!items.length)throw Error();
          if(!confirm('Reset '+result.items.length+' shipment products on this device from the live store? Local changes to these products will be replaced. Other products and receipt history stay intact.'))return;
+         await pictures(result.items);
          const allRecords=records;records=result.items;
          const changed=merge(true);records=allRecords;
          await Store.putMany('items',changed);
