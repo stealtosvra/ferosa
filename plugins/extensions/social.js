@@ -1,7 +1,7 @@
 ;(()=>{
 const ship=document.getElementById('shipStrip')||document.createElement('section');
 if(!ship.isConnected){ship.id='shipStrip';ship.hidden=true;ship.className='shipstrip';document.querySelector('main')?.prepend(ship)}
-if(!ship||document.getElementById('fsSocial'))return;
+if(!ship||window.ferosaSocialOn)return;window.ferosaSocialOn=1;
 const nets=[
  ['WhatsApp','chat.whatsapp.com','#138a51','<path fill="none" stroke="currentColor" stroke-width="1.9" d="M3 21l1.4-5a9 9 0 1 1 3.5 3.6Z"/><path d="M8 6.8q-2 1.4-.5 4.3 2.6 4.7 7.2 5.6 2.5 0 2.6-2.5l-3-1.5-1.3 1.4q-2.5-1-3.5-3.5l1.1-1.1-1.2-2.8Z"/>'],
  ['Instagram','instagram.com','#bb336a','<g stroke="currentColor" stroke-width="2.2" fill="none"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.5" cy="6.5" r="1.3"/>'],
@@ -77,10 +77,11 @@ html body header .topbar .top-actions #acctBtn .abg{display:none!important}
 }
 `;
 document.head.append(style);
-const row=document.createElement('div'),card=document.createElement('section');
+const row=ship.closest('.fsRow')||document.createElement('div'),card=document.getElementById('fsSocial')||document.createElement('section');   // the shop page keeps their place from the start
 row.className='fsRow';card.id='fsSocial';card.className='shipstrip';card.setAttribute('aria-label','Ferosa social media');
 card.innerHTML='<button aria-label="Previous social page">‹</button><a target="_blank" rel="noopener noreferrer"></a><button aria-label="Next social page">›</button><button class="fsPause" aria-label="Pause slideshow">Ⅱ</button>';
-const [prev,link,next,pause]=card.children;
+const [prev,link,next,pause]=card.children;prev.hidden=next.hidden=pause.hidden=true;
+let late=false;setTimeout(()=>{late=true;draw()},12000);   // no answer from the order system: give the place back
 let entries=[],key='',pos=0,timer,visible=false,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function schedule(){
  clearTimeout(timer);
@@ -153,6 +154,8 @@ function draw(){
  if(!href)return [];
  return [{net,href}];
  });
+ if(!entries.length&&!late&&!document.getElementById('setOv')&&!(typeof ACCT!=='undefined'&&(ACCT.cfgFresh||ACCT.cfgSettled))){key='';return}   // the links are not known yet
+ card.removeAttribute('aria-busy');
  if(!entries.length){clearTimeout(timer);if(row.isConnected)row.replaceWith(ship);return}
  if(!row.contains(ship)&&ship.isConnected){ship.before(row);row.append(ship)}
  if(!row.contains(card))row.append(card);
