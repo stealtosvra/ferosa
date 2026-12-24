@@ -2,7 +2,7 @@
    scanner, and with them the reading and picture libraries) only when one of those windows opens. The shop itself never loads any of it. */
 (()=>{
  if(typeof wallOpen!=='function'||typeof lpOpen!=='function')return;   // the Store Map plugin is switched off
- const Tags=self.Tags={v:'1'},base='plugins/extensions/tags/',had={},PARTS={map:['core','grid','tables','view','mapper'],tables:['core','grid','tables'],fill:['track','frames','fill'],card:['card'],train:['core','train'],live:['core','track','paint','live']};
+ const Tags=self.Tags={v:'2'},base='plugins/extensions/tags/',had={},PARTS={map:['core','grid','tables','view','mapper'],tables:['core','grid','tables'],fill:['track','frames','fill'],card:['card'],train:['core','train'],live:['core','track','paint','live']};
  const file=f=>had[f]||(had[f]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=base+f+'.js?v='+Tags.v;s.onload=ok;s.onerror=()=>{had[f]=null;s.remove();no(Error('This tool could not be fetched. Check the internet connection and try again.'))};document.head.append(s)}));
  const look=()=>had.css||(had.css=new Promise(ok=>{const l=document.createElement('link');l.rel='stylesheet';l.href=base+'tags.css?v='+Tags.v;l.onload=l.onerror=()=>ok();document.head.append(l)}));
  Tags.load=async part=>{await look();for(const f of PARTS[part]||[part])await file(f)};

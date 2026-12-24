@@ -1,5 +1,5 @@
 /* Store Mapper: from a video (or photos) of a wall to the filled tables. The bar shows every step; the picture above it shows what is being read. */
-Tags.fill=async kind=>{const S=Tags.map,w=S.w,i=S.i,$q=s=>document.querySelector('#wallOv '+s);if(!w||S.job)return;const files=await smPick(kind==='video'?'video/*':'image/*',kind!=='video');if(!files.length||S.w!==w)return;
+Tags.fill=async(kind,given)=>{const S=Tags.map,w=S.w,i=S.i,$q=s=>document.querySelector('#wallOv '+s);if(!w||S.job)return;const files=given||await smPick(kind==='video'?'video/*':'image/*',kind!=='video');if(!files.length||S.w!==w)return;
  const job=S.job={stop:false},bar=()=>$q('#tgBar'),found=new Set(),say=(p,t)=>S.w===w&&Tags.bar(bar(),p,t),btn=$q('[data-tg=video]');btn.textContent='■ Stop Here';document.querySelectorAll('#wallOv .tg-acts .btn').forEach(b=>{if(b!==btn)b.classList.add('off')});$q('#tgCard').hidden=true;
  const stage=$q('#wlEd');stage.innerHTML='<canvas class="tg-now"></canvas>';S.view=null;const view=stage.firstElementChild,g=view.getContext('2d');let lock=null;try{lock=await navigator.wakeLock.request('screen')}catch{}
  const leave=e=>{e.preventDefault();e.returnValue=''};addEventListener('beforeunload',leave);
@@ -21,7 +21,7 @@ Tags.fill=async kind=>{const S=Tags.map,w=S.w,i=S.i,$q=s=>document.querySelector
  function box(){return document.querySelector('#wallOv #wlEd')}};
 // what was found, into the Store Mapper's tables
 Tags.filled=async(w,r,kind)=>{const keep=['items','also','empty','unread','shots','rows','cols','grid','skip'],had=Object.keys(w.items||{}).length;Tags.map.before=had?{id:w.id,wall:JSON.stringify(Object.fromEntries(keep.map(k=>[k,w[k]])))}:null;
- const f=(v,n=4)=>+v.toFixed(n),put=t=>({u:f(t.x,3),wy:f((1-t.y)*w.height,2),r:t.r,c:t.c,box:[f(t.x),f(t.y),f(t.w),f(t.h),f(t.a||0,3)],src:kind});Object.assign(w,{items:{},also:[],empty:[],unread:[],skip:r.dark.map(e=>[f(e.x),f(e.y)]),rows:r.rows,cols:r.cols,grid:true});
+ const f=(v,n=4)=>+v.toFixed(n),put=t=>({u:f(t.x,3),wy:f((1-t.y)*w.height,2),r:t.r,c:t.c,box:[f(t.x),f(t.y),f(t.w),f(t.h),f(t.a||0,3)],src:kind});if(w.auto){w.height=2;w.width=+Math.max(.3,2*r.w/(r.h||r.w)).toFixed(2)}Object.assign(w,{items:{},also:[],empty:[],unread:[],skip:r.dark.map(e=>[f(e.x),f(e.y)]),rows:r.rows,cols:r.cols,grid:true});
  for(const t of r.tags.slice().sort((a,b)=>b.sure-a.sure)){const o=put(t);if(!t.key){w.unread.push(t.maybe?{...o,maybe:t.maybe}:o);continue}o.conf=f(t.sure,2);if(w.items[t.no])w.also.push({...o,no:t.no});else w.items[t.no]=o}
  w.empty=r.empty.map(e=>({r:e.r,c:e.c,u:f(e.x,3),wy:f((1-e.y)*w.height,2),box:[f(e.x),f(e.y),f(e.w),f(e.h)]}));
  const at=Date.now();w.shots=[{pano:true,img:await Tags.dataUrl(r.small),sec:[0,1],w:r.w,h:r.h,at}];await Tags.set('pano:'+w.id,{at,blob:r.blob});return w};

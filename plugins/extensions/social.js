@@ -47,6 +47,12 @@ style.textContent=`
 @media(max-width:800px){.fsRow{grid-template-columns:minmax(0,1fr);gap:10px;width:100%;min-width:0}#fsSocial{width:100%;box-sizing:border-box;min-height:84px}#fsSocial a{overflow-wrap:anywhere}}
 @container(max-width:340px){#fsSocial a{flex-wrap:wrap;gap:7px;text-align:center}#fsSocial svg{width:32px;height:32px}}
 `;
+style.textContent+=`
+#fsSocial .fsAdPic{width:42px;height:42px;border-radius:12px;object-fit:cover;flex:none;background:var(--accent-soft);display:grid;place-items:center;font-size:24px}
+#fsSocial .fsAd span{min-width:0}#fsSocial .fsAd :is(strong,small){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fsSocial .fsAd em{font-style:normal;font-weight:600;color:var(--accent)}
+#adStrip{display:none!important}
+`;
 style.textContent+=`@media(max-width:800px){
 html body header .topbar:not(.ferosaAdminBar):has(#themeBtn) #brand{justify-content:center!important}
 html body header .topbar .top-actions:has(#themeBtn){position:static!important;transform:none!important}
@@ -78,8 +84,8 @@ html body header .topbar .top-actions #acctBtn .abg{display:none!important}
 `;
 document.head.append(style);
 const row=ship.closest('.fsRow')||document.createElement('div'),card=document.getElementById('fsSocial')||document.createElement('section');   // the shop page keeps their place from the start
-row.className='fsRow';card.id='fsSocial';card.className='shipstrip';card.setAttribute('aria-label','Ferosa social media');
-card.innerHTML='<button aria-label="Previous social page">‹</button><a target="_blank" rel="noopener noreferrer"></a><button aria-label="Next social page">›</button><button class="fsPause" aria-label="Pause slideshow">Ⅱ</button>';
+row.className='fsRow';card.id='fsSocial';card.className='shipstrip';card.setAttribute('aria-label','Ferosa social media and business ads');
+card.innerHTML='<button aria-label="Previous">‹</button><a target="_blank" rel="noopener noreferrer"></a><button aria-label="Next">›</button><button class="fsPause" aria-label="Pause slideshow">Ⅱ</button>';
 const [prev,link,next,pause]=card.children;prev.hidden=next.hidden=pause.hidden=true;
 let late=false;setTimeout(()=>{late=true;draw()},12000);   // no answer from the order system: give the place back
 let entries=[],key='',pos=0,timer,visible=false,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -90,12 +96,40 @@ function schedule(){
 function move(step){
  if(!entries.length)return;
  pos=(pos+step+entries.length)%entries.length;
+ if(entries[pos].ad){ad(entries[pos].ad);slide(step);return schedule()}
+ link.className='';link.title='';link.rel='noopener noreferrer';delete link.dataset.ad;
  const {net:[name,,color,icon],href}=entries[pos];
  link.href=href;
  link.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" style="background:'+color+'">'+icon+'</svg><span><strong>'+(name==='WhatsApp'?'Join our WhatsApp group':name)+'</strong><small>'+(name==='WhatsApp'?'Tap to join':'Visit Ferosa on '+name)+' ↗</small></span>';
- if(step&&!matchMedia('(prefers-reduced-motion: reduce)').matches)link.animate?.([{transform:'translateX('+(step*25)+'%)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'ease-out'});
+ slide(step);
  schedule();
 }
+function slide(step){if(step&&!matchMedia('(prefers-reduced-motion: reduce)').matches)link.animate?.([{transform:'translateX('+(step*25)+'%)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'ease-out'})}
+/* Business Ads (Menu → Business Ads) take turns with the social pages in this box. The order system only sends the ones that are switched on and inside
+   their dates. A view counts when the ad is really shown, once per visit; a click is counted by the Business Ads plugin (data-ad). */
+const ads=()=>typeof Shell!=='undefined'&&Shell.on('business-ads')&&typeof ACCT!=='undefined'&&Array.isArray(ACCT.cfg?.ads)?ACCT.cfg.ads.filter(a=>a&&(a.title||a.business)):[];
+function ad(a){
+ const make=(t,s)=>Object.assign(document.createElement(t),{textContent:s||''}),text=make('span'),web=u=>/^https?:\/\//.test(u||'');
+ link.className='fsAd';link.rel='noopener sponsored';link.dataset.ad=a.id;
+ if(web(a.link))link.href=a.link;else link.removeAttribute('href');
+ const none=()=>Object.assign(make('span','📣'),{className:'fsAdPic'});let pic=none();
+ if(web(a.image)){pic=Object.assign(document.createElement('img'),{className:'fsAdPic',alt:'',referrerPolicy:'no-referrer',src:a.image});pic.onerror=()=>pic.replaceWith(none())}
+ const line=make('small');line.append(make('em','Sponsored'),[' ',a.title&&a.business,a.text].filter(Boolean).join(' · ').replace(/^ {2}·/,' ·').replace(/^ $/,''));
+ text.append(make('strong',a.title||a.business),line);link.title=[a.title,a.text,a.business].filter(Boolean).join(' · ');
+ link.replaceChildren(pic,text);seen(a);
+}
+function seen(a){
+ if(!visible||document.hidden||window.MODE!=='public'||document.getElementById('setOv'))return;
+ try{const k='fad_'+a.id;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');fetch('https://abacus.jasoncameron.dev/hit/ferosa-beads-lady/ad-'+encodeURIComponent(a.id)+'-v').catch(()=>{})}catch{}
+}
+// an ad that is switched on while the shop is open comes in by itself
+let asked=Date.now();
+async function newer(){
+ if(document.hidden||document.getElementById('setOv')||Date.now()-asked<120000||typeof Backend==='undefined'||typeof ACCT==='undefined'||!ACCT.cfg)return;
+ asked=Date.now();try{const j=await Backend.get({action:'public'});if(j?.ok&&j.config){ACCT.cfg.ads=j.config.ads||[];draw()}}catch{}
+}
+setInterval(newer,300000);document.addEventListener('visibilitychange',newer);
+window.renderAds=()=>draw();
 let listSeen,shipTimer,shipPos=0,shipPaused=matchMedia('(prefers-reduced-motion: reduce)').matches,shipVisible=true,advance;
 function scheduleShip(){
  clearTimeout(shipTimer);
@@ -146,7 +180,7 @@ function sharedLinks(){
 function draw(){
  const local=typeof settings!=='undefined'&&settings?.socialLinks,live=sharedLinks();
  const published=window.CATALOG_DATA?.settings?.socialLinks;
- const data=(document.getElementById('setOv')?local||live:live||published||local)||{},stamp=JSON.stringify(data);
+ const data=(document.getElementById('setOv')?local||live:live||published||local)||{},L=ads(),stamp=JSON.stringify([data,L]);
  if(stamp===key&&(!entries.length||(card.isConnected&&row.contains(ship))))return;
  key=stamp;pos=0;
  entries=nets.flatMap(net=>{
@@ -154,6 +188,7 @@ function draw(){
  if(!href)return [];
  return [{net,href}];
  });
+ L.forEach((a,i)=>entries.splice(Math.min(entries.length,i*2+1),0,{ad:a}));   // one social page, one ad, and so on
  if(!entries.length&&!late&&!document.getElementById('setOv')&&!(typeof ACCT!=='undefined'&&(ACCT.cfgFresh||ACCT.cfgSettled))){key='';return}   // the links are not known yet
  card.removeAttribute('aria-busy');
  if(!entries.length){clearTimeout(timer);if(row.isConnected)row.replaceWith(ship);return}
@@ -165,7 +200,7 @@ function draw(){
 function toggle(){pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');schedule()}
 prev.onclick=()=>move(-1);next.onclick=()=>move(1);pause.onclick=()=>{paused=!paused;toggle()};toggle();
 document.addEventListener('visibilitychange',schedule);
-if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()}).observe(card);else visible=true;
+if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&entries[pos]?.ad)seen(entries[pos].ad);schedule()}).observe(card);else visible=true;
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)draw()});
 for(const event of ['load','pageshow','ferosa-config-ready','ferosa:config'])window.addEventListener(event,draw);
 window.addEventListener('pageshow',draw);
@@ -286,5 +321,6 @@ if(document.getElementById('setOv')){
  },true);
  }
 }
+if(document.getElementById('setOv'))new MutationObserver(()=>{const p=document.querySelector('#adsBody>p.hint');if(p&&!p.dataset.now){p.dataset.now=1;p.textContent='Ads that are switched on take turns with your social pages in the Socials box on the shop. Arrange payment with the business yourself, then add their ad here. The private fields are never shown on the shop.'}}).observe(document.body,{childList:true,subtree:true});
 draw();
 })();

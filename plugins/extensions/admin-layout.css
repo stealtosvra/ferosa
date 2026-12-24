@@ -79,3 +79,14 @@ html body header .topbar .top-actions #acctBtn :is(.abg,.abav,.ini){display:none
 :is(.btn,.chip,.supl,.ortabs button,.acct-tabs button,.sectionToggle>span,.stat .k,.mtile>b,.vz-card h4){overflow-wrap:normal;word-break:normal}
 :is(.btn,.ortabs button,.acct-tabs button){white-space:nowrap;flex-shrink:0}
 #aside :is(h3,.btn){white-space:nowrap}
+
+/* Product cards in the admin: price and Cart on one line, the stock in a coloured box of its own under them */
+.card.item .bottom:has(>.qty){flex-wrap:wrap;row-gap:9px}
+.card.item .bottom:has(>.qty)>.pricewrap{flex:1 1 0;min-width:0}
+.card.item .bottom>.qty{order:9;flex:1 0 100%;box-sizing:border-box;margin:0;padding:7px 10px;border:1px solid #9fd0b4;border-radius:9px;background:#e3f4ea;color:#14532d;font-size:13px;font-weight:700;line-height:1.3;text-align:center;text-transform:capitalize}
+.card.item .bottom>.qty:empty{display:none}
+.card.item:has(.badge.low) .bottom>.qty{background:#fdf0d5;border-color:#e3bd73;color:#6b4300}
+.card.item:has(.badge.out) .bottom>.qty{background:#fbe3e3;border-color:#e2a3a3;color:#7f1d1d}
+html[data-theme=dark] .card.item .bottom>.qty{background:#173726;border-color:#2f6b4a;color:#b9f0cf}
+html[data-theme=dark] .card.item:has(.badge.low) .bottom>.qty{background:#40300f;border-color:#7d6126;color:#ffe0a3}
+html[data-theme=dark] .card.item:has(.badge.out) .bottom>.qty{background:#451d1f;border-color:#8a4145;color:#ffc9c9}

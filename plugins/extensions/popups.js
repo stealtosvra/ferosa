@@ -1,5 +1,6 @@
 /* Pop-ups, on the shop and in the admin: every one fades out, a pop-up opened from another one lies on top of it, and closing it goes
-   back to the one before. Escape closes only the top one. Works for every window by itself, also ones that plugins add later. */
+   back to the one before. Escape closes only the top one. Works for every window by itself, also ones that plugins add later.
+   In the admin, closing any window goes to the Admin Menu (owner's rule, 24 Dec 2026). "←" in the title goes back to the window before it. */
 (()=>{
  const SEL='.overlay,dialog,#mkModal',now=()=>performance.now();
  const isOpen=e=>e.isConnected&&(e.tagName==='DIALOG'?e.open:e.classList.contains('overlay')?e.classList.contains('open'):!e.hidden);
@@ -32,7 +33,7 @@ dialog::backdrop{opacity:0;transition:opacity .24s ease,overlay .24s allow-discr
    const at=trail.indexOf(e),linked=trail.some(x=>x!==e&&isOpen(x))||(last&&!last.hand&&now()-last.at<1500);
    if(at>=0)trail.length=at+1;else{if(!linked)trail=[];trail.push(e)}
    if(e.tagName!=='DIALOG')for(const d of trail)if(d!==e&&d.tagName==='DIALOG'&&d.open){known.set(d,false);d.close()}   // a dialog always lies on top, so it steps aside
-   lift(e);hold(e);
+   lift(e);hold(e);backButton(e);
  }
  // for the keyboard and screen readers: a pop-up says what it is, takes the focus, and Tab stays inside it
  const FOCUS='a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"]),summary,iframe';
@@ -56,12 +57,29 @@ dialog::backdrop{opacity:0;transition:opacity .24s ease,overlay .24s allow-discr
    const at=document.activeElement,first=all[0],end=all[all.length-1];
    if(!w.contains(at)||(e.shiftKey?at===first||at===w||at.getAttribute('role')==='dialog':at===end)){e.preventDefault();(e.shiftKey?end:first).focus()}
  },true);
+ // --- the admin: every window closes to the Admin Menu
+ const menu=()=>document.getElementById('menuOv'),dirty=new WeakSet();
+ for(const k of ['input','change'])addEventListener(k,ev=>{const w=ev.isTrusted&&ev.target.closest?.(SEL);if(w&&!ev.target.matches('[type=search],[type=file]'))dirty.add(w)},true);
+ function home(e,mine,moved){
+  const under=top();
+  if(under){if(!mine||dirty.has(under)||under===menu()){back();return}   // closed by its own button, or something typed below it is not saved yet: stay there
+   for(const w of trail)if(w!==menu()&&isOpen(w)){known.set(w,false);w.tagName==='DIALOG'?w.close():w.classList.contains('overlay')?w.classList.remove('open'):w.hidden=true}}
+  trail=[];if(!moved&&!document.getElementById('shellCore')&&!document.documentElement.classList.contains('arr-on'))menu().classList.add('open');
+ }
+ function backButton(e){
+  const h=e.querySelector('.modal>header,header'),was=trail[trail.indexOf(e)-1];let b=h?.querySelector('.popBack');
+  if(!menu()||e===menu()||!h||!was||was===menu()){b?.remove();return}
+  const t=(was.querySelector('h1,h2,h3')?.textContent||'Back').replace(/^[^\p{L}\p{N}]+/u,'').trim().slice(0,28);
+  if(!b){b=document.createElement('button');b.type='button';b.className='btn small popBack';b.onclick=()=>{const i=trail.indexOf(e),to=trail[i-1];hand=null;known.set(e,false);e.tagName==='DIALOG'?e.close():e.classList.contains('overlay')?e.classList.remove('open'):e.hidden=true;trail.length=Math.max(0,i);if(to)show(to)};h.prepend(b)}
+  b.textContent='← '+t;
+ }
  function closed(e){
    setTimeout(()=>{if(!top())free()},420);
    const mine=!!hand&&hand.el===e&&now()-hand.at<1200;last={at:now(),hand:mine};
-   if(trail[trail.length-1]!==e)return;   // one further down: it stays on the way back
+   dirty.delete(e);
+  if(trail[trail.length-1]!==e)return;   // one further down: it stays on the way back
    clearTimeout(wait);const was=mark||page();
-   wait=setTimeout(()=>{if(trail[trail.length-1]!==e||isOpen(e))return;if(!mine&&page()!==was)trail=[];else back()},mine?0:380);   // closed by a button of its own: first see whether that opens another one
+   wait=setTimeout(()=>{if(trail[trail.length-1]!==e||isOpen(e))return;const moved=!mine&&page()!==was;if(menu()&&e!==menu())return home(e,mine,moved);if(moved||menu())trail=[];else back()},mine?0:380);   // closed by a button of its own: first see whether that opens another one
  }
  function check(e){const o=isOpen(e);if(o===!!known.get(e))return;known.set(e,o);o?opened(e):closed(e)}
  const eye=new MutationObserver(l=>new Set(l.map(m=>m.target)).forEach(check));
@@ -85,6 +103,10 @@ dialog::backdrop{opacity:0;transition:opacity .24s ease,overlay .24s allow-discr
  },true);
  function start(){
    document.querySelectorAll(SEL).forEach(attach);
+  if(menu()){   // Core is not a window like the others: it is taken out of the page when it closes
+   const c=document.createElement('style');c.textContent='.popBack{margin-right:10px;flex:none}.popBack+h2{margin-right:auto}@media(max-width:520px){.popBack{max-width:38vw;overflow:hidden;text-overflow:ellipsis}}';document.head.append(c);
+   new MutationObserver(l=>{if(l.some(m=>[...m.removedNodes].some(n=>n.id==='shellCore'))&&!top())setTimeout(()=>{if(!top()&&!document.getElementById('shellCore'))menu().classList.add('open')},60)}).observe(document.body,{childList:true});
+  }
    new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches(SEL))attach(n);else if(n.firstElementChild)n.querySelectorAll(SEL).forEach(attach)}}))).observe(document.body,{childList:true});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
