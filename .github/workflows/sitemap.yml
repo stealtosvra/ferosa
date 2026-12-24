@@ -2,7 +2,7 @@ name: Product pages and sitemap
 on:
   push:
     branches: [main]
-    paths: ['**/*.html', '**/*.htm', 'sitemap.xml', 'legacy-data.js', '.github/sitemap.mjs', '.github/items.mjs', '.github/rules.mjs', 'plugins/site-diagnosis/rules.json', 'plugins/site-diagnosis/app/**']
+    paths: ['**/*.html', '**/*.htm', 'sitemap.xml', 'legacy-data.js', '.github/sitemap.mjs', '.github/items.mjs', '.github/rules.mjs', 'plugins/site-diagnosis/rules.json', 'plugins/site-diagnosis/app/**', 'plugins/extensions/**', '.github/pack.mjs']
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,10 +17,11 @@ jobs:
           persist-credentials: false
           ref: main
       - run: |
+          node .github/pack.mjs
           node .github/items.mjs
           node .github/rules.mjs
           node .github/sitemap.mjs
-          git add -A -- sitemap.xml item shop/in-store ':(glob)**/*.html'
+          git add -A -- plugins/extensions/pack.css sitemap.xml item shop/in-store ':(glob)**/*.html'
           if [ -e _redirects ] || git ls-files --error-unmatch _redirects >/dev/null 2>&1; then git add -A -- _redirects; fi
           if ! git diff --cached --quiet; then
             git config user.name "Ferosah Updates"

@@ -49,3 +49,13 @@ html:not([data-theme=dark]) .pill.low{color:#7a4f00}html[data-theme=dark] .pill.
 html:not([data-theme=dark]) .availtag.instore{color:#1f6b44}
 html[data-theme=dark] :is(.card.item .price,#viewOv .price,td .price,[data-clear]){color:color-mix(in srgb,var(--accent) 45%,#fff)}
 html .row>.name:focus-visible,html :is(input,select,textarea):focus-visible{outline:2px solid var(--accent-2,#c25e8f)!important;outline-offset:1px}html [role=dialog]:focus{outline:none}
+
+/* the name of a product is the text of its picture: not shown while the picture loads */
+.thumb img,.cthumb img,.subcat .ic img{color:transparent}
+/* Fingers: on a phone or tablet every button and link that is pressed often is at least 44 pixels high, with room between the links at the bottom */
+@media (max-width:760px),(pointer:coarse){
+ .grid .btn.small,.toolbar .btn,.catbtn,.mobile-filter-btn,.modal>footer .btn,main .btn,.reqbtns .btn,.acct-tabs button{min-height:44px}
+ .favb{min-width:44px;min-height:44px}html body .modal>header .x{width:44px;height:44px;min-width:44px;min-height:44px}
+ main select{min-height:44px}#shipStrip button,.fsNav button{min-width:40px}
+ .footer-note a{display:inline-block;padding:12px 6px;line-height:20px}.linkbtn{min-height:36px}
+}

@@ -536,7 +536,7 @@
      "server": false
     }
    ],
-   "hash": "bcf570616c0c",
+   "hash": "ed004a60f797",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",
@@ -780,8 +780,8 @@
    "id": "site-diagnosis",
    "name": "Site Diagnosis",
    "icon": "🩺",
-   "version": "1.0.0",
-   "description": "Scans the whole website for 16 SEO problems, fixes them, tests speed, submits changed pages and exports everything as JSON or CSV.",
+   "version": "1.1.0",
+   "description": "Scans the whole website for 16 SEO problems, fixes them, checks one page and the domain (script errors, pictures, touch, headers, DNS), tests speed, submits changed pages and exports everything as JSON or CSV.",
    "tile": {
     "go": "diagnosis",
     "label": "Site Diagnosis",
@@ -791,7 +791,7 @@
    "since": "2026-12-28T00:00:00Z",
    "type": "plugin",
    "server": false,
-   "hash": "9febf3a88f47",
+   "hash": "1ffa2551822f",
    "files": [
     "admin.json",
     "public.json"

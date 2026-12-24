@@ -1,0 +1,101 @@
+/* shop-layout.css */
+.fsRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}.fsRow>.shipstrip{min-width:0;margin:0;min-height:68px;box-sizing:border-box}#fsSocial{display:flex;align-items:center;padding:8px}
+@media(max-width:800px){.fsRow>#shipStrip{min-height:73px}.fsRow{grid-template-columns:minmax(0,1fr);gap:10px;width:100%;min-width:0}#fsSocial{width:100%;box-sizing:border-box;min-height:86px}}
+@media screen{
+html body .overlay .modal{--section-pad:clamp(12px,1.35vw,18px);--section-tone:color-mix(in srgb,var(--accent,#762d53) 1.5%,white);--section-edge:color-mix(in srgb,var(--accent,#762d53) 16%,var(--line,#e7dfe2))}
+html[data-theme=dark] body .overlay .modal{--section-tone:color-mix(in srgb,var(--accent-2,#e7a3c6) 14%,var(--bg,#16111a));--section-edge:color-mix(in srgb,var(--accent-2,#e7a3c6) 18%,var(--line,#3a2f3e))}
+html body .overlay .modal .content :is(fieldset,details,section:not([data-apane],[data-rpane]),.geo-set,.mka-card,.mk-panel,.addrbox,.rc-box,.bk-card,.acard,.cmp-card,.vz-card,.mgrid,.msec,.msec-note,.reqform,.req:not(span),.sh-form,.rl-form,.rl-vbox,.usecredit,div:has(>h3:first-child,>h4:first-child)):not(.content,.modal,.overlay,.f,.row,.mtile,.msec-note:only-child):not(:empty){
+box-sizing:border-box;min-width:0;max-width:100%;border:1px solid var(--section-edge);border-radius:14px;background-color:var(--section-tone);padding:var(--section-pad);margin-block:0 26px}
+html body .overlay .modal .content :is(fieldset,.geo-set,.reqform,.sh-form,.rl-form){row-gap:12px}
+html body .overlay .modal .content fieldset>legend{padding-inline:7px;font-weight:600}
+html body .overlay .modal .content .msec:has(+.mgrid,+.msec-note){margin-bottom:0;border-bottom:0;border-radius:14px 14px 0 0;padding-bottom:6px}
+html body .overlay .modal .content .msec+.msec-note{margin-block:0;border-block:0;border-radius:0;padding-block:2px 6px}
+html body .overlay .modal .content :is(.msec,.msec-note)+.mgrid{margin-top:0;border-top:0;border-radius:0 0 14px 14px;padding-top:8px}
+html body .overlay .modal .content .mgrid{gap:18px}
+html body .overlay .modal .content :is(section,fieldset,.geo-set,.mk-panel,.reqform)>:is(h3,h4):first-child{margin-block:0 12px}
+html body .overlay .modal .content :is(section,fieldset,.geo-set,.mk-panel,.reqform)>:last-child{margin-bottom:0}
+@media(max-width:550px){html body .overlay .modal{--section-pad:10px}html body .overlay .modal .content .mgrid{gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(138px,100%),1fr))}}
+}html body header .topbar .top-actions:has(>#shellSignOut:not([hidden]))>:is(.ferosaCartEnd,#cartBtn,#adminCartBtn,.ac-btn){order:9998!important;position:relative!important;inset:auto!important;transform:none!important;margin-inline:auto 0!important;align-self:center!important}
+html body header .topbar .top-actions>#shellSignOut:not([hidden]){order:9999!important;margin-inline:0!important}html body #aside{min-width:0;align-items:stretch!important;justify-self:stretch;width:100%;box-sizing:border-box}
+html body #aside>.side-sec,html body #aside .tree,html body #aside .tree .row{width:100%!important;max-width:none!important;box-sizing:border-box}
+html body #aside>.side-sec{flex-shrink:0}
+
+html body #aside .store-news{display:flex;align-items:center;justify-content:space-between;color:var(--accent);font-weight:600;text-decoration:none;padding:14px}
+@media(min-width:901px){html body .wrap:has(>#aside){align-items:stretch;grid-template-columns:var(--aside-w,240px) minmax(0,1fr)}
+html body .wrap>#aside{align-self:stretch!important;height:auto!important;max-height:none!important;background:color-mix(in srgb,var(--accent) 5%,var(--bg));border-radius:8px;box-shadow:inset 0 0 0 1px var(--line)}}
+@media(max-width:900px){html body #aside.show{inset:0!important;width:100%!important;max-width:none!important;height:100dvh!important;max-height:none!important;overflow-y:auto!important}
+html body #aside.show .side-sec :is(button.btn,a.btn):not([hidden]){width:100%;max-width:none;box-sizing:border-box;min-height:44px}
+html body #aside.show .tree .row{min-height:44px}}@media(max-width:800px){
+html body header .topbar:has(#sideMenuBtn){display:flex!important;flex-wrap:wrap!important;padding-inline:10px!important}
+html body header .topbar .top-actions:has(#sideMenuBtn):has(#cartBtn){
+ display:grid!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;grid-template-rows:44px!important;gap:6px!important;align-items:stretch!important;justify-items:stretch!important;flex:1 0 100%!important;min-width:0!important;width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box}
+html body header .topbar .top-actions :is(#sideMenuBtn,#scanBtn,#acctBtn,#shellSignIn,#shellSignOut):not([hidden]){
+ display:flex!important;flex:1 1 auto!important;justify-self:stretch!important;align-self:stretch!important;width:100%!important;min-width:0!important;max-width:none!important;height:44px!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important;flex-direction:row!important;gap:5px!important;margin:0!important;padding:0 3px!important;font-size:14px!important;white-space:nowrap!important}
+html body header .topbar .top-actions #sideMenuBtn{order:1!important}
+html body header .topbar .top-actions #scanBtn{order:2!important}
+html body header .topbar .top-actions #acctBtn{order:3!important}
+html body header .topbar .top-actions #acctBtn:not(.signed) .abl{display:inline!important;position:static!important;clip-path:none!important;width:auto!important;height:auto!important;font-size:14px!important;max-width:none!important;overflow:visible!important;color:inherit!important;opacity:1!important}
+html body header .topbar .top-actions #acctBtn.signed .abl{display:none!important}
+html body header .topbar .top-actions #acctBtn.signed:after{content:"Account"!important;font-size:14px!important;display:inline!important;color:inherit!important}
+html body #acctOv #acctOut{width:100%;min-height:44px;font-size:14px!important}
+}
+@media(max-width:359px){
+html body header .topbar .top-actions #acctBtn :is(.abg,.abav,.ini){display:none!important}
+}
+/* New Arrivals and Store updates come a moment later: their place is kept, so the list below does not jump */
+@media(min-width:901px){html body #aside:not(:has(#arrivalsNav))>.instore-sec{margin-top:118px}}
+/* readable: badges and prices keep at least 4.5 to 1 in both themes; a ring shows where the keyboard is */
+html .badge.low{background:#8a5a00;color:#fff}html .badge.ok{background:#1f6b44}
+html:not([data-theme=dark]) .pill.low{color:#7a4f00}html[data-theme=dark] .pill.low{color:#f0c060}
+html:not([data-theme=dark]) .availtag.instore{color:#1f6b44}
+html[data-theme=dark] :is(.card.item .price,#viewOv .price,td .price,[data-clear]){color:color-mix(in srgb,var(--accent) 45%,#fff)}
+html .row>.name:focus-visible,html :is(input,select,textarea):focus-visible{outline:2px solid var(--accent-2,#c25e8f)!important;outline-offset:1px}html [role=dialog]:focus{outline:none}
+
+/* the name of a product is the text of its picture: not shown while the picture loads */
+.thumb img,.cthumb img,.subcat .ic img{color:transparent}
+/* Fingers: on a phone or tablet every button and link that is pressed often is at least 44 pixels high, with room between the links at the bottom */
+@media (max-width:760px),(pointer:coarse){
+ .grid .btn.small,.toolbar .btn,.catbtn,.mobile-filter-btn,.modal>footer .btn,main .btn,.reqbtns .btn,.acct-tabs button{min-height:44px}
+ .favb{min-width:44px;min-height:44px}html body .modal>header .x{width:44px;height:44px;min-width:44px;min-height:44px}
+ main select{min-height:44px}#shipStrip button,.fsNav button{min-width:40px}
+ .footer-note a{display:inline-block;padding:12px 6px;line-height:20px}.linkbtn{min-height:36px}
+}
+/* sidebar.css */
+@media(min-width:901px){
+html body .wrap:has(>#aside){grid-template-columns:min(var(--shop-category-width,328px),calc(100% - 320px)) minmax(0,1fr)!important}
+html body .wrap>#aside{width:100%!important;max-width:none!important;min-width:0!important}
+html body #aside :is(#tree,#myTree) .row[data-cat] .name{white-space:normal;overflow-wrap:anywhere}
+}
+/* legacy.css */
+html body #searchForm.search:has(#legacyNumber){display:flex!important;flex-flow:row wrap!important;align-items:stretch!important;gap:8px!important;min-width:0!important;max-width:100%!important;height:auto!important;max-height:none!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;box-sizing:border-box!important}
+html body #searchForm.search:has(#legacyNumber)>:is(#q,#legacyNumber,button){position:static!important;inset:auto!important;transform:none!important;margin:0!important;width:auto!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;border-radius:7px!important;height:43px!important}
+html body #searchForm.search:has(#legacyNumber)>:is(#q,#legacyNumber){background:var(--card,var(--bg))!important;border:1px solid var(--line)!important;padding:0 12px!important;text-overflow:ellipsis!important;color:var(--ink)!important}
+html body #searchForm.search:has(#legacyNumber)>#q{flex:2 1 175px!important}
+html body #searchForm.search:has(#legacyNumber)>#legacyNumber{flex:1 1 155px!important}
+html body #searchForm.search:has(#legacyNumber)>button{flex:0 0 auto!important;padding:0 16px!important}
+@media(max-width:550px){html body #searchForm.search:has(#legacyNumber)>#q{flex-basis:100%!important}html body #searchForm.search:has(#legacyNumber)>#legacyNumber{flex-basis:135px!important}}
+/* arrivals.css */
+main.arrivalsOpen>:not(#arrivalsPage,.fsRow,#shipStrip,.toolbar){display:none!important}
+main.arrivalsOpen>.toolbar>:not(#navToggle){display:none!important}
+main.arrivalsOpen>.toolbar:not(:has(#navToggle)){display:none!important}
+#arrivalsPage[hidden]{display:none!important}
+#arrivalsPage .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
+@media(max-width:800px){
+html body main .fsRow:has(#fsSocial){display:grid!important;visibility:visible!important;grid-template-columns:minmax(0,1fr)!important;min-width:0;width:100%;height:auto!important}
+html body main .fsRow>#fsSocial{display:flex!important;visibility:visible!important;opacity:1!important;height:auto!important;min-width:0;max-width:100%;box-sizing:border-box;min-height:86px;grid-column:1/-1}
+html body .ferosaAdminBar .top-actions:has(#acBtn){display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important}
+#arrivalsPage .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+}
+
+
+#aside #arrivalsNav{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:10px;min-width:0;max-width:100%;box-sizing:border-box}
+#aside #arrivalsNav>a.btn{display:flex!important;align-items:center;justify-content:center;width:100%;min-width:0;box-sizing:border-box;margin:0!important;text-decoration:none;white-space:normal;text-align:center}
+#aside #arrivalsNav>a.arrivalLink{font-weight:700}
+#arrivalsNav [aria-current]{box-shadow:inset 0 0 0 1px currentColor}
+#aside:has(#arrivalsNav) #mkSide .marketBlog,#aside:has(#arrivalsNav)>.store-news{display:none!important}
+
+#aside #arrivalsNav>a.btn.primary.arrivalLink{
+ filter:brightness(1.06);
+ box-shadow:0 0 11px 1px color-mix(in srgb,var(--accent,#c68bce) 32%,transparent),inset 0 0 8px #ffffff18;
+}
+#aside #arrivalsNav>a.arrivalLink[aria-current]{outline:1px solid currentColor;outline-offset:-3px}
