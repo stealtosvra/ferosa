@@ -211,7 +211,7 @@
    "wire": "wireFhEdit",
    "type": "plugin",
    "server": true,
-   "hash": "3267d8056e48",
+   "hash": "1acd6894e5a3",
    "files": [
     "admin.json",
     "public.json"
@@ -243,8 +243,8 @@
    "id": "marketplace",
    "name": "Marketplace",
    "icon": "🛍️",
-   "version": "1.0.0",
-   "description": "Verified local makers sell handmade pieces for store credit, held until collection; separate seller earnings with bank, wallet, cash or credit payouts.",
+   "version": "2.0.0",
+   "description": "Independent makers sell handmade jewellery and crafts, paid with store credit that is held until collection. Opens inside the product area and runs with or without the Storefront.",
    "tile": {
     "go": "market",
     "label": "Marketplace",
@@ -262,12 +262,9 @@
     "market.payoutSet",
     "market.payout"
    ],
-   "requires": [
-    "store-credit"
-   ],
    "type": "plugin",
    "server": true,
-   "hash": "879a8b98079a",
+   "hash": "56a15d94f802",
    "files": [
     "admin.json",
     "public.json"
@@ -405,11 +402,11 @@
    "id": "site-visits",
    "name": "Site Visits",
    "icon": "🌐",
-   "version": "1.0.0",
-   "description": "Counts visits to every page of the site (once per visitor session; robots and the owner's browser left out) and shows the total, today and the last 30 days at the top of Statistics.",
+   "version": "1.1.0",
+   "description": "Counts visits and product views on Cloudflare (once per visitor session, once a day per product; robots and the owner's browser left out) and shows visits at the top of Statistics.",
    "type": "plugin",
    "server": true,
-   "hash": "9a9da23466e3",
+   "hash": "1edc19cb846b",
    "files": [
     "admin.json",
     "public.json"
@@ -740,6 +737,42 @@
     "feature-security-referral.public.json",
     "feature-security-session.admin.json",
     "feature-security-session.public.json",
+    "public.json"
+   ]
+  },
+  "edit-text": {
+   "id": "edit-text",
+   "name": "Edit Text",
+   "icon": "✏️",
+   "version": "1.0.0",
+   "description": "Change any words on the site where they stand: titles, buttons, windows, hints, boxes, messages. Saved for every visitor. Covers new plugins by itself.",
+   "since": "2026-12-26T00:00:00Z",
+   "type": "plugin",
+   "server": false,
+   "hash": "06d6c21f1360",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "code-editor": {
+   "id": "code-editor",
+   "name": "Code Editor",
+   "icon": "👩‍💻",
+   "version": "1.0.0",
+   "description": "Every file of the website and the order system in the admin: open, edit with colours, add, delete and publish. Checks the code first and renews what depends on it.",
+   "tile": {
+    "go": "code",
+    "label": "Code Editor",
+    "sub": "Open, change and publish the site's files",
+    "open": "coOpen"
+   },
+   "since": "2026-12-26T00:00:00Z",
+   "type": "plugin",
+   "server": false,
+   "hash": "683e38ddfadc",
+   "files": [
+    "admin.json",
     "public.json"
    ]
   }

@@ -1,0 +1,1 @@
+cm.js: CodeMirror 6 and acorn (MIT). pretty.js: Prettier (MIT). Made with esbuild from tools/next/vendor/.

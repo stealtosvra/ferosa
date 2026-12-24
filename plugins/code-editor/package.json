@@ -1,0 +1,25 @@
+{
+  "id": "code-editor",
+  "name": "Code Editor",
+  "icon": "👩‍💻",
+  "version": "1.0.0",
+  "description": "Every file of the website and the order system in the admin: open, edit with colours, add, delete and publish. Checks the code first and renews what depends on it.",
+  "tile": {
+    "go": "code",
+    "label": "Code Editor",
+    "sub": "Open, change and publish the site's files",
+    "open": "coOpen"
+  },
+  "since": "2026-12-26T00:00:00Z",
+  "type": "plugin",
+  "server": false,
+  "plain": [
+    "app/git.js",
+    "app/packs.js",
+    "app/renew.js",
+    "app/prompt.js",
+    "app/publish.js",
+    "app/editor.js",
+    "app/app.css"
+  ]
+}

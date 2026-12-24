@@ -41,3 +41,5 @@ html body #acctOv #acctOut{width:100%;min-height:44px;font-size:14px!important}
 @media(max-width:359px){
 html body header .topbar .top-actions #acctBtn :is(.abg,.abav,.ini){display:none!important}
 }
+/* New Arrivals and Store updates come a moment later: their place is kept, so the list below does not jump */
+@media(min-width:901px){html body #aside:not(:has(#arrivalsNav))>.instore-sec{margin-top:118px}}

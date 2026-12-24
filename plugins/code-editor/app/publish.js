@@ -1,0 +1,19 @@
+/* ---------- Code Editor: drafts kept in this browser, the checks, and publishing them as one change ---------- */
+const coDraft={ db:null,
+  tx:async(mode,fn)=>{ coDraft.db=coDraft.db||await new Promise((ok,no)=>{ const r=indexedDB.open('ferosa-code',1); r.onupgradeneeded=()=>r.result.createObjectStore('drafts'); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); }); return new Promise((ok,no)=>{ const t=coDraft.db.transaction('drafts',mode), q=fn(t.objectStore('drafts')); t.oncomplete=()=>ok(q&&q.result); t.onerror=()=>no(t.error); }); },
+  put:(id,v)=>coDraft.tx('readwrite',s=>s.put(v,id)), del:id=>coDraft.tx('readwrite',s=>s.delete(id)), get:id=>coDraft.tx('readonly',s=>s.get(id)),
+  all:async()=>{ const k=await coDraft.tx('readonly',s=>s.getAllKeys()), v=await coDraft.tx('readonly',s=>s.getAll()); return k.map((id,i)=>({id,...v[i]})).filter(d=>d.repo===coGit.repo); } };
+/* id: repo|path  or  repo|path#piece.of.a.package        draft: {repo,path,piece,text|null,was,locked} — text of locked pieces is kept locked */
+coDraft.id=(path,piece)=>coGit.repo+'|'+path+(piece?'#'+piece.join('.'):'');
+coDraft.save=async(f,text)=>{ const d={repo:coGit.repo,path:f.path,piece:f.piece||null,ext:f.ext,was:f.was,locked:!!f.locked,at:Date.now()}; d.text=text===null?null:f.locked?await coPack.shut(text,true):text; await coDraft.put(coDraft.id(f.path,f.piece),d); };
+coDraft.text=async d=>d.locked&&d.text!==null?(await coPack.open(d.text)).data:d.text;
+/* what must never reach a public file */
+coDraft.leaks=(path,text)=>{ if(!coGit.repos[coGit.repo].open||text===null) return ''; const key=typeof settings!=='undefined'&&settings.adminKey; if(key&&text.includes(key)) return 'the admin key'; if(coGit.token.length>19&&text.includes(coGit.token)) return 'your GitHub token'; if(/\b(ghp_|github_pat_)\w{20,}/.test(text)) return 'a GitHub token'; if(/COST_PRICES\s*=/.test(text)) return 'cost prices'; if(/\bfunction doPost\s*\(/.test(text)&&/SpreadsheetApp/.test(text)) return 'the order system\'s code'; return ''; };
+coDraft.build=async say=>{ const L=await coDraft.all(); if(!L.length) throw new Error('Nothing to publish.'); const files=new Map(), was={}, packs={}, changed=[];
+  for(const d of L){ const now=(coGit.at(d.path)||{}).sha||''; if(now!==(d.was||'')) throw new Error(d.path+' was changed by someone else since you opened it. Copy your text, discard the draft and open it again.'); const t=await coDraft.text(d); changed.push(d.path+(d.piece?' › '+d.piece.join('.'):''));
+    if(t!==null){ const bad=FerosaCM.check(t,d.piece?d.ext:d.path.split('.').pop()); if(bad) throw Object.assign(new Error('Mistake in '+d.path+', line '+bad.line+': '+bad.message),{at:d,line:bad.line}); const l=coDraft.leaks(d.path,d.locked?'':t); if(l) throw new Error(d.path+' contains '+l+'. It is a public file, so this was stopped.'); }
+    if(d.piece){ const p=packs[d.path]||(packs[d.path]=await coPack.open(await coGit.read(d.path))); coPack.set(p.data,d.piece,t); } else files.set(d.path,t); was[d.path]=d.was||''; }
+  for(const [p,o] of Object.entries(packs)){ if(files.has(p)) throw new Error('Both '+p+' and a piece of it were changed. Publish one of them first.'); files.set(p,await coPack.shut(o.data,o.locked)); }
+  if(coGit.repo==='site') await coRenew.run(files,say); for(const [p,t] of files){ const l=coDraft.leaks(p,t); if(l) throw new Error(p+' would contain '+l+'. Stopped.'); }
+  return {L,changed,files:[...files].filter(([p,t])=>t!==null||coGit.at(p)).map(([path,text])=>({path,text,was:path in was?was[path]:(coGit.at(path)||{}).sha||''}))}; };
+coDraft.publish=async(message,say)=>{ await coGit.load(); const b=await coDraft.build(say), sha=await coGit.publish(b.files,message,say); for(const d of b.L) await coDraft.del(d.id); coDraft.last={sha,repo:coGit.repo}; return b; };
