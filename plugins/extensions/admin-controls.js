@@ -74,7 +74,7 @@ news.onclick=()=>{closeOv('#menuOv');ferosaUpdates()};(grid||list).append(news);
 })();
 
 ;(()=>{
- const ICONS=[[/^overview/i,'🧭'],[/^in store/i,'🏬'],[/^customers/i,'👥'],[/^suppliers/i,'🏭'],[/^products/i,'💎'],[/^selling/i,'🛒'],[/^website/i,'🌐'],[/^shop/i,'⚙️']];
+ const ICONS=[[/^overview/i,'🧭'],[/^in store/i,'🏬'],[/^customers/i,'👥'],[/^suppliers/i,'🏭'],[/^products/i,'💎'],[/^selling/i,'🛒'],[/^website/i,'🌐'],[/^shop/i,'⚙️'],[/^more/i,'🧰']];
  let seq=0,visible=false;
  function sync(){
   const menu=document.getElementById('menuOv'),root=menu?.querySelector('.content');
