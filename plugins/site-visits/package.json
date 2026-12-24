@@ -2,7 +2,7 @@
   "id": "site-visits",
   "name": "Site Visits",
   "icon": "🌐",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Counts visits and product views on Cloudflare (once per visitor session, once a day per product; robots and the owner's browser left out) and shows visits at the top of Statistics.",
   "type": "plugin",
   "server": true,

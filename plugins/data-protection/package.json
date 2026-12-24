@@ -1,0 +1,27 @@
+{
+  "id": "data-protection",
+  "name": "Data Protection",
+  "icon": "🔏",
+  "version": "1.0.0",
+  "description": "Privacy choices before anything optional loads, a cookie list, numbered policies, notices on forms, a Privacy Centre with a request list, and a copy of everything held about one person.",
+  "tile": {
+    "go": "privacy",
+    "label": "Data Protection",
+    "sub": "Cookie choices, policies, requests and data copies",
+    "open": "dpOpen"
+  },
+  "since": "2026-12-30T00:00:00Z",
+  "type": "plugin",
+  "server": false,
+  "plain": [
+    "app/consent.js",
+    "app/admin.js",
+    "app/tabs.js",
+    "app/people.js",
+    "app/scan.js",
+    "app/admin.css",
+    "build.mjs",
+    "policies/privacy.html",
+    "profiles/tt.json"
+  ]
+}

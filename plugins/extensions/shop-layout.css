@@ -59,3 +59,4 @@ html .row>.name:focus-visible,html :is(input,select,textarea):focus-visible{outl
  main select{min-height:44px}#shipStrip button,.fsNav button{min-width:40px}
  .footer-note a{display:inline-block;padding:12px 6px;line-height:20px}.linkbtn{min-height:36px}
 }
+.item .meta.pid{opacity:1}

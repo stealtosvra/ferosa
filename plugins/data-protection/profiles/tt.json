@@ -1,0 +1,26 @@
+{
+ "id": "tt",
+ "name": "Trinidad and Tobago",
+ "reviewed": "",
+ "law": "Data Protection Act, 2011 (Chap. 22:04)",
+ "status": [
+  [
+   "Section 6, general privacy principles",
+   "Used as the rule for this plugin. Sources differ on how far it binds private businesses today."
+  ],
+  [
+   "Part IV, private sector",
+   "Reported as not in force, November 2026"
+  ],
+  [
+   "Part V, enforcement and penalties",
+   "Reported as not in force, November 2026"
+  ]
+ ],
+ "good": [
+  "30 days to answer a request. Section 56 sets this for public bodies.",
+  "Attach a refused correction to the record. Section 57, public bodies.",
+  "The Act sets no deadline for reporting a breach and has no separate cookie rule."
+ ],
+ "note": "This helps with compliance; it does not guarantee it."
+}

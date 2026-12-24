@@ -1,0 +1,522 @@
+{
+ "v": 1,
+ "on": true,
+ "version": 1,
+ "at": "2026-12-24",
+ "profile": "tt",
+ "days": 180,
+ "reload": false,
+ "hideBots": true,
+ "keep": [],
+ "quiet": [
+  "/privacy.html",
+  "/terms.html",
+  "/cookies.html",
+  "/privacy-centre.html"
+ ],
+ "modules": {
+  "banner": true,
+  "notices": true,
+  "centre": true
+ },
+ "look": {
+  "pos": "bottom",
+  "style": "solid",
+  "bg": "#ffffff",
+  "ink": "#2b2230",
+  "accent": "#8a3b6b",
+  "radius": 16,
+  "image": "",
+  "button": true
+ },
+ "text": {
+  "title": "Your privacy choices",
+  "intro": "We need some storage to run the shop. With your permission we also count visits and see how people find us. You can change this at any time.",
+  "more": "Cookie list",
+  "policy": "Privacy policy",
+  "accept": "Accept All",
+  "reject": "Reject All",
+  "choose": "Choose",
+  "save": "Save My Choices",
+  "settings": "Cookie settings",
+  "close": "Close",
+  "closeReject": "Close and reject everything optional",
+  "allow": "Allow and show",
+  "gpc": "Your browser asks websites not to sell or share your information. We follow it: marketing stays off.",
+  "necessary": "Necessary",
+  "necessaryWhy": "Runs the cart, sign-in, spam protection and your saved settings. The shop does not work without it. It does not follow you to other websites.",
+  "preferences": "Preferences",
+  "preferencesWhy": "Remembers extra choices that are nice to have. It does not measure what you do.",
+  "statistics": "Statistics",
+  "statisticsWhy": "Counts visits and product views, so we know what is popular. It does not tell us your name.",
+  "marketing": "Marketing",
+  "marketingWhy": "Lets Google tell us if an advertisement led to an order. Google may link this to other websites you visit. It does not receive your name, email or phone number from us."
+ },
+ "business": {
+  "name": "Ferosa the Beads Lady",
+  "site": "ferosah.com",
+  "contact": "",
+  "email": "stealtosvra@gmail.com",
+  "country": "Trinidad and Tobago",
+  "target": 30,
+  "complaints": 30
+ },
+ "services": [
+  {
+   "id": "shop",
+   "name": "The shop itself",
+   "provider": "Ferosa the Beads Lady",
+   "cat": "necessary",
+   "on": true,
+   "purpose": "Cart, lists, sign-in, saved settings and your privacy choice",
+   "gets": "Nothing leaves your device",
+   "country": "Your device",
+   "builtin": true,
+   "cookies": [
+    {
+     "n": "ferosa-consent",
+     "t": "storage",
+     "life": "180 days",
+     "why": "Your privacy choice"
+    },
+    {
+     "n": "ferosa-consent-place",
+     "t": "storage",
+     "life": "Until you clear it",
+     "why": "Where you put the cookie settings button"
+    },
+    {
+     "n": "ferosa-cart",
+     "t": "storage",
+     "life": "Until you clear it",
+     "why": "Products in your cart"
+    },
+    {
+     "n": "ferosa-reqlist",
+     "t": "storage",
+     "life": "Until you clear it",
+     "why": "Your request list"
+    },
+    {
+     "n": "ferosa-favs",
+     "t": "storage",
+     "life": "Until you clear it",
+     "why": "Your favorites"
+    },
+    {
+     "n": "ferosa-acct",
+     "t": "storage",
+     "life": "Until you sign out",
+     "why": "Keeps you signed in"
+    },
+    {
+     "n": "ferosa-public",
+     "t": "storage",
+     "life": "Renewed daily",
+     "why": "The shop's public settings"
+    },
+    {
+     "n": "ferosa-ref",
+     "t": "storage",
+     "life": "Until you clear it",
+     "why": "The friend whose link you used"
+    },
+    {
+     "n": "ferosa-pay",
+     "t": "storage",
+     "life": "Until paid",
+     "why": "A payment you started"
+    },
+    {
+     "n": "ferosa-side-w",
+     "t": "storage",
+     "life": "Until you clear it",
+     "why": "Width of the side list"
+    },
+    {
+     "n": "ferosa-geo",
+     "t": "storage",
+     "life": "12 hours",
+     "why": "Country of your connection, only while the country rule is on"
+    },
+    {
+     "n": "shell-*",
+     "t": "storage",
+     "life": "Until you clear it",
+     "why": "Light or dark, colours, sent orders waiting for a connection"
+    },
+    {
+     "n": "bead-view-*",
+     "t": "storage",
+     "life": "Until you clear it",
+     "why": "Cards or list"
+    },
+    {
+     "n": "mk-shelf",
+     "t": "storage",
+     "life": "Until you clear it",
+     "why": "Marketplace shelf"
+    },
+    {
+     "n": "et-asked",
+     "t": "storage",
+     "life": "1 day",
+     "why": "When the wording was last renewed"
+    },
+    {
+     "n": "ferosa-ship*",
+     "t": "storage",
+     "life": "Until you clear it",
+     "why": "A shipment notice you closed"
+    }
+   ]
+  },
+  {
+   "id": "orders",
+   "name": "Order system",
+   "provider": "Google (Apps Script, Sheets, Drive, Gmail)",
+   "cat": "necessary",
+   "on": true,
+   "purpose": "Receives and keeps orders, requests, messages and accounts",
+   "gets": "What you type into a form, and your account",
+   "country": "United States and other countries",
+   "builtin": true,
+   "cookies": []
+  },
+  {
+   "id": "signin",
+   "name": "Google sign-in",
+   "provider": "Google",
+   "cat": "necessary",
+   "on": true,
+   "purpose": "Signs you in when you ask for it",
+   "gets": "Your Google account confirms who you are",
+   "country": "United States and other countries",
+   "builtin": true,
+   "cookies": [
+    {
+     "n": "g_state",
+     "t": "cookie",
+     "life": "6 months",
+     "why": "Remembers that you closed the sign-in window"
+    }
+   ]
+  },
+  {
+   "id": "captcha",
+   "name": "Google reCAPTCHA",
+   "provider": "Google",
+   "cat": "necessary",
+   "on": true,
+   "purpose": "Keeps robots out of the forms",
+   "gets": "Your internet address and how the page is used while you send a form",
+   "country": "United States and other countries",
+   "builtin": true,
+   "cookies": [
+    {
+     "n": "_GRECAPTCHA",
+     "t": "cookie",
+     "life": "6 months",
+     "why": "Spam protection",
+     "expected": true
+    }
+   ]
+  },
+  {
+   "id": "hosting",
+   "name": "GitHub Pages",
+   "provider": "GitHub",
+   "cat": "necessary",
+   "on": true,
+   "purpose": "Delivers the web pages",
+   "gets": "Your internet address",
+   "country": "United States and other countries",
+   "builtin": true,
+   "cookies": []
+  },
+  {
+   "id": "supplier",
+   "name": "Product pictures",
+   "provider": "BeadSmith",
+   "cat": "necessary",
+   "on": true,
+   "purpose": "Shows the supplier's product pictures",
+   "gets": "Your internet address",
+   "country": "United States",
+   "builtin": true,
+   "cookies": []
+  },
+  {
+   "id": "ravelry",
+   "name": "Ferosa Harold's design pictures",
+   "provider": "Ravelry",
+   "cat": "necessary",
+   "on": true,
+   "purpose": "Shows the pictures on the Ferosa Harold page",
+   "gets": "Your internet address, on that page only",
+   "country": "United States",
+   "builtin": true,
+   "cookies": []
+  },
+  {
+   "id": "tools",
+   "name": "Map, QR and text reading tools",
+   "provider": "cdnjs, jsDelivr, OpenStreetMap",
+   "cat": "necessary",
+   "on": true,
+   "purpose": "Loaded only when you open the map or the scanner",
+   "gets": "Your internet address, and the part of the map you look at",
+   "country": "United States and other countries",
+   "builtin": true,
+   "cookies": []
+  },
+  {
+   "id": "visits",
+   "name": "Shop visit counter",
+   "provider": "Ferosa the Beads Lady, on Cloudflare",
+   "cat": "statistics",
+   "on": true,
+   "purpose": "Counts one visit and the products looked at",
+   "gets": "The page and product number, without a name",
+   "country": "United States and other countries",
+   "builtin": true,
+   "cookies": [
+    {
+     "n": "shell-visit",
+     "t": "storage",
+     "life": "Until the tab closes",
+     "why": "Counts one visit once"
+    },
+    {
+     "n": "fv_*",
+     "t": "cookie",
+     "life": "24 hours",
+     "why": "Counts a product once a day"
+    },
+    {
+     "n": "ferosa-view-log",
+     "t": "storage",
+     "life": "24 hours",
+     "why": "Counts a product once a day"
+    }
+   ]
+  },
+  {
+   "id": "counter",
+   "name": "View counter",
+   "provider": "abacus.jasoncameron.dev",
+   "cat": "statistics",
+   "on": true,
+   "purpose": "Counts how often sponsored ads are seen and pressed",
+   "gets": "The ad's number and your internet address",
+   "country": "Not stated by the provider",
+   "builtin": true,
+   "cookies": [
+    {
+     "n": "fad_*",
+     "t": "storage",
+     "life": "Until the tab closes",
+     "why": "Counts an ad once"
+    }
+   ]
+  },
+  {
+   "id": "gtm",
+   "name": "Google Tag Manager and Analytics",
+   "provider": "Google",
+   "cat": "statistics",
+   "on": true,
+   "purpose": "Shows how people find and use the shop",
+   "gets": "Pages you view and your internet address",
+   "country": "United States and other countries",
+   "load": {
+    "type": "gtm",
+    "id": "GTM-PDV388CD"
+   },
+   "cookies": [
+    {
+     "n": "_ga*",
+     "t": "cookie",
+     "life": "2 years",
+     "why": "Tells visits apart"
+    },
+    {
+     "n": "_gid",
+     "t": "cookie",
+     "life": "24 hours",
+     "why": "Tells visits apart"
+    },
+    {
+     "n": "_gat*",
+     "t": "cookie",
+     "life": "1 minute",
+     "why": "Limits how often Google is asked"
+    }
+   ]
+  },
+  {
+   "id": "ads",
+   "name": "Google Ads",
+   "provider": "Google",
+   "cat": "marketing",
+   "on": true,
+   "purpose": "Shows if an advertisement led to an order",
+   "gets": "Pages you view, your internet address, an order's number and value",
+   "country": "United States and other countries",
+   "load": {
+    "type": "gtm",
+    "id": "GTM-PDV388CD"
+   },
+   "cookies": [
+    {
+     "n": "_gcl_*",
+     "t": "cookie",
+     "life": "90 days",
+     "why": "Links an order to an advertisement"
+    },
+    {
+     "n": "IDE",
+     "t": "cookie",
+     "life": "13 months",
+     "why": "Google's own advertising cookie",
+     "expected": true
+    }
+   ]
+  }
+ ],
+ "recipients": [
+  {
+   "who": "Delivery driver",
+   "gets": "Name, phone number and address of the delivery",
+   "why": "Brings the order",
+   "country": "Trinidad and Tobago"
+  },
+  {
+   "who": "Payment company you choose",
+   "gets": "Order number, amount and what you give them",
+   "why": "Takes the payment, once online payment is open",
+   "country": "Depends on the company"
+  }
+ ],
+ "notices": {
+  "end": "It is kept in the shop's Google account, outside Trinidad and Tobago, for as long as the shop needs it.",
+  "hint": "Please leave out health, bank or other sensitive details.",
+  "forms": {
+   "order": {
+    "on": true,
+    "why": "We use these details to prepare your order and to contact you about it."
+   },
+   "contact": {
+    "on": true,
+    "why": "We use these details to answer you."
+   },
+   "request": {
+    "on": true,
+    "why": "We use these details to find the item and to reply to you."
+   },
+   "access": {
+    "on": true,
+    "why": "We use these details to decide if you can order from your country, and to tell you."
+   },
+   "role": {
+    "on": true,
+    "why": "We use these details and files to review your application."
+   },
+   "seller": {
+    "on": true,
+    "why": "We use these details and files to check and run your seller account. Shoppers see your business name, town and social pages."
+   },
+   "payout": {
+    "on": true,
+    "why": "We use these details only to pay you what you earned."
+   },
+   "payment": {
+    "on": true,
+    "why": "We use these details to match your payment to your order."
+   },
+   "profile": {
+    "on": true,
+    "why": "We use your phone number and addresses for your orders and deliveries. Both are optional."
+   },
+   "post": {
+    "on": true,
+    "why": "Your post is shown to everyone with your display name."
+   }
+  }
+ },
+ "policies": {
+  "privacy": [
+   {
+    "v": "2.0",
+    "date": "2026-12-24",
+    "note": "Tracking only after a yes. Lists who receives information and in which country. Adds the Privacy Centre."
+   },
+   {
+    "v": "1.0",
+    "date": "2026-12-13",
+    "note": "First version."
+   }
+  ],
+  "cookies": [
+   {
+    "v": "1.0",
+    "date": "2026-12-24",
+    "note": "First version."
+   }
+  ],
+  "terms": [
+   {
+    "v": "1.0",
+    "date": "2026-12-13",
+    "note": "First version with a number."
+   }
+  ]
+ },
+ "data": [
+  [
+   "Orders",
+   "Name, phone, email, notes, items and totals",
+   "To prepare, collect and account for orders"
+  ],
+  [
+   "Accounts",
+   "Name, email, picture, phone, addresses, social pages",
+   "To run your account"
+  ],
+  [
+   "Requests and messages",
+   "Name, email, phone and what you wrote",
+   "To answer you"
+  ],
+  [
+   "Deliveries",
+   "Name, phone, address and map position",
+   "To bring orders"
+  ],
+  [
+   "Payments and store credit",
+   "Amounts, references and balance",
+   "To settle orders"
+  ],
+  [
+   "Marketplace and roles",
+   "Business details, documents, sales and payout details",
+   "To check and pay sellers"
+  ],
+  [
+   "Community and favorites",
+   "Display name, posts and liked products",
+   "To show them"
+  ],
+  [
+   "Security records",
+   "Refused owner sign-ins: account and kind of device",
+   "To protect the shop"
+  ],
+  [
+   "Backups",
+   "Weekly copies of the above",
+   "To recover from mistakes"
+  ]
+ ]
+}

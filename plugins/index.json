@@ -98,7 +98,7 @@
    "wire": "wireAdsAdmin",
    "type": "plugin",
    "server": true,
-   "hash": "9ac32c18b86e",
+   "hash": "1dca4cdb8212",
    "files": [
     "admin.json",
     "public.json"
@@ -402,7 +402,7 @@
    "id": "site-visits",
    "name": "Site Visits",
    "icon": "🌐",
-   "version": "1.1.0",
+   "version": "1.1.1",
    "description": "Counts visits and product views on Cloudflare (once per visitor session, once a day per product; robots and the owner's browser left out) and shows visits at the top of Statistics.",
    "type": "plugin",
    "server": true,
@@ -536,7 +536,7 @@
      "server": false
     }
    ],
-   "hash": "ed004a60f797",
+   "hash": "282002dabab0",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",
@@ -780,7 +780,7 @@
    "id": "site-diagnosis",
    "name": "Site Diagnosis",
    "icon": "🩺",
-   "version": "1.1.0",
+   "version": "1.2.0",
    "description": "Scans the whole website for 16 SEO problems, fixes them, checks one page and the domain (script errors, pictures, touch, headers, DNS), tests speed, submits changed pages and exports everything as JSON or CSV.",
    "tile": {
     "go": "diagnosis",
@@ -791,7 +791,7 @@
    "since": "2026-12-28T00:00:00Z",
    "type": "plugin",
    "server": false,
-   "hash": "1ffa2551822f",
+   "hash": "561c28677619",
    "files": [
     "admin.json",
     "public.json"
@@ -813,6 +813,27 @@
    "type": "plugin",
    "server": false,
    "hash": "ad129579db66",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "data-protection": {
+   "id": "data-protection",
+   "name": "Data Protection",
+   "icon": "🔏",
+   "version": "1.0.0",
+   "description": "Privacy choices before anything optional loads, a cookie list, numbered policies, notices on forms, a Privacy Centre with a request list, and a copy of everything held about one person.",
+   "tile": {
+    "go": "privacy",
+    "label": "Data Protection",
+    "sub": "Cookie choices, policies, requests and data copies",
+    "open": "dpOpen"
+   },
+   "since": "2026-12-30T00:00:00Z",
+   "type": "plugin",
+   "server": false,
+   "hash": "aa9cff2b415d",
    "files": [
     "admin.json",
     "public.json"

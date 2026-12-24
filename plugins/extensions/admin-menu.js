@@ -6,7 +6,7 @@
   ['sales',['payments','deliveries','shipment','sales','market','ads','inbox']],
   ['mystock',['counter','mystock','myorders','myhist','ordgrab','tagScan','labels','storemap','finder']],
   ['publish',['publish','sync','fhedit','seo','diagnosis','arrange','palette','plugins','code']],
-  ['settings',['settings','security','bots','backups','mail','documents']]];
+  ['settings',['settings','privacy','security','bots','backups','mail','documents']]];
  const key=t=>t.dataset.go||t.id,root=()=>document.querySelector('#menuOv .content'),find=(r,k)=>[...r.querySelectorAll('.mtile')].find(t=>key(t)===k);
  function more(r){let g=document.getElementById('menuMore');if(!g){const h=document.createElement('h3');h.className='msec';h.textContent='More Tools';g=document.createElement('div');g.className='mgrid';g.id='menuMore';const last=[...r.querySelectorAll('.mgrid')].pop();last.after(h,g)}return g}
  function sort(){
