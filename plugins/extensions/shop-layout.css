@@ -3,7 +3,7 @@
 @media screen{
 html body .overlay .modal{--section-pad:clamp(12px,1.35vw,18px);--section-tone:color-mix(in srgb,var(--accent,#762d53) 1.5%,white);--section-edge:color-mix(in srgb,var(--accent,#762d53) 16%,var(--line,#e7dfe2))}
 html[data-theme=dark] body .overlay .modal{--section-tone:color-mix(in srgb,var(--accent-2,#e7a3c6) 14%,var(--bg,#16111a));--section-edge:color-mix(in srgb,var(--accent-2,#e7a3c6) 18%,var(--line,#3a2f3e))}
-html body .overlay .modal .content :is(fieldset,details,section:not([data-apane],[data-rpane]),.geo-set,.mka-card,.mk-panel,.addrbox,.rc-box,.bk-card,.acard,.cmp-card,.vz-card,.mgrid,.msec,.msec-note,.reqform,.req,.sh-form,.rl-form,.rl-vbox,.usecredit,div:has(>h3:first-child,>h4:first-child)):not(.content,.modal,.overlay,.f,.row,.mtile,.msec-note:only-child):not(:empty){
+html body .overlay .modal .content :is(fieldset,details,section:not([data-apane],[data-rpane]),.geo-set,.mka-card,.mk-panel,.addrbox,.rc-box,.bk-card,.acard,.cmp-card,.vz-card,.mgrid,.msec,.msec-note,.reqform,.req:not(span),.sh-form,.rl-form,.rl-vbox,.usecredit,div:has(>h3:first-child,>h4:first-child)):not(.content,.modal,.overlay,.f,.row,.mtile,.msec-note:only-child):not(:empty){
 box-sizing:border-box;min-width:0;max-width:100%;border:1px solid var(--section-edge);border-radius:14px;background-color:var(--section-tone);padding:var(--section-pad);margin-block:0 26px}
 html body .overlay .modal .content :is(fieldset,.geo-set,.reqform,.sh-form,.rl-form){row-gap:12px}
 html body .overlay .modal .content fieldset>legend{padding-inline:7px;font-weight:600}

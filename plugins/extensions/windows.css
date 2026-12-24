@@ -1,0 +1,14 @@
+/* Every window, on the shop and in the admin: never taller than the screen, and all of it can be scrolled to, on the smallest phone too.
+   (dvh = the height that is really free: a phone's address bar comes and goes.) */
+html body .overlay>.modal{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+html body dialog[open]{max-width:calc(100vw - 16px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+/* nothing inside may push a window wider than the phone: fields shrink, wide tables scroll sideways by themselves */
+.overlay .modal .content{min-width:0}
+.overlay .modal .content.fields>*{min-width:0;max-width:100%}
+.overlay .modal .content :is(input,select,textarea,img,video,iframe){max-width:100%}
+@media(max-width:700px){:is(#csvOv,#paleOv,#setOv) .content table{display:block;width:auto;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}}
+#ferosaSocialFields{min-width:0;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))!important}
+@media(max-height:640px){#ctrOv #ctrCart{overflow-y:auto;overscroll-behavior:contain}}
+@media(max-width:680px){html body .overlay .modal :is(footer,.row,.toolbar,.csvbar,.bar){flex-wrap:wrap}}
+/* names of buttons and tabs stay in one piece; a long one goes to the next line between two words, never inside one */
+:is(.btn,.ortabs button,.acct-tabs button,.chip,.tab,.mtile b){overflow-wrap:normal;word-break:normal;hyphens:manual}

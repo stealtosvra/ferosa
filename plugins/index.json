@@ -8,7 +8,7 @@
    "version": "1.0",
    "description": "Ferosa's look: Playfair/Dancing Script logo with a strand of beads that falls onto the name, a bead preloader, pink & plum colours. Uses the classic catalogue layout (departments, filters, product grid, cart drawer).",
    "base": "classic",
-   "hash": "4b63926afcd4",
+   "hash": "489f0ce28202",
    "files": [
     "skin.json"
    ]
@@ -384,7 +384,7 @@
    "id": "seo-google",
    "name": "SEO & Google Ads",
    "icon": "🔎",
-   "version": "1.0.2",
+   "version": "1.1.0",
    "description": "Edit how the shop shows up on Google (title, description, business details, terms), connect Search Console, and measure Google Ads / Analytics with a cookie notice.",
    "tile": {
     "go": "seo",
@@ -395,7 +395,7 @@
    "wire": "wireSeo",
    "type": "plugin",
    "server": true,
-   "hash": "f6ff65c8e057",
+   "hash": "cdcafc5ff8b5",
    "files": [
     "admin.json",
     "public.json"
@@ -419,7 +419,7 @@
    "id": "store-credit",
    "name": "Store Credit",
    "icon": "🎁",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "description": "Customer store credit: referral links, promotion rewards, gifts between customers, and credit used at checkout (refunded if an order is cancelled).",
    "tile": {
     "go": "credit",
@@ -435,7 +435,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "ddd012261892",
+   "hash": "b463238ece67",
    "files": [
     "admin.json",
     "public.json"
@@ -465,7 +465,7 @@
    "type": "site",
    "name": "Storefront",
    "icon": "🛍️",
-   "version": "1.0.3",
+   "version": "1.0.4",
    "description": "The storefront: catalogue, In store / Order in, filters, product details, cart, pre-orders, accounts, requests, the shop admin and order inbox — with supplier catalogues, in-store stock, price labels, the size picker and deliveries built in.",
    "sites": [
     "beadstore",
@@ -539,7 +539,7 @@
      "server": false
     }
    ],
-   "hash": "f5bae345264d",
+   "hash": "e124c5931b05",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",

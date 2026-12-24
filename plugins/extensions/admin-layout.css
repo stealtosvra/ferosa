@@ -1,20 +1,20 @@
-#menuOv .menu-page .content h3.msec:has(.sectionToggle){padding:0!important}
-#menuOv .sectionToggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:15px 16px;border:0;border-radius:13px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
-#menuOv .sectionToggle:hover{background:var(--accent-soft)}
-#menuOv .sectionToggle:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
-#menuOv .sectionToggle svg{width:22px;height:22px;flex:none;color:var(--accent);transition:transform .18s}
-#menuOv .sectionToggle[aria-expanded=false] svg{transform:rotate(-90deg)}
-#menuOv .menu-page .content h3.msec.folded{border:1px solid var(--section-edge)!important;border-radius:14px!important;margin-bottom:16px!important}
-#menuOv .menu-page .content .menuFolded{display:none!important}@media screen{
+:is(#menuOv .menu-page,#statsOv) .content h3.msec:has(.sectionToggle){padding:0!important}
+:is(#menuOv,#statsOv) .sectionToggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:15px 16px;border:0;border-radius:13px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+:is(#menuOv,#statsOv) .sectionToggle:hover{background:var(--accent-soft)}
+:is(#menuOv,#statsOv) .sectionToggle:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+:is(#menuOv,#statsOv) .sectionToggle svg{width:22px;height:22px;flex:none;color:var(--accent);transition:transform .18s}
+:is(#menuOv,#statsOv) .sectionToggle[aria-expanded=false] svg{transform:rotate(-90deg)}
+:is(#menuOv .menu-page,#statsOv) .content h3.msec.folded{border:1px solid var(--section-edge)!important;border-radius:14px!important;margin-bottom:16px!important}
+:is(#menuOv .menu-page,#statsOv) .content .menuFolded{display:none!important}@media screen{
 #menuOv .menu-page .content .mgrid{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;min-width:0;padding:14px;margin:0 0 24px!important;border:1px solid var(--section-edge);border-radius:14px;background:var(--section-tone)}
-#menuOv .menu-page .content .msec{display:block;font-size:16px;font-weight:700;line-height:1.4;letter-spacing:normal;text-transform:none;color:var(--ink);margin:0!important;border:1px solid var(--section-edge);border-bottom:0;border-radius:14px 14px 0 0;background:var(--section-tone);padding:16px 16px 8px}
+:is(#menuOv .menu-page,#statsOv) .content .msec{display:block;font-size:16px;font-weight:700;line-height:1.4;letter-spacing:normal;text-transform:none;color:var(--ink);margin:0!important;border:1px solid var(--section-edge);border-bottom:0;border-radius:14px 14px 0 0;background:var(--section-tone);padding:16px 16px 8px}
 #menuOv .menu-page .content .msec-note{margin:0!important;padding:0 16px 8px;border-radius:0;border-block:0;color:var(--muted);line-height:1.5}
 #menuOv .menu-page .content :is(.msec,.msec-note)+.mgrid{border-top:none;border-radius:0 0 14px 14px;padding-top:6px}
 #menuOv .menu-page .mgrid>.mtile:not([hidden]){display:grid;grid-column:1/-1;grid-template-columns:58px minmax(128px,25%) minmax(0,1fr);align-items:center;justify-items:start;text-align:left;gap:14px;padding:14px;width:100%;min-width:0;height:auto;box-sizing:border-box;background-image:linear-gradient(120deg,var(--accent-soft),transparent 70%);border-radius:12px}
 #menuOv .mtile>.mic{grid-column:1;grid-row:1;margin:0}
 #menuOv .mtile>b{grid-column:2;grid-row:1;line-height:1.35}
 #menuOv .mtile>small{grid-column:3;grid-row:1;font-size:13px;line-height:1.5}
-#menuOv .mtile>:is(b,small){min-width:0;white-space:normal;overflow-wrap:anywhere}
+#menuOv .mtile>:is(b,small){min-width:0;white-space:normal;overflow-wrap:normal;word-break:normal}
 #menuOv .mtile b .mbadge{position:static;display:inline-block;vertical-align:middle;margin-left:4px}
 #menuOv .mtile [hidden],#menuOv .mgrid[hidden],#menuOv .mtile[hidden]{display:none!important}
 @media(max-width:680px){
@@ -26,7 +26,7 @@
 }@media screen{
 html body .overlay .modal{--section-pad:clamp(12px,1.35vw,18px);--section-tone:color-mix(in srgb,var(--accent,#762d53) 1.5%,white);--section-edge:color-mix(in srgb,var(--accent,#762d53) 16%,var(--line,#e7dfe2))}
 html[data-theme=dark] body .overlay .modal{--section-tone:color-mix(in srgb,var(--accent-2,#e7a3c6) 14%,var(--bg,#16111a));--section-edge:color-mix(in srgb,var(--accent-2,#e7a3c6) 18%,var(--line,#3a2f3e))}
-html body .overlay .modal .content :is(fieldset,details,section:not([data-apane],[data-rpane]),.geo-set,.mka-card,.mk-panel,.addrbox,.rc-box,.bk-card,.acard,.cmp-card,.vz-card,.mgrid,.msec,.msec-note,.reqform,.req,.sh-form,.rl-form,.rl-vbox,.usecredit,div:has(>h3:first-child,>h4:first-child)):not(.content,.modal,.overlay,.f,.row,.mtile,.msec-note:only-child):not(:empty){
+html body .overlay .modal .content :is(fieldset,details,section:not([data-apane],[data-rpane]),.geo-set,.mka-card,.mk-panel,.addrbox,.rc-box,.bk-card,.acard,.cmp-card,.vz-card,.mgrid,.msec,.msec-note,.reqform,.req:not(span),.sh-form,.rl-form,.rl-vbox,.usecredit,div:has(>h3:first-child,>h4:first-child)):not(.content,.modal,.overlay,.f,.row,.mtile,.msec-note:only-child):not(:empty){
 box-sizing:border-box;min-width:0;max-width:100%;border:1px solid var(--section-edge);border-radius:14px;background-color:var(--section-tone);padding:var(--section-pad);margin-block:0 26px}
 html body .overlay .modal .content :is(fieldset,.geo-set,.reqform,.sh-form,.rl-form){row-gap:12px}
 html body .overlay .modal .content fieldset>legend{padding-inline:7px;font-weight:600}
@@ -63,3 +63,19 @@ html body header .topbar .top-actions #acctBtn :is(.abg,.abav,.ini){display:none
 #menuOv .content .mgrid>.mtile:not([hidden]){height:auto!important;min-width:0;white-space:normal}
 #menuOv #imageProgress{text-decoration:none;margin:0;max-width:100%;color:inherit}
 #menuOv #imageProgress>small{position:static;display:block;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+
+/* Statistics: its four sections look and fold like the ones of the Admin Menu */
+#statsOv .content .msec+.vz-grid{padding:14px;margin:0 0 24px!important;border:1px solid var(--section-edge);border-top:0;border-radius:0 0 14px 14px;background:var(--section-tone);gap:14px}
+#statsOv .content .vz-grid>.vz-card{margin:0!important;background-color:var(--panel)}
+#statsOv .content .vz-kpis{margin-bottom:16px}
+#statsOv .vz-kpi>.vz-ki{font-size:24px;line-height:1;flex:none}#statsOv .vz-kpi>.vz-spark{top:auto;bottom:12px}#statsOv .vz-card svg{overflow:visible}
+#statsOv header h2{white-space:nowrap;flex:none}
+@media(max-width:680px){#statsOv .content .msec+.vz-grid{padding:10px;gap:10px}#statsOv .vz-spark,#statsOv header #stLive{display:none}
+ #statsOv .vz-kpi{gap:8px;padding:11px 10px;align-items:flex-start}#statsOv .vz-kpi>.vz-ki{font-size:17px}#statsOv .vz-kpi small{letter-spacing:.02em;font-size:11px}}
+.stat .k{white-space:nowrap;font-size:11px;letter-spacing:.03em}.stat .k .secIc{min-width:0;margin-right:5px}
+.secIc{display:inline-block;min-width:1.35em;margin-right:7px;text-align:center;font-weight:400;letter-spacing:normal}
+#menuOv .content>.btn{margin-bottom:14px}
+/* names of buttons, tabs and sections never break inside a word */
+:is(.btn,.chip,.supl,.ortabs button,.acct-tabs button,.sectionToggle>span,.stat .k,.mtile>b,.vz-card h4){overflow-wrap:normal;word-break:normal}
+:is(.btn,.ortabs button,.acct-tabs button){white-space:nowrap;flex-shrink:0}
+#aside :is(h3,.btn){white-space:nowrap}

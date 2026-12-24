@@ -1,0 +1,117 @@
+{
+ "specVersion": "1.0",
+ "host": {
+  "displayName": "Ferosa the Beads Lady",
+  "identifier": "ferosah.com",
+  "documentationUrl": "https://ferosah.com/llms.txt",
+  "logoUrl": "https://ferosah.com/icon-512.png"
+ },
+ "entries": [
+  {
+   "identifier": "urn:air:ferosah.com:store",
+   "displayName": "Ferosa the Beads Lady: store and actions",
+   "description": "Who the shop is, and what an assistant can do: search products, open one, browse departments and fill the pre-order cart.",
+   "type": "application/ld+json",
+   "data": {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "@id": "https://ferosah.com/#store",
+    "name": "Ferosa the Beads Lady",
+    "url": "https://ferosah.com/",
+    "logo": "https://ferosah.com/icon-512.png",
+    "description": "Beads and jewellery-making supplies in Trinidad & Tobago. Customers pre-order online and collect locally.",
+    "email": "stealtosvra@gmail.com",
+    "currenciesAccepted": "TTD",
+    "areaServed": {
+     "@type": "Country",
+     "name": "Trinidad and Tobago"
+    },
+    "address": {
+     "@type": "PostalAddress",
+     "addressCountry": "TT"
+    },
+    "potentialAction": [
+     {
+      "@type": "SearchAction",
+      "name": "Search products",
+      "target": {
+       "@type": "EntryPoint",
+       "urlTemplate": "https://ferosah.com/#q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+     },
+     {
+      "@type": "ViewAction",
+      "name": "Browse one product",
+      "target": {
+       "@type": "EntryPoint",
+       "urlTemplate": "https://ferosah.com/?p={product_number}"
+      }
+     },
+     {
+      "@type": "ViewAction",
+      "name": "Browse departments",
+      "target": "https://ferosah.com/shop/"
+     },
+     {
+      "@type": "AddAction",
+      "name": "Add products to the pre-order cart",
+      "description": "Puts products in the customer's cart. Repeat number*quantity with commas for more products, such as FL-12*2,FL-13*1. The customer checks the cart and sends the pre-order.",
+      "target": {
+       "@type": "EntryPoint",
+       "urlTemplate": "https://ferosah.com/#cart={product_number}*{quantity}"
+      }
+     }
+    ]
+   },
+   "representativeQueries": [
+    "Where can I buy beads in Trinidad and Tobago?",
+    "Search Ferosa the Beads Lady for gold plated clasps",
+    "Put two packs of FL-12 in my cart at Ferosa the Beads Lady"
+   ],
+   "tags": [
+    "store",
+    "beads",
+    "jewellery supplies",
+    "pre-order"
+   ],
+   "capabilities": [
+    "search products",
+    "browse products",
+    "add to pre-order cart"
+   ]
+  },
+  {
+   "identifier": "urn:air:ferosah.com:catalog",
+   "displayName": "Catalogue",
+   "description": "Departments, product counts and publishing time of the whole shop, as window.CATALOG_DATA.",
+   "type": "application/javascript",
+   "url": "https://ferosah.com/catalog-data.js",
+   "representativeQueries": [
+    "Which departments does Ferosa the Beads Lady have?",
+    "How many seed beads can I order in Trinidad?"
+   ],
+   "tags": [
+    "catalog",
+    "departments"
+   ]
+  },
+  {
+   "identifier": "urn:air:ferosah.com:in-store-products",
+   "displayName": "In-store products",
+   "description": "Every product on the shelf with its number, name, price in TT$, picture and department, as window.LEGACY_DATA.",
+   "type": "application/javascript",
+   "url": "https://ferosah.com/legacy-data.js",
+   "representativeQueries": [
+    "What do head pins cost at Ferosa the Beads Lady?",
+    "Which crimp beads are in store in Trinidad?",
+    "List the in-store clasps with prices in TT$"
+   ],
+   "tags": [
+    "catalog",
+    "products",
+    "prices"
+   ]
+  }
+ ]
+}

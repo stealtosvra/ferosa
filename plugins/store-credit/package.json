@@ -2,7 +2,7 @@
   "id": "store-credit",
   "name": "Store Credit",
   "icon": "🎁",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Customer store credit: referral links, promotion rewards, gifts between customers, and credit used at checkout (refunded if an order is cancelled).",
   "tile": {
     "go": "credit",

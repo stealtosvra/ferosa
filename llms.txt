@@ -1,0 +1,52 @@
+# Ferosa the Beads Lady — Beads & Jewellery Supplies in Trinidad & Tobago
+
+> Bead shop in Trinidad & Tobago with beads, findings, wire, cord, tools and looms for jewellery making. Customers search and browse online, send a pre-order and collect it locally. All prices are in Trinidad & Tobago dollars (TTD, shown as TT$).
+
+## How ordering works
+
+- Search or browse, put products in the cart, fill in a name and email, and press "Send Pre-Order". Nothing is charged online when a pre-order is sent: the shop contacts the customer to confirm it.
+- Orders are collected locally in Trinidad & Tobago. Pre-orders are for customers in Trinidad & Tobago; visitors from abroad can look around and apply for access in their account.
+- "In store" products are the shop's own stock. Other products come from supplier catalogues and are ordered in for the customer.
+- Prices and stock change. Read them from the shop or the catalogue files below instead of from an older copy.
+- An AI assistant can search, open products, fill the cart and fill in the order form. Sending a pre-order is always the customer's own press.
+
+## Departments
+
+- [All departments](https://ferosah.com/shop/): every department with its number of products
+- [Seed beads](https://ferosah.com/shop/beads-seed-beads.html): Miyuki and other seed beads by size, shape and colour
+- [Crystal beads](https://ferosah.com/shop/beads-crystal-beads.html): faceted crystal beads and rondelles
+- [Czech glass beads](https://ferosah.com/shop/beads-czech-and-glass-beads.html): fire-polished, pressed and other glass beads
+- [Findings: clasps and closures](https://ferosah.com/shop/findings-clasps-and-closures.html): lobster clasps, toggles, magnetic clasps
+- [Findings: earring findings](https://ferosah.com/shop/findings-earring-findings.html): ear wires, posts, clip-ons
+- [Findings: jump rings and split rings](https://ferosah.com/shop/findings-jump-rings-and-split-rings.html): open, closed and split rings
+- [Findings: pins, crimps and protectors](https://ferosah.com/shop/findings-pins-crimps-and-protectors.html): head pins, eye pins, crimp beads
+- [Beading wire](https://ferosah.com/shop/stringing-and-chain-beading-wire.html): beading wire and tiger tail
+- [Cord and twine](https://ferosah.com/shop/stringing-and-chain-cords-and-twine.html): cords for knotting, macrame and stringing
+- [Stretch cord](https://ferosah.com/shop/stringing-and-chain-stretch-cord.html): elastic cord for bracelets
+- [Tools](https://ferosah.com/shop/tools.html): pliers, cutters, needles and more
+- [Looms](https://ferosah.com/shop/looms.html): bead looms and loom supplies
+
+## Key pages
+
+- [Shop](https://ferosah.com/): search, product pages, cart and pre-order form
+- [Store updates](https://ferosah.com/updates/): news from the shop
+- [Ferosa Harold, in loving memory](https://ferosah.com/ferosa-harold.html): the crochet designer in her own words, with her designs
+- [Terms and refunds](https://ferosah.com/terms.html): ordering, deposits and refunds
+- [Privacy](https://ferosah.com/privacy.html): what is kept about customers
+
+## Links an assistant can build
+
+- One product: `https://ferosah.com/?p=FL-12` with the product number
+- A search: `https://ferosah.com/#q=gold%20plated%20clasp`
+- Products put in the cart, for the customer to check and send: `https://ferosah.com/#cart=FL-12*2,FL-13*1` (product number * quantity)
+
+## Data for machines
+
+- [In-store products](https://ferosah.com/legacy-data.js): `window.LEGACY_DATA.items`, one row per product: item number, product number, name, price in TT$, picture, department
+- [Catalogue](https://ferosah.com/catalog-data.js): `window.CATALOG_DATA`, the departments with their product counts and the time it was published
+- [AI catalog](https://ferosah.com/.well-known/ai-catalog.json): the same endpoints and actions as JSON
+- [Sitemap](https://ferosah.com/sitemap.xml): every public page
+
+## Contact
+
+- Email: [stealtosvra@gmail.com](mailto:stealtosvra@gmail.com)

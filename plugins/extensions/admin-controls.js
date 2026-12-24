@@ -4,7 +4,8 @@
   if(!top||!side||document.getElementById('ferosaControls'))return;
   const css=document.createElement('style');
   css.textContent=`
-  .thumb .srctag.st-ferosah{background:#f8e6ef;color:#78284f;border-color:#e0aec6;pointer-events:none}html[data-theme=dark] .thumb .srctag.st-ferosah{background:#402338;color:#ffd6ea;border-color:#86546f}
+  .supl .srctag.st-ferosah{background:#f8e6ef;color:#78284f;border-color:#e0aec6}html[data-theme=dark] .supl .srctag.st-ferosah{background:#402338;color:#ffd6ea;border-color:#86546f}
+  .thumb .srctag:is(.st-ferosah,.st-ferosa){display:none!important}
   #brand>.admin-flag{position:relative!important;inset:auto!important;flex:none;margin-inline-start:14px;order:99}
   .topbar.ferosaAdminBar>.top-actions{margin-inline-start:auto!important;justify-content:flex-end!important;align-items:center}
   @media(max-width:900px){.ferosaAdminBar .top-actions>.ferosaCartEnd{order:9999!important;flex:none!important;margin-inline-start:auto!important}}
@@ -13,7 +14,7 @@
   #ferosaControls{min-width:0}
   #ferosaControls h3{margin-bottom:9px}
   #ferosaControlList{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
-  #ferosaControlList>:is(button,a):not([hidden]){display:flex;align-items:center;justify-content:flex-start;gap:7px;width:100%;min-height:40px;height:auto;box-sizing:border-box;padding:9px 12px;text-align:left;white-space:normal;text-decoration:none;font:inherit;font-size:14px}
+  #ferosaControlList>:is(button,a):not([hidden]){display:flex;align-items:center;justify-content:flex-start;gap:7px;width:100%;min-height:40px;height:auto;box-sizing:border-box;padding:9px 12px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none;font:inherit;font-size:14px}
   #ferosaControlList [hidden]{display:none!important}
   #ferosaControlList .cbadge{margin-left:auto}
   @media(max-width:900px){#ferosaControls{display:block}#ferosaControlList>:is(button,a){min-height:44px}}
@@ -21,7 +22,7 @@
   document.head.append(css);
   const panel=document.createElement('section');
   panel.id='ferosaControls';panel.className='card side-sec nav-sec';
-  panel.innerHTML='<h3>Controls</h3><div id="ferosaControlList"></div>';
+  panel.innerHTML='<h3>🎛️ Controls</h3><div id="ferosaControlList"></div>';
   const head=side.querySelector(':scope > .sidehead');
   if(head)head.after(panel);else side.prepend(panel);
   const list=panel.lastElementChild;const grid=document.querySelector('#menuOv .mgrid');
@@ -61,27 +62,6 @@ news.onclick=()=>{closeOv('#menuOv');ferosaUpdates()};(grid||list).append(news);
      });
    }
   }
-  const results=document.getElementById('results');
-  function markStock(){
-   if(typeof items==='undefined'||!items.length||typeof isInStore!=='function')return;
-   const cards=results.querySelectorAll('.grid .card.item[data-id]');
-   if(!cards.length)return;
-   const cache=typeof memo==='function'?memo():{};
-   if(cache.ferosaData!==items||cache.ferosaSize!==items.length){
-    cache.ferosaData=items;cache.ferosaSize=items.length;
-    cache.ferosaIds=new Map(items.map(it=>[String(it.id),it]));
-   }
-   for(const card of cards){
-    const it=cache.ferosaIds.get(card.dataset.id),thumb=card.querySelector('.thumb');
-    if(!it||!thumb||(!it.legacy&&!isInStore(it))||thumb.querySelector('.st-ferosah'))continue;
-    const existing=thumb.querySelector('.srctag');
-    if(existing&&/^ferosah?$/i.test(existing.textContent.trim())){existing.textContent='Ferosah';existing.classList.add('st-ferosah');continue}
-    const tag=document.createElement('span');tag.className='srctag st-ferosah';tag.textContent='Ferosah';
-    if(existing)tag.style.bottom='34px';
-    thumb.append(tag);
-   }
-  }
-  if(results){new MutationObserver(markStock).observe(results,{childList:true});markStock()}
   arrange();
   new MutationObserver(arrange).observe(top,{childList:true});
   const late=new MutationObserver(()=>{if(document.querySelector('#acBtn,#adminCartBtn,.ac-btn')){late.disconnect();arrange()}});
@@ -94,6 +74,7 @@ news.onclick=()=>{closeOv('#menuOv');ferosaUpdates()};(grid||list).append(news);
 })();
 
 ;(()=>{
+ const ICONS=[[/^overview/i,'🧭'],[/^in store/i,'🏬'],[/^customers/i,'👥'],[/^suppliers/i,'🏭'],[/^products/i,'💎'],[/^selling/i,'🛒'],[/^website/i,'🌐'],[/^shop/i,'⚙️']];
  let seq=0,visible=false;
  function sync(){
   const menu=document.getElementById('menuOv'),root=menu?.querySelector('.content');
@@ -118,12 +99,13 @@ news.onclick=()=>{closeOv('#menuOv');ferosaUpdates()};(grid||list).append(news);
    if(!h?.matches('.msec'))h=null;
    for(const tile of grid.querySelectorAll('.mtile'))tile.classList.add('mfeat');
    if(!h){
-    h=document.createElement('h3');h.className='msec';h.textContent='Overview & updates';(note||grid).before(h);
+    h=document.createElement('h3');h.className='msec';h.textContent='Overview & Updates';(note||grid).before(h);
    }
    let b=h.querySelector('.sectionToggle');
    if(!b){
     b=document.createElement('button');b.type='button';b.className='sectionToggle';
-    const label=document.createElement('span');label.append(...h.childNodes);
+    const label=document.createElement('span'),name=h.textContent.trim();label.append(...h.childNodes);
+    label.insertAdjacentHTML('afterbegin','<span class="secIc" aria-hidden="true">'+(ICONS.find(([re])=>re.test(name))||[0,'📁'])[1]+'</span>');
     b.append(label);b.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>');h.append(b);
    }
    if(!reset&&grid.id&&b.getAttribute('aria-controls')===grid.id)continue;
