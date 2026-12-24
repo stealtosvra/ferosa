@@ -62,6 +62,10 @@ jobs:
             echo "::add-mask::$auth"
             git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push https://github.com/stealtosvra/ferosa.git HEAD:main
           fi
+      - name: Tell search engines (IndexNow)
+        continue-on-error: true
+        env: { FROM: '${{ github.sha }}' }
+        run: node .github/indexnow.mjs "$FROM"
       - name: Share published article
         if: inputs.article == ''
         env:

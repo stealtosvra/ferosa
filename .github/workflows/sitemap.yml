@@ -1,8 +1,8 @@
-name: Include public website pages in sitemap
+name: Product pages and sitemap
 on:
   push:
     branches: [main]
-    paths: ['**/*.html', '**/*.htm', 'sitemap.xml', '.github/sitemap.mjs']
+    paths: ['**/*.html', '**/*.htm', 'sitemap.xml', 'legacy-data.js', '.github/sitemap.mjs', '.github/items.mjs']
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,12 +17,13 @@ jobs:
           persist-credentials: false
           ref: main
       - run: |
+          node .github/items.mjs
           node .github/sitemap.mjs
-          git add sitemap.xml
+          git add sitemap.xml item shop/in-store
           if ! git diff --cached --quiet; then
             git config user.name "Ferosah Updates"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git commit -m "Include new public pages in sitemap"
+            git commit -m "Update product pages and sitemap"
           fi
       - name: Push generated changes
         env:
@@ -34,3 +35,7 @@ jobs:
             echo "::add-mask::$auth"
             git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push https://github.com/stealtosvra/ferosa.git HEAD:main
           fi
+      - name: Tell search engines (IndexNow)
+        continue-on-error: true
+        env: { FROM: '${{ github.sha }}' }
+        run: node .github/indexnow.mjs "$FROM"

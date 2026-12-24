@@ -1,0 +1,22 @@
+name: Tell search engines about changed pages (IndexNow)
+on:
+  push:
+    branches: [main]
+    paths: ['**/*.html']
+  workflow_dispatch:   # by hand: sends every page in sitemap.xml
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Send the changed pages
+        env:
+          FROM: ${{ github.event_name == 'workflow_dispatch' && 'all' || github.event.before }}
+        run: |
+          if [ "$FROM" != all ]; then git fetch -q --depth=1 origin "$FROM" || exit 0; fi
+          node .github/indexnow.mjs "$FROM"
