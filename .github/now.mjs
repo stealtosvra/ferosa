@@ -11,10 +11,10 @@ const ask=async a=>{for(let i=0;i<3;i++){try{const r=await fetch(api+'?action='+
 const src=process.argv[2]?JSON.parse(read(process.argv[2])):{public:await ask('public'),webStock:await ask('webStock')}
 const config=src.public&&src.public.config;if(!config||typeof config!=='object'||!Array.isArray(src.webStock.items))throw Error('Unexpected answer')
 if(/"(adminKey|key|token|secret|password)"\s*:/i.test(JSON.stringify(config)))throw Error('Something private is in the public settings: nothing written')
-/* the newest 60 of what is in store, and only the fields a card needs. Supplier products come with the live answer */
+/* the newest 60, and only the fields a card needs: when the live answer says the same, the shop does not have to draw again */
 const KEEP=['id','pid','sku','name','catId','categoryPath','qty','lowAt','unit','perUnit','bundle','pack','price','img','color','size','brand','type','catalogEdit','removed','at']
 const inStore=i=>i.pack>0||((i.categoryPath||[])[0]||{}).name===cat.name
-const stock=src.webStock.items.filter(i=>i&&i.pid&&i.at&&(i.removed||inStore(i))).sort((a,b)=>b.at-a.at).slice(0,60).map(i=>Object.fromEntries(KEEP.filter(k=>i[k]!==undefined&&i[k]!=='').map(k=>[k,i[k]])))
+const stock=src.webStock.items.filter(i=>i&&i.pid&&i.at).sort((a,b)=>b.at-a.at).slice(0,60).map(i=>Object.fromEntries(KEEP.filter(k=>i[k]!==undefined&&i[k]!=='').map(k=>[k,i[k]])))
 /* pictures saved as img/<code>.webp get the supplier's own address back, the way plugins/extensions/image-source.js does it: the code is the start of its SHA-256 */
 const SITE='https://www.beadsmith.com/site/Product_Images/',sum=u=>crypto.createHash('sha256').update(u).digest('hex').slice(0,32);let list,lost=0
 for(const i of stock){const code=(/^(?:https?:\/\/(?:www\.)?ferosah\.com)?\/?img\/([a-f0-9]{32})\.webp/i.exec(i.img||'')||[])[1];if(!code)continue
@@ -27,7 +27,7 @@ const DIR='images/now/',keep=new Set();for(const i of stock){const m=/^data:imag
 if(fs.existsSync(DIR))for(const f of fs.readdirSync(DIR))if(!keep.has(f))fs.unlinkSync(DIR+f)
 /* the first two cards, as the shop sorts them: newest first */
 const small=u=>/beadsmith\.com\/site\/Product_Images\//.test(u)?u+'?resizeid=2&resizeh=300&resizew=300':/images\/legacy\/[^/]+\.jpe?g$/.test(u)?u.replace(/images\/legacy\/([^/]+)\.jpe?g$/,'images/legacy/t/$1.webp'):u
-const legacy=[1,2].map(n=>'images/legacy/t/FL-'+n+'.webp'),shown=stock.filter(i=>!i.removed&&i.name&&+i.price>0),pics=[...shown.map(i=>i.img?small(i.img):''),...legacy].slice(0,2).filter(Boolean)
+const legacy=[1,2].map(n=>'images/legacy/t/FL-'+n+'.webp'),shown=stock.filter(i=>!i.removed&&inStore(i)&&i.name&&+i.price>0),pics=[...shown.map(i=>i.img?small(i.img):''),...legacy].slice(0,2).filter(Boolean)
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;'),json=o=>JSON.stringify(o).replaceAll('<','\\u003c').replace(/[\u2028\u2029]/g,' ')
 const block='<!--NOW-->'+pics.map(u=>`<link rel="preload" as="image" href="${esc(u)}" fetchpriority="high">`).join('')+`<script>window.ferosaNow=${json({stock,config})};try{localStorage.getItem("ferosa-public")||localStorage.setItem("ferosa-public",JSON.stringify(ferosaNow.config))}catch(e){}</script><!--/NOW-->`
 const page=read('index.html'),next=page.replace(/<!--NOW-->[\s\S]*?<!--\/NOW-->/,()=>block);if(!next.includes(block))throw Error('index.html has no place for it')
