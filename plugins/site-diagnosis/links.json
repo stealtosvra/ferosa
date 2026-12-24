@@ -1,0 +1,1150 @@
+{
+ "at": "2026-12-24T20:54:29.984Z",
+ "https": {
+  "url": "http://ferosah.com/",
+  "status": 301,
+  "ok": true
+ },
+ "links": [
+  {
+   "url": "https://adssettings.google.com/",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/privacy.html"
+   ],
+   "status": 302,
+   "final": "https://www.google.com/ads/preferences/html/blocked-cookies.html",
+   "hops": 3
+  },
+  {
+   "url": "https://policies.google.com/privacy",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/privacy.html"
+   ],
+   "status": 200,
+   "final": "https://policies.google.com/privacy",
+   "hops": 0
+  },
+  {
+   "url": "https://policies.google.com/technologies/partner-sites",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/privacy.html"
+   ],
+   "status": 200,
+   "final": "https://policies.google.com/technologies/partner-sites",
+   "hops": 0
+  },
+  {
+   "url": "https://policies.google.com/terms",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/privacy.html"
+   ],
+   "status": 200,
+   "final": "https://policies.google.com/terms",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/alabaster-filet-afghan",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/alabaster-filet-afghan",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/all-that-shimmers",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/all-that-shimmers",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/antiqued-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/antiqued-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/azalea-trails",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/azalea-trails",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/beaded-dragonfly",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/beaded-dragonfly",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/beaded-eyeglasses-strap",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/beaded-eyeglasses-strap",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/beaded-filet-bible-cover-and-bookmark",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/beaded-filet-bible-cover-and-bookmark",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/beaded-filet-cat-centerpiece",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/beaded-filet-cat-centerpiece",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/beaded-filet-oval-centerpiece",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/beaded-filet-oval-centerpiece",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/beaded-filet-runner",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/beaded-filet-runner",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/beaded-filet-wall-hanging",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/beaded-filet-wall-hanging",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/beaded-shamrocks",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/beaded-shamrocks",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/blue-lagoon-3",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/blue-lagoon-3",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/blushing-rose",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/blushing-rose",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/book-cover-set",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/book-cover-set",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/bronze-beauty",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/bronze-beauty",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/bruges-lace-floral-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/bruges-lace-floral-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/butterfly-13",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/butterfly-13",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/butterfly-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/butterfly-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/butterfly-dreams",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/butterfly-dreams",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/castle-3",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/castle-3",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/christening-blanket",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/christening-blanket",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/christmas-coaster",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/christmas-coaster",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/christmas-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/christmas-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/circle-of-roses",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/circle-of-roses",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/corded-cluster-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/corded-cluster-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/corded-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/corded-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/corded-floral-centerpiece",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/corded-floral-centerpiece",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/corded-oval-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/corded-oval-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/corded-pansy-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/corded-pansy-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/corded-placemat",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/corded-placemat",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/corded-square-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/corded-square-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/cro-tat-casserole-cover",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/cro-tat-casserole-cover",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/cro-tat-coaster",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/cro-tat-coaster",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/cro-tat-dishcloth",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/cro-tat-dishcloth",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/cro-tat-eyeglasses-strap",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/cro-tat-eyeglasses-strap",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/cro-tat-pineapple-painted-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/cro-tat-pineapple-painted-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/cro-tat-pot-holder",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/cro-tat-pot-holder",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/cro-tat-scarf",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/cro-tat-scarf",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/crochet-tatted-lace-doily-left-hand",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/crochet-tatted-lace-doily-left-hand",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/crochet-tatted-lace-doily-right-hand",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/crochet-tatted-lace-doily-right-hand",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/crochet-tatted-lace-floral-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/crochet-tatted-lace-floral-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/cross--2",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/cross--2",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/cross-5",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/cross-5",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/cross-6",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/cross-6",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/cross-7",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/cross-7",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/curlicue",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/curlicue",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/dainty-picots-glass-jacket-and-napkin-ring",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/dainty-picots-glass-jacket-and-napkin-ring",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/daisy-shower-curtain",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/daisy-shower-curtain",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/dragon-filet",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/dragon-filet",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/emerald-isle-3",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/emerald-isle-3",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/enchanted-evening",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/enchanted-evening",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/fairy-filet",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/fairy-filet",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/filet-bells-centerpiece",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/filet-bells-centerpiece",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/filet-fairy",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/filet-fairy",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/filet-floral-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/filet-floral-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/filet-unicorn-head",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/filet-unicorn-head",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/fishnet-fashion-shawl",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/fishnet-fashion-shawl",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/floral-fantasy",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/floral-fantasy",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/floral-oval-doily-and-coaster",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/floral-oval-doily-and-coaster",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/floral-rice-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/floral-rice-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/geometric-filet-afghan",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/geometric-filet-afghan",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/hairpin-lace-coaster",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/hairpin-lace-coaster",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/hairpinlace-coaster",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/hairpinlace-coaster",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/hairpinlace-oval-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/hairpinlace-oval-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/hearts-and-roses-centerpiece",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/hearts-and-roses-centerpiece",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/heavenly-sunrise",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/heavenly-sunrise",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/hip-shawl",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/hip-shawl",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/holiday-glitz",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/holiday-glitz",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/irish-dreams-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/irish-dreams-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/irish-lace",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/irish-lace",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/irish-lace-painted-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/irish-lace-painted-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/irish-rose-afghan-square",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/irish-rose-afghan-square",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/irish-rose-splendor",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/irish-rose-splendor",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/knight",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/knight",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/lacy-circle",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/lacy-circle",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/light-and-lacey-filet-afghan",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/light-and-lacey-filet-afghan",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/lilac-lace-wrap",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/lilac-lace-wrap",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/mango-madness-afghan",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/mango-madness-afghan",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/mermaid-5",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/mermaid-5",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/painted-pineaple-puff-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/painted-pineaple-puff-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/pearled-coaster",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/pearled-coaster",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/pearled-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/pearled-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/pegasus",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/pegasus",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/perched-owl",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/perched-owl",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/pink-perfection",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/pink-perfection",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/plum-pineapple",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/plum-pineapple",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/popcorn-pineapple",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/popcorn-pineapple",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/popcorn-rose-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/popcorn-rose-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/precious-in-pink-3",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/precious-in-pink-3",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/pretty-picots",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/pretty-picots",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/rainbow-fan",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/rainbow-fan",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/rainbow-pineapple",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/rainbow-pineapple",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/red-square-beaded-filet-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/red-square-beaded-filet-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/remember-the-day-bookmark",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/remember-the-day-bookmark",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/rick-rack-floral-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/rick-rack-floral-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/rolling-in-clover",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/rolling-in-clover",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/roses-in-the-snow",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/roses-in-the-snow",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/shaded-butterflies",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/shaded-butterflies",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/shades-of-roses-painted-scarf",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/shades-of-roses-painted-scarf",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/shades-of-smoke",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/shades-of-smoke",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/sparkler-centerpiece",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/sparkler-centerpiece",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/sunny-day",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/sunny-day",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/table-topper-2",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/table-topper-2",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/touch-of-gold",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/touch-of-gold",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/turquoise-filet-mat",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/turquoise-filet-mat",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/turtle-doves-doily",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/turtle-doves-doily",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/unicorn-2",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/unicorn-2",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/wedding-favor-bags",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/wedding-favor-bags",
+   "hops": 0
+  },
+  {
+   "url": "https://www.ravelry.com/patterns/library/zaria",
+   "count": 1,
+   "pages": [
+    "https://ferosah.com/ferosa-harold.html"
+   ],
+   "status": 200,
+   "final": "https://www.ravelry.com/patterns/library/zaria",
+   "hops": 0
+  }
+ ]
+}
