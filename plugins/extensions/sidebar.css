@@ -1,5 +1,5 @@
 @media(min-width:901px){
-html body .wrap:has(>#aside){grid-template-columns:min(var(--shop-category-width,var(--aside-w,240px)),calc(100% - 320px)) minmax(0,1fr)!important}
+html body .wrap:has(>#aside){grid-template-columns:min(var(--shop-category-width,328px),calc(100% - 320px)) minmax(0,1fr)!important}
 html body .wrap>#aside{width:100%!important;max-width:none!important;min-width:0!important}
 html body #aside :is(#tree,#myTree) .row[data-cat] .name{white-space:normal;overflow-wrap:anywhere}
 }

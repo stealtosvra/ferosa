@@ -8,7 +8,7 @@
    "version": "1.0",
    "description": "Ferosa's look: Playfair/Dancing Script logo with a strand of beads that falls onto the name, a bead preloader, pink & plum colours. Uses the classic catalogue layout (departments, filters, product grid, cart drawer).",
    "base": "classic",
-   "hash": "ef2fa0b2dbb0",
+   "hash": "4b63926afcd4",
    "files": [
     "skin.json"
    ]
@@ -20,7 +20,7 @@
    "icon": "🎨",
    "version": "1.0",
    "description": "The standard shop layout and look: header with search, departments bar, In store / Order in sidebar with filters, product grid and list, product details, cart drawer, account and checkout pop-ups. Neutral greys. Other skins build on it.",
-   "hash": "3b9106553a3b",
+   "hash": "d3606e2aa60f",
    "files": [
     "skin.json"
    ]
@@ -124,7 +124,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "d69515b5bf24",
+   "hash": "545862508a4d",
    "files": [
     "admin.json",
     "public.json"
@@ -267,7 +267,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "009c2fae251e",
+   "hash": "879a8b98079a",
    "files": [
     "admin.json",
     "public.json"
@@ -374,7 +374,7 @@
    "description": "Decorates the logo for holidays from a week before: snow at Christmas, fireworks at New Year, hearts at Valentine's, eggs at Easter, ghosts at Halloween, and small touches for Carnival, Divali, Independence and other Trinidad & Tobago holidays.",
    "type": "plugin",
    "server": false,
-   "hash": "76e6d4592cb2",
+   "hash": "6e787cd9b44b",
    "files": [
     "admin.json",
     "public.json"
@@ -539,7 +539,7 @@
      "server": false
     }
    ],
-   "hash": "4ccd1e66e15f",
+   "hash": "f5346043bd8d",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",
@@ -563,7 +563,7 @@
    "id": "security",
    "name": "Security",
    "icon": "🛡️",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "description": "Every security feature of the shop in one place. Its parts work only while it is ticked here. The owner sign-in, admin lock and price check always stay on.",
    "tile": {
     "go": "security",
@@ -713,7 +713,7 @@
      "server": true
     }
    ],
-   "hash": "b8476f79c1c5",
+   "hash": "517e8b609c7e",
    "files": [
     "admin.json",
     "feature-backups.admin.json",

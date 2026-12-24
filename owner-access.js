@@ -32,7 +32,7 @@
    const iv=crypto.getRandomValues(new Uint8Array(12))
    try{ses.lock={iv,ct:await crypto.subtle.encrypt({name:'AES-GCM',iv},await locker(),te.encode(key))};await save()}catch{}
   },
-  async drop(){ses=null;keep='';try{localStorage.removeItem(FLAG);await store('readwrite',s=>s.delete('me'))}catch{}},
+  async drop(){ses=null;keep='';try{sessionStorage.removeItem(TAB);sessionStorage.removeItem('shell-ak');localStorage.removeItem(FLAG);await store('readwrite',s=>s.delete('me'))}catch{}},
   async end(){const p=await S.proof();await S.drop();if(p)await post({action:'adminLogin',ownerProof:p,end:true}).catch(()=>{})}
  }
  async function resume(){   // signs in with this device's saved sign-in; false when there is none or it was ended
@@ -46,6 +46,7 @@
     if(isAdmin()&&ses.lock&&keep)try{sessionStorage.setItem(TAB,new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ses.lock.iv},await locker(),ses.lock.ct)))}catch{}
     return true
    }
+   if(r.error)throw Error(r.error)   // busy or a problem on its side: keep the saved sign-in
    if(!moved)break
   }
   await S.drop();return false

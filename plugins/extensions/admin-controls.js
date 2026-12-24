@@ -25,8 +25,8 @@
   const head=side.querySelector(':scope > .sidehead');
   if(head)head.after(panel);else side.prepend(panel);
   const list=panel.lastElementChild;const grid=document.querySelector('#menuOv .mgrid');
-const news=document.createElement('button');news.type='button';news.className='card mtile';news.innerHTML='<span class="mic">📰</span><b>Updates &amp; socials</b><small>Write or edit store updates and connect accounts</small>';
-news.onclick=()=>window.open('/updates/manage.html','_blank','noopener,noreferrer,width=840,height=850');(grid||list).append(news);
+const news=document.createElement('button');news.type='button';news.id='ferosaNews';news.className='card mtile';news.innerHTML='<span class="mic">📰</span><b>Updates &amp; Socials</b><small>Write or edit store updates and connect accounts</small>';
+news.onclick=()=>{closeOv('#menuOv');ferosaUpdates()};(grid||list).append(news);
   // Security lives in its own plugin: without it, what depends on it asks to be activated
   if(typeof Shell!=='undefined'){
    if(!Shell.has('security')){const s=document.createElement('button');s.type='button';s.className='card mtile';s.innerHTML='<span class="mic">🛡️</span><b>Security</b><small>Not active. Turn it on in 🧩 Core</small>';s.onclick=()=>ShellCore.openInstaller();(grid||list).append(s)}
