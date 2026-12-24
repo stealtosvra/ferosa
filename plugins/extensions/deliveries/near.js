@@ -1,0 +1,15 @@
+/* Deliveries: landmarks and roads around a pin, from OpenStreetMap (Overpass). Only the coordinates are sent, never a name or an address. Asked once for each pin. */
+(()=>{
+ const P=Dx.place,URLS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+ // what people in Trinidad give directions by comes first
+ const RANK=[[/^(fuel|place_of_worship|school|kindergarten|college|university|hospital|clinic|police|fire_station|bank|library|post_office|marketplace|bus_station|community_centre)$/,1],[/^(fast_food|pharmacy|restaurant|bar|supermarket|hardware|doityourself|car_repair|bakery|convenience|chemist)$/,.8]],KIND={fuel:'gas station',place_of_worship:'church or temple',fast_food:'',bar:'bar',school:'school',supermarket:'supermarket'};
+ const read=(els,r)=>{const at=[r.lat,r.lng],seen=new Set(),L=[],roads=new Map();for(const e of els){const t=e.tags||{};if(!t.name)continue;if(t.highway){const d=Math.min(...(e.geometry||[]).map(g=>P.metres(at,[g.lat,g.lon])));if(d<250&&(!roads.has(t.name)||roads.get(t.name)>d))roads.set(t.name,d);continue}
+   const c=e.center||e,p=[c.lat,c.lon],d=P.metres(at,p),k=t.amenity||t.shop||t.tourism||t.leisure||'',name=t.name.replace(/\s+/g,' ').trim();if(!(d<420)||seen.has(name.toLowerCase())||/^(atm|parking|bench|toilets)$/.test(k))continue;seen.add(name.toLowerCase());const w=(RANK.find(([re])=>re.test(k))||[0,.55])[1];L.push({name,kind:KIND[k]&&!name.toLowerCase().includes(KIND[k].split(' ')[0])?KIND[k]:'',d:Math.round(d/10)*10,way:P.way(p,at),score:w*420/(d+90)})}
+  return {near:L.sort((a,b)=>b.score-a.score).slice(0,4).sort((a,b)=>a.d-b.d).map(({score,...x})=>x),roads:[...roads].sort((a,b)=>a[1]-b[1]).slice(0,3).map(x=>x[0])}};
+ Dx.nearText=x=>`${x.d<30?'Beside':x.d+' m '+x.way+' of'} ${x.name}${x.kind?' ('+x.kind+')':''}`;
+ let busy=null;Dx.close=rows=>{const key=r=>r.lat.toFixed(4)+','+r.lng.toFixed(4),L=rows.filter(r=>r.lat&&(!Dx.info(r).close||Dx.info(r).close.key!==key(r)));if(!L.length)return Promise.resolve(false);if(busy)return busy;
+  return busy=(async()=>{let got=false;for(let i=0;i<L.length;i+=6){const S=L.slice(i,i+6),a=r=>`${r.lat.toFixed(5)},${r.lng.toFixed(5)}`,q='[out:json][timeout:25];('+S.map(r=>`nwr(around:400,${a(r)})[name][amenity];nwr(around:400,${a(r)})[name][shop];nwr(around:400,${a(r)})[name][leisure];`).join('')+');out center tags 400;('+S.map(r=>`way(around:220,${a(r)})[highway][name];`).join('')+');out tags geom 120;';let j=null;
+    for(const u of URLS){const c=new AbortController(),t=setTimeout(()=>c.abort(),28000);try{const x=await fetch(u,{method:'POST',body:new URLSearchParams({data:q}),credentials:'omit',referrerPolicy:'origin',signal:c.signal});if(x.ok){j=await x.json();break}}catch{}finally{clearTimeout(t)}}
+    if(!j||!Array.isArray(j.elements))throw Error('The landmarks could not be fetched just now');for(const r of S){Dx.save(r,{close:{key:key(r),...read(j.elements,r)}});got=true}}return got})().finally(()=>{busy=null})};
+ Dx.around=r=>{const c=Dx.info(r).close;return c&&r.lat&&c.key===r.lat.toFixed(4)+','+r.lng.toFixed(4)?c:{near:[],roads:[]}};
+})();
