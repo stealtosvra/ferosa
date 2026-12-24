@@ -775,6 +775,27 @@
     "admin.json",
     "public.json"
    ]
+  },
+  "site-diagnosis": {
+   "id": "site-diagnosis",
+   "name": "Site Diagnosis",
+   "icon": "🩺",
+   "version": "1.0.0",
+   "description": "Scans the whole website for 16 SEO problems, fixes them, tests speed, submits changed pages and exports everything as JSON or CSV.",
+   "tile": {
+    "go": "diagnosis",
+    "label": "Site Diagnosis",
+    "sub": "Scan, fix and export SEO problems",
+    "open": "sdOpen"
+   },
+   "since": "2026-12-28T00:00:00Z",
+   "type": "plugin",
+   "server": false,
+   "hash": "9febf3a88f47",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
   }
  }
 }

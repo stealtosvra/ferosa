@@ -1,0 +1,43 @@
+/* ---------- Site Diagnosis: the 16 checks. pages, links, what was found last time → a list of problems ---------- */
+const sdChecks=(()=>{
+ const E=sdEngine,C={TITLE:60,DESC:140};
+ C.LIST=[['canonical','Duplicate Pages Without Canonical'],['canonicalChanged','Canonical URL Changed'],['https','HTTP to HTTPS Redirect'],['redirect','3xx Redirect'],['redirectLink','Page Has Links to Redirect'],['external','External 3xx Redirect'],['indexnow','Changed Pages Not Submitted to IndexNow'],['schema','Structured Data Has Schema.org Validation Error'],['org','Organization Schema Missing or Incomplete'],['article','Article Page Missing Article Schema'],['dates','Article Page Missing Machine-Readable Dates'],['itemlist','Category Page Missing ItemList Schema'],['orphan','Orphan Page (No Incoming Internal Links)'],['oneLink','Page Has Only One Dofollow Incoming Internal Link'],['title','Title Too Long'],['desc','Meta Description Too Short']];
+ // who links to whom; a page's own links to itself do not count
+ C.incoming=pages=>{const M=new Map(pages.map(p=>[p.url,{all:new Set(),follow:new Set()}]));for(const p of pages){if(p.refresh)continue;for(const l of p.links){const m=M.get(l.to);if(m&&l.to!==p.url){m.all.add(p.url);if(!l.no&&!/nofollow/i.test(p.robots))m.follow.add(p.url)}}}return M};
+ // a page to link from: the one its breadcrumb names, else the page above it, else the one that shares most words
+ C.parents=(p,pages,byUrl)=>{const out=[],put=u=>{const x=byUrl.get(E.clean(u,p.url));if(x&&x.url!==p.url&&!out.includes(x.url)&&E.kind(x)!=='redirect')out.push(x.url)};for(const b of p.ld)if(b.data)E.nodes(b.data,n=>{if(E.types(n).includes('BreadcrumbList')){const L=[].concat(n.itemListElement||[]).map(i=>typeof i.item==='string'?i.item:i.item&&i.item['@id']||i.url).filter(Boolean);L.slice(0,-1).reverse().forEach(put)}});
+  const u=new URL(p.url),parts=u.pathname.split('/').filter(Boolean);for(let i=parts.length-1;i>0;i--)put(u.origin+'/'+parts.slice(0,i).join('/')+'/');
+  if(out.length<3){const words=s=>new Set(String(s).toLowerCase().match(/[a-z]{4,}/g)||[]),mine=words(p.title+' '+p.h1);pages.filter(x=>x!==p&&!x.refresh&&E.kind(x)!=='product').map(x=>[x,[...words(x.title+' '+x.h1)].filter(w=>mine.has(w)).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).forEach(x=>put(x[0].url))}if(!out.length)put(u.origin+'/');return out.slice(0,3)};
+ /* s: {base, full, pages, targets:{url:{status,final}}, sitemap:[], last:{canon:{},log:[]}, outside:{links,https}|null, sent:{url:hash}|null, auto:bool} */
+ C.run=s=>{
+  const I=[],say=(check,url,detail,more)=>I.push({check,url,detail,...more}),live=s.pages.filter(p=>p.status===200&&!p.refresh&&!/noindex/i.test(p.robots)),byUrl=new Map(s.pages.map(p=>[p.url,p])),inc=C.incoming(s.pages);
+  // 1  the same page twice, or no main address
+  const same=new Map();for(const p of live){const k=p.title.toLowerCase()+'|'+p.desc.toLowerCase();if(p.title&&p.desc)same.set(k,(same.get(k)||[]).concat(p))}
+  for(const p of live){const twin=(same.get(p.title.toLowerCase()+'|'+p.desc.toLowerCase())||[]).filter(x=>x!==p),c=p.canonical;if(!c.length)say('canonical',p.url,'No canonical tag'+(twin.length?', and the same title and description as '+twin[0].url:''),{fix:'auto'});else if(new Set(c).size>1)say('canonical',p.url,c.length+' different canonical tags: '+c.join(', '),{fix:'canonical'});else if(!/^https?:\/\//i.test(c[0]))say('canonical',p.url,'The canonical is not a full address: '+c[0],{fix:'canonical'});else if(E.tracked(c[0]))say('canonical',p.url,'The canonical holds tracking codes: '+c[0],{fix:'auto'});else if(twin.some(x=>x.canonical[0]!==c[0]))say('canonical',p.url,'Same title and description as '+twin.find(x=>x.canonical[0]!==c[0]).url,{fix:'text'})
+   const t=c[0]&&byUrl.get(E.clean(c[0],p.url));if(t&&t!==p&&(t.status!==200||t.refresh))say('canonical',p.url,'The canonical leads to a page that '+(t.status===200?'redirects':'answers '+t.status)+': '+c[0],{fix:'canonical'})}
+  // 2
+  const canon={},log=(s.last&&s.last.log||[]).slice();for(const p of live){canon[p.url]=p.canonical[0]||'';const was=s.last?.canon?.[p.url];if(was!==undefined&&was!==canon[p.url]){log.unshift({at:s.at,url:p.url,from:was,to:canon[p.url]});say('canonicalChanged',p.url,`${was||'none'} → ${canon[p.url]||'none'}`,{fix:'canonical'})}}
+  // 3
+  if(!/^https:/.test(s.base))say('https',s.base,'The website itself opens without https');for(const p of s.pages)if(p.insecure.length)say('https',p.url,'http:// address of your own site: '+[...new Set(p.insecure)].slice(0,3).join(', '),{fix:'auto'});const h=s.outside&&s.outside.https;if(h&&!h.ok)say('https',h.url,h.status?`http answers ${h.status}, not a 301 to https`:'http did not answer');for(const u of s.sitemap)if(/^http:/.test(u))say('https',u,'http:// address in the sitemap');
+  // 4, 5
+  const moved=new Map();for(const p of s.pages){if(p.refresh)moved.set(p.url,{status:301,final:p.refresh});else if(p.final&&p.final!==p.url)moved.set(p.url,{status:p.was||301,final:p.final})}for(const [u,t] of Object.entries(s.targets))if(t.final&&t.final!==u)moved.set(u,{status:t.was||301,final:t.final});
+  for(const [u,t] of moved)if(s.sitemap.includes(u)||s.pages.some(p=>p.links.some(l=>l.to===u)))say('redirect',u,'→ '+t.final+(s.sitemap.includes(u)?' (listed in the sitemap)':''),{to:t.final});
+  for(const p of s.pages){const L=[...new Map(p.links.filter(l=>moved.has(l.to)).map(l=>[l.to,l])).values()];for(const l of L)say('redirectLink',p.url,`${l.raw} → ${moved.get(l.to).final}`,{from:l.to,to:moved.get(l.to).final,fix:'link'});for(const l of new Map(p.links.map(l=>[l.to,l])).values())if(s.targets[l.to]&&s.targets[l.to].status>=400)say('redirectLink',p.url,`${l.raw} answers ${s.targets[l.to].status}`,{from:l.to,broken:true})}
+  // 6
+  for(const l of s.outside&&s.outside.links||[])if(l.hops>0||l.status>=400)say('external',l.pages&&l.pages[0]||s.base,l.hops>0?`${l.url} → ${l.final} (${l.status})`:`${l.url} answers ${l.status}`,{from:l.url,to:l.hops>0?l.final:'',count:l.count});
+  // 7
+  if(s.sent&&!s.auto)for(const p of live)if(s.sent[p.url]!==undefined&&s.sent[p.url]!==p.hash||s.sent[p.url]===undefined)say('indexnow',p.url,s.sent[p.url]===undefined?'New page':'Changed page',{fix:'indexnow'});
+  // 8, 9
+  for(const p of live){const L=sdSchema.page(p).filter(x=>x.level==='error');if(L.length)say('schema',p.url,L.map(x=>'Block '+x.block+': '+x.text).slice(0,5).join(' · '),{fix:p.ld.some(b=>b.error)?'auto':''})}
+  const org=sdSchema.org(s.pages);if(org.missing.length)say('org',s.base,org.node?'Missing: '+org.missing.join(', '):'No Organization on any page',{fix:'org'});
+  // 10 to 12
+  for(const p of live){const k=E.kind(p);if(k==='article'){if(!E.has(p.ld,/(Article|BlogPosting)$/))say('article',p.url,'No Article or BlogPosting',{fix:'auto'});let ok=false;for(const b of p.ld)if(b.data)E.nodes(b.data,n=>{if(/^\d{4}-\d\d-\d\d/.test(n.datePublished||'')&&/^\d{4}-\d\d-\d\d/.test(n.dateModified||''))ok=true});const seen=p.times.some(t=>/^\d{4}-\d\d-\d\d/.test(t.at));if(!ok||!seen)say('dates',p.url,[ok?'':'no datePublished and dateModified in the structured data',seen?'':'no <time datetime> on the page'].filter(Boolean).join(', '),{fix:'auto'})}
+   if(k==='category'&&!E.has(p.ld,/^ItemList$/))say('itemlist',p.url,'No ItemList',{fix:'auto'})}
+  // 13, 14: only a full scan knows every link
+  for(const p of live){if(E.kind(p)==='home')continue;const m=inc.get(p.url);if(!m.all.size)say('orphan',p.url,s.full?'No page links here':'No scanned page links here',{parents:C.parents(p,s.pages,byUrl)});else if(s.full&&m.follow.size===1)say('oneLink',p.url,'Only from '+[...m.follow][0],{parents:C.parents(p,s.pages,byUrl).filter(u=>!m.follow.has(u))});else if(s.full&&!m.follow.size)say('oneLink',p.url,'Only nofollow links',{parents:C.parents(p,s.pages,byUrl)})}
+  // 15, 16
+  for(const p of live){if(p.title.length>C.TITLE)say('title',p.url,p.title.length+' letters: '+p.title,{fix:'text'});else if(!p.title)say('title',p.url,'No title',{fix:'text'});if(p.desc.length<C.DESC)say('desc',p.url,p.desc?p.desc.length+' letters: '+p.desc:'No description',{fix:'text'})}
+  for(const p of s.pages)if(p.status!==200)say('redirect',p.url,p.status?'Answers '+p.status:'Did not answer');
+  return {issues:I,canon,log:log.slice(0,500),org,links:Object.fromEntries([...inc].map(([u,m])=>[u,[m.all.size,m.follow.size]]))}};
+ C.score=(issues,n)=>{const w={https:3,canonical:3,schema:3,redirectLink:2,orphan:2,title:1,desc:1},bad=new Set();let lost=0;for(const i of issues){const k=i.check+i.url;if(bad.has(k))continue;bad.add(k);lost+=w[i.check]||1.5}return Math.max(0,Math.round(100-100*Math.min(1,lost/Math.max(12,n*3))))};
+ return C})();
