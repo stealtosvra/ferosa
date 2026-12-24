@@ -32,9 +32,32 @@ dialog::backdrop{opacity:0;transition:opacity .24s ease,overlay .24s allow-discr
    const at=trail.indexOf(e),linked=trail.some(x=>x!==e&&isOpen(x))||(last&&!last.hand&&now()-last.at<1500);
    if(at>=0)trail.length=at+1;else{if(!linked)trail=[];trail.push(e)}
    if(e.tagName!=='DIALOG')for(const d of trail)if(d!==e&&d.tagName==='DIALOG'&&d.open){known.set(d,false);d.close()}   // a dialog always lies on top, so it steps aside
-   lift(e);
+   lift(e);hold(e);
  }
+ // for the keyboard and screen readers: a pop-up says what it is, takes the focus, and Tab stays inside it
+ const FOCUS='a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"]),summary,iframe';
+ let from=null;   // where the focus was before the first pop-up
+ function free(){if(from&&from.isConnected&&!top()&&(document.activeElement===document.body||document.activeElement?.closest(SEL)))from.focus({preventScroll:true});from=null}
+ function hold(e){
+   if(e.tagName==='DIALOG')return;const at=document.activeElement;if(at&&at!==document.body&&!at.closest(SEL))from=at;const box=e.querySelector('.modal')||e;
+   if(!box.hasAttribute('role')){box.setAttribute('role','dialog');box.setAttribute('aria-modal','true')}
+   if(!box.hasAttribute('aria-label')&&!box.hasAttribute('aria-labelledby')){const h=box.querySelector('h1,h2,h3');if(h){if(!h.id)h.id=(e.id||'win')+'Title';box.setAttribute('aria-labelledby',h.id)}else box.setAttribute('aria-label','Window')}
+   if(!box.hasAttribute('tabindex'))box.tabIndex=-1;
+   setTimeout(()=>{if(isOpen(e)&&top()===e&&!e.contains(document.activeElement))box.focus({preventScroll:true})},60);
+ }
+ addEventListener('keydown',e=>{
+   if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.row[data-cat]>.name')){   // a department in the side list
+     const id=e.target.parentNode.dataset.cat;e.preventDefault();e.target.click();
+     setTimeout(()=>{if(document.activeElement===document.body)document.querySelector('.row[data-cat="'+CSS.escape(id)+'"]>.name')?.focus({preventScroll:true})},60);return;
+   }
+   if(e.key!=='Tab'||document.getElementById('shellCore'))return;const w=top();if(!w||w.tagName==='DIALOG')return;
+   const over=document.activeElement?.closest?.('dialog[open],#shellCore,[aria-modal=true]');if(over&&!w.contains(over)&&!over.contains(w))return;   // something else lies on top
+   const all=[...w.querySelectorAll(FOCUS)].filter(x=>x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden');if(!all.length)return;
+   const at=document.activeElement,first=all[0],end=all[all.length-1];
+   if(!w.contains(at)||(e.shiftKey?at===first||at===w||at.getAttribute('role')==='dialog':at===end)){e.preventDefault();(e.shiftKey?end:first).focus()}
+ },true);
  function closed(e){
+   setTimeout(()=>{if(!top())free()},420);
    const mine=!!hand&&hand.el===e&&now()-hand.at<1200;last={at:now(),hand:mine};
    if(trail[trail.length-1]!==e)return;   // one further down: it stays on the way back
    clearTimeout(wait);const was=mark||page();
@@ -52,6 +75,8 @@ dialog::backdrop{opacity:0;transition:opacity .24s ease,overlay .24s allow-discr
  addEventListener('keydown',e=>{
    if(e.key==='Enter'||e.key===' ')mark=page();
    if(e.key!=='Escape')return;
+   const core=document.getElementById('shellCore')?.shadowRoot;   // Core lies on top of everything
+   if(core){const x=[...core.querySelectorAll('.confirm:not([hidden]) button,.x')].find(b=>b.matches('.x')||/cancel/i.test(b.textContent));if(!core.activeElement?.closest('form')){e.preventDefault();e.stopImmediatePropagation();if(x)x.click()}return}
    const w=top();if(!w)return;
    hand={el:w,at:now()};
    if(w.tagName==='DIALOG'||trail.filter(isOpen).length<2||e.target.closest?.('.t-edit,.ce-edit'))return;   // only one open: it closes as always

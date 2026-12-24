@@ -30,6 +30,18 @@
  const pictures=rows=>Promise.all(rows.map(async r=>{if(/img\/[a-f0-9]{32}\.webp/i.test(r.img||'')&&window.ferosaPicOf)r.img=await ferosaPicOf(r.img,r.sku).catch(()=>'')||r.img}));
  const versions=new Map();
  let removedIds=[];
+ // the page brings the latest stock along (.github/now.mjs): it is in the list from the first drawing on, and the order system's answer corrects it
+ let early=!admin&&window.ferosaNow&&Array.isArray(ferosaNow.stock)?ferosaNow.stock:null;
+ if(early)records=early.map(r=>({...r}));
+ if(early&&typeof renderAll==='function'){
+   const plain=renderAll;let done=false;
+   renderAll=function(){if(!done&&typeof items!=='undefined'&&items.length&&typeof myRoot==='function'&&myRoot()){done=true;try{merge();removedIds.length=0;invalidate()}catch(e){console.warn('[stock]',e)}}return plain.apply(this,arguments)};
+ }
+ function gone(now){   // no longer in stock at all: out of the list again
+   if(!early)return;const live=new Set(now.map(r=>r.pid));
+   for(const r of early)if(!live.has(r.pid)&&!r.removed){const at=items.findIndex(i=>i.pid===r.pid&&i.stockStamp===r.at);if(at>=0){removedIds.push(items[at].id);items.splice(at,1)}}
+   early=null;
+ }
  function merge(reset=false){
    if(!records.length||typeof items==='undefined'||typeof myRoot!=='function'||!myRoot())return [];
    const index=new Map(items.map(i=>[i.pid,i])),changed=[];
@@ -91,7 +103,7 @@
        }
      }
      await pictures(result.items);
-     records=result.items;
+     records=result.items;gone(records);
      const changed=merge(),deleted=removedIds.splice(0);
      if(admin&&deleted.length)await Store.delMany('items',deleted);
      if(admin&&changed.length)await Store.putMany('items',changed);

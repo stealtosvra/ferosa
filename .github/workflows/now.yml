@@ -1,0 +1,39 @@
+name: Newest stock in the start page
+on:
+  schedule:
+    - cron: '23 * * * *'   # every hour; it only saves when something changed
+  push:
+    branches: [main]
+    paths: ['.github/now.mjs', '.github/workflows/now.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: start-page-stock
+jobs:
+  now:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: main
+      - name: Ask the order system and write the page
+        run: |
+          node .github/now.mjs
+          git add index.html
+          if ! git diff --cached --quiet; then
+            git config user.name "Ferosah Updates"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git commit -m "Newest stock in the start page"
+          fi
+      - name: Push it
+        env:
+          PUSH_TOKEN: ${{ secrets.UPDATES_PUSH_TOKEN || github.token }}
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            auth=$(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)
+            echo "::add-mask::$auth"
+            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push https://github.com/stealtosvra/ferosa.git HEAD:main
+          fi

@@ -43,3 +43,9 @@ html body header .topbar .top-actions #acctBtn :is(.abg,.abav,.ini){display:none
 }
 /* New Arrivals and Store updates come a moment later: their place is kept, so the list below does not jump */
 @media(min-width:901px){html body #aside:not(:has(#arrivalsNav))>.instore-sec{margin-top:118px}}
+/* readable: badges and prices keep at least 4.5 to 1 in both themes; a ring shows where the keyboard is */
+html .badge.low{background:#8a5a00;color:#fff}html .badge.ok{background:#1f6b44}
+html:not([data-theme=dark]) .pill.low{color:#7a4f00}html[data-theme=dark] .pill.low{color:#f0c060}
+html:not([data-theme=dark]) .availtag.instore{color:#1f6b44}
+html[data-theme=dark] :is(.card.item .price,#viewOv .price,td .price,[data-clear]){color:color-mix(in srgb,var(--accent) 45%,#fff)}
+html .row>.name:focus-visible,html :is(input,select,textarea):focus-visible{outline:2px solid var(--accent-2,#c25e8f)!important;outline-offset:1px}html [role=dialog]:focus{outline:none}

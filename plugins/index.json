@@ -143,7 +143,7 @@
    },
    "type": "plugin",
    "server": false,
-   "hash": "541603dfa549",
+   "hash": "f82df48a3651",
    "files": [
     "admin.json",
     "public.json"
@@ -536,7 +536,7 @@
      "server": false
     }
    ],
-   "hash": "e124c5931b05",
+   "hash": "b55f15dbce9d",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",
