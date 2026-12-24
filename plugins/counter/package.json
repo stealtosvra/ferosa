@@ -2,7 +2,7 @@
   "id": "counter",
   "name": "Counter & QR Scan",
   "icon": "🧾",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "In-store counter page: find in-store products by item number, build a cart and show its QR code so the customer scans it and pays on their own phone. On phones, a Scan button reads product labels and counter QR codes and adds the items to the cart. Open …/terminal.html on a tablet for a customer terminal.",
   "tile": {
     "go": "counter",

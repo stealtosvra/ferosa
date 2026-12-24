@@ -1,0 +1,21 @@
+/* Tag tools, page side: a picture to look at closely. Wheel, pinch, buttons and double tap zoom; drag moves. Boxes lie on top as real shapes, so they stay sharp.
+   TagView(host, {src, w, h, boxes, onTap}) → {show(boxes), go(box), src(url)}. Boxes: {x,y,w,h (middle and size, shares of the picture), a, kind, label, id} */
+self.TagView=(host,o)=>{
+ host.innerHTML='<div class="tg-view" tabindex="0" role="group" aria-label="Wall picture"><div class="tg-in"><img alt="" draggable="false"><svg></svg></div><div class="tg-zoom"><button type="button" class="btn small" data-z="1.5" aria-label="Zoom in">＋</button><button type="button" class="btn small" data-z=".667" aria-label="Zoom out">−</button><button type="button" class="btn small" data-z="0">Fit</button></div></div>';
+ const box=host.firstElementChild,inn=box.firstElementChild,img=inn.firstElementChild,svg=inn.lastElementChild,W=o.w,H=o.h;let z=1,x=0,y=0,min=1,list=[],on=null;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);inn.style.width=W+'px';inn.style.height=H+'px';img.src=o.src;
+ const put=()=>{inn.style.transform=`translate(${x}px,${y}px) scale(${z})`;svg.style.setProperty('--u',1/z);box.classList.toggle('near',z>min*1.9)},hold=()=>{const w=box.clientWidth,h=box.clientHeight,a=W*z,b=H*z;x=a<w?(w-a)/2:Math.min(0,Math.max(w-a,x));y=b<h?(h-b)/2:Math.min(0,Math.max(h-b,y));put()};
+ const fit=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w)return;min=Math.min(w/W,h/H);z=min;hold()},zoom=(k,cx,cy)=>{const n=Math.max(min,Math.min(4,z*k));k=n/z;x=cx-(cx-x)*k;y=cy-(cy-y)*k;z=n;hold()};
+ const at=e=>{const r=box.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]},P=new Map();let far=0,gap=0,tapAt=0;
+ box.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.deltaMode?.05:.0016)),...at(e))},{passive:false});
+ box.addEventListener('pointerdown',e=>{if(e.target.closest('.tg-zoom'))return;box.setPointerCapture(e.pointerId);P.set(e.pointerId,at(e));if(P.size===1)far=0;gap=0});
+ box.addEventListener('pointermove',e=>{const was=P.get(e.pointerId);if(!was)return;const now=at(e);P.set(e.pointerId,now);if(P.size===1){far+=Math.hypot(now[0]-was[0],now[1]-was[1]);x+=now[0]-was[0];y+=now[1]-was[1];hold()}else{far=99;const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)zoom(d/gap,(a[0]+b[0])/2,(a[1]+b[1])/2);gap=d}});
+ const up=e=>{if(!P.delete(e.pointerId))return;gap=0;if(e.type!=='pointerup'||far>9||P.size)return;const p=at(e),u=(p[0]-x)/z/W,v=(p[1]-y)/z/H;if(performance.now()-tapAt<300){tapAt=0;return zoom(z>min*2.5?min/z:2.5,...p)}tapAt=performance.now();
+  const hit=list.filter(b=>Math.abs(b.x-u)<Math.max(b.w/2,16/z/W)&&Math.abs(b.y-v)<Math.max(b.h/2,16/z/H)).sort((a,b)=>Math.hypot(a.x-u,a.y-v)-Math.hypot(b.x-u,b.y-v))[0];o.onTap&&o.onTap(hit||null,u,v)};
+ box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+ box.addEventListener('keydown',e=>{const k={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(k){e.preventDefault();x+=k[0];y+=k[1];hold()}else if(e.key==='+'||e.key==='='||e.key==='-'){zoom(e.key==='-'?.75:1.33,box.clientWidth/2,box.clientHeight/2)}});
+ box.querySelector('.tg-zoom').onclick=e=>{const b=e.target.closest('[data-z]');if(b)+b.dataset.z?zoom(+b.dataset.z,box.clientWidth/2,box.clientHeight/2):fit()};
+ const show=l=>{list=l||[];svg.innerHTML=list.map((b,i)=>{const w=b.w*W,h=b.h*H;return `<g class="${b.kind||''}${on!=null&&b.id===on?' on':''}" transform="translate(${(b.x*W).toFixed(1)} ${(b.y*H).toFixed(1)})"><rect x="${(-w/2).toFixed(1)}" y="${(-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(h*.08).toFixed(1)}" transform="rotate(${((b.a||0)*57.3).toFixed(2)})"/>${b.label?`<text y="${(-h/2).toFixed(1)}">${esc(b.label)}</text>`:''}</g>`}).join('')};
+ const go=(b,k)=>{on=b?b.id:null;show(list);if(!b)return;const w=box.clientWidth,h=box.clientHeight;z=Math.max(min,Math.min(4,k||w*.32/(b.w*W)));x=w/2-b.x*W*z;y=h/2-b.y*H*z;hold()};
+ new ResizeObserver(()=>{const was=z<=min*1.01;const w=box.clientWidth;if(!w)return;const m=min;min=Math.min(w/W,box.clientHeight/H);if(was||!m)fit();else hold()}).observe(box);
+ fit();show(o.boxes);return {show,go,src:u=>{img.src=u},fit,el:box}};
