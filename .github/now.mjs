@@ -11,20 +11,26 @@ const ask=async a=>{for(let i=0;i<3;i++){try{const r=await fetch(api+'?action='+
 const src=process.argv[2]?JSON.parse(read(process.argv[2])):{public:await ask('public'),webStock:await ask('webStock')}
 const config=src.public&&src.public.config;if(!config||typeof config!=='object'||!Array.isArray(src.webStock.items))throw Error('Unexpected answer')
 if(/"(adminKey|key|token|secret|password)"\s*:/i.test(JSON.stringify(config)))throw Error('Something private is in the public settings: nothing written')
-/* the newest 60, and only the fields a card needs */
+/* the newest 60 of what is in store, and only the fields a card needs. Supplier products come with the live answer */
 const KEEP=['id','pid','sku','name','catId','categoryPath','qty','lowAt','unit','perUnit','bundle','pack','price','img','color','size','brand','type','catalogEdit','removed','at']
-const stock=src.webStock.items.filter(i=>i&&i.pid&&i.at).sort((a,b)=>b.at-a.at).slice(0,60).map(i=>Object.fromEntries(KEEP.filter(k=>i[k]!==undefined&&i[k]!=='').map(k=>[k,i[k]])))
+const inStore=i=>i.pack>0||((i.categoryPath||[])[0]||{}).name===cat.name
+const stock=src.webStock.items.filter(i=>i&&i.pid&&i.at&&(i.removed||inStore(i))).sort((a,b)=>b.at-a.at).slice(0,60).map(i=>Object.fromEntries(KEEP.filter(k=>i[k]!==undefined&&i[k]!=='').map(k=>[k,i[k]])))
 /* pictures saved as img/<code>.webp get the supplier's own address back, the way plugins/extensions/image-source.js does it: the code is the start of its SHA-256 */
 const SITE='https://www.beadsmith.com/site/Product_Images/',sum=u=>crypto.createHash('sha256').update(u).digest('hex').slice(0,32);let list,lost=0
 for(const i of stock){const code=(/^(?:https?:\/\/(?:www\.)?ferosah\.com)?\/?img\/([a-f0-9]{32})\.webp/i.exec(i.img||'')||[])[1];if(!code)continue
  let u=['_00.default.jpg','_00_default.jpg'].map(e=>SITE+encodeURIComponent(i.sku||'')+e).find(u=>sum(u)===code)
  if(!u){list=list||JSON.parse(read('plugins/extensions/picture-codes.json'));u=list[code]&&(/^https?:/.test(list[code])?list[code]:SITE+list[code])}
  if(u)i.img=u;else lost++}
+/* a photo kept inside the record itself becomes a small file, so the page stays light */
+const DIR='images/now/',keep=new Set();for(const i of stock){const m=/^data:image\/(webp|jpeg|png);base64,([A-Za-z0-9+/=]+)$/.exec(i.img||'');if(!m){if(/^data:/.test(i.img||''))delete i.img;continue}
+ const bytes=Buffer.from(m[2],'base64'),name=crypto.createHash('sha256').update(bytes).digest('hex').slice(0,16)+'.'+m[1];fs.mkdirSync(DIR,{recursive:true});fs.writeFileSync(DIR+name,bytes);keep.add(name);i.img=DIR+name}
+if(fs.existsSync(DIR))for(const f of fs.readdirSync(DIR))if(!keep.has(f))fs.unlinkSync(DIR+f)
 /* the first two cards, as the shop sorts them: newest first */
 const small=u=>/beadsmith\.com\/site\/Product_Images\//.test(u)?u+'?resizeid=2&resizeh=300&resizew=300':/images\/legacy\/[^/]+\.jpe?g$/.test(u)?u.replace(/images\/legacy\/([^/]+)\.jpe?g$/,'images/legacy/t/$1.webp'):u
 const legacy=[1,2].map(n=>'images/legacy/t/FL-'+n+'.webp'),shown=stock.filter(i=>!i.removed&&i.name&&+i.price>0),pics=[...shown.map(i=>i.img?small(i.img):''),...legacy].slice(0,2).filter(Boolean)
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;'),json=o=>JSON.stringify(o).replaceAll('<','\\u003c').replace(/[\u2028\u2029]/g,' ')
 const block='<!--NOW-->'+pics.map(u=>`<link rel="preload" as="image" href="${esc(u)}" fetchpriority="high">`).join('')+`<script>window.ferosaNow=${json({stock,config})};try{localStorage.getItem("ferosa-public")||localStorage.setItem("ferosa-public",JSON.stringify(ferosaNow.config))}catch(e){}</script><!--/NOW-->`
 const page=read('index.html'),next=page.replace(/<!--NOW-->[\s\S]*?<!--\/NOW-->/,()=>block);if(!next.includes(block))throw Error('index.html has no place for it')
+if(block.length>60000)throw Error('The start data is too big: '+block.length)
 if(next!==page)fs.writeFileSync('index.html',next)
 console.log(next===page?'Nothing new':'Written',stock.length+' items in stock,',pics.join(' '),lost?lost+' pictures not found':'')

@@ -31,6 +31,7 @@
  const versions=new Map();
  let removedIds=[];
  // the page brings the latest stock along (.github/now.mjs): it is in the list from the first drawing on, and the order system's answer corrects it
+ if(window.ferosaNow&&!admin)setTimeout(()=>{if(!ferosaNow.ready){ferosaNow.ready=1;if(typeof finishLoad==='function'&&finishLoad.ran)renderAll()}});
  let early=!admin&&window.ferosaNow&&Array.isArray(ferosaNow.stock)?ferosaNow.stock:null;
  if(early)records=early.map(r=>({...r}));
  if(early&&typeof renderAll==='function'){
