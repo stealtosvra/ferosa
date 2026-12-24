@@ -2,7 +2,7 @@
   "id": "security",
   "name": "Security",
   "icon": "🛡️",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Every security feature of the shop in one place. Its parts work only while it is ticked here. The owner sign-in, admin lock and price check always stay on.",
   "tile": {
     "go": "security",
