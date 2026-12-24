@@ -1,0 +1,155 @@
+{
+  "id": "security",
+  "name": "Security",
+  "icon": "🛡️",
+  "version": "1.0.0",
+  "description": "Every security feature of the shop in one place. Its parts work only while it is ticked here. The owner sign-in, admin lock and price check always stay on.",
+  "tile": {
+    "go": "security",
+    "label": "Security",
+    "sub": "Sign-ins, checks, limits, bot check and backups",
+    "open": "secOpen"
+  },
+  "wire": "wireSecurity",
+  "type": "plugin",
+  "server": true,
+  "features": [
+    {
+      "id": "security-check",
+      "name": "Security Check",
+      "icon": "🔍",
+      "version": "1.0.0",
+      "description": "Looks at the connection, page policy, owner access, backups, bot check and outside code.",
+      "partOf": "security",
+      "type": "plugin",
+      "server": true
+    },
+    {
+      "id": "security-log",
+      "name": "Activity Log",
+      "icon": "📋",
+      "version": "1.0.0",
+      "description": "Records owner sign-ins, refused admin attempts and changes, and emails you about attacks.",
+      "partOf": "security",
+      "type": "plugin",
+      "server": true
+    },
+    {
+      "id": "security-session",
+      "name": "Stay Signed In",
+      "icon": "🔑",
+      "version": "1.0.0",
+      "description": "One Google sign-in opens the admin, Updates and your shop account until you sign out.",
+      "wire": "wireSession",
+      "partOf": "security",
+      "type": "plugin",
+      "server": true
+    },
+    {
+      "id": "security-password",
+      "name": "Change Password",
+      "icon": "🔐",
+      "version": "1.0.0",
+      "description": "Changes the admin password and relocks every admin file.",
+      "partOf": "security",
+      "type": "plugin",
+      "server": true
+    },
+    {
+      "id": "security-orders",
+      "name": "Order Check",
+      "icon": "🧾",
+      "version": "1.0.0",
+      "description": "Warns on an order when a name or unit does not match your catalogue.",
+      "wire": "wireOrderCheck",
+      "partOf": "security",
+      "type": "plugin",
+      "server": true
+    },
+    {
+      "id": "bot-protection",
+      "name": "Bot Protection",
+      "icon": "🤖",
+      "version": "1.1.1",
+      "description": "Google reCAPTCHA checkbox or score verification for customer actions.",
+      "tile": {
+        "go": "bots",
+        "label": "Bot Protection",
+        "sub": "Customer verification on the shop",
+        "open": "rcOpen"
+      },
+      "wire": "wireBots",
+      "partOf": "security",
+      "type": "plugin",
+      "server": true
+    },
+    {
+      "id": "security-country",
+      "name": "Who Can Order",
+      "icon": "🌍",
+      "version": "1.0.0",
+      "description": "Country rule, access requests and who sees supplier items.",
+      "partOf": "security",
+      "type": "plugin",
+      "server": true
+    },
+    {
+      "id": "backups",
+      "name": "Backups",
+      "icon": "☁️",
+      "version": "1.0.0",
+      "description": "Weekly copies of the order sheet and the catalog in your Google Drive (keeps the last 12 and 8).",
+      "tile": {
+        "go": "backups",
+        "label": "Backups",
+        "sub": "Weekly copies in your Google Drive",
+        "open": "bkOpen"
+      },
+      "partOf": "security",
+      "type": "plugin",
+      "server": true
+    },
+    {
+      "id": "security-flood",
+      "name": "Flood Limits",
+      "icon": "🌊",
+      "version": "1.0.0",
+      "description": "Affects orders and messages: caps for all guests together, and emails kept for real orders.",
+      "partOf": "security",
+      "type": "plugin",
+      "server": true
+    },
+    {
+      "id": "security-referral",
+      "name": "Referral Check",
+      "icon": "🎁",
+      "version": "1.0.0",
+      "description": "Affects store credit: holds rewards for tiny orders or the same phone or address.",
+      "partOf": "security",
+      "type": "plugin",
+      "server": true
+    },
+    {
+      "id": "security-code",
+      "name": "Outside Code Lock",
+      "icon": "📦",
+      "version": "1.0.0",
+      "description": "Affects maps, QR labels and photo reading: refuses outside code that was changed.",
+      "wire": "wireCodeLock",
+      "partOf": "security",
+      "type": "plugin",
+      "server": true
+    },
+    {
+      "id": "security-lock",
+      "name": "Auto Lock",
+      "icon": "⏲️",
+      "version": "1.0.0",
+      "description": "Affects the whole admin: signs this device out after it sits unused.",
+      "wire": "wireAutoLock",
+      "partOf": "security",
+      "type": "plugin",
+      "server": true
+    }
+  ]
+}

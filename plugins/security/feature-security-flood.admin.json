@@ -1,0 +1,1 @@
+{"adminConsts":"","admin":"secPart(\"security-flood\",{fields:[{k:\"order\",label:\"Guest orders per hour\",min:5,max:2e3},{k:\"message\",label:\"Guest messages per hour\",min:5,max:2e3},{k:\"reserve\",label:\"Emails kept for orders each day\",min:0,max:90}]});\n","adminHtml":"","acts":{},"menu":{},"bookmarklet":null,"tile":""}

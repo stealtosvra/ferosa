@@ -26,7 +26,13 @@
   if(head)head.after(panel);else side.prepend(panel);
   const list=panel.lastElementChild;const grid=document.querySelector('#menuOv .mgrid');
 const news=document.createElement('button');news.type='button';news.className='card mtile';news.innerHTML='<span class="mic">📰</span><b>Updates &amp; socials</b><small>Write or edit store updates and connect accounts</small>';
-news.onclick=()=>window.open('/updates/manage.html','_blank','noopener,noreferrer,width=840,height=850');(grid||list).append(news);  const keep='#themeBtn,.themebtn,#shellSignOut,#shellSignIn,#acctBtn,#cartBtn,.ac-btn,#adminCartBtn,#sideMenuBtn,#legacyActions,.admin-flag,#themeAura';
+news.onclick=()=>window.open('/updates/manage.html','_blank','noopener,noreferrer,width=840,height=850');(grid||list).append(news);
+  // Security lives in its own plugin: without it, what depends on it asks to be activated
+  if(typeof Shell!=='undefined'){
+   if(!Shell.has('security')){const s=document.createElement('button');s.type='button';s.className='card mtile';s.innerHTML='<span class="mic">🛡️</span><b>Security</b><small>Not active. Turn it on in 🧩 Core</small>';s.onclick=()=>ShellCore.openInstaller();(grid||list).append(s)}
+   document.addEventListener('click',e=>{if(e.target.closest?.('[data-go=geo]')&&!Shell.has('security')){e.preventDefault();e.stopImmediatePropagation();toast('This needs Security. Turn it on in 🧩 Core.')}},true);
+  }
+   const keep='#themeBtn,.themebtn,#shellSignOut,#shellSignIn,#acctBtn,#cartBtn,.ac-btn,#adminCartBtn,#sideMenuBtn,#legacyActions,.admin-flag,#themeAura';
   function arrange(){
    const brand=document.getElementById('brand'),badge=top.querySelector('.admin-flag');
    top.closest('.topbar')?.classList.add('ferosaAdminBar');
