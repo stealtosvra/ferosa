@@ -1,0 +1,35 @@
+name: Watch the website (Calendar)
+on:
+  schedule:
+    - cron: '9,29,49 * * * *'   # about every 20 minutes; GitHub may start it late
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: watch
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: main
+          sparse-checkout: |
+            /.github/watch.mjs
+            /catalog-data.js
+          sparse-checkout-cone-mode: false
+      # the notes live on a branch of their own with a single commit, so the site and its history stay as they are
+      - name: Check and write it down
+        env:
+          PUSH_TOKEN: ${{ github.token }}
+        run: |
+          url=https://github.com/${{ github.repository }}.git
+          mkdir "$RUNNER_TEMP/notes" && cd "$RUNNER_TEMP/notes" && git init -q -b watch
+          if git ls-remote --exit-code -q --heads "$url" watch >/dev/null; then git fetch -q --depth 1 "$url" watch && git checkout -q FETCH_HEAD -- .; else test $? -eq 2; fi
+          cd "$GITHUB_WORKSPACE" && node .github/watch.mjs "$RUNNER_TEMP/notes"
+          cd "$RUNNER_TEMP/notes" && git add -A
+          git -c user.name="Ferosah Updates" -c user.email="github-actions[bot]@users.noreply.github.com" commit -qm "Website checked"
+          auth=$(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0); echo "::add-mask::$auth"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push -qf "$url" watch

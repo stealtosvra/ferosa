@@ -47,6 +47,15 @@
 - [AI catalog](https://ferosah.com/.well-known/ai-catalog.json): the same endpoints and actions as JSON
 - [Sitemap](https://ferosah.com/sitemap.xml): every public page
 
+## Help and information
+
+- [Ordering, Payment & Collection](https://ferosah.com/help/ordering.html): How to order beads, what it costs, when it arrives and what happens if something is wrong.
+- [Accounts, Reviews & Marketplace](https://ferosah.com/help/accounts.html): Signing in, your profile, reviews, trade accounts and buying from local makers.
+- [Privacy & Your Information](https://ferosah.com/help/privacy.html): What the website collects, why, where it is kept, who receives it and what you can ask for.
+- [Security & Reliability](https://ferosah.com/help/security.html): How the website is protected, backed up and watched, and how to report a problem.
+- [Business & Partnerships](https://ferosah.com/help/business.html): For companies, suppliers, lenders and partners who want to know the shop and work with it.
+- [Using the Website](https://ferosah.com/help/website.html): Browsers, phones, accessibility, saved settings and how to tell us something does not work.
+
 ## Contact
 
 - Email: [stealtosvra@gmail.com](mailto:stealtosvra@gmail.com)

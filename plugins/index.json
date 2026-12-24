@@ -536,7 +536,7 @@
      "server": false
     }
    ],
-   "hash": "8359b09c9904",
+   "hash": "bcf570616c0c",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",
@@ -744,12 +744,12 @@
    "id": "edit-text",
    "name": "Edit Text",
    "icon": "✏️",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "description": "Change any words on the site where they stand: titles, buttons, windows, hints, boxes, messages. Saved for every visitor. Covers new plugins by itself.",
    "since": "2026-12-26T00:00:00Z",
    "type": "plugin",
    "server": false,
-   "hash": "06d6c21f1360",
+   "hash": "cf1bed626591",
    "files": [
     "admin.json",
     "public.json"
@@ -792,6 +792,27 @@
    "type": "plugin",
    "server": false,
    "hash": "9febf3a88f47",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "calendar": {
+   "id": "calendar",
+   "name": "Calendar",
+   "icon": "📅",
+   "version": "1.0.0",
+   "description": "Shows anything with a date on a calendar, from a button in each window, and keeps a website calendar of updates, downtimes, errors and a summary of every day.",
+   "tile": {
+    "go": "calendar",
+    "label": "Calendar",
+    "sub": "Orders, deliveries, sales and the website, day by day",
+    "open": "calOpen"
+   },
+   "since": "2026-12-29T00:00:00Z",
+   "type": "plugin",
+   "server": false,
+   "hash": "ad129579db66",
    "files": [
     "admin.json",
     "public.json"

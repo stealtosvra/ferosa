@@ -2,7 +2,7 @@
   "id": "edit-text",
   "name": "Edit Text",
   "icon": "✏️",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Change any words on the site where they stand: titles, buttons, windows, hints, boxes, messages. Saved for every visitor. Covers new plugins by itself.",
   "since": "2026-12-26T00:00:00Z",
   "type": "plugin",
@@ -11,6 +11,7 @@
     "app/paint.js",
     "app/edit.js",
     "app/pick.js",
+    "app/links.js",
     "app/edit.css",
     "app/page.js"
   ]
