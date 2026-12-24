@@ -1,6 +1,6 @@
 (()=>{function mount(){
-const f=document.querySelector('#searchForm'),q=f?.querySelector('#q');if(!q)return false;if(f.querySelector('#legacyNumber'))return true;
-const n=document.createElement('input');n.id='legacyNumber';n.type='search';n.autocomplete='off';n.placeholder='Legacy item #';n.setAttribute('aria-label','Search legacy store product number');n.title='Enter a number such as 12 or FL-0012';q.after(n);
+const f=document.querySelector('#searchForm'),q=f?.querySelector('#q');if(!q)return false;const had=f.querySelector('#legacyNumber');if(had?.dataset.on)return true;
+const n=had||document.createElement('input');n.dataset.on=1;n.id='legacyNumber';n.type='search';n.autocomplete='off';n.placeholder='Legacy item #';n.setAttribute('aria-label','Search legacy store product number');n.title='Enter a number such as 12 or FL-0012';if(!had)q.after(n);
 let timer,active=false;
 function reset(){clearTimeout(timer);n.value='';active=false;n.setCustomValidity('')}
 q.addEventListener('input',reset);
