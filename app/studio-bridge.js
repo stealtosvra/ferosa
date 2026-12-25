@@ -12,15 +12,17 @@
   h.classList.toggle('new-tint',!/^#(8a3b6b|a8487f)$/i.test(s.getPropertyValue('--lk-accent').trim()||'#8a3b6b'))};
  const paint=()=>{const t=want();skin();if(h.dataset.theme!==t)h.dataset.theme=t};paint();mq.addEventListener('change',paint);addEventListener('storage',paint);if(framed)new MutationObserver(paint).observe(parent.document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  /* today's prices and what is no longer sold: prices.json is written by .github/studio.mjs */
- const now=fetch('prices.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),ask=window.fetch;
- const fresh=(d,n)=>{if(!n)return d;const gone=new Set(n.gone),fix=L=>L.filter(i=>!gone.has(i.sku)).map(i=>n.price[i.sku]?{...i,price:n.price[i.sku]}:i);return Array.isArray(d)?fix(d):Array.isArray(d&&d.items)?{...d,generated:n.at||d.generated,items:fix(d.items)}:d};
+ const now=fetch('prices.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),ask=window.fetch,mine=fetch('/plugins/bead-studio/settings.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));   // mine: what the owner changed in Menu > Bead Studio
+ const fresh=(d,n,m)=>{n=n||{price:{},gone:[]};const gone=new Set(n.gone),E=m.items||{},fix=L=>L.filter(i=>!gone.has(i.sku)&&!(E[i.sku]&&E[i.sku].h)).map(i=>{const e=E[i.sku],p=n.price[i.sku];return p||e?{...i,...(p?{price:p}:{}),...(e&&e.n?{name:e.n}:{}),...(e&&e.m&&i.role!=='tool'?{role:'tool',kind:'More pieces'}:{})}:i});return Array.isArray(d)?fix(d):Array.isArray(d&&d.items)?{...d,generated:n.at||d.generated,items:fix(d.items)}:d};
  /* the lists carry the number of their version (lists), so a phone keeps them until they change; the first one is fetched while the app itself is still on its way */
  const list=f=>ask(f+(lists?'?v='+lists:'')),early={};
- window.fetch=async function(u){const f=(/\/(catalog[\w-]*\.json)$/.exec(String(u&&u.url||u&&new URL(u,location.href).href))||[])[1],r=await(f?early[f]||list(f):ask.apply(this,arguments));if(f)delete early[f];if(f&&r.ok){const j=r.json.bind(r);r.json=async()=>fresh(await j(),await now)}return r};
+ window.fetch=async function(u){const f=(/\/(catalog[\w-]*\.json)$/.exec(String(u&&u.url||u&&new URL(u,location.href).href))||[])[1],r=await(f?early[f]||list(f):ask.apply(this,arguments));if(f)delete early[f];if(f&&r.ok){const j=r.json.bind(r);r.json=async()=>fresh(await j(),await now,await mine)}return r};
  /* a finished design goes straight to the shop's cart, without a new tab; the logo leads home */
  const shop=u=>{try{const x=new URL(u,location.href);return /(^|\.)ferosah\.com$/.test(x.host)||x.origin===HOME?x:null}catch{return null}};
  const open=window.open;window.open=function(u){const x=shop(u);if(x&&/^#add=/.test(x.hash)){if(framed){tell({ferosa:'design',hash:x.hash});return null}location.href=HOME+'/'+x.hash;return null}return open.apply(window,arguments)};
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]'),x=a&&shop(a.href);if(!x||!framed||e.ctrlKey||e.metaKey||x.pathname.startsWith('/studio/'))return;e.preventDefault();e.stopPropagation();tell(/^#add=/.test(x.hash)?{ferosa:'design',hash:x.hash}:{ferosa:'home'})},true);
+ /* the owner's names for the tabs */
+ mine.then(m=>{const set=()=>{for(const [k,v] of Object.entries(m.tabs||{})){const e=document.getElementById('t-'+k);if(e)e.textContent=v}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',set);else set()});
  /* start */
  const begin=()=>{h.classList.add('sb-on');early['catalog-3d.json']=list('catalog-3d.json');early['catalog-3d.json'].catch(()=>{});const s=document.createElement('script');s.type='module';s.src=app;s.onerror=()=>tell({ferosa:'failed'});document.body.append(s);
   const w=document.getElementById('wait');if(!w)return tell({ferosa:'ready'});const see=()=>{if(!w.isConnected||w.classList.contains('off')||!w.querySelector('b')){   // the last one: the app says itself that it could not open

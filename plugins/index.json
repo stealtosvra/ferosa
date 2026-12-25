@@ -889,6 +889,27 @@
     "admin.json",
     "public.json"
    ]
+  },
+  "bead-studio": {
+   "id": "bead-studio",
+   "name": "Bead Studio",
+   "icon": "📿",
+   "version": "1.0.1",
+   "description": "Edit the Bead Studio: rename products, hide them, move them to Tools and Misc, and name its tabs.",
+   "tile": {
+    "go": "beadstudio",
+    "label": "Bead Studio",
+    "sub": "Names, tabs and hidden products of the 3D designer",
+    "open": "bstOpen"
+   },
+   "since": "2027-01-01T00:00:00Z",
+   "type": "plugin",
+   "server": false,
+   "hash": "5c12ff975618",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
   }
  }
 }

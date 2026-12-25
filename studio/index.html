@@ -4,10 +4,10 @@
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' blob:;worker-src 'self' blob:;style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://www.beadsmith.com https://ferosa-pics-1.stealtosvra.workers.dev https://ferosa-pics-2.stealtosvra.workers.dev;connect-src 'self' data: blob: https://ferosa-pics-1.stealtosvra.workers.dev https://ferosa-pics-2.stealtosvra.workers.dev;object-src 'none';base-uri 'none';form-action 'self'">
 <title>Bead Studio: Design Jewellery in 3D | Ferosa the Beads Lady</title><meta name="description" content="Design bracelets, necklaces, earrings and more in 3D with real beads from our shop in Trinidad &amp; Tobago, then send the beads to your cart."><link rel="canonical" href="https://ferosah.com/studio/"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#8a3b6b">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ferosa the Beads Lady"><meta property="og:locale" content="en_TT"><meta property="og:title" content="Bead Studio: Design Jewellery in 3D | Ferosa the Beads Lady"><meta property="og:description" content="Design bracelets, necklaces, earrings and more in 3D with real beads from our shop in Trinidad &amp; Tobago, then send the beads to your cart."><meta property="og:url" content="https://ferosah.com/studio/"><meta property="og:image" content="https://ferosah.com/og-image.png"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bead Studio","url":"https://ferosah.com/studio/","description":"Design bracelets, necklaces, earrings and more in 3D with real beads from our shop in Trinidad & Tobago, then send the beads to your cart.","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires WebGL","offers":{"@type":"Offer","price":"0","priceCurrency":"TTD"},"publisher":{"@id":"https://ferosah.com/#store"}}</script><link rel="stylesheet" href="/app/studio-bridge.css?v=68387aaa"><script src="/app/studio-bridge.js?v=41855d97" data-app="./assets/studio.js?v=770aed76" data-lists="1b0ee0ac"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bead Studio","url":"https://ferosah.com/studio/","description":"Design bracelets, necklaces, earrings and more in 3D with real beads from our shop in Trinidad & Tobago, then send the beads to your cart.","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires WebGL","offers":{"@type":"Offer","price":"0","priceCurrency":"TTD"},"publisher":{"@id":"https://ferosah.com/#store"}}</script><link rel="stylesheet" href="/app/studio-bridge.css?v=68387aaa"><script src="/app/studio-bridge.js?v=52733928" data-app="./assets/studio.js?v=94aa1ee0" data-lists="edeba4c3"></script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="./assets/index.css?v=c4ebf42a">
+<link rel="stylesheet" href="./assets/index.css?v=c9a749f0">
 </head>
 <body>
 <div id="sb-intro"><div><h2>Design Your Own Jewellery in 3D</h2><p>Choose a bracelet, necklace, earrings, anklet, waist beads, rosary, key chain or another piece. Add real beads, cords, wire and clasps from our shop in Trinidad &amp; Tobago and watch your design take shape. You see how many packs you need and what they cost, and you can save the design for later or send everything to your cart.</p><button type="button" id="sb-go">Open the Studio</button><p><a href="/">Back to the shop</a> · <a href="/help/">Help</a></p><noscript><p>The Studio needs JavaScript and a browser with 3D graphics.</p></noscript></div></div>
@@ -29,13 +29,15 @@
 </main>
 <button id="fold" aria-expanded="true"><i></i><span>Hide Beads and Colours</span></button>
 <section id="strand" aria-label="Beads in order">
-  <div class="meta"><span id="count"></span><div class="len" id="lenBox"><button data-len="-1" aria-label="Shorter">−</button><label><input id="len" inputmode="numeric" aria-label="Length in millimetres"><span>mm</span></label><button data-len="1" aria-label="Longer">+</button><small id="lenIn"></small></div></div>
+  <div class="meta"><span id="count"></span><div class="len" id="rowsBox"><span>Wires</span><button data-wires="-1" aria-label="One wire less">−</button><b id="rowsN" aria-live="polite">1</b><button data-wires="1" aria-label="One wire more">+</button></div><div class="len" id="lenBox"><button data-len="-1" aria-label="Shorter">−</button><label><input id="len" inputmode="numeric" aria-label="Length in millimetres"><span>mm</span></label><button data-len="1" aria-label="Longer">+</button><small id="lenIn"></small></div></div>
   <ol id="chips"></ol>
 </section>
 <aside>
   <nav role="tablist">
     <button role="tab" id="t-beads" data-tab="beads">Beads</button>
-    <button role="tab" id="t-parts" data-tab="parts">Wire &amp; Findings</button>
+    <button role="tab" id="t-wire" data-tab="wire">Wire</button>
+    <button role="tab" id="t-parts" data-tab="parts">Findings</button>
+    <button role="tab" id="t-misc" data-tab="misc">Tools &amp; Misc</button>
     <button role="tab" id="t-list" data-tab="list">Your List</button>
   </nav>
   <div class="tab" id="p-pick" role="tabpanel">
@@ -43,10 +45,11 @@
     <div class="find"><input type="search" id="q" placeholder="Search by name, colour or item number" aria-label="Search by name, colour or item number" autocomplete="off"><button id="filt" aria-expanded="false">Filters</button></div>
     <div id="filters"><div class="selects"><select id="fShape" aria-label="Type"></select><select id="fMat" aria-label="Material"></select><select id="fSize" aria-label="Size"></select></div><div class="hues" id="hues" role="group" aria-label="Colour"></div></div>
     <div class="shown"><p class="found" id="found"></p><div class="src"><button id="all" hidden></button></div><div class="src" id="src"><button data-src="order">See Order In</button></div></div>
+    <div id="mats" role="group" aria-label="Main materials"></div>
     <div class="cards" id="cards"></div>
     <button id="more">Show more</button>
   </div>
-  <div class="tab" id="p-parts" role="tabpanel" aria-labelledby="t-parts" hidden></div>
+  <div class="tab" id="p-parts" role="tabpanel" aria-label="Departments" hidden></div>
   <div class="tab" id="p-list" role="tabpanel" aria-labelledby="t-list" hidden></div>
   <footer><div><small>Total for packs</small><strong id="total"></strong></div><button id="orderSheet">Order Sheet</button><button class="main" id="cart">Add to Cart</button></footer>
 </aside>
