@@ -1,8 +1,9 @@
 [
  {
   "day": "2026-12-24",
-  "title": "First Items Load Instantly and Light/Dark Mode Persists",
-  "body": "When you open the shop now, the first beads show up right away and stay put while the rest of the catalogue streams in. No more rows shifting down as more items load, which makes scrolling on a phone much smoother.\n\nThe site also remembers whether you prefer light or dark mode and keeps that setting on every page you visit. So you don’t have to switch back and forth each time you move around the shop.\n\nWe’ve added a Help section with answers to common questions about ordering, paying and collecting.",
-  "date": "2026-12-25T07:08:42.758Z"
+  "title": "Add to Cart Is Finally Where You Expect It",
+  "body": "We nudged the Add to Cart button down to the bottom of each product's box. It now sits straight across, so you don't have to hunt for it or miss the tap on a phone. It's the same button you know, just easier to press.\n\nWhile we were at it, we stopped the product list from doing a little hop-dance. The first few items appear right away, and the rest come in below without pushing the page down. No more surprise scrolling when you first open the shop.\n\nWe also added a few Help pages that answer the usual questions about ordering, paying and collecting. It's all there if you get stuck, no need to hunt us down.",
+  "date": "2026-12-25T07:08:42.758Z",
+  "updated": "2026-12-25T07:12:51.493Z"
  }
 ]
