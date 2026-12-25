@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ferosah.com Bead Studio v0.1</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="claude:search" content="Ferosah.com Bead Studio v0.1: a 3D jewellery design studio for a bead store. Design bracelets, necklaces, anklets, waist beads, earrings, stone rings, pendants, brooches, rosaries, tasbih, malas, key chains, phone charms, watch bands and barrettes with real catalog beads, cords, craft wire and clasps, including two-hole duo beads, knotting and wire-wrapped links. Search by name or item number, then save it, email it or download an order sheet. Pink and plum styling. Also known as a jewelry configurator or bead board.">
+<meta name="description" content="Design your own jewellery in 3D with beads, wire and findings from Ferosa the Beads Lady, then see exactly which packs you need.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8a3b6b">
+  <link rel="stylesheet" href="/app/studio-bridge.css"><script src="/app/studio-bridge.js" data-app="./assets/index-DyITVNo7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-oS-fmtQI.css">
+</head>
+<body>
+<div id="sb-intro"><div><img src="/icon-192.png" alt="" width="96" height="96" style="width:96px;border-radius:22px"><h2>Ferosah.com Bead Studio</h2><p>Design your own bracelets, necklaces, earrings and more in 3D, with the beads, wire and findings from our shop. See the price as you go, then send it to your cart.</p><button type="button" id="sb-go">Open the Studio</button><p><a href="/">Back to the shop</a></p></div></div>
+<header>
+  <a class="brand" href="https://ferosah.com/" target="_blank" rel="noopener" aria-label="Ferosa the Beads Lady, open the store"><b>Ferosa</b><svg viewBox="0 0 100 14" aria-hidden="true"><path d="M2 4Q50 17 98 4" fill="none" stroke="#c9a0b6"/><g id="logoBeads"></g></svg><i>The Beads Lady</i></a>
+  <h1><span>Ferosah.com </span>Bead Studio <small>v0.1</small></h1>
+  <div class="tools">
+    <button id="undo" aria-label="Undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button id="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24"><path d="m16 5 4 4-4 4M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    <button id="files" aria-label="My Designs"><svg viewBox="0 0 24 24"><path d="M12 20.6 4.3 13a5 5 0 0 1 7.1-7.1l.6.6.6-.6a5 5 0 0 1 7.1 7.1z"/></svg><span>My Designs</span></button>
+  </div>
+</header>
+<main id="stage">
+  <div class="top"><label class="base"><span>Piece</span><select id="base"></select></label><div class="bar" role="group" aria-label="View"><button id="mirror" aria-pressed="false" title="Keep both sides the same"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l-5 5 5 5zM16 7l5 5-5 5z"/></svg><span>Mirror</span></button><button id="spin" aria-pressed="false" title="Let the design turn"><svg viewBox="0 0 24 24"><path d="M3 12c0-2.2 4-4 9-4s9 1.8 9 4-4 4-9 4M12 16l3-3M12 16l3 3"/></svg><span>Spin</span></button><button id="view" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg><span>Reset</span></button><button id="menu" aria-expanded="true"></button></div></div>
+  <label id="speed" hidden><span>Slow</span><input id="pace" type="range" min="1" max="10" step="0.5" value="3" aria-label="Spin speed"><span>Fast</span></label>
+  <div class="low"><div id="hand" role="group" aria-label="The chosen bead"></div><div class="tints" id="tints"><button data-roll="-1" aria-label="More colours to the left"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div id="tint" role="group" aria-label="Colours of the selected item"></div><button data-roll="1" aria-label="More colours to the right"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+  <div id="wait"><b></b><b></b><b></b><b></b><b></b><p>Laying out the beads</p></div>
+  <div id="toast" role="status"></div>
+</main>
+<button id="fold" aria-expanded="true"><i></i><span>Hide Beads and Colours</span></button>
+<section id="strand" aria-label="Beads in order">
+  <div class="meta"><span id="count"></span><div class="len" id="lenBox"><button data-len="-1" aria-label="Shorter">−</button><label><input id="len" inputmode="numeric" aria-label="Length in millimetres"><span>mm</span></label><button data-len="1" aria-label="Longer">+</button><small id="lenIn"></small></div></div>
+  <ol id="chips"></ol>
+</section>
+<aside>
+  <nav role="tablist">
+    <button role="tab" id="t-beads" data-tab="beads">Beads</button>
+    <button role="tab" id="t-parts" data-tab="parts">Wire &amp; Findings</button>
+    <button role="tab" id="t-list" data-tab="list">Your List</button>
+  </nav>
+  <div class="tab" id="p-pick" role="tabpanel">
+    <button id="back" hidden></button>
+    <div class="find"><input type="search" id="q" placeholder="Search by name, colour or item number" aria-label="Search by name, colour or item number" autocomplete="off"><button id="filt" aria-expanded="false">Filters</button></div>
+    <div id="filters"><div class="selects"><select id="fShape" aria-label="Type"></select><select id="fMat" aria-label="Material"></select><select id="fSize" aria-label="Size"></select></div><div class="hues" id="hues" role="group" aria-label="Colour"></div></div>
+    <div class="shown"><p class="found" id="found"></p><div class="src"><button id="all" hidden></button></div><div class="src" id="src"><button data-src="order">See Order In</button></div></div>
+    <div class="cards" id="cards"></div>
+    <button id="more">Show more</button>
+  </div>
+  <div class="tab" id="p-parts" role="tabpanel" aria-labelledby="t-parts" hidden></div>
+  <div class="tab" id="p-list" role="tabpanel" aria-labelledby="t-list" hidden></div>
+  <footer><div><small>Total for packs</small><strong id="total"></strong></div><button id="orderSheet">Order Sheet</button><button class="main" id="cart">Add to Cart</button></footer>
+</aside>
+<dialog id="dlg" aria-labelledby="dlgT">
+  <div class="dhead"><h2 id="dlgT">My Designs</h2><button id="close">Close</button></div>
+  <p id="err" role="alert"></p>
+  <h3>Keep this design</h3>
+  <form id="keep"><input id="name" maxlength="60" placeholder="Give it a name" aria-label="Design name" autocomplete="off"><button class="main">Save</button></form>
+  <p id="acct"></p>
+  <div class="row two"><button id="mail">Email it to me</button><button id="save">Download it</button></div>
+  <div id="mailText" hidden><p class="note">Your email should open with the design inside. If it does not, tap Copy and paste it in an email to yourself.</p><textarea id="mailBody" rows="4" readonly aria-label="Email text"></textarea><button id="copy">Copy</button></div>
+  <h3>Open a design you kept</h3>
+  <textarea id="paste" rows="2" placeholder="Paste your email here" aria-label="Paste your email here"></textarea>
+  <div class="row two"><button id="openPaste">Open it</button><button id="open">Choose a downloaded file</button></div>
+  <h3>Saved on this device</h3>
+  <div class="mine" id="mine"></div>
+  <h3>More</h3>
+  <div class="row"><button id="sheet">Order sheet (PDF)</button><button id="photo">Picture</button><button id="clear">Start a new design</button></div>
+  <input type="file" id="file" accept=".txt,.json,text/plain,application/json" hidden>
+</dialog>
+</body>
+</html>
