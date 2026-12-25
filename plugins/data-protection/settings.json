@@ -187,6 +187,12 @@
      "why": "The design you have open in the Bead Studio",
      "life": "Until you clear it",
      "t": "storage"
+    },
+    {
+     "n": "ferosah-bead-studio-scene",
+     "why": "The design you have open in the Bead Studio",
+     "life": "Until you clear it",
+     "t": "storage"
     }
    ]
   },
