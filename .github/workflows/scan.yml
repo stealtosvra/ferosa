@@ -30,7 +30,7 @@ jobs:
     needs: speed
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     permissions:
       contents: write   # only for the branch "scans"
     steps:
@@ -51,7 +51,7 @@ jobs:
       # the notes live on a branch of their own with a single commit, like the watcher's
       - name: Site audit, every page and file of the live website
         continue-on-error: true
-        timeout-minutes: 15
+        timeout-minutes: 30
         env: { REPORTS: '${{ runner.temp }}/speed' }   # no key here: it reads outside websites
         run: |
           url=https://github.com/${{ github.repository }}.git
