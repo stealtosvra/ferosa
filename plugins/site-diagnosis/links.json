@@ -1,51 +1,11 @@
 {
- "at": "2026-12-24T20:54:29.984Z",
+ "at": "2026-12-25T00:55:04.187Z",
  "https": {
   "url": "http://ferosah.com/",
   "status": 301,
   "ok": true
  },
  "links": [
-  {
-   "url": "https://adssettings.google.com/",
-   "count": 1,
-   "pages": [
-    "https://ferosah.com/privacy.html"
-   ],
-   "status": 302,
-   "final": "https://www.google.com/ads/preferences/html/blocked-cookies.html",
-   "hops": 3
-  },
-  {
-   "url": "https://policies.google.com/privacy",
-   "count": 1,
-   "pages": [
-    "https://ferosah.com/privacy.html"
-   ],
-   "status": 200,
-   "final": "https://policies.google.com/privacy",
-   "hops": 0
-  },
-  {
-   "url": "https://policies.google.com/technologies/partner-sites",
-   "count": 1,
-   "pages": [
-    "https://ferosah.com/privacy.html"
-   ],
-   "status": 200,
-   "final": "https://policies.google.com/technologies/partner-sites",
-   "hops": 0
-  },
-  {
-   "url": "https://policies.google.com/terms",
-   "count": 1,
-   "pages": [
-    "https://ferosah.com/privacy.html"
-   ],
-   "status": 200,
-   "final": "https://policies.google.com/terms",
-   "hops": 0
-  },
   {
    "url": "https://www.ravelry.com/patterns/library/alabaster-filet-afghan",
    "count": 1,
