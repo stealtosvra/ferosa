@@ -1,6 +1,6 @@
 /* ---------- Edit Text on the pages of their own (departments, terms, privacy, updates, Ferosa Harold): the same saved wording, and the same editor when the owner opens them from the admin ----------
    The wording comes from the copy the shop left in this browser; it is asked for again at most once a day, when the page has nothing else to do. */
-(()=>{ const API=window.CFG_URL||'https://script.google.com/macros/s/AKfycbyDF7xMm04FXFf2plYisnUM0gCXYdYCPl_9q1sBfIQuljAYj95S3bhIWwIpmu0tibU2hQ/exec', at='/plugins/edit-text/app/', v='?v=1.0.1', got={};
+(()=>{ const API=window.CFG_URL||'https://ferosa-shop.stealtosvra.workers.dev/api', at='/plugins/edit-text/app/', v='?v=1.0.1', got={};
  const read=k=>{ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(_){ return null; } }, idle=f=>'requestIdleCallback' in window?requestIdleCallback(f,{timeout:4000}):setTimeout(f,1500);
  const ET=window.ET={own:(read('ferosa-public')||{}).texts||{},all:true,base:'/'};
  const load=f=>got[f]||(got[f]=new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=at+f+'.js'+v; s.async=false; s.onload=ok; s.onerror=no; document.head.appendChild(s); }));

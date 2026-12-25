@@ -1,3 +1,8 @@
+(()=>{/* The order system lives on Cloudflare: calls meant for the old Google address go there, and so do its photos. On Cloudflare itself cloud.js does this */
+if(window.ferosaCloud||window.ferosaOrders)return;const old='https://script.google.com/macros/s/AKfycbyDF7xMm04FXFf2plYisnUM0gCXYdYCPl_9q1sBfIQuljAYj95S3bhIWwIpmu0tibU2hQ/exec',HOME='https://ferosa-shop.stealtosvra.workers.dev',go=window.fetch;window.ferosaOrders=HOME;
+window.fetch=function(a,b){return typeof a==='string'&&a.startsWith(old)?go.call(window,HOME+'/api'+a.slice(old.length),Object.assign({},b,{credentials:'omit'})):go.call(window,a,b)};
+const D=/^https:\/\/(?:drive\.google\.com\/(?:thumbnail\?id=|file\/d\/)|lh3\.googleusercontent\.com\/d\/)([\w-]+)/,fix=e=>{const k=e.tagName==='IMG'?'src':e.tagName==='A'?'href':'',m=k&&D.exec(e.getAttribute(k)||'');if(m)e.setAttribute(k,HOME+'/files/'+m[1])},Q='img[src*="google"],a[href*="google"]';
+new MutationObserver(l=>{for(const m of l)if(m.type==='attributes')fix(m.target);else for(const n of m.addedNodes)if(n.nodeType===1){fix(n);if(n.firstElementChild)n.querySelectorAll(Q).forEach(fix)}}).observe(document,{childList:true,subtree:true,attributes:true,attributeFilter:['src','href']})})();
 /* Owner sign-in for the admin page and the Updates page; the shop page uses it too when the owner is signed in on this device.
    With Security → Stay Signed In on, one Google sign-in lasts until Sign Out: the order system gives this browser a signing key
    it can use but never read back, and checks a fresh signature on every request. Without it, the Google sign-in lasts 50 minutes. */
