@@ -1,7 +1,7 @@
 /* The site's watcher: asks the shop and the order system if they answer, and writes it down for the Calendar's Website tab.
    Writes only counts and times into <folder>/<month>.json: {days:{day:{n,ok}}, down:[{what,from,to,why}]}. node .github/watch.mjs <folder> */
 import fs from 'node:fs'
-const dir=process.argv[2]||'.',api=process.env.ORDERS_URL||JSON.parse(/"settings":(\{.*?\})/.exec(fs.readFileSync('catalog-data.js','utf8'))[1]).orderScript,wait=+(process.env.WAIT||20000)
+const dir=process.argv[2]||'.',api=process.env.ORDERS_URL||'https://ferosa-shop.stealtosvra.workers.dev/api',wait=+(process.env.WAIT||20000)
 const CHECK={site:async()=>{const r=await fetch(process.env.SITE_URL||'https://ferosah.com/',{signal:AbortSignal.timeout(30000),cache:'no-store'});if(!r.ok)throw Error('answer '+r.status);if(!/Ferosa/.test(await r.text()))throw Error('wrong page')},
  orders:async()=>{const r=await fetch(api+'?action=public',{signal:AbortSignal.timeout(40000)});if(!r.ok)throw Error('answer '+r.status);let j;try{j=await r.json()}catch{throw Error('unreadable answer')}if(!j.ok)throw Error('answered with an error')}}
 // three tries before anything counts as down

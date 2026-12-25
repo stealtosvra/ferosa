@@ -181,7 +181,7 @@
   {
    "id": "orders",
    "name": "Order system",
-   "provider": "Google (Apps Script, Sheets, Drive, Gmail)",
+   "provider": "Cloudflare (order system, records and photos)",
    "cat": "necessary",
    "on": true,
    "purpose": "Receives and keeps orders, requests, messages and accounts",
@@ -405,6 +405,12 @@
  ],
  "recipients": [
   {
+   "who": "Google (the shop's mailbox and older records)",
+   "gets": "Emails you send us, and a copy of the records from before December 25, 2026",
+   "why": "Answers your emails, and keeps the old records safe",
+   "country": "United States and other countries"
+  },
+  {
    "who": "Delivery driver",
    "gets": "Name, phone number and address of the delivery",
    "why": "Brings the order",
@@ -418,7 +424,7 @@
   }
  ],
  "notices": {
-  "end": "It is kept in the shop's Google account, outside Trinidad and Tobago, for as long as the shop needs it.",
+  "end": "It is kept with Cloudflare, outside Trinidad and Tobago, for as long as the shop needs it.",
   "hint": "Please leave out health, bank or other sensitive details.",
   "forms": {
    "order": {
@@ -465,6 +471,11 @@
  },
  "policies": {
   "privacy": [
+   {
+    "v": "2.1",
+    "date": "2026-12-24",
+    "note": "The order system and its records moved from Google to Cloudflare."
+   },
    {
     "v": "2.0",
     "date": "2026-12-24",

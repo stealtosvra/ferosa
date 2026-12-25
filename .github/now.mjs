@@ -5,8 +5,7 @@
 import fs from 'node:fs'
 import crypto from 'node:crypto'
 const read=f=>fs.readFileSync(f,'utf8'),data=f=>{const t=read(f);return JSON.parse(t.slice(t.indexOf('= {')+2).replace(/;?\s*$/,''))}
-const cat=JSON.parse(/"settings":(\{.*?\})/.exec(read('catalog-data.js'))[1]),api=cat.orderScript
-if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(api))throw Error('No order system address')
+const cat=JSON.parse(/"settings":(\{.*?\})/.exec(read('catalog-data.js'))[1]),api='https://ferosa-shop.stealtosvra.workers.dev/api'   // the order system on Cloudflare
 const ask=async a=>{for(let i=0;i<3;i++){try{const r=await fetch(api+'?action='+a,{signal:AbortSignal.timeout(40000)}),j=await r.json();if(j.ok)return j}catch(e){}await new Promise(r=>setTimeout(r,4000))}throw Error('The order system did not answer: '+a)}
 const src=process.argv[2]?JSON.parse(read(process.argv[2])):{public:await ask('public'),webStock:await ask('webStock')}
 const config=src.public&&src.public.config;if(!config||typeof config!=='object'||!Array.isArray(src.webStock.items))throw Error('Unexpected answer')
