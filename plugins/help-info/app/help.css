@@ -1,0 +1,26 @@
+/* The Help & Information window in the shop. Colours come from the skin */
+#infoPage{--ha:var(--accent)}html[data-theme=dark] #infoPage{--ha:color-mix(in srgb,var(--accent) 45%,#fff)}
+#infoPage .hi-top{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:12px}#infoPage .hi-top>b{font-size:17px}.hi-top .hi-up{display:none}.hi-top #ipBack i{display:none;font-style:normal}#infoPage .hi-top .btn{min-height:44px}
+.hi-wrap{max-width:1100px;margin:0 auto;padding:24px 20px 70px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px;align-items:start}.hi-home{grid-template-columns:minmax(0,1fr)}.hi-home .hi-nav{display:none}
+.hi-nav{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin}
+#infoPage .hi-main .ip-body{max-width:none;margin:0;padding:0;overflow-wrap:anywhere}#infoPage .hi-main .ip-body h1{font-family:inherit;font-size:28px;line-height:1.25;color:var(--ink);margin:0 0 12px}#infoPage .hi-main a{color:var(--ha)}
+.hi-g h2,#infoPage .hi-g h2{font-size:13px;font-weight:600;color:var(--muted);margin:18px 4px 8px}.hi-nav .hi-g:nth-child(2) h2{margin-top:10px}
+.hi-box{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.hi-box>*{display:flex!important;align-items:center;gap:12px;width:100%;min-height:52px;padding:11px 14px!important;border:0!important;border-radius:0!important;background:none!important;color:var(--ink)!important;font:inherit;text-align:left;text-decoration:none;cursor:pointer;box-shadow:none!important;box-sizing:border-box}
+.hi-box>*:nth-child(even){background:color-mix(in srgb,var(--accent-soft) 45%,transparent)!important}.hi-box>*:hover,.hi-box>[aria-current]{background:var(--accent-soft)!important}.hi-box>[aria-current] b{color:var(--ha)}.hi-box>*:focus-visible{outline:2px solid var(--ha);outline-offset:-3px}
+.hi-box>*>span:not(.hi-i){flex:1;min-width:0}.hi-box b{display:block;font-size:15px;font-weight:600;line-height:1.35}#infoPage .hi-box small{display:block;font-size:13.5px;line-height:1.4;color:var(--muted);margin-top:2px}.hi-i{font-size:20px;width:26px;text-align:center;flex:none}
+.hi-box>*::after{content:"";width:7px;height:7px;flex:none;border:solid var(--muted);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.hi-nav .hi-box small,.hi-nav .hi-box>*::after{display:none!important}.hi-nav .hi-box>*{min-height:44px;padding:8px 12px!important}.hi-nav .hi-box b{font-size:14px}.hi-nav .hi-i{font-size:16px;width:20px}
+#infoPage .hi-all{border:0;background:none;color:var(--ha);font:inherit;font-weight:600;font-size:14px;min-height:44px;padding:0 4px;cursor:pointer}
+.hi-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;align-items:start}.hi-list .hi-g:nth-child(3){grid-column:2;grid-row:1/span 2}
+.hi-find span{display:block;font-weight:600;margin-bottom:6px}#infoPage .hi-find input{width:100%;box-sizing:border-box;min-height:48px;padding:0 18px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--ink)}.hi-found{margin-top:16px}
+.hi-text{max-width:76ch}.hi-text .lead{color:var(--muted);margin:0 0 14px}.hi-text h2{font-size:18px;margin:26px 0 8px}#infoPage .hi-main .hi-text+.hi-text{margin-top:26px}
+.hi-text details:not(.hist){border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:8px 0}.hi-text summary{padding:12px 14px;font-weight:600;cursor:pointer;min-height:20px}.hi-text details>div{padding:0 14px 6px}.hi-text .hist{color:var(--muted);font-size:14px}.hi-text .hist summary{padding:10px 0}
+.hi-text .tw{margin:14px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}.hi-text table{width:100%;border-collapse:collapse;font-size:14px}.hi-text :is(th,td){text-align:left;vertical-align:top;padding:10px 12px}.hi-text thead th{color:var(--muted);font-size:13px}.hi-text tbody tr:nth-child(odd){background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
+#infoPage .hi-text :is(th,td){white-space:normal;text-transform:none;letter-spacing:0;overflow-wrap:break-word;background:none;border:0;font-size:14px;position:static}#infoPage .hi-text tbody th{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+#infoPage .hi-main .reqbtns a[href="privacy-centre.html"]{display:none}   /* that text is under the form here */
+.hi-list[hidden]{display:none}
+@media(max-width:860px){.hi-wrap{display:block;padding:18px 14px calc(40px + env(safe-area-inset-bottom))}.hi-nav{display:none}.hi-list{grid-template-columns:minmax(0,1fr)}.hi-list .hi-g:nth-child(3){grid-column:auto;grid-row:auto}
+#infoPage .hi-top{padding:6px 10px}#infoPage .hi-top>b{position:absolute;left:50%;transform:translateX(-50%);font-size:16px;white-space:nowrap}.hi-top .hi-up{display:inline-flex;align-items:center}.hi-top #ipBack{margin-left:auto}#infoPage .hi-top .btn{border:0;background:none;box-shadow:none;padding:0 8px;min-width:44px;color:var(--ha)}.hi-top #ipBack span{display:none}.hi-top #ipBack i{display:inline;font-size:17px}
+.hi-text thead{display:none}.hi-text :is(table,tbody,tr,tbody th,td){display:block}.hi-text :is(tbody th,td){padding:3px 12px}.hi-text tr{padding:9px 0}.hi-text td::before{content:attr(data-h)": ";font-weight:600}#infoPage .hi-main .ip-body h1{font-size:24px}}
+

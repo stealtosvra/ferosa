@@ -853,6 +853,21 @@
     "admin.json",
     "public.json"
    ]
+  },
+  "help-info": {
+   "id": "help-info",
+   "name": "Help & Information",
+   "icon": "💬",
+   "version": "1.0.0",
+   "description": "One place for help topics, contact us, terms and refunds, privacy, the Privacy Centre and cookies, inside the shop and on pages of their own, with the links at the bottom of every page.",
+   "since": "2026-12-31T00:00:00Z",
+   "type": "plugin",
+   "server": false,
+   "hash": "98cc80472eaa",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
   }
  }
 }

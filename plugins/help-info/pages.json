@@ -1,0 +1,16 @@
+[
+ {"group":"Help Topics","pages":[
+  ["help-ordering","🧾","Ordering, Payment & Collection","How to order, pay and collect, and what happens if something is wrong.","help/ordering.html"],
+  ["help-accounts","👤","Accounts, Reviews & Marketplace","Signing in, reviews, trade accounts and local makers.","help/accounts.html"],
+  ["help-website","📱","Using the Website","Phones, browsers, accessibility and saved settings.","help/website.html"],
+  ["help-security","🛡️","Security & Reliability","How the website is protected, and how to report a problem.","help/security.html"],
+  ["help-business","🤝","Business & Partnerships","For companies, suppliers, lenders and partners.","help/business.html"]]},
+ {"group":"Get in Touch","pages":[
+  ["contact","✉️","Contact Us","Send us a message, or use WhatsApp or email.","#contact"]]},
+ {"group":"Terms & Privacy","pages":[
+  ["terms","📄","Terms & Refunds","Pre-orders, deposits, collection, cancellations and refunds.","terms.html"],
+  ["privacy","🔐","Privacy Policy","What we collect, why, and who receives it.","privacy.html"],
+  ["help-privacy","🙋","Privacy Questions & Answers","Your information in plain words.","help/privacy.html"],
+  ["privacy-centre","🗂️","Privacy Centre","See, correct, download or delete your information.","privacy-centre.html"],
+  ["cookies","🍪","Cookies & Storage","Every cookie we use, and your choice.","cookies.html"]]}
+]
