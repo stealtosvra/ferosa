@@ -25,7 +25,9 @@ jobs:
         run: |
           export SHARP="$RUNNER_TEMP/tool/node_modules/sharp/dist/index.mjs"
           node .github/now.mjs
+          node .github/studio.mjs || echo 'the prices of the Studio stay as they are'
           git add -A index.html images/now app/live.json 2>/dev/null || git add index.html
+          if [ -e studio/prices.json ]; then git add studio/prices.json; fi
           if ! git diff --cached --quiet; then
             git config user.name "Ferosah Updates"
             git config user.email "github-actions[bot]@users.noreply.github.com"

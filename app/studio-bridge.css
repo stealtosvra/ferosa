@@ -1,0 +1,4 @@
+/* The Bead Studio as a part of the shop: see studio-bridge.js. The names of the colours are the app's own */
+html.in-shop header .brand,html.in-shop header h1>span{display:none}
+#sb-intro{position:fixed;inset:0;z-index:99;overflow:auto;background:var(--bg,#faf7f4);color:var(--ink,#2b2230);display:grid;place-items:center;padding:28px 20px;font:17px/1.6 Inter,Arial,sans-serif}html.in-shop #sb-intro,html.sb-on #sb-intro{display:none}
+#sb-intro>div{max-width:560px;text-align:center}#sb-intro h2{font-size:30px;line-height:1.2;margin:18px 0 10px}#sb-intro p{margin:0 0 14px}#sb-intro img{width:190px;height:auto}#sb-intro button{min-height:50px;padding:0 28px;margin:10px 0 16px;border:0;border-radius:99px;background:var(--accent,#8a3b6b);color:#fff;font:600 17px Inter,Arial,sans-serif;cursor:pointer}#sb-intro a{color:var(--link,#8a3b6b)}

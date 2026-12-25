@@ -1,0 +1,24 @@
+/* Between the shop and the Bead Studio (studio/). It belongs to the shop, so a new version of the app never touches it. tools/studio/install.mjs puts it in the app's page.
+   Inside the shop's Studio tab the app starts at once. Opened by its own address there is first a short page, and the 3D part loads when the visitor asks for it. */
+(()=>{
+ const me=document.currentScript,app=me.dataset.app,h=document.documentElement,HOME=location.origin,framed=(()=>{try{return parent!==window&&parent.location.origin===HOME}catch{return false}})(),tell=m=>framed&&parent.postMessage(m,HOME);
+ if(framed)h.classList.add('in-shop');
+ /* light or dark, the way the shop has it now */
+ const get=k=>{try{return localStorage.getItem(k)}catch{return null}},mq=matchMedia('(prefers-color-scheme:dark)'),sys=()=>mq.matches?'dark':'light';
+ const want=()=>{const p=framed&&parent.document.documentElement.dataset.theme;if(p==='dark'||p==='light')return p;const v=get('shell-theme');if(v==='dark'||v==='light')return v;try{const o=JSON.parse(v);if(o&&o.sys===sys())return o.t}catch{}return sys()};
+ const paint=()=>{const t=want();if(h.dataset.theme!==t)h.dataset.theme=t};paint();mq.addEventListener('change',paint);addEventListener('storage',paint);if(framed)new MutationObserver(paint).observe(parent.document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ /* today's prices and what is no longer sold: prices.json is written by .github/studio.mjs */
+ const now=fetch('prices.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),ask=window.fetch;
+ const fresh=(d,n)=>{if(!n)return d;const gone=new Set(n.gone),fix=L=>L.filter(i=>!gone.has(i.sku)).map(i=>n.price[i.sku]?{...i,price:n.price[i.sku]}:i);return Array.isArray(d)?fix(d):Array.isArray(d&&d.items)?{...d,generated:n.at||d.generated,items:fix(d.items)}:d};
+ window.fetch=async function(u){const r=await ask.apply(this,arguments);if(r.ok&&/\/catalog[\w-]*\.json(\?|$)/.test(String(u&&u.url||u&&new URL(u,location.href).href))){const j=r.json.bind(r);r.json=async()=>fresh(await j(),await now)}return r};
+ /* a finished design goes straight to the shop's cart, without a new tab; the logo leads home */
+ const shop=u=>{try{const x=new URL(u,location.href);return /(^|\.)ferosah\.com$/.test(x.host)||x.origin===HOME?x:null}catch{return null}};
+ const open=window.open;window.open=function(u){const x=shop(u);if(x&&/^#add=/.test(x.hash)){if(framed){tell({ferosa:'design',hash:x.hash});return null}location.href=HOME+'/'+x.hash;return null}return open.apply(window,arguments)};
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]'),x=a&&shop(a.href);if(!x||!framed||e.ctrlKey||e.metaKey||x.pathname.startsWith('/studio/'))return;e.preventDefault();e.stopPropagation();tell(/^#add=/.test(x.hash)?{ferosa:'design',hash:x.hash}:{ferosa:'home'})},true);
+ /* start */
+ const begin=()=>{h.classList.add('sb-on');const s=document.createElement('script');s.type='module';s.src=app;s.onerror=()=>tell({ferosa:'failed'});document.body.append(s);
+  const w=document.getElementById('wait');if(!w)return tell({ferosa:'ready'});const see=()=>{if(!w.isConnected||w.classList.contains('off')||!w.querySelector('b')){   // the last one: the app says itself that it could not open
+   o.disconnect();tell({ferosa:'ready'})}},o=new MutationObserver(see);o.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});see()};
+ const ready=()=>{const b=document.getElementById('sb-go');if(framed||/^#design=/.test(location.hash)||!b)begin();else b.onclick=begin};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
+})();
