@@ -145,6 +145,7 @@ button{position:relative;display:flex;flex-direction:column;align-items:center;j
 svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 button:is([aria-current],:active){color:var(--ic)}button:focus-visible{outline:2px solid;outline-offset:-3px}
 b{position:absolute;top:4px;left:calc(50% + 5px);min-width:17px;padding:0 4px;box-sizing:border-box;border-radius:99px;background:var(--accent);color:#fff;font-size:11px;line-height:17px;text-align:center;&:empty{display:none}}}
+.et-float{bottom:70px!important}   
 #toast{bottom:70px!important;width:max-content!important;max-width:calc(100vw - 24px)!important;text-align:center}
 }
 html[data-theme=dark].papp body:not(#x):not(#y){--ic:color-mix(in srgb,var(--accent) 45%,#fff)!important}
