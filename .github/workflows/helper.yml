@@ -32,8 +32,8 @@ jobs:
           mkdir "$RUNNER_TEMP/notes" && cd "$RUNNER_TEMP/notes" && git init -q -b helper
           if git ls-remote --exit-code -q --heads "$url" helper >/dev/null; then git fetch -q --depth 1 "$url" helper && git checkout -q FETCH_HEAD -- .; else test $? -eq 2; fi
           cd "$GITHUB_WORKSPACE" && node .github/helper.mjs "$RUNNER_TEMP/notes"
-          git add -A updates data/helper 2>/dev/null || git add -A updates
-          if ! git diff --cached --quiet; then node .github/items.mjs; git add -A updates item shop/in-store; node .github/sitemap.mjs; git add sitemap.xml; fi
+          git add -A updates
+          if ! git diff --cached --quiet; then git add -A updates; node .github/sitemap.mjs; git add sitemap.xml; fi
           git diff --cached --stat | tail -1
       - name: Put it online
         env:
@@ -44,7 +44,7 @@ jobs:
           url=https://github.com/${{ github.repository }}.git
           who=(-c user.name="Ferosah Updates" -c user.email="github-actions[bot]@users.noreply.github.com")
           if ! git diff --cached --quiet; then
-            git "${who[@]}" commit -qm "Shop Helper: blog post and product texts"
+            git "${who[@]}" commit -qm "Shop Helper: Dev Blog"
             auth=$(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0); echo "::add-mask::$auth"
             for n in 1 2 3; do git "${who[@]}" pull -q --rebase "$url" main && git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push -q "$url" HEAD:main && break; test $n -lt 3; sleep 5; done
             node .github/indexnow.mjs "$FROM" || true

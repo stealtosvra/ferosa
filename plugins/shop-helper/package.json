@@ -2,8 +2,8 @@
   "id": "shop-helper",
   "name": "Shop Helper",
   "icon": "🌙",
-  "version": "1.0.0",
-  "description": "A nightly helper on the shop's own Cloudflare account: writes the Dev Blog, short product texts and spelling suggestions, and watches speed and health, within a daily limit.",
+  "version": "1.0.1",
+  "description": "A nightly helper on the shop's own Cloudflare account: writes the Dev Blog, checks the catalogue for spelling and departments, and watches speed and health, within a daily limit.",
   "tile": {
     "go": "helper",
     "label": "Shop Helper",

@@ -1,6 +1,6 @@
 {
  "on": true,
- "tasks": { "blog": true, "texts": true, "names": true, "health": true },
- "each": 100,
+ "tasks": { "blog": true, "names": true, "health": true },
+ "each": 400,
  "hide": []
 }
