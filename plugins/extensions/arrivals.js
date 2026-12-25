@@ -82,3 +82,5 @@
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
+/* a design sent by the designer app: the rest is fetched only then (design-cart.js) */
+(()=>{const go=()=>{if(window.ferosaDesign||!/[#&]add=/.test(location.hash))return;const s=document.createElement('script');s.src='plugins/extensions/design-cart.js?v=1';document.head.append(s)};addEventListener('hashchange',go);go()})();

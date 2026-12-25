@@ -25,7 +25,7 @@ jobs:
         run: |
           export SHARP="$RUNNER_TEMP/tool/node_modules/sharp/dist/index.mjs"
           node .github/now.mjs
-          git add -A index.html images/now 2>/dev/null || git add index.html
+          git add -A index.html images/now app/live.json 2>/dev/null || git add index.html
           if ! git diff --cached --quiet; then
             git config user.name "Ferosah Updates"
             git config user.email "github-actions[bot]@users.noreply.github.com"

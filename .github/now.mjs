@@ -42,5 +42,8 @@ const cards=shown.filter(i=>i.img).slice(0,4).map((i,n)=>`<article><img decoding
 let page=read('index.html');const was=page;if(!page.includes('<!--NOW1-->'))page=page.replace('<span>the Beads Lady</span></div>','$&<!--NOW1--><!--/NOW1-->')   // the place got lost in an update: put it back
 const next=page.replace(/<!--NOW1-->[\s\S]*?<!--\/NOW1-->/,()=>'<!--NOW1-->'+(cards?'<section>'+cards+'</section>':'')+'<!--/NOW1-->').replace(/<!--NOW-->[\s\S]*?<!--\/NOW-->/,()=>block);if(!next.includes(block))throw Error('index.html has no place for it')
 if(block.length>60000)throw Error('The start data is too big: '+block.length)
+/* for the designer app (app/shop.mjs): what is in stock now and the owner's corrections of names and colours. The same public answers, as a file */
+{const LIVE=['pid','sku','name','price','qty','unit','perUnit','bundle','img','color','size','shape','material','brand','type','categoryPath','removed'],full=src.webStock.items.filter(i=>i&&i.pid).map(i=>Object.fromEntries(LIVE.filter(k=>i[k]!==undefined&&i[k]!==''&&!/^data:/.test(i[k])).map(k=>[k,k==='categoryPath'?i[k].map(c=>({name:c.name})):(stock.find(s=>s.pid===i.pid)||i)[k]]))),body=JSON.stringify({stock:full,edits:config.edits||{}});let was='';try{const o=JSON.parse(read('app/live.json'));was=JSON.stringify({stock:o.stock,edits:o.edits})}catch{}
+ if(body!==was){fs.mkdirSync('app',{recursive:true});fs.writeFileSync('app/live.json',JSON.stringify({at:new Date().toISOString(),...JSON.parse(body)}))}}
 if(next!==was)fs.writeFileSync('index.html',next)
 console.log(next===was?'Nothing new':'Written',stock.length+' items in stock,',pics.join(' '),lost?lost+' pictures not found':'')
