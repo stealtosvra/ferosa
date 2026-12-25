@@ -63,16 +63,4 @@ html .row>.name:focus-visible,html :is(input,select,textarea):focus-visible{outl
 #themeBtn{transition-property:transform,opacity!important}
 /* The Cart button lies across the bottom of the card, as phones have it already (owner, Dec 24) */
 @media(min-width:601px){html body .card.item .bottom{flex-wrap:wrap;row-gap:10px}html body .card.item .bottom>.pricewrap{flex:1 1 100%;min-width:0}html body .card.item .bottom>.btn[data-addcart]{order:10;flex:1 0 100%;width:100%;margin:0;justify-content:center;text-align:center;min-height:40px}}
-/* The list of the sort box opens in the shop's own look, light and dark, like every other pop-up (Dec 25 2026). A browser that cannot do this keeps its own list. */
-@supports (appearance:base-select){
-html main .toolbar #sort{appearance:base-select;cursor:pointer}
-html main .toolbar #sort::picker(select){appearance:base-select;box-sizing:border-box;min-width:230px;margin:8px 0;padding:6px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(40,15,35,.28);opacity:0;transform:translateY(-6px);transition:opacity .2s ease,transform .2s ease,overlay .2s allow-discrete,display .2s allow-discrete}
-html main .toolbar #sort:open::picker(select){opacity:1;transform:none}
-@starting-style{html main .toolbar #sort:open::picker(select){opacity:0;transform:translateY(-6px)}}
-html main .toolbar #sort::picker-icon{display:none}
-html main .toolbar #sort option{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;box-sizing:border-box;padding:8px 14px;border-radius:11px;background:none;color:var(--ink);font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;outline:0}
-html main .toolbar #sort option:is(:hover,:focus-visible){background:var(--accent-soft)}
-html main .toolbar #sort option:checked{background:var(--accent-soft);color:var(--accent);font-weight:700}
-html main .toolbar #sort option::checkmark{order:1;margin:0;color:var(--accent)}
-}
-@media (prefers-reduced-motion:reduce){html main .toolbar #sort::picker(select){transition:none}}
+/* The look of the open sort list is in phone-app.js: this file is at its size limit (Speed Lock) */
