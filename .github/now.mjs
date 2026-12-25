@@ -37,7 +37,9 @@ const small=u=>/beadsmith\.com\/site\/Product_Images\//.test(u)?(tiny.includes(s
 const legacy=[1,2].map(n=>'images/legacy/t/FL-'+n+'.webp'),pics=[...shown.map(i=>i.img?small(i.img):''),...legacy].slice(0,2).filter(Boolean)
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;'),json=o=>JSON.stringify(o).replaceAll('<','\\u003c').replace(/[\u2028\u2029]/g,' ')
 const block='<!--NOW-->'+pics.map(u=>`<link rel="preload" as="image" href="${esc(u)}" fetchpriority="high">`).join('')+`<script>window.ferosaNow=${json({stock,config,small:tiny})};try{localStorage.getItem("ferosa-public")||localStorage.setItem("ferosa-public",JSON.stringify(ferosaNow.config))}catch(e){}</script><!--/NOW-->`
-const page=read('index.html'),next=page.replace(/<!--NOW-->[\s\S]*?<!--\/NOW-->/,()=>block);if(!next.includes(block))throw Error('index.html has no place for it')
+/* the same first products as plain HTML in the loading cover: the visitor sees them at once, before the shop's own code has started */
+const cards=shown.filter(i=>i.img).slice(0,4).map((i,n)=>`<article><img decoding="sync" src="${esc(small(i.img))}" alt="${esc(i.name)}" width="330" height="330"${n<2?' fetchpriority="high"':''}><p>${esc(i.name.length>60?i.name.slice(0,58)+'…':i.name)}<b>${esc((cat.currency||'TT$')+(+i.price).toFixed(2))}</b></p></article>`).join('')
+const page=read('index.html'),next=page.replace(/<!--NOW1-->[\s\S]*?<!--\/NOW1-->/,()=>'<!--NOW1-->'+(cards?'<section>'+cards+'</section>':'')+'<!--/NOW1-->').replace(/<!--NOW-->[\s\S]*?<!--\/NOW-->/,()=>block);if(!next.includes(block))throw Error('index.html has no place for it')
 if(block.length>60000)throw Error('The start data is too big: '+block.length)
 if(next!==page)fs.writeFileSync('index.html',next)
 console.log(next===page?'Nothing new':'Written',stock.length+' items in stock,',pics.join(' '),lost?lost+' pictures not found':'')

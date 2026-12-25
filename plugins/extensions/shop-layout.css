@@ -61,3 +61,5 @@ html .row>.name:focus-visible,html :is(input,select,textarea):focus-visible{outl
 }
 .item .meta.pid{opacity:1}
 #themeBtn{transition-property:transform,opacity!important}
+/* The Cart button lies across the bottom of the card, as phones have it already (owner, Dec 24) */
+@media(min-width:601px){html body .card.item .bottom{flex-wrap:wrap;row-gap:10px}html body .card.item .bottom>.pricewrap{flex:1 1 100%;min-width:0}html body .card.item .bottom>.btn[data-addcart]{order:10;flex:1 0 100%;width:100%;margin:0;justify-content:center;text-align:center;min-height:40px}}

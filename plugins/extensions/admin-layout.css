@@ -90,3 +90,5 @@ html body header .topbar .top-actions #acctBtn :is(.abg,.abav,.ini){display:none
 html[data-theme=dark] .card.item .bottom>.qty{background:#173726;border-color:#2f6b4a;color:#b9f0cf}
 html[data-theme=dark] .card.item:has(.badge.low) .bottom>.qty{background:#40300f;border-color:#7d6126;color:#ffe0a3}
 html[data-theme=dark] .card.item:has(.badge.out) .bottom>.qty{background:#451d1f;border-color:#8a4145;color:#ffc9c9}
+/* The Cart button lies across the bottom of the card, as phones have it already (owner, Dec 24) */
+@media(min-width:601px){html body .card.item .bottom{flex-wrap:wrap;row-gap:10px}html body .card.item .bottom>.pricewrap{flex:1 1 100%;min-width:0}html body .card.item .bottom>.btn[data-addcart]{order:10;flex:1 0 100%;width:100%;margin:0;justify-content:center;text-align:center;min-height:40px}}
