@@ -2,7 +2,7 @@
    APP is set by tools/studio/install.mjs. Empty = the "Coming Soon" page. The app stays open behind the shop, so a design is still there when the customer comes back.
    It talks to the shop through app/studio-bridge.js: ready, home, and a finished design for the cart. */
 (()=>{
- const APP='';
+ const APP='studio/';
  if(window.ferosaStudio)return;
  const root=document.documentElement,css=document.createElement('style');css.textContent=`
 #studio{position:fixed;inset:0 0 calc(58px + env(safe-area-inset-bottom));z-index:29;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;animation:stIn .28s ease-out}#studio[hidden]{display:none}

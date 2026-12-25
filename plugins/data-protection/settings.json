@@ -175,6 +175,18 @@
      "t": "storage",
      "life": "Until you clear it",
      "why": "The shop's colours, so every page looks the same"
+    },
+    {
+     "n": "ferosah-bead-studio-designs",
+     "why": "The designs you keep in the Bead Studio",
+     "life": "Until you clear it",
+     "t": "storage"
+    },
+    {
+     "n": "ferosah-bead-studio-now",
+     "why": "The design you have open in the Bead Studio",
+     "life": "Until you clear it",
+     "t": "storage"
     }
    ]
   },

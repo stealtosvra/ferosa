@@ -150,11 +150,11 @@ self.addEventListener('fetch',event=>{
  if(req.method!=='GET'||req.cache==='no-store'||req.headers.has('range')||req.headers.has('authorization'))return;
  const u=new URL(req.url),same=u.origin===self.location.origin;
  let response;
- if(req.destination==='image'&&((same&&/\/images\//.test(u.pathname))||/(^|\.)beadsmith\.com$/i.test(u.hostname))){
+ if(req.destination==='image'&&((same&&/\/images\/|^\/studio\/t\//.test(u.pathname))||/(^|\.)beadsmith\.com$/i.test(u.hostname))){
   response=photo(req);
  }else if(same){
   // the address changes when the file does (?v=…), and the fonts never change: once on the device, never asked for again
-  const code=/\/plugins\/.*\.(json|js|css)$/.test(u.pathname)&&u.searchParams.has('v')||/^\/fonts\/.+\.woff2$/.test(u.pathname);
+  const code=/\/(plugins|studio)\/.*\.(json|js|css)$/.test(u.pathname)&&u.searchParams.has('v')||/^\/fonts\/.+\.woff2$/.test(u.pathname);
   const data=/\/(catalog-data|legacy-data)\.js$|\/data\/[^/]+\.js$/.test(u.pathname);
   const page=req.mode==='navigate'&&!u.search&&(u.href===self.registration.scope||u.href===new URL('index.html',self.registration.scope).href);
   if(page)response=resource(req,false,true);else if(code||data)response=sharedAsset(req,code);
