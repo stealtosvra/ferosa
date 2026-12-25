@@ -36,8 +36,9 @@
  let early=!admin&&window.ferosaNow&&Array.isArray(ferosaNow.stock)?ferosaNow.stock:null;
  if(early)records=early.map(r=>({...r}));
  if(early&&typeof renderAll==='function'){
-   const plain=renderAll;let done=false;
-   renderAll=function(){if(!done&&typeof items!=='undefined'&&items.length&&typeof myRoot==='function'&&myRoot()){done=true;try{merge();removedIds.length=0;invalidate()}catch(e){console.warn('[stock]',e)}}return plain.apply(this,arguments)};
+   // before every drawing, not only the first: loading the list can bring back something that is sold, and the order system may answer at any moment. Then one drawing is always enough
+   const plain=renderAll;
+   renderAll=function(){if(typeof items!=='undefined'&&items.length&&typeof myRoot==='function'&&myRoot()){try{if(merge().length||removedIds.length)invalidate();removedIds.length=0;lastItems=items;stamp=items.length}catch(e){console.warn('[stock]',e)}}return plain.apply(this,arguments)};
  }
  function gone(now){   // no longer in stock at all: out of the list again
    if(!early)return;const live=new Set(now.map(r=>r.pid));
@@ -109,7 +110,7 @@
      const changed=merge(),deleted=removedIds.splice(0);
      if(admin&&deleted.length)await Store.delMany('items',deleted);
      if(admin&&changed.length)await Store.putMany('items',changed);
-     if(changed.length||deleted.length){if(!admin){renderAll.first=0;try{performance.mark('ferosa-stock '+changed.map(i=>i.pid).concat(deleted).slice(0,5).join(' '))}catch(e){}}renderAll();if(typeof viewing!=='undefined'&&viewing&&q('#viewOv.open')&&changed.some(i=>i.id===viewing.id))openView(viewing.id);window.dispatchEvent(new Event('stock-updated'))}
+     if(changed.length||deleted.length){if(!admin){renderAll.first=0;if(finishLoad.ran)try{performance.mark('ferosa-stock '+changed.map(i=>i.pid).concat(deleted).slice(0,5).join(' '))}catch(e){}}renderAll();if(typeof viewing!=='undefined'&&viewing&&q('#viewOv.open')&&changed.some(i=>i.id===viewing.id))openView(viewing.id);window.dispatchEvent(new Event('stock-updated'))}
    }finally{busy=false}
  }
  function draft(x){
@@ -398,7 +399,7 @@
      lastItems=items;stamp=items.length;
      const changes=merge(),deleted=removedIds.splice(0);
      if(admin&&deleted.length)Store.delMany('items',deleted).catch(()=>{});
-     if(changes.length||deleted.length){if(admin)Store.putMany('items',changes).catch(()=>{});renderAll()}
+     if(changes.length||deleted.length){if(admin)Store.putMany('items',changes).catch(()=>{});else try{performance.mark('ferosa-stock '+changes.map(i=>i.pid).concat(deleted).slice(0,5).join(' '))}catch(e){}renderAll()}
    };
    const results=q('#results');
    if(results)new MutationObserver(apply).observe(results,{childList:true,subtree:true});
