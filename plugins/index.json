@@ -894,7 +894,7 @@
    "id": "bead-studio",
    "name": "Bead Studio",
    "icon": "📿",
-   "version": "2.6.0",
+   "version": "2.7.0",
    "description": "The 3D jewellery designer of the shop: who may use it (sign-in, or a number of collected orders), its options, every text, its tabs and its products.",
    "tile": {
     "go": "beadstudio",
@@ -906,7 +906,28 @@
    "since": "2027-01-01T00:00:00Z",
    "type": "plugin",
    "server": false,
-   "hash": "9dbfb86d1837",
+   "hash": "833fb6acfba7",
+   "files": [
+    "admin.json",
+    "public.json"
+   ]
+  },
+  "engine-3d": {
+   "id": "engine-3d",
+   "name": "3D Engine",
+   "icon": "🧊",
+   "version": "1.0.0",
+   "description": "The 3D stage every app of the shop can use: light, backgrounds, patterns, materials, turning and pictures. The Bead Studio runs on it.",
+   "tile": {
+    "go": "engine3d",
+    "label": "3D Engine",
+    "sub": "Open a 3D model, or try light and backgrounds",
+    "open": "e3dOpen"
+   },
+   "since": "2027-01-01T00:00:00Z",
+   "type": "plugin",
+   "server": false,
+   "hash": "a09c7ca1d4bb",
    "files": [
     "admin.json",
     "public.json"

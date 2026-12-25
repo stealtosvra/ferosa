@@ -1,0 +1,22 @@
+{
+  "id": "engine-3d",
+  "name": "3D Engine",
+  "icon": "🧊",
+  "version": "1.0.0",
+  "description": "The 3D stage every app of the shop can use: light, backgrounds, patterns, materials, turning and pictures. The Bead Studio runs on it.",
+  "tile": {
+    "go": "engine3d",
+    "label": "3D Engine",
+    "sub": "Open a 3D model, or try light and backgrounds",
+    "open": "e3dOpen"
+  },
+  "since": "2027-01-01T00:00:00Z",
+  "type": "plugin",
+  "server": false,
+  "plain": [
+    "app/engine.js",
+    "app/engine.css",
+    "app/window.js",
+    "app/guide.md"
+  ]
+}
