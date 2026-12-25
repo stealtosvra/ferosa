@@ -10,7 +10,7 @@
  "options": {
   "start": "bracelet",
   "wires": 5,
-  "orderIn": true,
+  "orderIn": false,
   "hide": []
  },
  "texts": {},
