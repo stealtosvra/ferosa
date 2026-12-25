@@ -5,7 +5,7 @@
 import fs from 'node:fs'
 import crypto from 'node:crypto'
 const D='plugins/extensions/',read=f=>fs.readFileSync(f,'utf8'),L=JSON.parse(read(D+'pack.json'))
-const css=L.css.map(f=>'/* '+f+' */\n'+read(D+f).trim()).join('\n')+'\n'
+const css=L.css.map(f=>'/* '+f+' */\n'+read(D+f).replace(/\/\*[\s\S]*?\*\//g,'').replace(/\n\s*/g,'\n').trim()).join('\n')+'\n'
 const put=(f,s)=>{if(!fs.existsSync(D+f)||read(D+f)!==s)fs.writeFileSync(D+f,s);return D+f+'?v='+crypto.createHash('sha256').update(s).digest('hex').slice(0,8)},C=put('pack.css',css)
 let s=read('index.html');const was=s,name=f=>'plugins/extensions/'+f.replace(/[.-]/g,'\\$&')+'(?:\\?v=\\w+)?'
 // the first of them becomes the joined file, the others go
