@@ -13,7 +13,11 @@ function mkStart(){ if(mkStart.done) return; mkStart.done=1; const MKZ='#mkModal
       const rf=t.closest('[data-mkrmfile]'); if(rf){ const [k,i]=rf.dataset.mkrmfile.split(':'); const keep=mkAppRead(); MK.app.files[k].splice(+i,1); MK.mine.seller={...(MK.mine.seller||{}),...keep,status:MK.mine.seller?MK.mine.seller.status:''}; if(!MK.mine.seller.status) MK.mine.seller=null, MK.app.form=keep; mkRender(); mkAppRefill(keep); return; }
       if(t.closest('[data-mknew]')){ MK.draft={qty:1,keep:[],adds:[],details:{}}; mkRender(); top(); return; }
       const ed=t.closest('[data-mkedit]'); if(ed){ const l=MK.mine.listings.find(x=>x.no===ed.dataset.mkedit); MK.draft={no:l.no,title:l.title,cat:l.cat,price:l.price,qty:l.qty,details:{...l.details},keep:[...l.photos],adds:[]}; mkRender(); top(); return; }
-      if(t.closest('[data-mkcancel]')){ MK.draft=null; mkRender(); return; }
+      const ds=t.closest('[data-mkdesign]'); if(ds){ if(window.ferosaOpenDesign) ferosaOpenDesign(ds.dataset.mkdesign); else location.href='studio/'; return; }
+      const kc=t.closest('[data-mkkitcart]'); if(kc){ const l=MK.pub.listings.find(x=>x.no===kc.dataset.mkkitcart); mkCloseItem(); if(l&&l.details.kit) location.hash='add='+l.details.kit.parts.map(p=>p[0]+'*'+p[1]).join(',')+'&design='+encodeURIComponent(l.title.slice(0,60)); return; }
+      if(t.closest('[data-mkkit]')){ mkKitStudio(); return; }
+      if(t.closest('[data-mkkitdrop]')){ mkKitForget(); MK.draft=null; mkRender(); return; }
+      if(t.closest('[data-mkcancel]')){ if(MK.draft&&MK.draft.details.kit) mkKitForget(); MK.draft=null; mkRender(); return; }
       const rp=t.closest('[data-mkrmph]'); if(rp){ mkDraftRead(); const i=+rp.dataset.mkrmph, nk=MK.draft.keep.length; if(i<nk) MK.draft.keep.splice(i,1); else MK.draft.adds.splice(i-nk,1); mkRender(); return; }
       const un=t.closest('[data-mkunlist]'); if(un){ if(!un.dataset.sure){ un.dataset.sure='1'; un.textContent='Sure?'; return; } un.disabled=true; try{ const j=await acctPost('market.unlist',{no:un.dataset.mkunlist}); if(j&&j.ok){ toast('Removed'); mkLoadMine(); mkLoad(true); } else { toast(mkErr(j)); un.disabled=false; } }catch(err){ toast(mkErr({error:err.message})); un.disabled=false; } return; }
       if(t.closest('[data-mkpayform]')){ MK.payForm={m:(MK.mine.seller.payout||{}).method||'bank'}; mkRender(); return; }
@@ -28,7 +32,7 @@ function mkStart(){ if(mkStart.done) return; mkStart.done=1; const MKZ='#mkModal
         if(step==='problem'){ note=prompt('What\'s the problem? The shop will help sort it out.')||''; if(!note.trim()) return; }
         else if(!sa.dataset.sure){ sa.dataset.sure='1'; sa.textContent={cancel:'Sure? Cancel',received:'Confirm — I have it',dropped:'Confirm'}[step]||'Sure?'; return; }
         sa.disabled=true; try{ const j=await acctPost('market.sale',{no,step,note}); if(j&&j.ok){ toast({cancel:'Cancelled — credit returned to the buyer',received:'Thanks! The maker has been paid.',dropped:'Thanks — we\'ve let the buyer know',problem:'Sent to the shop'}[step]); mkLoadMine(); if(step==='cancel') mkLoad(true); } else { toast(mkErr(j)); sa.disabled=false; } }catch(err){ toast(mkErr({error:err.message})); sa.disabled=false; } return; } });
-    document.addEventListener('input',e=>{ if(!e.target.closest(MKZ)) return; if(e.target.id==='mkWAmt'){ MK.payAmt=e.target.value; const c=MK.mine.cfg, m=MK.payMethod||((MK.mine.seller.payout||{}).method)||'credit', a=+MK.payAmt||0, fee=Math.round(a*(m==='cash'?c.cashFee:m==='credit'?0:c.bankFee))/100; $('#mkWNet').innerHTML=a>0?`You get <b>${mkMoney(a-fee)}</b>${fee?' ('+mkMoney(fee)+' fee)':''}`:''; return; }
+    document.addEventListener('input',e=>{ if(!e.target.closest(MKZ)) return; if(e.target.name==='price'&&$('#mkKitEarn')){ $('#mkKitEarn').innerHTML=mkKitEarn(MK.draft.details.kit,+e.target.value); return; } if(e.target.id==='mkWAmt'){ MK.payAmt=e.target.value; const c=MK.mine.cfg, m=MK.payMethod||((MK.mine.seller.payout||{}).method)||'credit', a=+MK.payAmt||0, fee=Math.round(a*(m==='cash'?c.cashFee:m==='credit'?0:c.bankFee))/100; $('#mkWNet').innerHTML=a>0?`You get <b>${mkMoney(a-fee)}</b>${fee?' ('+mkMoney(fee)+' fee)':''}`:''; return; }
       if(e.target.id==='mkQ'){ MK.q=e.target.value; clearTimeout(MK.qt); MK.qt=setTimeout(()=>{ const pos=e.target.selectionStart; mkRender(); const q=$('#mkQ'); if(q){ q.focus(); q.setSelectionRange(pos,pos); } },250); } });
     document.addEventListener('change',async e=>{ const t=e.target; if(!t.closest(MKZ)) return;
       if(t.name==='pm'&&t.closest('#mkPayF')){ MK.payForm={m:t.value}; mkRender(); return; }
@@ -58,10 +62,11 @@ function mkStart(){ if(mkStart.done) return; mkStart.done=1; const MKZ='#mkModal
         if(!D.keep.length&&!D.adds.length){ msg.textContent='⚠️ '+MK_ERR.photos; return; }
         if(!D.title||!D.cat||!(+D.price>=1)||!(+D.qty>=1)){ msg.textContent='⚠️ '+MK_ERR.fields; return; }
         if(+D.price>maxP){ msg.textContent='⚠️ The most you can ask is '+mkMoney(maxP)+'.'; return; }
-        if(!D.details.handmade){ msg.textContent='⚠️ Please confirm you made it and the photos are yours.'; return; }
+        const kit=D.details.kit; if(kit&&+D.price<(kit.cost||0)){ msg.textContent='⚠️ '+MK_ERR.kitprice+' They cost '+mkMoney(kit.cost)+' for one kit.'; return; }
+        if(!D.details.handmade){ msg.textContent=kit?'⚠️ Please confirm that this is your own design.':'⚠️ Please confirm you made it and the photos are yours.'; return; }
         MK.busy=true; msg.textContent='Saving… (uploading photos)';
         try{ const j=await acctPost('market.list',{listing:{no:D.no||'',title:D.title,cat:D.cat,price:+D.price,qty:+D.qty,details:D.details,keep:D.keep,photos:D.adds}});
-          if(j&&j.ok){ MK.draft=null; toast(j.status==='live'?'Your piece is on sale!':'Sent — the shop will check it soon'); await mkLoadMine(); mkLoad(true); } else msg.textContent='⚠️ '+mkErr(j)+(j&&j.error==='max'?' ('+j.max+')':''); }
+          if(j&&j.ok){ MK.draft=null; if(kit) mkKitForget(); toast(j.status==='live'?kit?'Your kit is on sale!':'Your piece is on sale!':'Sent — the shop will check it soon'); await mkLoadMine(); mkLoad(true); window.scrollTo({top:0,behavior:'smooth'}); } else msg.textContent='⚠️ '+mkErr(j)+(j&&j.error==='max'?' ('+j.max+')':j&&j.error==='kitprice'?' They cost '+mkMoney(j.cost)+' for one kit.':''); }
         catch(err){ msg.textContent='⚠️ '+mkErr({error:err.message}); } finally{ MK.busy=false; } } });
     document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&MK.sel){ mkCloseItem(); e.stopPropagation(); } },true);
     document.addEventListener('ferosa:signin',()=>{ MK.mine=null; mkSide(); if(MK.inline){ mkLoadMine(); mkRender(); if(MK.sel) mkOpenItem(MK.sel,false); } });

@@ -12,6 +12,9 @@ const mine=fs.readdirSync(D).filter(f=>/^catalog.*\.json$/.test(f)).flatMap(f=>{
 if(!mine.length||now.size<1000)throw Error('A list is empty: nothing written')
 const price={},gone=[];for(const i of mine){const p=now.get(i.sku);if(!p)gone.push(i.sku);else if(p.price!==i.price)price[i.sku]=p.price}
 if(gone.length>mine.length/4)throw Error(`${gone.length} of ${mine.length} products are not in the shop: the lists do not fit, nothing written`)
+// what a design kit may hold, with the shop's price and name: the order system reads it (studio/kit-prices.json)
+const KIT=D+'kit-prices.json',store=JSON.parse(fs.readFileSync(D+'catalog-3d.json','utf8')).items,kit={};for(const i of store){const p=now.get(i.sku);if(p&&p.price>0&&i.stockStatus!=='out_of_stock')kit[i.sku]=[p.price,i.name||i.title]}
+const kt=JSON.stringify({items:kit});if(!fs.existsSync(KIT)||fs.readFileSync(KIT,'utf8')!==kt)fs.writeFileSync(KIT,kt)
 const text=JSON.stringify({price,gone:[...new Set(gone)].sort()}),was=fs.existsSync(OUT)?JSON.parse(fs.readFileSync(OUT,'utf8')):null,same=was&&JSON.stringify({price:was.price,gone:was.gone})===text,at=shop.updated
 if(!same||was.at!==at)fs.writeFileSync(OUT,JSON.stringify({at,...JSON.parse(text)}))
 console.log(`studio: ${mine.length} products, ${Object.keys(price).length} new prices, ${gone.length} no longer sold`+(same?', no change':''))

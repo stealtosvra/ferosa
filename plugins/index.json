@@ -243,7 +243,7 @@
    "id": "marketplace",
    "name": "Marketplace",
    "icon": "🛍️",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "description": "Independent makers sell handmade jewellery and crafts, paid with store credit that is held until collection. Opens inside the product area and runs with or without the Storefront.",
    "tile": {
     "go": "market",
@@ -264,7 +264,7 @@
    ],
    "type": "plugin",
    "server": true,
-   "hash": "56a15d94f802",
+   "hash": "12e249664623",
    "files": [
     "admin.json",
     "public.json"
@@ -894,7 +894,7 @@
    "id": "bead-studio",
    "name": "Bead Studio",
    "icon": "📿",
-   "version": "2.0.1",
+   "version": "2.1.0",
    "description": "The 3D jewellery designer of the shop: who may use it (sign-in, or a number of collected orders), its options, every text, its tabs and its products.",
    "tile": {
     "go": "beadstudio",
@@ -906,7 +906,7 @@
    "since": "2027-01-01T00:00:00Z",
    "type": "plugin",
    "server": false,
-   "hash": "d8be8fd1dafd",
+   "hash": "a4a834329152",
    "files": [
     "admin.json",
     "public.json"

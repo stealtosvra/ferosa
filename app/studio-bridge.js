@@ -21,6 +21,8 @@
  const shop=u=>{try{const x=new URL(u,location.href);return /(^|\.)ferosah\.com$/.test(x.host)||x.origin===HOME?x:null}catch{return null}};
  const open=window.open;window.open=function(u){const x=shop(u);if(x&&/^#add=/.test(x.hash)){if(framed){tell({ferosa:'design',hash:x.hash});return null}location.href=HOME+'/'+x.hash;return null}return open.apply(window,arguments)};
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]'),x=a&&shop(a.href);if(!x||!framed||e.ctrlKey||e.metaKey||x.pathname.startsWith('/studio/'))return;e.preventDefault();e.stopPropagation();tell(/^#add=/.test(x.hash)?{ferosa:'design',hash:x.hash}:{ferosa:'home'})},true);
+ /* a design to sell as a kit: kept for the marketplace, which asks for the price */
+ addEventListener('studio-kit',e=>{if(framed)return tell({ferosa:'kit',kit:e.detail});try{localStorage.setItem('ferosa-kit',JSON.stringify(e.detail))}catch{}location.href=HOME+'/#mk-sell'});
  /* the owner's names for the tabs and other words, and the options the app starts with (window.STUDIO) */
  const own=m=>{window.STUDIO={texts:m.texts||{},options:m.options||{}};for(const [k,v] of Object.entries(m.tabs||{})){const e=document.getElementById('t-'+k);if(e)e.textContent=v}
   const W=Object.entries(m.texts||{}).filter(([a,b])=>a&&b&&a!==b);if(!W.length)return;const t=document.createTreeWalker(document.body,4);for(let n;n=t.nextNode();){if(n.parentNode.nodeName==='SCRIPT'||n.parentNode.nodeName==='STYLE')continue;for(const [a,b] of W){if(n.data.trim()===a){n.data=n.data.replace(a,()=>b);break}if(a.length>11&&n.data.includes(a))n.data=n.data.split(a).join(b)}}for(const e of document.querySelectorAll('[placeholder]'))for(const [a,b] of W)if(e.placeholder===a)e.placeholder=b};

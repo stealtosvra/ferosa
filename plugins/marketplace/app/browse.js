@@ -1,14 +1,14 @@
 /* ---------- Marketplace: the pieces, shown where the shop shows its products ---------- */
-const MK_FLAGS=[['custom','✂️ Custom Made'],['ready','🟢 Ready Now'],['nickel','🌿 Nickel-Free']];
-const mkIs={custom:l=>l.details.madeToOrder||l.details.custom,ready:l=>!l.details.madeToOrder,nickel:l=>l.details.nickelFree};
+const MK_FLAGS=[['kit','📿 Bead Kits'],['custom','✂️ Custom Made'],['ready','🟢 Ready Now'],['nickel','🌿 Nickel-Free']];
+const mkIs={kit:l=>!!l.details.kit,custom:l=>l.details.madeToOrder||l.details.custom,ready:l=>!l.details.madeToOrder,nickel:l=>l.details.nickelFree};
 const mkEmptyHtml=(text,btn)=>`<div class="mk-empty">${text}${btn||''}</div>`;
 function mkList(){ const L=(MK.pub&&MK.pub.listings)||[], q=MK.q.trim().toLowerCase();
   const r=L.filter(l=>(!MK.cat||l.cat===MK.cat)&&(!MK.mat||(l.details.materials||[]).includes(MK.mat))&&(!MK.flag||mkIs[MK.flag](l))
     &&(!q||[l.title,l.cat,l.seller&&l.seller.business,(l.details.materials||[]).join(' '),(l.details.colours||[]).join(' '),l.details.condition,l.details.desc].join(' ').toLowerCase().includes(q)));
   return MK.sort==='low'?r.sort((a,b)=>a.price-b.price):MK.sort==='high'?r.sort((a,b)=>b.price-a.price):r; }
-function mkCard(l){ const d=l.details, tags=(d.materials||[]).slice(0,2), flag=d.madeToOrder?'Made To Order':d.custom?'Custom Made':d.condition&&d.condition!=='New'?d.condition:'';
+function mkCard(l){ const d=l.details, tags=(d.materials||[]).slice(0,2), flag=d.kit?'Bead Kit':d.madeToOrder?'Made To Order':d.custom?'Custom Made':d.condition&&d.condition!=='New'?d.condition:'';
   return `<button type="button" class="mk-card" data-mkitem="${esc(l.no)}"><span class="mk-ph">${l.photos[0]?mkImgTag(l.photos[0],500,l.title):'<span class="mk-noimg">💎</span>'}${flag?`<span class="mk-tag">${esc(flag)}</span>`:''}</span>
-  <span class="mk-ct"><b>${esc(l.title)}</b><small>${esc(l.cat)}</small>${tags.length?`<span class="mk-mats">${tags.map(t=>`<i>${esc(t)}</i>`).join('')}</span>`:''}<span class="mk-price">${mkMoney(l.price)} <small>credit</small></span><span class="mk-by">✓ ${esc(l.seller?l.seller.business:'')}${l.seller&&l.seller.town?' · '+esc(l.seller.town):''}</span></span></button>`; }
+  <span class="mk-ct"><b>${esc(l.title)}</b><small>${esc(l.cat)}</small>${tags.length?`<span class="mk-mats">${tags.map(t=>`<i>${esc(t)}</i>`).join('')}</span>`:''}<span class="mk-price">${mkMoney(l.price)} <small>credit</small></span><span class="mk-by">${l.seller&&l.seller.shop?'By the shop: ':'✓ '}${esc(l.seller?l.seller.business:'')}${l.seller&&l.seller.town?' · '+esc(l.seller.town):''}</span></span></button>`; }
 function mkFilters(all){   // only what the pieces on sale really have
   const mats={}; all.forEach(l=>(l.details.materials||[]).forEach(m=>{ mats[m]=(mats[m]||0)+1; })); const top=Object.keys(mats).sort((a,b)=>mats[b]-mats[a]).slice(0,10);
   const chip=(k,v,name,on)=>`<button type="button" class="chip ${on?'on':''}" aria-pressed="${on}" data-mk${k}="${esc(v)}">${esc(name)}</button>`;

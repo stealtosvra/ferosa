@@ -21,7 +21,7 @@ html.studio-on{overflow:hidden}html.studio-on :is(.et-float,#dpBtn,#arrOwn){disp
  let frame,asked=false,timer,back=0;const wide=()=>innerWidth>640,bar=document.querySelector('.topbar'),rest=()=>[...document.body.children].filter(e=>e.matches('.wrap,main,footer,.footer-note,.catbar')||!wide()&&e.matches('header'));
  /* ---- who may come in ---- */
  let cfg,watch;const staff=window.MODE==='admin'||location.pathname.endsWith('/admin.html'),rules=()=>fetch(CFG,{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>cfg=j),acct=()=>typeof ACCT!=='undefined'&&typeof acctOn==='function'&&acctOn(),bought=()=>(ACCT.data&&ACCT.data.orders||[]).filter(o=>o.status==='collected').length;
- const stop=()=>{const a=cfg&&cfg.access||{};if(staff||!acct())return '';if(!ACCT.user&&(a.signIn!==false||a.sales&&a.sales.on))return 'sign';return a.sales&&a.sales.on&&bought()<(+a.sales.min||1)?'sales':''};
+ const stop=()=>{const a=cfg&&cfg.access||{};if(staff||!acct())return '';if(!ACCT.user&&(a.signIn!==false||a.sales&&a.sales.on))return 'sign';return a.sales&&a.sales.on&&!bought1&&bought()<(+a.sales.min||1)?'sales':''};
  const word=t=>cfg&&cfg.texts&&cfg.texts[t]||t,safe=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
  const door=why=>{const a=cfg.access||{},min=a.sales&&+a.sales.min||1,n=why==='sales'?bought():0;let g=box.querySelector('.st-door');if(!g){g=document.createElement('div');g.className='st-soon st-door';box.append(g)}if(frame)frame.hidden=true;box.querySelector('.st-wait')?.remove();
   g.innerHTML=`<svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="54" fill="none" stroke="var(--line)" stroke-width="2"/><g>${ring}</g></svg><h2>${safe(why==='sign'?word('Sign In to Use the Bead Studio'):word('The Studio Opens After a Few Orders'))}</h2><p>${safe(why==='sign'?word('It is free. Your account keeps your orders and designs together.'):word('Collect a few orders from the shop and the Studio is yours to use.'))}</p>${why==='sign'?'<div class="st-gsi"></div>':`<span>${Math.min(n,min)} of ${min} collected</span>`}`;
@@ -34,13 +34,18 @@ html.studio-on{overflow:hidden}html.studio-on :is(.et-float,#dpBtn,#arrOwn){disp
   if(on){back=scrollY;if(wide()){scrollTo(0,0);box.style.setProperty('--st-top',Math.max(0,Math.round(bar?bar.getBoundingClientRect().bottom:0))+'px')}enter()}else if(wide())requestAnimationFrame(()=>scrollTo(0,back));
   box.hidden=!on;root.classList.toggle('studio-on',on);rest().forEach(e=>{e.inert=on});if(on)box.focus({preventScroll:true});dispatchEvent(new CustomEvent('ferosa-studio',{detail:on}))};
  /* the phone's own Back button closes the Studio too */
+ /* a design to look at: a kit that the customer bought opens for everyone who is signed in */
+ let bought1=false;const view=code=>{if(!/^[\w-]{20,8000}$/.test(code||''))return open();bought1=true;if(frame){frame.remove();frame=null}history.pushState({studio:1},'',location.pathname+location.search+'#studio&design='+code);show(true)};
  const open=()=>{if(!box.hidden)return;if(!/^#studio(&|$)/.test(location.hash))history.pushState({studio:1},'',location.pathname+location.search+'#studio');show(true)};
  const close=()=>{if(box.hidden)return;if(/^#studio(&|$)/.test(location.hash))history.replaceState({},'',location.pathname+location.search);show(false)};
  addEventListener('popstate',()=>show(/^#studio(&|$)/.test(location.hash)));
  /* a finished design: only from the app's own address, and only product numbers; the shop shows the list and asks first */
  addEventListener('message',e=>{const m=e.data;if(!frame||e.origin!==new URL(APP,location.href).origin||e.source!==frame.contentWindow||!m)return;
   if(m.ferosa==='ready')return clearTimeout(timer);if(m.ferosa==='failed')return bad();if(m.ferosa==='home')return close();
+  if(m.ferosa==='kit'&&m.kit&&Array.isArray(m.kit.parts)){close();if(staff){if(typeof bstKits==='function')bstKits(m.kit);return}
+   if(typeof mkOpen!=='function'||typeof mkOn==='function'&&!mkOn()){if(typeof toast==='function')toast('The marketplace is closed right now.');return}
+   try{localStorage.setItem('ferosa-kit',JSON.stringify(m.kit))}catch{}if(typeof MK!=='undefined')MK.draft=null;return mkOpen(true,'sell')}
   if(asked||m.ferosa!=='design'||!/^#add=[\w*,\-%&=.~!'()]{3,6000}$/.test(m.hash||''))return;
   close();location.hash=e.data.hash;if(!window.ferosaDesign){const s=document.createElement('script');s.src='plugins/extensions/design-cart.js?v=2';document.head.append(s);asked=true;s.onload=s.onerror=()=>{asked=false}}});
- window.ferosaStudio={open,close,get on(){return !box.hidden}};
+ window.ferosaStudio={open,close,view,get on(){return !box.hidden}};
 })();
