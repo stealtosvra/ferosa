@@ -22,7 +22,8 @@ for(const g of G){g.url=BASE+g.file;const f=[ALSO[g.name],slug(g.key.replace(' >
 /* ---------- texts of the right length ---------- */
 const cut=(s,n)=>s.length<=n?s:s.slice(0,n+1).replace(/\s+\S*$/,'').replace(/[\s,.;:&\-–/(]+$/,'')
 // 56 letters: under 60, and under the 580 pixels Google shows
-function title(i){const tail=' | Ferosa',id=same[i.name.toLowerCase()]>1?' '+i.id:'';const n=cut(i.name,56-tail.length-id.length);return (n===i.name||id?n+id:cut(i.name,56-tail.length-i.id.length-1)+' '+i.id)+tail}
+function title(i){const t=named(i);return t.length>=30?t:t.length>=20?t+', Trinidad':t+', Trinidad & Tobago'}   // a short name gets the place too, for 30 letters or more
+function named(i){const tail=' | Ferosa',id=same[i.name.toLowerCase()]>1?' '+i.id:'';const n=cut(i.name,56-tail.length-id.length);return (n===i.name||id?n+id:cut(i.name,56-tail.length-i.id.length-1)+' '+i.id)+tail}
 function fit(start,ends){for(const e of ends){const d=start+e;if(d.length>=140&&d.length<=155)return d}const ok=ends.map(e=>start+e).filter(d=>d.length<=155).sort((a,b)=>b.length-a.length)[0];return ok||cut(start+ends[0],154).replace(/\.?$/,'.')}
 const describe=i=>{const p=i.price?`, ${money(i.price)}`:'',c=i.group.name;const E=[' See it in store or order online and collect locally.',' Order online and collect locally in Trinidad.',' Order online and collect locally.',' Order online, collect locally.',' Order online.','']
  return fit(`${cut(i.name,70)}${p} at ${SHOP}, Trinidad & Tobago.`,[...E.map(e=>` Item ${i.id} in our ${c} range.`+e),...E.map(e=>` Item ${i.id}, ${c}.`+e),...E.map(e=>` Item ${i.id}.`+e),...E])}

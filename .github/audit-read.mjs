@@ -1,0 +1,19 @@
+/* Site Audit: what the crawler takes from one page. The links, titles and structured data come from Site Diagnosis' own reader (engine.js). */
+import crypto from 'node:crypto'
+export const finger=s=>crypto.createHash('sha1').update(String(s)).digest('base64url').slice(0,8)
+const TAG=n=>new RegExp('<'+n+'\\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>','gi'),full=(u,b)=>{try{const x=new URL(u,b);x.hash='';return /^https?:/.test(x.protocol)?x.href:''}catch{return ''}}
+export function read(html,url,E){
+ const p=E.read(html,url),bare=E.quiet(html).replace(/<noscript\b[\s\S]*?<\/noscript>/gi,''),all=html.replace(/<!--[\s\S]*?-->/g,'').replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi,'$1</script>'),head=all.slice(0,all.search(/<\/head>/i)>>>0||all.length),attrs=(h,n)=>[...h.matchAll(TAG(n))].map(m=>E.attrs(m[0])),metas=attrs(head,'meta')
+ p.meta=Object.fromEntries(metas.filter(m=>m.property||m.name).map(m=>[(m.property||m.name).toLowerCase(),m.content||'']))
+ p.titles=(head.match(/<title\b/gi)||[]).length;p.descs=metas.filter(m=>(m.name||'').toLowerCase()==='description').length;p.h1n=(bare.match(/<h1\b/gi)||[]).length;p.lang=(E.attrs((/<html\b[^>]*>/i.exec(all)||[''])[0]).lang||'').trim()
+ p.href=attrs(head,'link').filter(l=>/alternate/i.test(l.rel||'')&&l.hreflang).map(l=>({lang:l.hreflang,to:E.clean(l.href||'',url)}))
+ p.img=attrs(bare,'img').filter(i=>i.src&&!/^data:/.test(i.src)).map(i=>({to:full(i.src,url),alt:i.alt!==undefined&&(i.alt.trim()!==''||i.role==='presentation'||i['aria-hidden']==='true'),sized:!!(i.width&&i.height)})).filter(i=>i.to)
+ const code=attrs(all,'script');p.js=code.filter(s=>s.src).map(s=>full(s.src,url)).filter(Boolean);p.inline=code.filter(s=>!s.src&&!/json/i.test(s.type||'')).length;p.css=attrs(all,'link').filter(l=>/\bstylesheet\b/i.test(l.rel||'')&&l.href).map(l=>full(l.href,url)).filter(Boolean)
+ p.empty=[...bare.matchAll(/<a\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/a>/gi)].filter(m=>{const a=E.attrs('<a'+m[1]+'>');return a.href&&!E.text(m[2])&&!a['aria-label']&&!a.title&&!/alt\s*=\s*["']?[^"'\s>]/.test(m[2])}).length
+ const body=bare.slice(Math.max(0,bare.search(/<body\b/i))).replace(/<(header|footer|nav)\b[\s\S]*?<\/\1>/gi,' '),words=E.text(body).toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];p.words=words.length;p.plain=/<noscript/i.test(html)?(E.text(E.quiet(html).replace(/<\/?noscript\b[^>]*>/gi,' ').replace(/<head\b[\s\S]*?<\/head>/i,'')).match(/[\p{L}\p{N}]+/gu)||[]).length:words.length;p.text=finger(words.join(' '));p.dummy=/lorem ipsum|\{\{\s*\w+\s*\}\}|\bundefined\b|\[object Object\]/i.test(E.text(body));p.mark=words.length>=80?mark(words):null
+ return p}
+/* SimHash of word triples: pages whose 64 marks differ in 3 places or fewer read almost the same */
+const h32=(s,h)=>{for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);h^=h>>>13;h=Math.imul(h,0x5bd1e995);return (h^h>>>15)>>>0}
+function mark(w){const v=new Int32Array(64);for(let i=0;i+2<w.length;i++){const s=w[i]+' '+w[i+1]+' '+w[i+2],a=h32(s,2166136261),b=h32(s,33554467);for(let k=0;k<32;k++){v[k]+=a>>>k&1?1:-1;v[k+32]+=b>>>k&1?1:-1}}let a=0,b=0;for(let k=0;k<32;k++){if(v[k]>0)a|=1<<k;if(v[k+32]>0)b|=1<<k}return [a>>>0,b>>>0]}
+const bits=x=>{x-=x>>>1&0x55555555;x=(x&0x33333333)+(x>>>2&0x33333333);return Math.imul(x+(x>>>4)&0x0f0f0f0f,0x01010101)>>>24}
+export function near(pages){const L=pages.filter(p=>p.mark),out=[],box=new Map();L.forEach((p,i)=>{for(let k=0;k<4;k++){const key=k+':'+((p.mark[k>>1]>>>(k&1)*16)&65535);(box.get(key)||box.set(key,[]).get(key)).push(i)}});const done=new Set();for(const G of box.values()){const M=G.slice(0,400);for(let a=0;a<M.length;a++){if(done.has(M[a]))continue;for(let b=0;b<M.length;b++){if(a===b)continue;const x=L[M[a]],y=L[M[b]];if(x.text!==y.text&&bits(x.mark[0]^y.mark[0])+bits(x.mark[1]^y.mark[1])<=3){out.push([x,y]);done.add(M[a]);break}}}}return out}

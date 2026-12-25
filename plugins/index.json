@@ -780,8 +780,8 @@
    "id": "site-diagnosis",
    "name": "Site Diagnosis",
    "icon": "🩺",
-   "version": "1.2.0",
-   "description": "Scans the whole website for 16 SEO problems, fixes them, checks one page and the domain (script errors, pictures, touch, headers, DNS), tests speed, submits changed pages and exports everything as JSON or CSV.",
+   "version": "1.3.0",
+   "description": "Audits the live website after each update with 111 checks (errors, AI search, links, redirects, files), scans for 16 SEO problems and fixes them, checks one page and the domain (script errors, pictures, touch, headers, DNS), tests speed, submits changed pages and exports everything as JSON or CSV.",
    "tile": {
     "go": "diagnosis",
     "label": "Site Diagnosis",
@@ -791,7 +791,7 @@
    "since": "2026-12-28T00:00:00Z",
    "type": "plugin",
    "server": false,
-   "hash": "561c28677619",
+   "hash": "b8d5fae1597a",
    "files": [
     "admin.json",
     "public.json"
