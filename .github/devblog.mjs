@@ -2,7 +2,7 @@
    node .github/devblog.mjs facts 2026-12-24      what happened that day (Trinidad time), for whoever writes the post
    node .github/devblog.mjs write post.json       {"day":"2026-12-24","title":"…","body":"paragraphs with an empty line between them"} → the page and the lists
    node .github/devblog.mjs missing               the last 3 finished days without a post
-   A Claude scheduled task ("Ferosah Dev Blog") does this every night. */
+   The Shop Helper (helper.mjs) does this every night. A line "Blog: …" in the notes of an update says in plain words what customers see; it counts most. */
 import fs from 'node:fs'
 import {execFileSync} from 'node:child_process'
 const DIR='updates/dev/',FILE=DIR+'posts.json',BASE='https://ferosah.com/updates/',TZ='America/Port_of_Spain',[,,what,arg]=process.argv
@@ -11,7 +11,7 @@ const posts=fs.existsSync(FILE)?JSON.parse(fs.readFileSync(FILE,'utf8')):[],git=
 if(what==='missing')console.log([3,2,1].map(n=>plus(day(Date.now()),-n)).filter(d=>d>='2026-12-24'&&!posts.some(p=>p.day===d)).join('\n'))
 else if(what==='facts'){
  if(!good(arg))throw Error('Give a finished day, such as 2026-12-24')
- const log=git('log','origin/main',`--since=${arg}T00:00:00-04:00`,`--until=${plus(arg,1)}T00:00:00-04:00`,'--format=%an%x09%B%x1e').split('\x1e').map(x=>x.trim()).filter(x=>x&&!/^(Ferosah Updates|dependabot|github-actions)/.test(x)&&!/\tMerge /.test(x)).map(x=>'- '+x.split('\t').slice(1).join(' ').replace(/\n+/g,' ').slice(0,600)).reverse()
+ const log=git('log','origin/main',`--since=${arg}T00:00:00-04:00`,`--until=${plus(arg,1)}T00:00:00-04:00`,'--format=%an%x09%B%x1e').split('\x1e').map(x=>x.trim()).filter(x=>x&&!/^(Ferosah Updates|dependabot|github-actions)/.test(x)&&!/\tMerge /.test(x)).map(x=>'- '+x.split('\t').slice(1).join(' ')).reverse().flatMap(x=>{const notes=x.split('\n').filter(l=>/^(- )?Blog: /.test(l)).map(l=>'- '+l.replace(/^- /,'')),rest=x.split('\n').filter(l=>!/^(- )?Blog: |^Co-Authored|^Claude-Session/i.test(l)).join(' ').replace(/\s+/g,' ').trim().slice(0,600);return notes.length?notes:[rest]})
  const live=JSON.parse(fs.readFileSync('app/live.json','utf8')).stock||[],fresh=live.filter(s=>s.at&&day(s.at)===arg&&!s.removed)
  let scan='';try{const j=JSON.parse(git('show',`origin/scans:${arg.slice(0,7)}.json`)),L=(j.lines||j.scans||Object.values(j).find(Array.isArray)||[]).filter(x=>day(x.at)===arg&&/Speed scan|Site audit/.test(x.t));scan=L.slice(-3).map(x=>'- '+x.t.replace(/ To improve:.*/,'')).join('\n')}catch{}
  console.log(`DAY: ${long(arg)}\n\nWHAT CHANGED ON THE WEBSITE (oldest first)\n${log.join('\n')||'- nothing'}\n\nNEW OR UPDATED PRODUCTS IN STORE: ${fresh.length}\n${fresh.slice(0,12).map(s=>'- '+s.name).join('\n')}\n\nLAST CHECKS OF THE DAY\n${scan||'- none'}\n\nEARLIER POSTS (do not open or end the same way)\n${posts.slice(0,3).map(p=>`# ${p.title}\n${p.body}`).join('\n\n')||'none'}`)}

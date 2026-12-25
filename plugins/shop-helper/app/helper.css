@@ -1,0 +1,9 @@
+/* Shop Helper window. Colours come from the skin */
+#shlpOv .sh-top{display:grid;align-items:stretch;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}#shlpOv .sh-n{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}#shlpOv .sh-n b{display:block;font-size:21px}#shlpOv .sh-n small{color:var(--muted);font-size:13px}
+#shlpOv .sh-bar{height:8px;border-radius:9px;background:var(--accent-soft);overflow:hidden;margin-top:8px}#shlpOv .sh-bar i{display:block;height:100%;background:var(--accent)}
+#shlpOv h3{font-size:16px;margin:22px 2px 8px}#shlpOv .sh-box{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}#shlpOv .sh-box>*{display:flex;gap:12px;align-items:center;padding:11px 14px;min-height:24px;margin:0}#shlpOv .sh-box>:nth-child(even){background:var(--accent-soft)}#shlpOv .sh-box label{cursor:pointer}#shlpOv .sh-box input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+#shlpOv .sh-box span{flex:1;min-width:0;overflow-wrap:anywhere}#shlpOv .sh-box small{display:block;color:var(--muted);font-size:13px;margin-top:2px}#shlpOv .sh-day{align-items:flex-start!important}#shlpOv .sh-day time{flex:0 0 74px;font-weight:600;font-size:13.5px}#shlpOv .sh-box .btn{flex:none}
+#shlpOv .sh-low{color:var(--danger,#b3261e)}#shlpOv footer{align-items:center}#shlpOv #shSay{margin-right:auto;font-size:14px}#shlpOv .sh-ask{margin:14px 0 0;padding:14px;border:1px solid var(--line);border-radius:14px}
+@media(max-width:560px){#shlpOv .sh-box>.sh-name{flex-wrap:wrap}}
+
+:where(html[data-theme="dark"]) #shlpOv .sh-low{color:var(--danger,#dd8f8a)}#shlpOv .sh-n{margin:0!important}#shlpOv .sh-box select{min-height:40px;min-width:84px;padding:0 10px}

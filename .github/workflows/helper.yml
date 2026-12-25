@@ -1,0 +1,56 @@
+name: Shop Helper
+on:
+  schedule:
+    - cron: '40 4-9 * * *'   # from 12:40 am in Trinidad, every hour until the day's work is done; a finished day is not done twice
+  workflow_dispatch:
+    inputs:
+      again: { type: boolean, description: Run again although the day is done, default: false }
+permissions:
+  contents: write
+  actions: read
+  id-token: write   # GitHub signs the request to ferosa-helper; there is no key
+concurrency:
+  group: shop-helper
+jobs:
+  help:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+      - name: Do the night's work
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.again && '1' || '' }}
+        run: |
+          url=https://github.com/${{ github.repository }}.git
+          mkdir "$RUNNER_TEMP/notes" && cd "$RUNNER_TEMP/notes" && git init -q -b helper
+          if git ls-remote --exit-code -q --heads "$url" helper >/dev/null; then git fetch -q --depth 1 "$url" helper && git checkout -q FETCH_HEAD -- .; else test $? -eq 2; fi
+          cd "$GITHUB_WORKSPACE" && node .github/helper.mjs "$RUNNER_TEMP/notes"
+          git add -A updates data/helper 2>/dev/null || git add -A updates
+          if ! git diff --cached --quiet; then node .github/items.mjs; git add -A updates item shop/in-store; node .github/sitemap.mjs; git add sitemap.xml; fi
+          git diff --cached --stat | tail -1
+      - name: Put it online
+        env:
+          PUSH_TOKEN: ${{ secrets.UPDATES_PUSH_TOKEN || github.token }}
+          NOTES_TOKEN: ${{ github.token }}
+          FROM: ${{ github.sha }}
+        run: |
+          url=https://github.com/${{ github.repository }}.git
+          who=(-c user.name="Ferosah Updates" -c user.email="github-actions[bot]@users.noreply.github.com")
+          if ! git diff --cached --quiet; then
+            git "${who[@]}" commit -qm "Shop Helper: blog post and product texts"
+            auth=$(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0); echo "::add-mask::$auth"
+            for n in 1 2 3; do git "${who[@]}" pull -q --rebase "$url" main && git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push -q "$url" HEAD:main && break; test $n -lt 3; sleep 5; done
+            node .github/indexnow.mjs "$FROM" || true
+          fi
+          cd "$RUNNER_TEMP/notes" && git add -A && if ! git diff --cached --quiet; then
+            git "${who[@]}" commit -qm "Shop Helper: notes"
+            auth=$(printf 'x-access-token:%s' "$NOTES_TOKEN" | base64 -w0); echo "::add-mask::$auth"
+            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push -qf "$url" helper
+          fi
