@@ -26,7 +26,9 @@ const DIR='images/now/',keep=new Set();for(const i of stock){const m=/^data:imag
  const bytes=Buffer.from(m[2],'base64'),name=crypto.createHash('sha256').update(bytes).digest('hex').slice(0,16)+'.'+m[1];fs.mkdirSync(DIR,{recursive:true});fs.writeFileSync(DIR+name,bytes);keep.add(name);i.img=DIR+name}
 if(fs.existsSync(DIR))for(const f of fs.readdirSync(DIR))if(!keep.has(f))fs.unlinkSync(DIR+f)
 /* the first two cards, as the shop sorts them: newest first */
-const small=u=>/beadsmith\.com\/site\/Product_Images\//.test(u)?u+'?resizeid=2&resizeh=300&resizew=300':/images\/legacy\/[^/]+\.jpe?g$/.test(u)?u.replace(/images\/legacy\/([^/]+)\.jpe?g$/,'images/legacy/t/$1.webp'):u
+// our own copy on Cloudflare when there is one, as plugins/extensions/image-source.js asks for it
+const own=((config.texts||{})['__ferosa_image_source_v1']||'cloudflare')!=='original',none=own&&fs.readFileSync('plugins/extensions/picture-missing.bin'),copy=u=>{if(!own)return '';const c=sum(u),has=[0,1,2,3].every(i=>{const v=parseInt(c.slice(i*8,i*8+8),16)%(none.length*8);return none[v>>3]&1<<(v&7)});return has?'':`https://ferosa-pics-${c[0]<'8'?1:2}.stealtosvra.workers.dev/img/${c}.webp`}
+const small=u=>/beadsmith\.com\/site\/Product_Images\//.test(u)?copy(u)||u+'?resizeid=2&resizeh=300&resizew=300':/images\/legacy\/[^/]+\.jpe?g$/.test(u)?u.replace(/images\/legacy\/([^/]+)\.jpe?g$/,'images/legacy/t/$1.webp'):u
 const legacy=[1,2].map(n=>'images/legacy/t/FL-'+n+'.webp'),shown=stock.filter(i=>!i.removed&&inStore(i)&&i.name&&+i.price>0),pics=[...shown.map(i=>i.img?small(i.img):''),...legacy].slice(0,2).filter(Boolean)
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;'),json=o=>JSON.stringify(o).replaceAll('<','\\u003c').replace(/[\u2028\u2029]/g,' ')
 const block='<!--NOW-->'+pics.map(u=>`<link rel="preload" as="image" href="${esc(u)}" fetchpriority="high">`).join('')+`<script>window.ferosaNow=${json({stock,config})};try{localStorage.getItem("ferosa-public")||localStorage.setItem("ferosa-public",JSON.stringify(ferosaNow.config))}catch(e){}</script><!--/NOW-->`

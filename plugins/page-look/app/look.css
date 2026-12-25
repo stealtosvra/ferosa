@@ -1,0 +1,7 @@
+/* Page Look: the shop's skin on every page of its own. look.js puts the shop's present colours over these; these are the beads skin's.
+   Write styles for new pages with these names, never with a colour code. */
+:root{color-scheme:light;--lk-bg:#faf7f4;--lk-panel:#fff;--lk-ink:#2b2230;--lk-muted:#665a6b;--lk-line:#ebe4e0;--lk-accent:#8a3b6b;--lk-on:#fff;--lk-head:#fbe8f0;--lk-link:var(--lk-accent);--lk-soft:color-mix(in oklab,var(--lk-accent) 11%,var(--lk-panel))}
+@media screen{:root[data-theme=dark]{color-scheme:dark;--lk-bg:#16111a;--lk-panel:#211a25;--lk-ink:#efe7f0;--lk-muted:#a99dad;--lk-line:#3a2f3e;--lk-accent:#a8487f;--lk-head:#33253a;--lk-link:color-mix(in oklab,var(--lk-accent) 45%,#fff);--lk-soft:color-mix(in oklab,var(--lk-accent) 26%,var(--lk-panel))}}
+.lk-btn{font:600 15px/1 inherit;font-family:inherit;margin-left:auto;min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid var(--lk-link);background:var(--lk-panel);color:var(--lk-link);cursor:pointer}
+@media print{.lk-btn{display:none}}
+

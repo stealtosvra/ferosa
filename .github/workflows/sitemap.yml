@@ -2,7 +2,7 @@ name: Product pages and sitemap
 on:
   push:
     branches: [main]
-    paths: ['**/*.html', '**/*.htm', 'sitemap.xml', 'legacy-data.js', '.github/sitemap.mjs', '.github/items.mjs', '.github/rules.mjs', 'plugins/site-diagnosis/rules.json', 'plugins/site-diagnosis/app/**', 'plugins/extensions/**', '.github/pack.mjs', 'plugins/data-protection/settings.json', 'plugins/data-protection/build.mjs', 'plugins/data-protection/policies/**']
+    paths: ['**/*.html', '**/*.htm', 'sitemap.xml', 'legacy-data.js', '.github/sitemap.mjs', '.github/items.mjs', '.github/rules.mjs', 'plugins/site-diagnosis/rules.json', 'plugins/site-diagnosis/app/**', 'plugins/extensions/**', '.github/pack.mjs', 'plugins/data-protection/settings.json', 'plugins/data-protection/build.mjs', 'plugins/data-protection/policies/**', 'plugins/page-look/**']
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,6 +20,7 @@ jobs:
           node .github/pack.mjs
           node .github/items.mjs
           node plugins/data-protection/build.mjs
+          node plugins/page-look/build.mjs
           node .github/rules.mjs
           node .github/sitemap.mjs
           git add -A -- plugins/extensions/pack.css sitemap.xml item shop/in-store ':(glob)**/*.html'

@@ -2,7 +2,7 @@
  "v": 1,
  "on": true,
  "version": 1,
- "at": "2026-12-24",
+ "at": "2026-12-24T23:40:00.000Z",
  "profile": "tt",
  "days": 180,
  "reload": false,
@@ -27,7 +27,8 @@
   "accent": "#8a3b6b",
   "radius": 16,
   "image": "",
-  "button": true
+  "button": true,
+  "skin": true
  },
  "text": {
   "title": "Your privacy choices",
@@ -168,6 +169,12 @@
      "t": "storage",
      "life": "Until you clear it",
      "why": "A shipment notice you closed"
+    },
+    {
+     "n": "shop-look",
+     "t": "storage",
+     "life": "Until you clear it",
+     "why": "The shop's colours, so every page looks the same"
     }
    ]
   },
@@ -235,12 +242,24 @@
    "cookies": []
   },
   {
+   "id": "copies",
+   "name": "Copies of product pictures",
+   "provider": "Ferosa the Beads Lady, on Cloudflare",
+   "cat": "necessary",
+   "on": true,
+   "purpose": "Shows the product pictures from the shop's own storage",
+   "gets": "Your internet address",
+   "country": "United States and other countries",
+   "builtin": true,
+   "cookies": []
+  },
+  {
    "id": "supplier",
    "name": "Product pictures",
    "provider": "BeadSmith",
    "cat": "necessary",
    "on": true,
-   "purpose": "Shows the supplier's product pictures",
+   "purpose": "Shows the supplier's picture when the shop has no copy of its own",
    "gets": "Your internet address",
    "country": "United States",
    "builtin": true,

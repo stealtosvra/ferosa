@@ -1,0 +1,15 @@
+{
+  "id": "page-look",
+  "name": "Page Look",
+  "icon": "🎨",
+  "version": "1.0.0",
+  "description": "Gives the pages of their own, the cookie banner and new windows the colours of the shop's skin, in light and in dark.",
+  "since": "2026-12-24T00:00:00Z",
+  "type": "plugin",
+  "server": false,
+  "plain": [
+    "app/look.css",
+    "app/look.js",
+    "build.mjs"
+  ]
+}

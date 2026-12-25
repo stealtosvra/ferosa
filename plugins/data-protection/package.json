@@ -2,7 +2,7 @@
   "id": "data-protection",
   "name": "Data Protection",
   "icon": "🔏",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Privacy choices before anything optional loads, a cookie list, numbered policies, notices on forms, a Privacy Centre with a request list, and a copy of everything held about one person.",
   "tile": {
     "go": "privacy",
