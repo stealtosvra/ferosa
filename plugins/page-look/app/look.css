@@ -4,4 +4,5 @@
 @media screen{:root[data-theme=dark]{color-scheme:dark;--lk-bg:#16111a;--lk-panel:#211a25;--lk-ink:#efe7f0;--lk-muted:#a99dad;--lk-line:#3a2f3e;--lk-accent:#a8487f;--lk-head:#33253a;--lk-link:color-mix(in oklab,var(--lk-accent) 45%,#fff);--lk-soft:color-mix(in oklab,var(--lk-accent) 26%,var(--lk-panel))}}
 .lk-btn{font:600 15px/1 inherit;font-family:inherit;margin-left:auto;min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid var(--lk-link);background:var(--lk-panel);color:var(--lk-link);cursor:pointer}
 @media print{.lk-btn{display:none}}
+footer{padding-bottom:58px}@media print{footer{padding-bottom:0}}
 
