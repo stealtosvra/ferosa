@@ -20,6 +20,6 @@ const calSrc=(()=>{
   {id:'roles',name:'Role Applications',icon:'🎖️',on:()=>on('roles'),load:async()=>(await post('admin.roles','apps')).map(a=>({at:a.applied,t:a.name||'Application',s:`${a.no} · ${cap(a.role)} · ${cap(a.status)}`,open:tile('roles')}))},
   {id:'visits',name:'Visits',icon:'📈',on:()=>on('site-visits'),load:async()=>{const v=(await get('admin.visits')).visits||{};return Object.entries(v.days||{}).map(([d,n])=>({at:d,t:`${(+n||+(n&&n.n)||0).toLocaleString()} visits`,s:'',sum:+n||0,open:()=>statsOpen()}))}}
  ];
- const all=()=>[...L,...(window.calSources||[])].filter(s=>{try{return !s.on||s.on()}catch{return false}}),kept={};
+ const all=()=>[...L,...(window.calSources||[]),...calAuto.all()].filter(s=>{try{return !s.on||s.on()}catch{return false}}),kept={};
  // kept for five minutes, so going through the months asks nothing again
  return {all,of:id=>all().find(s=>s.id===id),load:(s,again)=>{const k=kept[s.id];if(k&&!again&&Date.now()-k.at<3e5)return k.p;const p=Promise.resolve().then(()=>s.load()).then(l=>l.map(e=>({...e,src:s,day:calDay(e.at),last:calDay(e.end)||calDay(e.at)})).filter(e=>e.day));kept[s.id]={at:Date.now(),p};p.catch(()=>{delete kept[s.id]});return p}}})();

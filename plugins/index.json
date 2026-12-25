@@ -801,8 +801,8 @@
    "id": "calendar",
    "name": "Calendar",
    "icon": "📅",
-   "version": "1.0.0",
-   "description": "Shows anything with a date on a calendar, from a button in each window, and keeps a website calendar of updates, downtimes, errors and a summary of every day.",
+   "version": "1.1.0",
+   "description": "Shows anything with a date on a calendar, from a button in each window and the Admin Menu, and keeps a website calendar of updates, security and speed scans, downtimes, errors and a summary of every day.",
    "tile": {
     "go": "calendar",
     "label": "Calendar",
@@ -812,7 +812,7 @@
    "since": "2026-12-29T00:00:00Z",
    "type": "plugin",
    "server": false,
-   "hash": "ad129579db66",
+   "hash": "3f2796f5e8c9",
    "files": [
     "admin.json",
     "public.json"

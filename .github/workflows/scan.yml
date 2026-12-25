@@ -1,0 +1,61 @@
+name: Security and speed scan (Calendar)
+on:
+  schedule:
+    - cron: '23 10 * * *'   # every day, 6:23 am in Trinidad; GitHub may start it late
+  push:
+    branches: [main]
+    paths: ['index.html', 'admin.html', 'plugins/**', '.github/scan.mjs', '.github/workflows/scan.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: scan
+  cancel-in-progress: true   # several updates in a row: only the last one is scanned
+jobs:
+  speed:   # Lighthouse comes from npm, so it runs on its own, without a key that can write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Wait until the update is online
+        if: github.event_name == 'push'
+        run: sleep 180
+      - name: Speed on a phone and on a desktop
+        run: |
+          mkdir speed
+          npx -y lighthouse@13.9.1 https://ferosah.com/ --quiet --chrome-flags="--headless=new" --output=json --output-path=speed/mobile.json || true
+          npx -y lighthouse@13.9.1 https://ferosah.com/ --preset=desktop --quiet --chrome-flags="--headless=new" --output=json --output-path=speed/desktop.json || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: speed, path: speed/, retention-days: 14, if-no-files-found: ignore }
+  write:
+    needs: speed
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write   # only for the branch "scans"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: main
+          sparse-checkout: |
+            /.github/scan.mjs
+            /updates/vendor/package.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with: { name: speed, path: '${{ runner.temp }}/speed' }
+      # the notes live on a branch of their own with a single commit, like the watcher's
+      - name: Security checks, and write everything down
+        env:
+          PUSH_TOKEN: ${{ github.token }}
+          REPORTS: ${{ runner.temp }}/speed
+        run: |
+          url=https://github.com/${{ github.repository }}.git
+          mkdir "$RUNNER_TEMP/notes" && cd "$RUNNER_TEMP/notes" && git init -q -b scans
+          if git ls-remote --exit-code -q --heads "$url" scans >/dev/null; then git fetch -q --depth 1 "$url" scans && git checkout -q FETCH_HEAD -- .; else test $? -eq 2; fi
+          cd "$GITHUB_WORKSPACE" && GH_TOKEN="$PUSH_TOKEN" node .github/scan.mjs "$RUNNER_TEMP/notes"
+          cd "$RUNNER_TEMP/notes" && git add -A
+          git -c user.name="Ferosah Updates" -c user.email="github-actions[bot]@users.noreply.github.com" commit -qm "Website scanned"
+          auth=$(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0); echo "::add-mask::$auth"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push -qf "$url" scans
