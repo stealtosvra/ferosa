@@ -39,7 +39,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write   # main (the repairs) and the branch "scans" (the note for the Calendar)
-      actions: write    # one more speed scan when a result was low
+      actions: write    # one more speed scan when a result was low, or a new start page
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false, ref: main, fetch-depth: 60 }
@@ -68,3 +68,5 @@ jobs:
             git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push -q --force-with-lease=scans:$old "$url" HEAD:scans && break; sleep 20
           done
           if node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.env.RUNNER_TEMP+"/out/repair.json","utf8")).again?0:1)'; then gh workflow run scan.yml -R ${{ github.repository }} --ref main; fi
+          # an old start page: build it again (now.yml asks the order system and publishes it; the scan that follows looks again)
+          if node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.env.RUNNER_TEMP+"/out/repair.json","utf8")).start?0:1)'; then gh workflow run now.yml -R ${{ github.repository }} --ref main; fi

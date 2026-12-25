@@ -3,6 +3,7 @@
       (an update that was published with the lock switched off on purpose says so in its message and stays)
    2. every page is built again: product pages, titles, search data, web addresses, privacy, help and sitemap (the same steps as sitemap.yml)
    3. pictures get their size and a description, and pictures that are far too heavy are made lighter in place
+   4. a start page that no longer fits the order system (the shop had to draw its products twice, or the cover showed other products first) is built again
    What needs a person is written down for the Calendar. It never touches prices, stock, texts or settings, and never repairs its own repair.
    node .github/repair.mjs [folder with the scan's notes]   → repair.json in RUNNER_TEMP (or here with DRY=1, which commits nothing) */
 import fs from 'node:fs'
@@ -45,10 +46,13 @@ const changed=git('status','--porcelain','--untracked-files=all','--','*.html','
 const pages=changed.filter(l=>/\.html$/.test(l)).length;if(pages&&!pics)did.push(`renewed ${pages} page${pages>1?'s':''}`)
 if(changed.length&&!DRY){git('add','-A','--','*.html','sitemap.xml','images','plugins/extensions/pack.css',...(fs.existsSync('_redirects')?['_redirects']:[]));if(git('diff','--cached','--name-only'))git(...as,'commit','-qm','Repair: '+(did.at(-1)||'pages renewed'))}
 /* what the scan found and a machine should not decide */
-let again=false,retry='';if(NOTES)try{const A=new Function(read('plugins/site-diagnosis/app/engine.js')+'\n'+read('plugins/site-diagnosis/app/audit.js')+';return sdAudit')(),a=JSON.parse(read(NOTES+'/audit.json')),l=JSON.parse(read(NOTES+'/lock.json')),before=(()=>{try{return JSON.parse(read(NOTES+'/repair.json'))}catch{return {}}})();retry=before.retry||''
+const before=(()=>{try{return JSON.parse(read(path.join(NOTES||path.join(process.env.RUNNER_TEMP||'.','notes'),'repair.json')))}catch{return {}}})()   // what was noted last time
+let start=false,again=false,retry=before.retry||'',renew=before.renew||'';if(NOTES)try{const A=new Function(read('plugins/site-diagnosis/app/engine.js')+'\n'+read('plugins/site-diagnosis/app/audit.js')+';return sdAudit')(),a=JSON.parse(read(NOTES+'/audit.json')),l=JSON.parse(read(NOTES+'/lock.json'))
  if(Date.now()-Date.parse(a.at)<864e5)for(const [k,v] of Object.entries(a.found||{})){const c=A.CHECKS[k];if(c&&c[1]==='E')need.push(`${c[2]}: ${v.n} (${v.urls[0]||''}). ${c[3]||''}`)}
+ // the parts the scan found missing on the live website. An old start page is something a machine can put right: at most once in three hours, after that a person hears about it
+ const gone=(l.parts||[]).filter(p=>p.ok===false).map(p=>p.n);if(l.fix==='start'&&Date.now()-Date.parse(l.at)<72e5&&!(Date.now()-Date.parse(renew)<108e5)){renew=new Date().toISOString();start=true;did.push('built the start page again with the newest stock ('+gone.join('; ')+')')}else for(const n of gone)need.push(n)
  // GitHub's machines differ in speed: a low result is measured once more before anybody is told
  if(l.score&&l.low&&l.low.length){const sha=git('rev-parse','HEAD');again=!did.length&&before.retry!==sha;if(again)retry=sha;else need.push('Speed test: '+l.low.join(', '))
   if(again)did.push('asked for the speed test once more: '+l.low.join(', '))}
 }catch(e){console.log('no notes:',e.message)}
-fs.writeFileSync(OUT,JSON.stringify({at:new Date().toISOString(),did,need,again,retry,line:`🔧 Repairs: ${did.length?did.join('; '):'nothing to repair'}${need.length?'. Needs you: '+need.join('; '):''}`.slice(0,280)},null,1));console.log(read(OUT))
+fs.writeFileSync(OUT,JSON.stringify({at:new Date().toISOString(),did,need,again,retry,start,renew,line:`🔧 Repairs: ${did.length?did.join('; '):'nothing to repair'}${need.length?'. Needs you: '+need.join('; '):''}`.slice(0,280)},null,1));console.log(read(OUT))

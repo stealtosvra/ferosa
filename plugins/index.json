@@ -462,7 +462,7 @@
    "type": "site",
    "name": "Storefront",
    "icon": "🛍️",
-   "version": "1.0.5",
+   "version": "1.0.6",
    "description": "The storefront: catalogue, In store / Order in, filters, product details, cart, pre-orders, accounts, requests, the shop admin and order inbox — with supplier catalogues, in-store stock, price labels, the size picker and deliveries built in.",
    "sites": [
     "beadstore",
@@ -536,7 +536,7 @@
      "server": false
     }
    ],
-   "hash": "282002dabab0",
+   "hash": "bf0dc36335bc",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",
@@ -759,7 +759,7 @@
    "id": "code-editor",
    "name": "Code Editor",
    "icon": "👩‍💻",
-   "version": "1.1.1",
+   "version": "1.1.2",
    "description": "Every file of the website and the order system in the admin: open, edit with colours, add, delete and publish. Checks the code first and renews what depends on it. Speed Lock stops an update that would lose the speed score.",
    "tile": {
     "go": "code",

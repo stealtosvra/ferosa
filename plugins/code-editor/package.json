@@ -2,7 +2,7 @@
   "id": "code-editor",
   "name": "Code Editor",
   "icon": "👩‍💻",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Every file of the website and the order system in the admin: open, edit with colours, add, delete and publish. Checks the code first and renews what depends on it. Speed Lock stops an update that would lose the speed score.",
   "tile": {
     "go": "code",

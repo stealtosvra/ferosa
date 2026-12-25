@@ -28,6 +28,7 @@
  }
  // pictures saved as img/<code>.webp (a folder that is gone) get the supplier's own address before anything is drawn
  const pictures=rows=>Promise.all(rows.map(async r=>{if(/img\/[a-f0-9]{32}\.webp/i.test(r.img||'')&&window.ferosaPicOf)r.img=await ferosaPicOf(r.img,r.sku).catch(()=>'')||r.img}));
+ const same=(a,b)=>String(a??'')===String(b??'');   // no number of pieces: '' in the order system's answer, left out in the page. The same thing, so no reason to draw the shop again
  const versions=new Map();
  let removedIds=[];
  // the page brings the latest stock along (.github/now.mjs): it is in the list from the first drawing on, and the order system's answer corrects it
@@ -54,7 +55,7 @@
        if(it){items.splice(items.indexOf(it),1);removedIds.push(it.id);index.delete(r.pid)}
        continue;
      }
-     if(!reset&&(!r.pack||(+it?.bundle<=1&&it?.receiptPack===r.pack))&&it?.stockStamp===r.at&&+it.price===+r.price&&it.qty===r.qty&&it.name===r.name&&(!admin||!r.catalogEdit||it.privateStamp===r.at))continue;
+     if(!reset&&(!r.pack||(+it?.bundle<=1&&it?.receiptPack===r.pack))&&it?.stockStamp===r.at&&+it.price===+r.price&&same(it.qty,r.qty)&&it.name===r.name&&(!admin||!r.catalogEdit||it.privateStamp===r.at))continue;
      if(r.catalogEdit&&!r.pack){
        let parent=null;
        for(const c of r.categoryPath||[]){
@@ -108,7 +109,7 @@
      const changed=merge(),deleted=removedIds.splice(0);
      if(admin&&deleted.length)await Store.delMany('items',deleted);
      if(admin&&changed.length)await Store.putMany('items',changed);
-     if(changed.length||deleted.length){renderAll();if(typeof viewing!=='undefined'&&viewing&&q('#viewOv.open')&&changed.some(i=>i.id===viewing.id))openView(viewing.id);window.dispatchEvent(new Event('stock-updated'))}
+     if(changed.length||deleted.length){if(!admin){renderAll.first=0;try{performance.mark('ferosa-stock '+changed.map(i=>i.pid).concat(deleted).slice(0,5).join(' '))}catch(e){}}renderAll();if(typeof viewing!=='undefined'&&viewing&&q('#viewOv.open')&&changed.some(i=>i.id===viewing.id))openView(viewing.id);window.dispatchEvent(new Event('stock-updated'))}
    }finally{busy=false}
  }
  function draft(x){
@@ -279,7 +280,8 @@
    };
    rename();
    let scheduled=false;
-   new MutationObserver(()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;rename()})}}).observe(document.body,{childList:true,subtree:true});
+   const word=/store\s*catalog|sold in/i;
+   new MutationObserver(L=>{if(!scheduled&&L.some(m=>[...m.addedNodes].some(n=>word.test(n.textContent||'')))){scheduled=true;requestAnimationFrame(()=>{scheduled=false;rename()})}}).observe(document.body,{childList:true,subtree:true});
    if(admin&&typeof SHIP!=='undefined'){
      const put=Store.put,del=Store.del;
      async function publish(i,removed=false){
@@ -391,7 +393,7 @@
      if(lastItems===items&&stamp===items.length&&records.every(r=>{
        if(!(r.pack>1))return true;
        const it=items.find(i=>i.pid===r.pid||i.id===r.id);
-       return it&&it.receiptPack===r.pack&&+it.bundle===1&&+it.price===+r.price&&it.qty===r.qty;
+       return it&&it.receiptPack===r.pack&&+it.bundle===1&&+it.price===+r.price&&same(it.qty,r.qty);
      }))return;
      lastItems=items;stamp=items.length;
      const changes=merge(),deleted=removedIds.splice(0);
