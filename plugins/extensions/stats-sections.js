@@ -15,7 +15,9 @@
   body.querySelector('.vz-pvtop')?.remove();
   for(const c of body.querySelectorAll('.vz-kpi,.vz-card'))if(GONE.test(key(c.querySelector('small,h4'))))c.remove();
   const visits=body.querySelector('.vz-visits'),numbers=visits?.nextElementSibling;   // the visits card joins the other numbers
-  if(numbers?.matches('.vz-kpis')){numbers.prepend(...visits.children);visits.remove()}
+  if(numbers?.matches('.vz-kpis')){numbers.prepend(...visits.children);visits.remove();
+   const u=window.ferosaStudioUse;if(u&&typeof kpi2==='function'){const last=[...Array(30)].map((_,k)=>+(u.days||{})[new Date(Date.now()-(29-k)*864e5).toLocaleDateString('en-CA',{timeZone:'America/Port_of_Spain'})]||0),t=document.createElement('template'),since=Object.keys(u.days||{}).sort()[0];   // the Bead Studio: how often it was opened, and who is in it now
+    t.innerHTML=kpi2('Times the Bead Studio was used',fmtN(u.total),`${fmtN(last[29])} today · ${fmtN(last.reduce((a,b)=>a+b,0))} in the last 30 days · ${fmtN(u.live)} in it now${since?` · since ${new Date(since+'T12:00').toLocaleDateString()}`:''}`,'📿',sparkline(last,'var(--series-2)'));numbers.firstElementChild.after(...t.content.childNodes)}}
   for(const h of body.querySelectorAll('.vz-card h4')){const t=key(h),ic=CHARTS.find(([re])=>re.test(t));if(ic)h.insertAdjacentHTML('afterbegin','<span class="secIc" aria-hidden="true">'+ic[1]+'</span>')}
   body.querySelectorAll('h3.vz-sec').forEach((h,n)=>{
    const grid=h.nextElementSibling,id=key(h),[ic,name]=SECTIONS[id]||['📁',h.textContent];
