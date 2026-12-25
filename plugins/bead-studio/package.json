@@ -2,19 +2,21 @@
   "id": "bead-studio",
   "name": "Bead Studio",
   "icon": "📿",
-  "version": "1.0.1",
-  "description": "Edit the Bead Studio: rename products, hide them, move them to Tools and Misc, and name its tabs.",
+  "version": "2.0.0",
+  "description": "The 3D jewellery designer of the shop: who may use it (sign-in, or a number of collected orders), its options, every text, its tabs and its products.",
   "tile": {
     "go": "beadstudio",
     "label": "Bead Studio",
-    "sub": "Names, tabs and hidden products of the 3D designer",
-    "open": "bstOpen"
+    "sub": "Design jewellery in 3D with your products",
+    "open": "bstStudio"
   },
+  "wire": "bstWire",
   "since": "2027-01-01T00:00:00Z",
   "type": "plugin",
   "server": false,
   "plain": [
     "app/window.js",
-    "app/studio.css"
+    "app/studio.css",
+    "app/studio.js"
   ]
 }

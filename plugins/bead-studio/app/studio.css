@@ -5,5 +5,8 @@
 #bstOv .bs-low{color:var(--danger,#b3261e)}#bstOv footer{align-items:center}#bstOv #bsSay{margin-right:auto;font-size:14px}#bstOv .bs-ask{margin:0 0 14px;padding:14px;border:1px solid var(--line);border-radius:14px}
 @media(max-width:560px){#bstOv .bs-box>div{flex-wrap:wrap}#bstOv .bs-box span{flex:1 0 calc(100% - 72px)}}
 #bstOv :is(.bs-find,.bs-box) :is(input[type=search],input:not([type]),select){min-height:42px;padding:0 11px;border-radius:9px;font-size:15px}#bstOv .bs-box select{padding-right:28px}
+#bstOv .bs-set>label{box-sizing:border-box;width:100%;max-width:100%;display:flex;gap:14px;align-items:center;font-size:15px;cursor:pointer}#bstOv .bs-set b{display:block}#bstOv .bs-set input[type=number]{width:84px;min-height:42px;padding:0 11px;border-radius:9px;flex:none}#bstOv .bs-set :is(select,input[type=checkbox]){flex:none}
+#bstOv .bs-kinds{display:flex;flex-wrap:wrap;gap:8px}#bstOv .bs-kinds label{display:flex;align-items:center;gap:8px;margin:0;padding:9px 14px;border:1px solid var(--line);border-radius:99px;background:var(--panel);font-size:14px;cursor:pointer}#bstOv .bs-kinds input{width:18px;height:18px;accent-color:var(--accent)}#bstOv .bs-find .btn{flex:none}
+#bstOv .bs-set>label>:is(input,select){box-sizing:border-box;margin:0}#bstOv .bs-set>label>select{width:auto;max-width:46%;min-width:0;padding-right:28px}#bstOv .bs-set>label>span{flex:1 1 0}
 
 :where(html[data-theme="dark"]) #bstOv .bs-low{color:var(--danger,#dd8f8a)}

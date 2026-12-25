@@ -1,1 +1,19 @@
-{"tabs":{},"items":{}}
+{
+ "edition": "main",
+ "access": {
+  "signIn": true,
+  "sales": {
+   "on": false,
+   "min": 3
+  }
+ },
+ "options": {
+  "start": "bracelet",
+  "wires": 5,
+  "orderIn": true,
+  "hide": []
+ },
+ "texts": {},
+ "tabs": {},
+ "items": {}
+}

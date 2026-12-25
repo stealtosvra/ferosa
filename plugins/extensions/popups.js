@@ -12,7 +12,7 @@ dialog::backdrop{opacity:0;transition:opacity .24s ease,overlay .24s allow-discr
 @media (prefers-reduced-motion:reduce){.overlay{transition:opacity .2s ease,visibility 0s linear .2s!important}.overlay.open{transition:opacity .2s ease,visibility 0s!important}dialog,dialog[open]{transform:none}}`;
  document.head.append(css);
  // what the page behind the pop-ups shows: if a button changed it (go to a category, a search), nobody wants the old pop-up back on top
- const page=()=>{try{return [location.pathname,state.cat,state.q,state.event,typeof shopMode!=='undefined'?shopMode:'',[...state.tags].join()].join('|')}catch{return location.pathname}};
+ const page=()=>{try{return [location.pathname,!!(window.ferosaStudio&&ferosaStudio.on),state.cat,state.q,state.event,typeof shopMode!=='undefined'?shopMode:'',[...state.tags].join()].join('|')}catch{return location.pathname}};
  function show(e){   // open a pop-up again; ones that show a product are drawn afresh, it may have been edited meanwhile
    if(e.id==='viewOv'&&typeof viewing!=='undefined'&&viewing&&typeof openView==='function'){
      const it=items.find(i=>i.id===viewing.id);if(!it)return back();

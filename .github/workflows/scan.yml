@@ -4,7 +4,7 @@ on:
     - cron: '23 10 * * *'   # every day, 6:23 am in Trinidad; GitHub may start it late
   push:
     branches: [main]
-    paths: ['index.html', 'admin.html', 'plugins/**', '.github/scan.mjs', '.github/audit*.mjs', '.github/speed-lock.mjs', '.github/workflows/scan.yml']
+    paths: ['**', '!**/*.md']   # every edit, whatever it was
   workflow_dispatch:
 permissions:
   contents: read
