@@ -64,3 +64,5 @@ export const total=lines=>Math.round(lines.reduce((a,l)=>a+l.product.price*l.qty
 /* the link that hands a design to the shop: [{product, qty}] with qty in packs. The customer sees the list there and says yes; the shop uses its own prices */
 export function cartLink(lines,name=''){const m=new Map();for(const {product:p,qty} of lines){const q=Math.floor(qty);if(!p||!NO.test(p.no)||!(q>0))throw Error('Give a product of the shop and a quantity');m.set(p.no,{p,q:Math.min(999,(m.get(p.no)?.q||0)+q)})}if(!m.size||m.size>100)throw Error('A design needs 1 to 100 different products');const f=[...new Set([...m.values()].map(x=>x.p.file).filter(n=>n>=0))]
  return HOME+'#add='+[...m].map(([no,x])=>no+'*'+x.q).join(',')+(f.length?'&in='+f.join('.'):'')+(name?'&design='+encodeURIComponent(String(name).slice(0,60)):'')}
+/* hands a design over from the app: inside the shop's Studio tab the shop takes it without loading again; anywhere else its page opens */
+export function sendToShop(lines,name=''){const u=cartLink(lines,name);if(window.parent!==window)window.parent.postMessage({ferosa:'design',hash:u.slice(u.indexOf('#'))},new URL(HOME).origin);else location.href=u}
