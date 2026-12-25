@@ -4,7 +4,7 @@ on:
     - cron: '23 * * * *'   # every hour; it only saves when something changed
   push:
     branches: [main]
-    paths: ['.github/now.mjs', '.github/workflows/now.yml']
+    paths: ['index.html', '.github/now.mjs', '.github/workflows/now.yml']
   workflow_dispatch:
 permissions:
   contents: write

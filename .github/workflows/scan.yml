@@ -4,7 +4,7 @@ on:
     - cron: '23 10 * * *'   # every day, 6:23 am in Trinidad; GitHub may start it late
   push:
     branches: [main]
-    paths: ['index.html', 'admin.html', 'plugins/**', '.github/scan.mjs', '.github/audit*.mjs', '.github/workflows/scan.yml']
+    paths: ['index.html', 'admin.html', 'plugins/**', '.github/scan.mjs', '.github/audit*.mjs', '.github/speed-lock.mjs', '.github/workflows/scan.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,7 +22,7 @@ jobs:
       - name: Speed on a phone and on a desktop
         run: |
           mkdir speed
-          npx -y lighthouse@13.9.1 https://ferosah.com/ --quiet --chrome-flags="--headless=new" --output=json --output-path=speed/mobile.json || true
+          for n in 1 2 3; do npx -y lighthouse@13.9.1 https://ferosah.com/ --quiet --chrome-flags="--headless=new" --output=json --output-path=speed/mobile-$n.json || true; done   # the middle one counts
           npx -y lighthouse@13.9.1 https://ferosah.com/ --preset=desktop --quiet --chrome-flags="--headless=new" --output=json --output-path=speed/desktop.json || true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: speed, path: speed/, retention-days: 14, if-no-files-found: ignore }
@@ -41,6 +41,8 @@ jobs:
           sparse-checkout: |
             /.github/scan.mjs
             /.github/audit.mjs
+            /.github/speed-lock.mjs
+            /plugins/code-editor/app/speedlock.js
             /.github/audit-read.mjs
             /plugins/site-diagnosis/app/
             /updates/vendor/package.json
@@ -57,7 +59,8 @@ jobs:
           url=https://github.com/${{ github.repository }}.git
           mkdir "$RUNNER_TEMP/notes" && cd "$RUNNER_TEMP/notes" && git init -q -b scans
           if git ls-remote --exit-code -q --heads "$url" scans >/dev/null; then git fetch -q --depth 1 "$url" scans && git checkout -q FETCH_HEAD -- .; else test $? -eq 2; fi
-          cd "$GITHUB_WORKSPACE" && node .github/audit.mjs "$RUNNER_TEMP/notes"
+          cd "$GITHUB_WORKSPACE" && { node .github/speed-lock.mjs "$RUNNER_TEMP/notes" || true; }
+          node .github/audit.mjs "$RUNNER_TEMP/notes"
       - name: Security checks, and write everything down
         env:
           PUSH_TOKEN: ${{ github.token }}
