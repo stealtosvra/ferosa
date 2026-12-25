@@ -24,14 +24,20 @@ for(const i of stock){const code=(/^(?:https?:\/\/(?:www\.)?ferosah\.com)?\/?img
 /* a photo kept inside the record itself becomes a small file, so the page stays light */
 const DIR='images/now/',keep=new Set();for(const i of stock){const m=/^data:image\/(webp|jpeg|png);base64,([A-Za-z0-9+/=]+)$/.exec(i.img||'');if(!m){if(/^data:/.test(i.img||''))delete i.img;continue}
  const bytes=Buffer.from(m[2],'base64'),name=crypto.createHash('sha256').update(bytes).digest('hex').slice(0,16)+'.'+m[1];fs.mkdirSync(DIR,{recursive:true});fs.writeFileSync(DIR+name,bytes);keep.add(name);i.img=DIR+name}
-if(fs.existsSync(DIR))for(const f of fs.readdirSync(DIR))if(!keep.has(f))fs.unlinkSync(DIR+f)
 /* the first two cards, as the shop sorts them: newest first */
 // our own copy on Cloudflare when there is one, as plugins/extensions/image-source.js asks for it
 const own=((config.texts||{})['__ferosa_image_source_v1']||'cloudflare')!=='original',none=own&&fs.readFileSync('plugins/extensions/picture-missing.bin'),copy=u=>{if(!own)return '';const c=sum(u),has=[0,1,2,3].every(i=>{const v=parseInt(c.slice(i*8,i*8+8),16)%(none.length*8);return none[v>>3]&1<<(v&7)});return has?'':`https://ferosa-pics-${c[0]<'8'?1:2}.stealtosvra.workers.dev/img/${c}.webp`}
-const small=u=>/beadsmith\.com\/site\/Product_Images\//.test(u)?copy(u)||u+'?resizeid=2&resizeh=300&resizew=300':/images\/legacy\/[^/]+\.jpe?g$/.test(u)?u.replace(/images\/legacy\/([^/]+)\.jpe?g$/,'images/legacy/t/$1.webp'):u
-const legacy=[1,2].map(n=>'images/legacy/t/FL-'+n+'.webp'),shown=stock.filter(i=>!i.removed&&inStore(i)&&i.name&&+i.price>0),pics=[...shown.map(i=>i.img?small(i.img):''),...legacy].slice(0,2).filter(Boolean)
+/* the first page of cards: our copies are up to 900 pixels wide and a card shows about 300, so these get a small file of their own. The shop learns their names
+   from ferosaNow.small (image-source.js uses them for cards only; the product window keeps the large one). Without sharp the ones that are there stay in use */
+const shown=stock.filter(i=>!i.removed&&inStore(i)&&i.name&&+i.price>0),tiny=[];let sharp=null;try{sharp=(await import(process.env.SHARP||'sharp')).default}catch{}
+for(const i of shown.slice(0,48)){const u=/beadsmith\.com\/site\/Product_Images\//.test(i.img||'')&&copy(i.img.split('?')[0]);if(!u)continue;const c=sum(i.img.split('?')[0]),name='s-'+c+'.webp'
+ if(!fs.existsSync(DIR+name)){if(!sharp)continue;try{const r=await fetch(u,{signal:AbortSignal.timeout(20000)});if(!r.ok)continue;const b=await sharp(Buffer.from(await r.arrayBuffer())).resize(330,330,{fit:'inside',withoutEnlargement:true}).webp({quality:72,effort:6}).toBuffer();fs.mkdirSync(DIR,{recursive:true});fs.writeFileSync(DIR+name,b)}catch{continue}}
+ keep.add(name);tiny.push(c)}
+if(fs.existsSync(DIR))for(const f of fs.readdirSync(DIR))if(!keep.has(f))fs.unlinkSync(DIR+f)
+const small=u=>/beadsmith\.com\/site\/Product_Images\//.test(u)?(tiny.includes(sum(u))?'/'+DIR+'s-'+sum(u)+'.webp':copy(u)||u+'?resizeid=2&resizeh=300&resizew=300'):/images\/legacy\/[^/]+\.jpe?g$/.test(u)?u.replace(/images\/legacy\/([^/]+)\.jpe?g$/,'images/legacy/t/$1.webp'):u
+const legacy=[1,2].map(n=>'images/legacy/t/FL-'+n+'.webp'),pics=[...shown.map(i=>i.img?small(i.img):''),...legacy].slice(0,2).filter(Boolean)
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;'),json=o=>JSON.stringify(o).replaceAll('<','\\u003c').replace(/[\u2028\u2029]/g,' ')
-const block='<!--NOW-->'+pics.map(u=>`<link rel="preload" as="image" href="${esc(u)}" fetchpriority="high">`).join('')+`<script>window.ferosaNow=${json({stock,config})};try{localStorage.getItem("ferosa-public")||localStorage.setItem("ferosa-public",JSON.stringify(ferosaNow.config))}catch(e){}</script><!--/NOW-->`
+const block='<!--NOW-->'+pics.map(u=>`<link rel="preload" as="image" href="${esc(u)}" fetchpriority="high">`).join('')+`<script>window.ferosaNow=${json({stock,config,small:tiny})};try{localStorage.getItem("ferosa-public")||localStorage.setItem("ferosa-public",JSON.stringify(ferosaNow.config))}catch(e){}</script><!--/NOW-->`
 const page=read('index.html'),next=page.replace(/<!--NOW-->[\s\S]*?<!--\/NOW-->/,()=>block);if(!next.includes(block))throw Error('index.html has no place for it')
 if(block.length>60000)throw Error('The start data is too big: '+block.length)
 if(next!==page)fs.writeFileSync('index.html',next)

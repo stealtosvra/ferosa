@@ -12,3 +12,15 @@ html body dialog[open]{max-width:calc(100vw - 16px);max-height:calc(100vh - 24px
 @media(max-width:680px){html body .overlay .modal :is(footer,.row,.toolbar,.csvbar,.bar){flex-wrap:wrap}}
 /* names of buttons and tabs stay in one piece; a long one goes to the next line between two words, never inside one */
 :is(.btn,.ortabs button,.acct-tabs button,.chip,.tab,.mtile b){overflow-wrap:normal;word-break:normal;hyphens:manual}
+/* Lists in windows are tables: a frame, a line between the columns, a line between the rows (owner's rule, Dec 24). A row's text parts are cells;
+   its buttons and pictures share the cell beside them. A new list joins by adding its row to each of the first four rules. */
+.overlay .modal{border-collapse:collapse}html body .overlay .modal :is(.oiList,.rc-log,.acard-items,.dx-order){display:block}
+html body .overlay .modal :is(.cr-row,.mk-eh,.ac-line,.ctr-line,.pass-it,.lp-s,.wl-row,.sd-r,.sec-row,.rc-log>div,.acard-items>div,.oiList>li,.dx-order>li,.tg-wall,.lt-row):not([hidden]){display:table-row!important;border:1px solid var(--line)!important;white-space:nowrap}
+html body .overlay .modal :is(.cr-row,.mk-eh,.ac-line,.ctr-line,.pass-it,.lp-s,.wl-row,.sd-r,.sec-row,.rc-log>div,.acard-items>div,.oiList>li,.dx-order>li,.tg-wall,.lt-row)>:is(span,div,small,b,em,code,label):not([hidden]){display:table-cell!important;vertical-align:middle;border:1px solid var(--line);padding:8px 10px!important;margin:0}
+html body .overlay .modal :is(.cr-row,.mk-eh,.ac-line,.ctr-line,.pass-it,.lp-s,.wl-row,.sd-r,.sec-row,.rc-log>div,.acard-items>div,.oiList>li,.dx-order>li,.tg-wall,.lt-row)>:is(button,a,img,input){display:inline-block;margin:6px 4px 6px 8px;vertical-align:middle}
+html body .overlay .modal :is(:is(.cr-row,.mk-eh,.ac-line,.ctr-line,.sd-r,.rc-log>div,.acard-items>div)>:first-child,:is(.pass-it,.lp-s,.sec-row,.dx-order>li,.tg-wall,.lt-row,.oiList>li)>:nth-child(2),.wl-row>small){width:100%;white-space:normal!important;overflow-wrap:anywhere}
+.overlay .modal :is(.cr-row,.mk-eh,.ac-line,.ctr-line,.pass-it,.lp-s,.wl-row,.sd-r,.sec-row,.rc-log>div,.acard-items>div,.oiList>li,.dx-order>li,.tg-wall,.lt-row)>:is(span,div)>small{display:block}
+.overlay .modal :is(.ctr-qty,.ac-q)>b{margin:0 8px}.overlay .modal .dx-order .dla-n{background:none;color:inherit;border-radius:0}.overlay .modal .dx-order{padding-left:0}
+html body #sdOv .modal .content .sd-item:not(#x),#dpOv .dp-i,#dpOv .dp-i2{border:1px solid var(--line)!important;margin:-1px 0 0!important}
+html body #sdOv .modal .content .sd-item:not(#x)>summary{padding-left:10px;padding-right:10px}
+html body .overlay .modal :is(.oiList>li,.tg-wall,.lp-s)>:is(img,.oiNo){max-width:none!important;margin:6px 8px}html body .overlay .modal :is(.tg-wall,.lp-s)>img{width:72px;height:auto}html body .overlay .modal .sd-r>a.btn{white-space:nowrap}

@@ -17,10 +17,10 @@
  const codes=new Map(),code=u=>{let c=codes.get(u);if(c)return c;const b=new TextEncoder().encode(u),n=(b.length+72>>6)*16,w=new Int32Array(n),h=H0.slice(),W=new Int32Array(64);for(let i=0;i<b.length;i++)w[i>>2]|=b[i]<<24-i%4*8;w[b.length>>2]|=128<<24-b.length%4*8;w[n-1]=b.length*8;
   const R=(x,k)=>x>>>k|x<<32-k;for(let o=0;o<n;o+=16){let [A,B,C,D,E,F,G,J]=h;for(let i=0;i<64;i++){if(i<16)W[i]=w[o+i];else{const x=W[i-15],y=W[i-2];W[i]=W[i-16]+(R(x,7)^R(x,18)^x>>>3)+W[i-7]+(R(y,17)^R(y,19)^y>>>10)|0}const t=J+(R(E,6)^R(E,11)^R(E,25))+(E&F^~E&G)+K[i]+W[i]|0,q=(R(A,2)^R(A,13)^R(A,22))+(A&B^A&C^B&C)|0;J=G;G=F;F=E;E=D+t|0;D=C;C=B;B=A;A=t+q|0}[A,B,C,D,E,F,G,J].forEach((v,i)=>{h[i]=h[i]+v|0})}
   c=h.slice(0,4).map(v=>(v>>>0).toString(16).padStart(8,'0')).join('');codes.set(u,c);return c};
- const back=new Map(),COPY=/^https:\/\/ferosa-pics-[12]\.stealtosvra\.workers\.dev\/img\/([a-f0-9]{32})\.webp$/;let none=null,lost=0;
+ const badSmall=new Set(),TINY=/^\/images\/now\/s-([a-f0-9]{32})\.webp$/,back=new Map(),COPY=/^https:\/\/ferosa-pics-[12]\.stealtosvra\.workers\.dev\/img\/([a-f0-9]{32})\.webp$/;let none=null,lost=0;
  if(mode==='copies')fetch('/plugins/extensions/picture-missing.bin?v=1').then(r=>r.ok?r.arrayBuffer():null).then(b=>{none=b&&new Uint8Array(b)}).catch(()=>{});
  const without=c=>{if(!none)return false;for(let i=0;i<4;i++){const v=parseInt(c.slice(i*8,i*8+8),16)%(none.length*8);if(!(none[v>>3]&1<<(v&7)))return false}return true};
- const copy=u=>{if(!FROM.test(u))return u;const c=code(u.split('?')[0].replace('https://beadsmith','https://www.beadsmith'));if(bad.has(c)||without(c))return u;back.set(c,u);return `https://ferosa-pics-${c[0]<'8'?1:2}.stealtosvra.workers.dev/img/${c}.webp`};
+ const copy=u=>{if(!FROM.test(u))return u;const c=code(u.split('?')[0].replace('https://beadsmith','https://www.beadsmith'));if(bad.has(c)||without(c))return u;back.set(c,u);if(u.includes('?')&&(window.ferosaNow?.small||[]).includes(c)&&!badSmall.has(c))return '/images/now/s-'+c+'.webp';return `https://ferosa-pics-${c[0]<'8'?1:2}.stealtosvra.workers.dev/img/${c}.webp`};
  window.ferosaPic=u=>{if(mode==='copies')return copy(u);const m=mode==='cloudflare'&&FROM.exec(u);return m&&!bad.has(m[1])?'/img/'+m[1]+(m[2]||''):u};   // the shop asks this as it draws a card
  const sum=u=>{
    if(!sums.has(u))sums.set(u,crypto.subtle.digest('SHA-256',new TextEncoder().encode(u)).then(b=>Array.from(new Uint8Array(b,0,16),x=>x.toString(16).padStart(2,'0')).join('')));
@@ -42,6 +42,7 @@
  function paint(img){
    if(img.closest('#photoDrop'))return;
    const src=img.getAttribute('src')||'',own=!CODE.test(src)&&OWN.exec(src),mine=COPY.exec(src);
+   if(TINY.test(src))return;
    if(mine){if(mode!=='copies'&&back.has(mine[1]))img.src=back.get(mine[1])}   // the switch went back
    else if(own){if(mode!=='cloudflare')img.src=SITE+own[1]+(own[2]||'')}   // the switch went back
    else if(CODE.test(src)){if(!cloud)recode(img,src)}   // on Cloudflare the server knows these codes
@@ -50,6 +51,7 @@
  document.addEventListener('error',e=>{
    const img=e.target;if(!img||img.tagName!=='IMG'||img.closest('#photoDrop'))return;
    const src=img.getAttribute('src')||'',mine=COPY.exec(src);
+   const tiny=TINY.exec(src);if(tiny&&back.has(tiny[1])){e.stopImmediatePropagation();badSmall.add(tiny[1]);img.src=copy(back.get(tiny[1]));return}   // the small one is gone: the large copy
    if(mine&&back.has(mine[1])){e.stopImmediatePropagation();bad.add(mine[1]);if(++lost>12)mode='original';img.referrerPolicy='no-referrer';img.src=back.get(mine[1]);return}   // no copy: the supplier's. After 12 the copies are left alone for this visit
    if(CODE.test(src)){e.stopImmediatePropagation();recode(img,src);return}
    const own=OWN.exec(src);if(own){e.stopImmediatePropagation();bad.add(own[1]);img.src=SITE+own[1]+(own[2]||'')}   // Cloudflare couldn't get it: ask the supplier

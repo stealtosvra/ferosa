@@ -61,6 +61,7 @@ html .row>.name:focus-visible,html :is(input,select,textarea):focus-visible{outl
  .footer-note a{display:inline-block;padding:12px 6px;line-height:20px}.linkbtn{min-height:36px}
 }
 .item .meta.pid{opacity:1}
+#themeBtn{transition-property:transform,opacity!important}
 /* sidebar.css */
 @media(min-width:901px){
 html body .wrap:has(>#aside){grid-template-columns:min(var(--shop-category-width,328px),calc(100% - 320px)) minmax(0,1fr)!important}

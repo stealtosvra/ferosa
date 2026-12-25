@@ -19,8 +19,11 @@ jobs:
         with:
           persist-credentials: false
           ref: main
+      - name: Tool that makes pictures smaller
+        run: mkdir "$RUNNER_TEMP/tool" && cd "$RUNNER_TEMP/tool" && npm init -y >/dev/null && npm i --silent --ignore-scripts --no-audit --no-fund sharp@0.35.6
       - name: Ask the order system and write the page
         run: |
+          export SHARP="$RUNNER_TEMP/tool/node_modules/sharp/dist/index.mjs"
           node .github/now.mjs
           git add -A index.html images/now 2>/dev/null || git add index.html
           if ! git diff --cached --quiet; then

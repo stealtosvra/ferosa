@@ -60,3 +60,4 @@ html .row>.name:focus-visible,html :is(input,select,textarea):focus-visible{outl
  .footer-note a{display:inline-block;padding:12px 6px;line-height:20px}.linkbtn{min-height:36px}
 }
 .item .meta.pid{opacity:1}
+#themeBtn{transition-property:transform,opacity!important}
