@@ -894,7 +894,7 @@
    "id": "bead-studio",
    "name": "Bead Studio",
    "icon": "📿",
-   "version": "2.0.0",
+   "version": "2.0.1",
    "description": "The 3D jewellery designer of the shop: who may use it (sign-in, or a number of collected orders), its options, every text, its tabs and its products.",
    "tile": {
     "go": "beadstudio",
@@ -906,7 +906,7 @@
    "since": "2027-01-01T00:00:00Z",
    "type": "plugin",
    "server": false,
-   "hash": "143f5628d8c2",
+   "hash": "d8be8fd1dafd",
    "files": [
     "admin.json",
     "public.json"

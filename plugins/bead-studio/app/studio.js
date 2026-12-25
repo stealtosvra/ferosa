@@ -5,13 +5,13 @@
  const APP='studio/',CFG='plugins/bead-studio/settings.json';
  if(window.ferosaStudio)return;
  const root=document.documentElement,css=document.createElement('style');css.textContent=`
-#studio{position:fixed;inset:0 0 calc(58px + env(safe-area-inset-bottom));z-index:29;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;animation:stIn .28s ease-out}#studio[hidden]{display:none}
+#studio{position:fixed;inset:0 0 calc(58px + env(safe-area-inset-bottom));z-index:29;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;animation:stIn .28s ease-out}#studio[hidden]{display:none}#studio:focus{outline:0}
 #studio iframe{flex:1;width:100%;border:0;display:block}#studio .st-wait{position:absolute;inset:0;display:grid;place-content:center;color:var(--muted);font-size:15px;pointer-events:none}
 #studio .st-soon{margin:auto;padding:24px;max-width:340px;text-align:center}#studio .st-soon h2{margin:18px 0 8px;font-size:25px;color:var(--ink)}#studio .st-soon p{margin:0;font-size:16px;line-height:1.55;color:var(--muted)}
-#studio .st-soon span{display:inline-block;margin-top:18px;padding:8px 18px;border-radius:99px;background:var(--accent-soft);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:14px}
-#studio svg{width:150px;height:150px}#studio svg g{transform-origin:75px 75px;animation:stTurn 40s linear infinite}
+#studio .st-soon>span{display:inline-block;margin-top:18px;padding:8px 18px;border-radius:99px;background:var(--accent-soft);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:14px}
+#studio .st-soon>svg{width:150px;height:150px}#studio .st-soon>svg g{transform-origin:75px 75px;animation:stTurn 40s linear infinite}
 html.studio-on{overflow:hidden}html.studio-on :is(.et-float,#dpBtn,#arrOwn){display:none!important}
-@keyframes stIn{from{opacity:0;transform:translateY(14px)}}@keyframes stTurn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){#studio,#studio svg g{animation:none}}
+@keyframes stIn{from{opacity:0;transform:translateY(14px)}}@keyframes stTurn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){#studio,#studio .st-soon>svg g{animation:none}}
 #studio iframe[hidden]{display:none}#studio .st-gsi{display:flex;justify-content:center;margin-top:18px;min-height:44px}#studio .st-bad{position:absolute;inset:0;margin:auto;height:max-content}#studio .st-bad .btn{min-height:44px;margin-top:16px}
 @media(min-width:641px){#studio{top:var(--st-top,0px);bottom:0}}`;document.head.append(css);
  const box=document.createElement('section');box.id='studio';box.hidden=true;box.tabIndex=-1;box.setAttribute('aria-label','Studio');
