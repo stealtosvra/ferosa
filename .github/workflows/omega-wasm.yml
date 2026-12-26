@@ -37,6 +37,9 @@ jobs:
           if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             export CLOUDFLARE_ACCOUNT_ID=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | jq -er '.result | select(length==1) | .[0].id')
           fi
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            export CLOUDFLARE_ACCOUNT_ID=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" 'https://api.cloudflare.com/client/v4/zones?name=ferosah.com' | jq -er '.result | select(length==1 and .[0].name=="ferosah.com") | .[0].account.id // empty')
+          fi
           test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo 'Set repository variable CLOUDFLARE_ACCOUNT_ID'; exit 1; }
           node -e "let c=require('./wrangler.json');for(let k in c.vars)c.vars[k]=process.env[k]||'';require('fs').writeFileSync('wrangler.json',JSON.stringify(c))"
           ./node_modules/.bin/wrangler deploy
