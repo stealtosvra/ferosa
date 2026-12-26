@@ -3,13 +3,13 @@
  const endpoint='https://script.google.com/macros/s/AKfycbyDF7xMm04FXFf2plYisnUM0gCXYdYCPl_9q1sBfIQuljAYj95S3bhIWwIpmu0tibU2hQ/exec';
  const tag=async(k,v)=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k+':'+String(v).trim().toLowerCase())))));
  function available(){
-   return (typeof items!=='undefined'?items:window.CATALOG_DATA?.items||[]).filter(i=>!i.deleted&&!i.hidden&&!i.removed&&(typeof isInStore==='function'?isInStore(i):i.mine||i.legacy)&&!(i.qty!=null&&i.qty!==''&&Number(i.qty)<=0)&&!(typeof stockStatus==='function'&&stockStatus(i)==='out'));
+   return (typeof items!=='undefined'?items:window.CATALOG_DATA?.items||[]).filter(i=>!i.deleted&&!i.hidden&&!i.removed&&(i.mine||i.receiptPack||i.legacy||typeof isInStore==='function'&&isInStore(i))&&!(i.qty!=null&&i.qty!==''&&Number(i.qty)<=0)&&!(typeof stockStatus==='function'&&stockStatus(i)==='out'));
  }
  function recent(pool,receipts=[]){
    const now=Date.now(),byId=new Map();
-   function add(item,at){
+   function add(item,at,confirmed=false){
      const key=item.pid||item.id;
-     if(key&&at<=now&&at>=now-30*86400000&&at>(byId.get(key)?.at||0))byId.set(key,{item,at});
+     if(key&&(confirmed||at<=now&&at>=now-30*86400000)&&at>(byId.get(key)?.at||0))byId.set(key,{item,at});
    }
    for(const i of pool){
      const created=Number(i.created)||Date.parse(i.created);
@@ -18,8 +18,24 @@
        byId.set(i.pid||i.id,{item:i,at:0});
      if(i.receiptPack)add(i,Number(i.stockStamp));
    }
-   for(const {item,at} of receipts)add(item,at);
+   for(const {item,at} of receipts)add(item,at,true);
    return [...byId.values()].sort((a,b)=>b.at-a.at).map(r=>r.item);
+ }
+ // Only packed receipt rows represent confirmed in-store stock.
+ function latest(pool,stock){
+   const catalog=new Map((typeof items!=='undefined'?items:[]).map(i=>[i.pid,i]));
+   const candidates=new Map();
+   for(const i of pool)if(i.receiptPack&&i.stockStamp)candidates.set(i.pid,{item:i,at:+i.stockStamp});
+   for(const r of stock||[]){
+     if(!r.pid)continue;
+     candidates.delete(r.pid);
+     const i=catalog.get(r.pid);
+     if(!r.pack||!r.at||r.removed||r.hidden||r.deleted||i?.hidden||i?.deleted||i?.removed||!(+r.qty>0))continue;
+     const item={...i,...r,id:i?.id||r.id,mine:true,receiptPack:r.pack,stockStamp:r.at};
+     if(item.id&&item.name)candidates.set(r.pid,{item,at:+r.at});
+   }
+   const rows=[...candidates.values()].sort((a,b)=>b.at-a.at);
+   return rows.filter(r=>rows[0].at-r.at<=30*86400000).map(r=>r.item);
  }
  async function match(pool,rows){
    const index=new Map(),matches=[];
@@ -70,21 +86,25 @@
      seq++;page.hidden=true;main.classList.remove('arrivalsOpen');nav.firstChild.removeAttribute('aria-current');
      if(location.hash===hash)history.replaceState(null,'',location.pathname+location.search);
    }
-   async function show(){
+   async function show(refresh=false){
      const turn=++seq;
      if(document.body.classList.contains('mk-inline')&&typeof mkLeave==='function')mkLeave();
      if(location.hash!==hash)history.pushState(null,'',hash);
      q('#sideClose')?.click();
      main.classList.add('arrivalsOpen');page.hidden=false;nav.firstChild.setAttribute('aria-current','page');
-     grid.replaceChildren();info.textContent='Loading arrivals…';window.scrollTo(0,0);
+     if(refresh!==true){grid.replaceChildren();info.textContent='Loading arrivals…';window.scrollTo(0,0)}
      try{
-       function draw(products){
+       function draw(products,fallback=false){
          if(turn!==seq)return;
          grid.replaceChildren(...products.map(tile));
-         info.textContent=products.length?products.length+' in-store arrivals · Newest first':'No new in-store items in the last 30 days.';
+         info.textContent=fallback?'Latest in-store receipts · '+products.length+' items':products.length+' in-store arrivals · Newest first · In stock';
        }
        const initial=typeof items!=='undefined'&&items?.length?recent(available()):[];
        if(initial.length)draw(initial);
+       else {
+         const preview=latest([],window.ferosaNow?.stock);
+         if(preview.length)draw(preview,true);
+       }
        const request=(async()=>typeof Backend!=='undefined'&&Backend.get?await Backend.get({action:'newArrivals'},{timeout:20000}):await fetch(endpoint+'?action=newArrivals',{cache:'no-store'}).then(r=>r.json()))().catch(()=>null);
        if(typeof PARTS!=='undefined'&&PARTS&&typeof myRoot==='function'){
          const root=myRoot();if(root)await loadParts(partsFor(root.id).filter(p=>typeof supplierPartAllowed!=='function'||supplierPartAllowed(p)).map(p=>p.file),false);
@@ -95,14 +115,32 @@
        if(local.length)draw(local);
        const data=await request;
        if(turn!==seq)return;
-       if(!data?.ok||!Array.isArray(data.items))throw Error();
        const pool=available();
-       draw(recent(pool,data.items.length?await match(pool,data.items):[]));
+       const rows=data?.ok&&Array.isArray(data.items)?data.items:[];
+       const products=recent(pool,rows.length?await match(pool,rows):[]);
+       if(turn!==seq)return;
+       if(products.length)return draw(products);
+       const stock=typeof Backend!=='undefined'&&Backend.get?await Backend.get({action:'webStock'},{timeout:15000}):null;
+       if(turn!==seq)return;
+       const current=available(),ready=recent(current);
+       if(ready.length)return draw(ready);
+       const live=stock?.ok&&Array.isArray(stock.items);
+       const fallback=latest(current,live?stock.items:window.ferosaNow?.stock);
+       if(fallback.length)return draw(fallback,true);
+       if(live)grid.replaceChildren();
+       throw Error();
      }catch{
        if(turn!==seq)return;
        info.textContent=grid.childElementCount?'Showing available items. Could not refresh all arrivals. ':'Could not load arrivals. ';const retry=document.createElement('button');retry.className='btn small';retry.textContent='Try again';retry.onclick=show;info.append(retry);
      }
    }
+   let refreshTimer;
+   function refreshOpen(){
+     clearTimeout(refreshTimer);
+     refreshTimer=setTimeout(()=>{if(!page.hidden&&location.hash===hash)show(true)},250);
+   }
+   addEventListener('stock-updated',refreshOpen);
+   addEventListener('ferosa-config-ready',refreshOpen);
    page.querySelector('button').onclick=leave;
    nav.firstChild.onclick=e=>{e.preventDefault();show()};
    document.addEventListener('click',e=>{if(!page.hidden&&!nav.contains(e.target)&&e.target.closest('#aside a,#aside button:not(#sideClose),#aside [data-cat],#brand,[data-mkside]'))leave()},true);
