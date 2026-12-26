@@ -2,9 +2,27 @@
  const q=s=>document.querySelector(s), hash='#new-arrivals';
  const endpoint='https://script.google.com/macros/s/AKfycbyDF7xMm04FXFf2plYisnUM0gCXYdYCPl_9q1sBfIQuljAYj95S3bhIWwIpmu0tibU2hQ/exec';
  const tag=async(k,v)=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k+':'+String(v).trim().toLowerCase())))));
- async function match(rows){
-   const pool=(typeof items!=='undefined'?items:window.CATALOG_DATA?.items||[]).filter(i=>!i.deleted&&!i.hidden&&(i.mine||i.legacy||typeof isInStore==='function'&&isInStore(i)));
-   const index=new Map(), seen=new Set(), matches=[];
+ function available(){
+   return (typeof items!=='undefined'?items:window.CATALOG_DATA?.items||[]).filter(i=>!i.deleted&&!i.hidden&&!i.removed&&(typeof isInStore==='function'?isInStore(i):i.mine||i.legacy)&&!(i.qty!=null&&i.qty!==''&&Number(i.qty)<=0)&&!(typeof stockStatus==='function'&&stockStatus(i)==='out'));
+ }
+ function recent(pool,receipts=[]){
+   const now=Date.now(),byId=new Map();
+   function add(item,at){
+     const key=item.pid||item.id;
+     if(key&&at<=now&&at>=now-30*86400000&&at>(byId.get(key)?.at||0))byId.set(key,{item,at});
+   }
+   for(const i of pool){
+     const created=Number(i.created)||Date.parse(i.created);
+     add(i,created);
+     if(Array.isArray(i.tags)&&i.tags.some(t=>/^new$/i.test(t))&&!byId.has(i.pid||i.id))
+       byId.set(i.pid||i.id,{item:i,at:0});
+     if(i.receiptPack)add(i,Number(i.stockStamp));
+   }
+   for(const {item,at} of receipts)add(item,at);
+   return [...byId.values()].sort((a,b)=>b.at-a.at).map(r=>r.item);
+ }
+ async function match(pool,rows){
+   const index=new Map(),matches=[];
    for(let n=0;n<pool.length;n+=64)await Promise.all(pool.slice(n,n+64).map(i=>Promise.all(Object.entries({id:i.id,pid:i.pid,sku:i.sku,sup:i.supPid||String(i.pid||'').match(/^MY-(.+)/)?.[1],name:i.name}).map(async([k,v])=>{
      if(!v)return;
      const key=await tag(k,v);
@@ -12,7 +30,7 @@
    }))));
    for(const row of rows){
      const item=row.keys.map(k=>index.get(k)).find(Boolean);
-     if(item&&!seen.has(item.id)){seen.add(item.id);matches.push(item)}
+     if(item)matches.push({item,at:row.at});
    }
    return matches;
  }
@@ -60,25 +78,36 @@
      main.classList.add('arrivalsOpen');page.hidden=false;nav.firstChild.setAttribute('aria-current','page');
      grid.replaceChildren();info.textContent='Loading arrivals…';window.scrollTo(0,0);
      try{
-       const data=typeof Backend!=='undefined'&&Backend.get?await Backend.get({action:'newArrivals'},{timeout:20000}):await fetch(endpoint+'?action=newArrivals',{cache:'no-store'}).then(r=>r.json());
-       if(!data.ok||!Array.isArray(data.items))throw Error();
+       function draw(products){
+         if(turn!==seq)return;
+         grid.replaceChildren(...products.map(tile));
+         info.textContent=products.length?products.length+' in-store arrivals · Newest first':'No new in-store items in the last 30 days.';
+       }
+       const initial=typeof items!=='undefined'&&items?.length?recent(available()):[];
+       if(initial.length)draw(initial);
+       const request=(async()=>typeof Backend!=='undefined'&&Backend.get?await Backend.get({action:'newArrivals'},{timeout:20000}):await fetch(endpoint+'?action=newArrivals',{cache:'no-store'}).then(r=>r.json()))().catch(()=>null);
        if(typeof PARTS!=='undefined'&&PARTS&&typeof myRoot==='function'){
          const root=myRoot();if(root)await loadParts(partsFor(root.id).filter(p=>typeof supplierPartAllowed!=='function'||supplierPartAllowed(p)).map(p=>p.file),false);
        }
        if(window.sharedStockReady)await window.sharedStockReady;
-       const products=await match(data.items);if(turn!==seq)return;
-       info.textContent=products.length?'Received in the last 30 days · Newest first':'No new arrivals in the last 30 days.';
-       grid.replaceChildren(...products.map(tile));
+       if(turn!==seq)return;
+       const local=recent(available());
+       if(local.length)draw(local);
+       const data=await request;
+       if(turn!==seq)return;
+       if(!data?.ok||!Array.isArray(data.items))throw Error();
+       const pool=available();
+       draw(recent(pool,data.items.length?await match(pool,data.items):[]));
      }catch{
        if(turn!==seq)return;
-       info.textContent='Could not load arrivals. ';const retry=document.createElement('button');retry.className='btn small';retry.textContent='Try again';retry.onclick=show;info.append(retry);
+       info.textContent=grid.childElementCount?'Showing available items. Could not refresh all arrivals. ':'Could not load arrivals. ';const retry=document.createElement('button');retry.className='btn small';retry.textContent='Try again';retry.onclick=show;info.append(retry);
      }
    }
    page.querySelector('button').onclick=leave;
    nav.firstChild.onclick=e=>{e.preventDefault();show()};
    document.addEventListener('click',e=>{if(!page.hidden&&!nav.contains(e.target)&&e.target.closest('#aside a,#aside button:not(#sideClose),#aside [data-cat],#brand,[data-mkside]'))leave()},true);
    addEventListener('hashchange',()=>location.hash===hash?show():leave());
-   if(location.hash===hash)show();
+   if(location.hash===hash)setTimeout(()=>{if(location.hash===hash&&!seq)show()},0);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
