@@ -29,8 +29,8 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           OWNER: ${{ secrets.OMEGA_OWNER }}
-          ISSUER: ${{ vars.OMEGA_ISSUER }}
-          AUD: ${{ vars.OMEGA_AUD }}
+          ISSUER: ${{ vars.OMEGA_ISSUER || 'https://winter-thunder-08b4.cloudflareaccess.com' }}
+          AUD: ${{ vars.OMEGA_AUD || '37b041e541003d90ee121ddc148c6e311f04c88136c3da11b43ae1fc919cfaef' }}
         run: |
           set -eu
           test -n "$CLOUDFLARE_API_TOKEN" || { echo 'Missing Cloudflare secret'; exit 1; }
