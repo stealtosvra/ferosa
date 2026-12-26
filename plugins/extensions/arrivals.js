@@ -50,13 +50,34 @@
    }
    return matches;
  }
- function tile(i){
+ function tile(i,index,photos){
    const node=document.createElement('article');
    node.className='card item';node.dataset.id=i.id;
    node.innerHTML='<div class="thumb"></div><div class="body"><div class="nm" tabindex="0" role="button"></div><div class="meta pid"></div><div class="bottom"><span class="pricewrap"></span></div></div>';
    node.querySelector('.nm').textContent=i.name;
    node.querySelector('.pid').textContent=typeof shopNo==='function'?shopNo(i):i.pid||'';
-   if(i.img){const img=new Image();img.loading='lazy';img.alt=i.name;img.referrerPolicy='no-referrer';img.src=typeof thumbOf==='function'?thumbOf(i.img):i.img;node.firstChild.append(img)}
+   if(i.img){
+     const key=JSON.stringify([i.pid||i.id,i.img]);
+     let img=photos.get(key);
+     if(!img||img.complete&&!img.naturalWidth){
+       img=new Image(330,330);
+       img.dataset.arrivalPhoto=key;
+       img.referrerPolicy='no-referrer';
+       img.loading=index<24?'eager':'lazy';
+       if(index<4)img.fetchPriority='high';
+       const thumb=typeof thumbOf==='function'?thumbOf(i.img):i.img;
+       const source=typeof ferosaPic==='function'?ferosaPic(thumb):thumb;
+       img.addEventListener('error',()=>{
+         if(img.getAttribute('src')!==i.img)img.src=i.img;
+       },{once:true});
+       img.src=source;
+     }
+     if(index<24)img.loading='eager';
+     img.alt=i.name;
+     node.firstChild.style.aspectRatio='1 / 1';
+     img.style.cssText='display:block;width:100%;height:100%;object-fit:contain';
+     node.firstChild.append(img);
+   }
    else if(typeof beadSVG==='function')node.firstChild.innerHTML=beadSVG(i.color);
    if(typeof priceHtml==='function')node.querySelector('.pricewrap').innerHTML=priceHtml(i,true);
    if(typeof addToCart==='function'){
@@ -96,7 +117,8 @@
      try{
        function draw(products,fallback=false){
          if(turn!==seq)return;
-         grid.replaceChildren(...products.map(tile));
+         const photos=new Map(Array.from(grid.querySelectorAll('img[data-arrival-photo]'),img=>[img.dataset.arrivalPhoto,img]));
+         grid.replaceChildren(...products.map((item,index)=>tile(item,index,photos)));
          info.textContent=fallback?'Latest in-store receipts · '+products.length+' items':products.length+' in-store arrivals · Newest first · In stock';
        }
        const initial=typeof items!=='undefined'&&items?.length?recent(available()):[];
