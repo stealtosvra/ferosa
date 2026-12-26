@@ -1,10 +1,10 @@
 name: Newest stock in the start page
 on:
   schedule:
-    - cron: '23 * * * *'   # every hour; it only saves when something changed
+    - cron: '23 * * * *'   # GitHub runs this only a few times a day; ferosa-shop/src/timer.js starts it every hour, and at once after new prices
   push:
     branches: [main]
-    paths: ['index.html', '.github/now.mjs', '.github/workflows/now.yml']
+    paths: ['index.html', '.github/now.mjs', '.github/prices.mjs', '.github/workflows/now.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -24,10 +24,12 @@ jobs:
       - name: Ask the order system and write the page
         run: |
           export SHARP="$RUNNER_TEMP/tool/node_modules/sharp/dist/index.mjs"
+          node .github/prices.mjs || echo 'the prices stay as they are'
           node .github/now.mjs
           node .github/studio.mjs || echo 'the prices of the Studio stay as they are'
           git add -A index.html images/now app/live.json 2>/dev/null || git add index.html
-          if [ -e studio/prices.json ]; then git add studio/prices.json studio/kit-prices.json; fi
+          git add catalog-data.js data shop
+          if [ -e studio/prices.json ]; then git add studio/prices.json studio/kit-prices.json studio/index.html studio/catalog*.json; fi
           if ! git diff --cached --quiet; then
             git config user.name "Ferosah Updates"
             git config user.email "github-actions[bot]@users.noreply.github.com"
