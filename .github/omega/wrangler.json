@@ -1,0 +1,8 @@
+{
+ "name":"ferosa-omega-1490754139","main":"index.js","compatibility_date":"2026-09-01",
+ "compatibility_flags":["nodejs_compat"],"preview_urls":false,
+ "ai":{"binding":"AI"},
+ "durable_objects":{"bindings":[{"name":"QUEUE","class_name":"Queue"}]},
+ "migrations":[{"tag":"v1","new_sqlite_classes":["Queue"]}],
+ "vars":{"ISSUER":"","AUD":"","OWNER":""}
+}
