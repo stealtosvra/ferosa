@@ -2,7 +2,7 @@
  "id": "competitors",
  "name": "Competitors",
  "icon": "⚖️",
- "version": "1.0.5",
+ "version": "1.0.6",
  "description": "Price reports that compare your products with other shops. Only you can see them.",
  "tile": {
   "go": "competitors",
@@ -15,6 +15,8 @@
  "server": false,
  "plain": [
   "app/window.js",
+  "app/worker.js",
+  "app/engine.wasm",
   "app/competitors.css"
  ]
 }
