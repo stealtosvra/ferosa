@@ -8,7 +8,7 @@
    "version": "1.0",
    "description": "Ferosa's look: Playfair/Dancing Script logo with a strand of beads that falls onto the name, a bead preloader, pink & plum colours. Uses the classic catalogue layout (departments, filters, product grid, cart drawer).",
    "base": "classic",
-   "hash": "489f0ce28202",
+   "hash": "3b80e10c5998",
    "files": [
     "skin.json"
    ]
@@ -536,7 +536,7 @@
      "server": false
     }
    ],
-   "hash": "bf0dc36335bc",
+   "hash": "151aa8c98ca0",
    "files": [
     "feature-admin-cart.admin.json",
     "feature-admin-cart.public.json",
