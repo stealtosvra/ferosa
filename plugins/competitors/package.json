@@ -1,0 +1,20 @@
+{
+ "id": "competitors",
+ "name": "Competitors",
+ "icon": "⚖️",
+ "version": "1.0.0",
+ "description": "Price reports that compare your products with other shops. Only you can see them.",
+ "tile": {
+  "go": "competitors",
+  "label": "Competitors",
+  "sub": "Your prices next to other shops",
+  "open": "cptOpen"
+ },
+ "since": "2026-12-28T00:00:00Z",
+ "type": "plugin",
+ "server": false,
+ "plain": [
+  "app/window.js",
+  "app/competitors.css"
+ ]
+}
