@@ -2,7 +2,7 @@
  "id": "competitors",
  "name": "Competitors",
  "icon": "⚖️",
- "version": "1.0.2",
+ "version": "1.0.3",
  "description": "Price reports that compare your products with other shops. Only you can see them.",
  "tile": {
   "go": "competitors",

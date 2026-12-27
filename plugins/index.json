@@ -937,7 +937,7 @@
    "id": "competitors",
    "name": "Competitors",
    "icon": "⚖️",
-   "version": "1.0.2",
+   "version": "1.0.3",
    "description": "Price reports that compare your products with other shops. Only you can see them.",
    "tile": {
     "go": "competitors",
@@ -948,7 +948,7 @@
    "since": "2026-12-28T00:00:00Z",
    "type": "plugin",
    "server": false,
-   "hash": "276d412c86bb",
+   "hash": "d56e4fabd836",
    "files": [
     "admin.json",
     "public.json"
