@@ -2,7 +2,7 @@
  "id": "product-views",
  "name": "Product Views",
  "icon": "👁️",
- "version": "1.0.0",
+ "version": "1.0.1",
  "description": "Counts the views of every product at once and shows the most viewed ones, with the time the count took.",
  "tile": {
   "go": "views",

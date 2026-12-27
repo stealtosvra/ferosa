@@ -958,7 +958,7 @@
    "id": "product-views",
    "name": "Product Views",
    "icon": "👁️",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "description": "Counts the views of every product at once and shows the most viewed ones, with the time the count took.",
    "tile": {
     "go": "views",
@@ -969,7 +969,7 @@
    "since": "2026-12-28T00:00:00Z",
    "type": "plugin",
    "server": false,
-   "hash": "02f756e640ab",
+   "hash": "49a15ce37e10",
    "files": [
     "admin.json",
     "public.json"
