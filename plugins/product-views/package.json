@@ -1,0 +1,22 @@
+{
+ "id": "product-views",
+ "name": "Product Views",
+ "icon": "👁️",
+ "version": "1.0.0",
+ "description": "Counts the views of every product at once and shows the most viewed ones, with the time the count took.",
+ "tile": {
+  "go": "views",
+  "label": "Product Views",
+  "sub": "How often every product was opened",
+  "open": "pvwOpen"
+ },
+ "since": "2026-12-28T00:00:00Z",
+ "type": "plugin",
+ "server": false,
+ "plain": [
+  "app/window.js",
+  "app/worker.js",
+  "app/views.wasm",
+  "app/views.css"
+ ]
+}

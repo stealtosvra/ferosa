@@ -1,0 +1,11 @@
+/* Product Views window. Colours come from the skin */
+#pvwOv .modal{width:min(860px,calc(100vw - 24px));max-width:none}
+#pvwOv small{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+#pvwOv .pv-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+#pvwOv .pv-n{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel);color:var(--ink);font:inherit;text-align:left;cursor:pointer}#pvwOv .pv-n b{display:block;font-size:22px}#pvwOv .pv-n[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+#pvwOv .pv-again{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border:1px solid var(--accent);border-radius:14px;background:var(--accent-soft);margin:12px 0}#pvwOv .pv-time{flex:1 1 280px;margin:0;font-size:14px}#pvwOv .pv-again .btn{min-height:44px}
+#pvwOv .pv-find{display:grid;grid-template-columns:2fr 1fr;gap:8px}#pvwOv .pv-find :is(input,select){width:100%;min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+#pvwOv .pv-count{margin:10px 2px;color:var(--muted);font-size:14px}#pvwOv .pv-box{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+#pvwOv .pv-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:10px 14px}#pvwOv .pv-row:nth-child(even){background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}#pvwOv .pv-v b{font-size:17px}#pvwOv .pv-more{display:block;margin:14px auto}
+#pvwOv .pv-load{max-width:440px;margin:56px auto;text-align:center}#pvwOv .pv-load p{margin:0 0 12px;font-weight:600}#pvwOv .pv-bar{height:12px;border-radius:99px;overflow:hidden;background:var(--accent-soft);border:1px solid var(--line)}#pvwOv .pv-bar i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s ease-out}
+@media(max-width:600px){#pvwOv .pv-top{gap:8px}#pvwOv .pv-n{padding:10px}#pvwOv .pv-n b{font-size:clamp(13px,4.2vw,19px)}#pvwOv .pv-row{gap:8px}}
