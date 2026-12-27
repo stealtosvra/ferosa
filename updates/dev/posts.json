@@ -1,5 +1,11 @@
 [
  {
+  "day": "2026-12-26",
+  "title": "New Arrivals Load Instantly With Photos on Phone",
+  "body": "The New Arrivals page used to show an empty list while it checked stock, and the pictures would appear a beat later. We’ve changed that. Now the page pulls the item list first and starts loading the photos right away, especially on phones. The photos stay visible while the stock numbers finish updating, so you never see a blank spot.\n\nWe also added a small row that places the latest in-store catalog items next to the most recent receipts. That gives a quick glance at what’s actually on the shelves.\n\nSo when you tap New Arrivals you get the items and their pictures instantly, and the stock info fills in as soon as it’s ready.",
+  "date": "2026-12-27T11:25:19.606Z"
+ },
+ {
   "day": "2026-12-25",
   "title": "Our Mobile Shop Feels Like a Native App",
   "body": "We’ve given the phone version of the shop an app-like feel. The search box stays pinned at the top, now slimmer with a little breathing room, and the Ferosa logo whisks you back to the home page. A row of tabs runs along the bottom, and you’ll see three products across instead of two, so scrolling feels smoother.\n\nAt the bottom of every page the Help and Contact icons are tidy round buttons, so you can get answers without leaving the shop. The site also loads a bit quicker on phones, no more flashing products while the page gets ready, and the first items you see are the newest arrivals.\n\nThe Studio tab is now live. Tap it to jump into the 3D Bead Studio, design a bracelet, necklace or earrings, watch your piece spin, and add everything to your cart in one tap.",
