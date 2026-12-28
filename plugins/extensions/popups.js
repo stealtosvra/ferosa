@@ -4,7 +4,7 @@
 (()=>{
  const SEL='.overlay,dialog,#mkModal',now=()=>performance.now();
  const isOpen=e=>e.isConnected&&(e.tagName==='DIALOG'?e.open:e.classList.contains('overlay')?e.classList.contains('open'):!e.hidden);
- let trail=[],last=null,hand=null,wait=0,mark='',known=new WeakMap();   // trail: the pop-ups on the way here, first to last
+ let trail=[],last=null,hand=null,wait=0,mark='',known=new WeakMap(),own=new WeakMap();   // own: the layer a window asked for itself (the verification lies over the cart); trail: the pop-ups on the way here, first to last
  const css=document.createElement('style');
  css.textContent=`dialog{opacity:0;transform:scale(.96) translateY(8px);transition:opacity .24s ease,transform .24s ease,overlay .24s allow-discrete,display .24s allow-discrete}dialog[open]{opacity:1;transform:none}
 dialog::backdrop{opacity:0;transition:opacity .24s ease,overlay .24s allow-discrete,display .24s allow-discrete}dialog[open]::backdrop{opacity:1}
@@ -23,7 +23,7 @@ dialog::backdrop{opacity:0;transition:opacity .24s ease,overlay .24s allow-discr
  }
  function back(){trail.pop();const e=trail[trail.length-1];if(e&&e.isConnected&&!isOpen(e))show(e)}
  function lift(e){   // the newest on top, whatever its place in the page
-   const under=trail.filter(x=>x!==e&&isOpen(x)&&x.tagName!=='DIALOG');e.style.zIndex='';
+   const under=trail.filter(x=>x!==e&&isOpen(x)&&x.tagName!=='DIALOG');e.style.zIndex=own.get(e)||'';
    if(!under.length||e.tagName==='DIALOG')return;
    const z=x=>+getComputedStyle(x).zIndex||0,top=Math.max(...under.map(z));
    if(z(e)<=top)e.style.zIndex=top+1;
@@ -83,7 +83,7 @@ dialog::backdrop{opacity:0;transition:opacity .24s ease,overlay .24s allow-discr
  }
  function check(e){const o=isOpen(e);if(o===!!known.get(e))return;known.set(e,o);o?opened(e):closed(e)}
  const eye=new MutationObserver(l=>new Set(l.map(m=>m.target)).forEach(check));
- function attach(e){if(known.has(e))return;known.set(e,false);eye.observe(e,{attributes:true,attributeFilter:['class','open','hidden']});check(e)}
+ function attach(e){if(known.has(e))return;known.set(e,false);own.set(e,e.style.zIndex);eye.observe(e,{attributes:true,attributeFilter:['class','open','hidden']});check(e)}
  const top=()=>{for(let i=trail.length-1;i>=0;i--)if(isOpen(trail[i]))return trail[i]};
  addEventListener('pointerdown',e=>{
    const t=e.target instanceof Element?e.target:null,w=t&&t.closest(SEL);mark=page();
