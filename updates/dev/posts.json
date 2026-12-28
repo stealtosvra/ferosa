@@ -1,5 +1,11 @@
 [
  {
+  "day": "2026-12-27",
+  "title": "Holiday Logo Gets a Snowy Makeover",
+  "body": "Hey bead lovers, you might have noticed our logo got a little festive makeover.\n\nFrom now through New Year's Eve the logo is dusted with a light layer of snow, and at midnight on Jan 1 it bursts into a quick fireworks animation. No need to bundle up, just enjoy the sparkle while you browse.\n\nWe also cleaned up the tagline so it’s easier to read, and added a short description next to the account photo so you know what it’s for.\n\nAfter the holidays everything switches back to the regular look, just a bit clearer than before.",
+  "date": "2026-12-28T13:39:15.808Z"
+ },
+ {
   "day": "2026-12-26",
   "title": "New Arrivals Load Instantly With Photos on Phone",
   "body": "The New Arrivals page used to show an empty list while it checked stock, and the pictures would appear a beat later. We’ve changed that. Now the page pulls the item list first and starts loading the photos right away, especially on phones. The photos stay visible while the stock numbers finish updating, so you never see a blank spot.\n\nWe also added a small row that places the latest in-store catalog items next to the most recent receipts. That gives a quick glance at what’s actually on the shelves.\n\nSo when you tap New Arrivals you get the items and their pictures instantly, and the stock info fills in as soon as it’s ready.",
