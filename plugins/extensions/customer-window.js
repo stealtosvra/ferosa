@@ -40,8 +40,9 @@
  if(typeof addOrders!=='function')return;const add=addOrders;
  addOrders=function(list,from,inbox){
   if(inbox&&Array.isArray(list))for(const n of list){
-   const o=n.account&&orders.find(x=>x.no===n.no);
-   if(o&&o.account&&o.account.sub===n.account.sub&&o.account.name!==n.account.name){o.account.name=n.account.name;o.customer.name=n.customer.name}
+   const o=orders.find(x=>x.no===n.no);if(!o)continue;
+   if(n.customer.name&&o.customer.name!==n.customer.name)o.customer.name=n.customer.name;
+   if(n.account&&o.account&&o.account.sub===n.account.sub)o.account.name=n.account.name;
   }
   return add.apply(this,arguments);
  };

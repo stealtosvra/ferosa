@@ -111,11 +111,35 @@
   new MutationObserver(draw).observe(box,{childList:true});draw()};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
-/* An account the shop gave a name of its own shows that name instead of the Google one (the customer terminal, for example) */
+/* An account the shop gave a name of its own shows that name instead of the Google one (the customer terminal, for example). This device keeps it,
+   so the Google name does not come back with the next sign-in.
+   An order is never sent without the account it belongs to: when the Google sign-in ran out (after about an hour), the cart asks for it and then sends the order */
 (()=>{
- const start=()=>{if(typeof acctRefresh!=='function')return;const load=acctRefresh;
+ const KEY='ferosa-shown',read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{return {}}};
+ function put(){const u=ACCT.user,n=u&&read()[u.sub];if(n&&u.name!==n){u.name=u.given=n;try{localStorage.setItem('ferosa-acct',JSON.stringify(u))}catch{}}}
+ function ask(){
+  document.getElementById('signAgain')?.remove();
+  const w=document.createElement('div');w.id='signAgain';w.className='overlay';w.style.zIndex=1000000;
+  w.innerHTML='<div class="modal" style="max-width:390px"><header><h2>🔑 Sign In to Send</h2><button class="x" type="button" data-close aria-label="Close">×</button></header><div class="content" style="text-align:center;padding:22px 14px"><p style="margin:0 0 16px">Your Google sign-in ran out, so this order was <b>not sent yet</b>. Your cart is safe. Sign in and it sends by itself.</p><div data-gsi style="display:flex;justify-content:center;min-height:44px"></div></div></div>';
+  document.body.append(w);
+  const end=()=>{document.removeEventListener('ferosa:signin',go);w.classList.remove('open');setTimeout(()=>w.remove(),400)},go=()=>{end();if(acctToken())sendViaInbox()};
+  document.addEventListener('ferosa:signin',go);w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-close]'))end()});
+  requestAnimationFrame(()=>w.classList.add('open'));
+  loadGis().then(()=>google.accounts.id.renderButton(w.querySelector('[data-gsi]'),{theme:document.documentElement.dataset.theme==='dark'?'filled_black':'outline',size:'large',shape:'pill',text:'continue_with',width:260})).catch(()=>{w.querySelector('[data-gsi]').textContent='Google sign-in could not load. Check your connection and try again.'});
+ }
+ const start=()=>{if(typeof acctRefresh!=='function')return;
+  const load=acctRefresh,btn=renderAcctBtn,fill=acctFill,draw=renderAcct;
+  renderAcctBtn=function(){put();return btn.apply(this,arguments)};acctFill=function(){put();return fill.apply(this,arguments)};renderAcct=function(){put();return draw.apply(this,arguments)};
   acctRefresh=async function(){const r=await load.apply(this,arguments),u=ACCT.user,n=ACCT.data?.customer?.name;
-   if(u&&n&&n!==u.name){u.name=u.given=n;try{localStorage.setItem('ferosa-acct',JSON.stringify(u))}catch{}renderAcctBtn();acctFill();if(document.getElementById('acctOv')?.classList.contains('open'))renderAcct()}
-   return r}};
+   if(u&&n&&n!==u.name){try{localStorage.setItem(KEY,JSON.stringify({...read(),[u.sub]:n}))}catch{}u.name=u.given=n;renderAcctBtn();acctFill();if(document.getElementById('acctOv')?.classList.contains('open'))renderAcct()}
+   return r};
+  if(typeof sendViaInbox==='function'){const send=sendViaInbox;let busy=false;
+   sendViaInbox=async function(){
+    if(busy)return;
+    if(ACCT.user&&!acctToken()&&navigator.onLine){busy=true;const b=[document.getElementById('sendInbox'),document.getElementById('sendCash')].filter(Boolean);b.forEach(x=>{x.disabled=true});
+     try{await acctFresh()}catch{}finally{busy=false;b.forEach(x=>{x.disabled=false})}
+     if(!acctToken()){ask();return}}
+    return send.apply(this,arguments)}}
+  if(ACCT.user){put();renderAcctBtn()}};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
