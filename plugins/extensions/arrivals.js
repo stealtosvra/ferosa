@@ -50,6 +50,21 @@
    }
    return matches;
  }
+ // Stock records can carry a photo address in a folder that is gone (img/<code>.webp). The code is also the name of our copy on Cloudflare,
+ // so the photo is found here at once, also when image-source.js has not run or the page came without its stock.
+ const GONE=/^(?:https?:\/\/(?:www\.)?ferosah\.com)?\/?img\/([a-f0-9]{32})\.webp(?:[?#].*)?$/i;
+ const copyOf=u=>{const c=GONE.exec(u||'')?.[1]?.toLowerCase();return c?'https://ferosa-pics-'+(c[0]<'8'?1:2)+'.stealtosvra.workers.dev/img/'+c+'.webp':''};
+ // a photo that fails: once more after a moment (weak phone connection), then the saved address, then the supplier's, then the drawn bead
+ function rescue(img,i,first){
+   const next=[async()=>{await new Promise(r=>setTimeout(r,1500));return first},async()=>copyOf(i.img)||i.img,async()=>copyOf(i.img)&&window.ferosaPicOf?ferosaPicOf(i.img,i.sku):''];
+   img.addEventListener('error',async()=>{
+     while(next.length){
+       const to=await next.shift()().catch(()=>'');
+       if(to){img.removeAttribute('src');img.src=to;return}
+     }
+     if(img.parentNode&&typeof beadSVG==='function')img.parentNode.innerHTML=beadSVG(i.color);
+   });
+ }
  function tile(i,index,photos){
    const node=document.createElement('article');
    node.className='card item';node.dataset.id=i.id;
@@ -66,10 +81,8 @@
        img.loading=index<24?'eager':'lazy';
        if(index<4)img.fetchPriority='high';
        const thumb=typeof thumbOf==='function'?thumbOf(i.img):i.img;
-       const source=typeof ferosaPic==='function'?ferosaPic(thumb):thumb;
-       img.addEventListener('error',()=>{
-         if(img.getAttribute('src')!==i.img)img.src=i.img;
-       },{once:true});
+       const source=copyOf(i.img)||(typeof ferosaPic==='function'?ferosaPic(thumb):thumb);
+       rescue(img,i,source);
        img.src=source;
      }
      if(index<24)img.loading='eager';
