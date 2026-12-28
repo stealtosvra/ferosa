@@ -35,3 +35,14 @@
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build,{once:true});else build();
 })();
+/* The orders kept on this device follow the name the order system gives an account: an account the shop renamed changes on its older orders too */
+(()=>{
+ if(typeof addOrders!=='function')return;const add=addOrders;
+ addOrders=function(list,from,inbox){
+  if(inbox&&Array.isArray(list))for(const n of list){
+   const o=n.account&&orders.find(x=>x.no===n.no);
+   if(o&&o.account&&o.account.sub===n.account.sub&&o.account.name!==n.account.name){o.account.name=n.account.name;o.customer.name=n.customer.name}
+  }
+  return add.apply(this,arguments);
+ };
+})();

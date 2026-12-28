@@ -111,3 +111,11 @@
   new MutationObserver(draw).observe(box,{childList:true});draw()};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
+/* An account the shop gave a name of its own shows that name instead of the Google one (the customer terminal, for example) */
+(()=>{
+ const start=()=>{if(typeof acctRefresh!=='function')return;const load=acctRefresh;
+  acctRefresh=async function(){const r=await load.apply(this,arguments),u=ACCT.user,n=ACCT.data?.customer?.name;
+   if(u&&n&&n!==u.name){u.name=u.given=n;try{localStorage.setItem('ferosa-acct',JSON.stringify(u))}catch{}renderAcctBtn();acctFill();if(document.getElementById('acctOv')?.classList.contains('open'))renderAcct()}
+   return r}};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
